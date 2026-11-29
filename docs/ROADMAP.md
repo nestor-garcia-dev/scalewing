@@ -246,6 +246,12 @@ element the whole row toggles, on in `success` and off in `border`
 (`futmas-list-row-switch.md`, #312). Released in `@scalewing/react-native`
 1.17.0. Next: FutMas pins react-native 1.17.0.
 
+FutMas F-027 summary Agenda: native `SummaryCard` (icon and label in a
+tone, a value, one detail line, crests, `wide`) and `SummaryGrid`, two equal
+columns that stack at the largest text sizes; MatchCard's crest circle is
+now a shared `CrestMark` (`futmas-summary-card.md`, #323). Released in
+`@scalewing/react-native` 1.20.0. Next: FutMas pins react-native 1.20.0.
+
 FutMas F-027 Agenda tab bar: `TabBarItem` `badge` and
 `badgeAccessibilityLabel` (a danger pill, 99+, announced after the label as
 iOS does), and five labels that shrink to 70% before truncating
