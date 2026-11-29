@@ -68,6 +68,13 @@ export {
 } from './components/DocumentViewer.js';
 export { ListGroup, type ListGroupProps } from './components/ListGroup.js';
 export {
+  PersonPicker,
+  type PersonPickerLabels,
+  type PersonPickerPerson,
+  type PersonPickerProps,
+} from './components/PersonPicker.js';
+export { comparableName, peopleStartingWith } from './person-names.js';
+export {
   inspectMarkdown,
   markdownOmissionKinds,
   MarkdownView,
