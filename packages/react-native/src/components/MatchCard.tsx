@@ -3,7 +3,6 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { mapListChevronStyle } from '../map-list-style.js';
 import {
   assertMatchCardDetails,
-  mapMatchCardCrestStyle,
   mapMatchCardDetailsStyle,
   mapMatchCardHeaderStyle,
   mapMatchCardSideStyle,
@@ -11,12 +10,12 @@ import {
   mapMatchCardStyle,
   mapMatchCardTitleStyle,
   mapMatchCardVersusStyle,
-  matchCardInitials,
   matchCardName,
   matchCardStacksSides,
   type MatchCardSide,
 } from '../map-match-card-style.js';
 import { useTheme } from '../theme/ThemeProvider.js';
+import { CrestMark } from './CrestMark.js';
 import { Text } from './Text.js';
 
 export type { MatchCardSide };
@@ -40,29 +39,11 @@ export type MatchCardProps = {
   when: string;
 };
 
-/** A side's round mark: the consumer's crest, or its initials. */
-function Crest({ side }: { side: MatchCardSide }) {
-  const theme = useTheme();
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={mapMatchCardCrestStyle(theme)}
-    >
-      {side.crest ?? (
-        <Text allowFontScaling={false} variant="label">
-          {side.initials ?? matchCardInitials(side.name)}
-        </Text>
-      )}
-    </View>
-  );
-}
-
 function Side({ side, stacked }: { side: MatchCardSide; stacked: boolean }) {
   const theme = useTheme();
   return (
     <View style={mapMatchCardSideStyle(theme, stacked)}>
-      <Crest side={side} />
+      <CrestMark crest={side.crest} initials={side.initials} name={side.name} />
       <Text
         style={{ alignSelf: 'stretch', textAlign: 'center' }}
         variant="label"

@@ -34,6 +34,7 @@ import { ActionRowDemo } from './ActionRowDemo';
 import { BracketDemo } from './BracketDemo';
 import { ListDemo } from './ListDemo';
 import { MatchCardDemo } from './MatchCardDemo';
+import { SummaryCardDemo } from './SummaryCardDemo';
 import { TallyDemo } from './TallyDemo';
 
 const demoPalettes = ['indigo', 'cerulean', 'sunburst'] as const;
@@ -203,6 +204,7 @@ export default function App() {
             <TallyDemo />
             <BracketDemo />
             <MatchCardDemo />
+            <SummaryCardDemo />
             <Progress
               label="Nests checked"
               max={8}

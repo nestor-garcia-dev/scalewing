@@ -1,39 +1,18 @@
 import { type Theme } from '@scalewing/tokens';
-import { type ReactNode } from 'react';
 import { type ViewStyle } from 'react-native';
 
 import { mapCardViewStyle } from './map-card-style.js';
+import { crestSize, type CrestSide } from './map-crest-style.js';
 import { isAccessibilityTextScale } from './text-scale.js';
 
 /** The most detail lines a match card shows under its sides. */
 export const matchCardDetailLimit = 2;
 
-/** One team of a match card. */
-export type MatchCardSide = {
+/** One team of a match card: its round mark and name, and a caption. */
+export type MatchCardSide = CrestSide & {
   /** A muted line under the name, such as "Home" or "Away". */
   caption?: string;
-  /**
-   * The consumer's crest image, drawn in the round mark; it should fill
-   * the mark (width and height `100%`). Without it the mark shows initials.
-   */
-  crest?: ReactNode;
-  /** The mark's letters; without them, the first letters of the name. */
-  initials?: string;
-  name: string;
 };
-
-/**
- * Up to two letters for a side's mark: the first letter of each of the
- * first two words, or the first two letters of a one-word name.
- */
-export function matchCardInitials(name: string): string {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  const letters =
-    words.length >= 2
-      ? words.slice(0, 2).map((word) => Array.from(word)[0] ?? '')
-      : Array.from(words[0] ?? '').slice(0, 2);
-  return letters.join('').toLocaleUpperCase();
-}
 
 /** The card's one accessible name: its visible lines in reading order. */
 export function matchCardName(options: {
@@ -112,21 +91,6 @@ export function mapMatchCardSideStyle(
   };
 }
 
-/** The round mark that holds a crest or initials, as on a match page. */
-export function mapMatchCardCrestStyle(theme: Theme): ViewStyle {
-  const size = theme.space[6];
-  return {
-    alignItems: 'center',
-    backgroundColor: theme.colors.border,
-    borderRadius: theme.radius.pill,
-    flexShrink: 0,
-    height: size,
-    justifyContent: 'center',
-    overflow: 'hidden',
-    width: size,
-  };
-}
-
 /** "vs" sits level with the marks' centres, or centred when stacked. */
 export function mapMatchCardVersusStyle(
   theme: Theme,
@@ -134,7 +98,7 @@ export function mapMatchCardVersusStyle(
 ): ViewStyle {
   if (stacked) return { alignSelf: 'center' };
   return {
-    paddingTop: (theme.space[6] - theme.typography.caption.lineHeight) / 2,
+    paddingTop: (crestSize(theme) - theme.typography.caption.lineHeight) / 2,
   };
 }
 

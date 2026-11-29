@@ -159,6 +159,46 @@ so each name has the full width.
 />
 ```
 
+`SummaryCard` is a figure that opens its list, like a card in a health
+app's summary: a glyph and `label` in a `tone` (`accent` by default,
+`warning` for something that needs the person, `success` for nothing left to
+do) with a chevron, a large `value` (a number or a short phrase such as "All
+caught up"; omit it for a card that only opens), optional `crests` (round
+marks holding a consumer crest or the team's initials; past four, three and a
+"+N" mark), and one muted `detail` line. Long words wrap; nothing truncates.
+It draws the filled card's quiet fill and large radius and quiets while
+pressed. The whole card is one button named by its label, value, and detail
+unless `accessibilityLabel` replaces it, with an optional
+`accessibilityHint` and `testID`. Pass a Lucide glyph at spacing step 4 in
+`theme.colors[tone]` (ADR 0008); it is hidden from assistive technology.
+
+`SummaryGrid` lays summary cards out in two equal columns a standard gap
+apart, the cards in a row the same height. A card with `wide` takes a row of
+its own; a card left alone in a row keeps its half, as in a CSS grid. At
+accessibility text sizes every card takes the full width.
+
+```tsx
+<SummaryGrid accessibilityLabel="Summary">
+  <SummaryCard
+    detail="Two nests to check"
+    icon={<Inbox color={theme.colors.warning} size={theme.space[4]} strokeWidth={1.75} />}
+    label="Needs you"
+    onPress={openNeedsYou}
+    tone="warning"
+    value="2"
+  />
+  <SummaryCard detail="In the next two weeks" label="Coming up" onPress={openComingUp} value="4" />
+  <SummaryCard
+    crests={[{ name: 'Heron' }, { name: 'Otter', crest: <Image … /> }]}
+    detail="Heron, Otter"
+    label="Your habitats"
+    onPress={openHabitats}
+    value="2"
+    wide
+  />
+</SummaryGrid>
+```
+
 `SegmentedControl` uses the active palette's accent/onAccent pair for the
 selected section, with a 44-point minimum touch height. Labels grow with
 system text size. The native example demonstrates switching sections.
