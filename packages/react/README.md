@@ -55,6 +55,7 @@ import {
   DateToggleCalendar,
   ListGroup,
   ListRow,
+  PersonPicker,
   LiveRegion,
   MarkdownView,
   DenominationGrid,
@@ -1407,6 +1408,33 @@ The frame is centred at `SiteHeader`'s bar width with its gutters, so the naviga
 ```
 
 Each `ListRow` has a `title` (weight 600, or the body weight with `titleAppearance="plain"`; `tone="danger"` for a row that ends something), an optional muted `detail` line, an optional `value` at its end (weight 600, tabular figures; `valueTone` `success`, `danger`, `muted`, `accent` or `warning`, the warning colour's ink moved halfway to the text colour so it keeps 4.5:1 on the surface in every palette; `valueBadge` draws the value as a `Badge` in that tone instead, such as a status, still read in the row's name, never with `valueTone`; `valueDetail` a muted line under it) and an optional `leading` mark such as a status dot, hidden from assistive technology, so the words say what it means. With `onPress` the whole row is a button, and with `href` a link (`onPress` then takes a plain press for a client router); either adds a chevron, a quiet fill under the pointer and 44 px on a coarse pointer, and the row is named by its title and value and described by its detail lines (`aria-label` replaces the name). `selected` makes a pressable row a choice: a check while true, `aria-pressed` on a button or `aria-current` on a link (on a row with neither `onPress` nor `href` it throws, since nothing could read the state). `accessory="none"` hides the chevron of a row that acts in place; `disabled` blocks presses. A row with neither `onPress` nor `href` only states something. `maxHeight={{ rows }}` bounds the list to that many rows of a title and one detail line, the rest scrolling inside its own named region, which shades an edge with more rows past it; a bounded list must be named. `footer` stays pinned under the rows, outside the scroll, such as a `ListRow` with the count and the total (a row there is not a list item). An empty title or value, an unknown variant, tone or badge tone, a `valueDetail`, `valueTone` or `valueBadge` without a value, a value both toned and a badge, or a bad row count throws a `RangeError`.
+
+`PersonPicker` is people to choose from as large tiles, such as the names at a shared sign-in screen: a `ListGroup` of `lg` tiles (`tileColumns` 3 from `md`, one a row below it), each a `ListRow` button named by the person's `name` (or its `aria-label`, such as "Ada O., PIN locked", where the name alone is not enough), with an optional `tag` (a `Badge`) before its end and no chevron. `people` is `{ id, name, tag?, 'aria-label'? }[]` in the order to show them; `onChoose(id)` gets the pressed person's id. From `searchFrom` people (13 by default, a whole number from 1) a search `Field` labelled `labels.find` comes first and narrows the tiles to names starting with what was typed, its outer spaces trimmed, compared without capitals or accents (NFD, marks removed); the tiles then scroll inside a region named `labels.list`, four rows at a time (`maxHeight={{ rows: 4 }}`). With nobody to show, a muted `role="status"` line says `labels.noMatch`; while the search is shown that status is mounted from the start, empty and taking no room, so a screen reader reads its words when they appear (an empty `people` shows the line too). The first tile takes the focus when the picker mounts (`autoFocus`, default true; pass `false` where something else should); narrowing leaves the focus in the field. The same filter is exported as `peopleStartingWith(people, typed)`, with `comparableName`. Blank labels or names, a repeated id and a bad `searchFrom` throw a `RangeError`.
+
+```tsx
+<PersonPicker
+  people={people.map((person) => ({
+    id: person.id,
+    name: person.name,
+    ...(person.locked
+      ? {
+          'aria-label': `${person.name}, PIN locked`,
+          tag: (
+            <Badge tone="warning" size="sm">
+              PIN locked
+            </Badge>
+          ),
+        }
+      : {}),
+  }))}
+  onChoose={choose}
+  labels={{
+    list: 'Who’s working?',
+    find: 'Find your name',
+    noMatch: 'No name starts with that.',
+  }}
+/>
+```
 
 `FixtureRow` is one pairing of two sides, such as a game: `home` and `away` (`{ name, mark? }`, the mark a hidden crest beside the name on the centre's side), `center` (a kickoff time, `centerKind="time"`, the default, in a small grey chip, or a score, `"score"`, in bold figures; both tabular), then `meta` (muted, such as the field) and `status` (`{ label, tone }`, a small `Badge`) at the end. The home side ends at the centre and the away side starts from it, mirrored in right-to-left; names wrap. Rows live in a `FixtureGroup` (`{ title, children }`), a caption that names their list (a date and a venue): the list is one grid and each row a subgrid of it, so the centres and ends line up down the run whatever the names (a browser without subgrid, before Chrome 117 or Safari 16, draws each row on its own grid, unaligned). Below `md` the end moves under the sides; `metaHideBelow` (`md` or `lg`) leaves the meta out below it. With `href` the whole row is a link and with `onPress` alone a button (with both, `onPress` takes a plain press on the link for a client router), with a chevron, a hover fill, an inset focus ring and 44 px; `aria-label` names it in your words ("Heron Marsh with Otter Pool, 8:00"), otherwise it is named by what it shows, in order. A blank title, a row outside a group, a side without a name, a blank centre, an unknown `centerKind` or `metaHideBelow`, a bad status, a blank `href`, or an `aria-label` that is blank or on a row with neither `href` nor `onPress` throws a `RangeError`.
 

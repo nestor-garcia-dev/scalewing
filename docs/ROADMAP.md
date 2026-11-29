@@ -888,3 +888,12 @@ keep their natural width in a crowded flex row (siblings give way; words
 wrap inside the pill only past the whole container, never cut), and
 `shrink={false}` on any Box-based layout. Merged in #321; released in
 `@scalewing/react` 1.72.0. Next: Teisoro pins react 1.72.0 for the top bar.
+
+Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane's pieces
+(`teisoro-person-picker.md`): `PersonPicker`, people to choose from as
+large tiles with a search from 13 people (starts with, capitals and
+accents ignored) and the tiles scrolling four rows at a time, the first
+tile focused on mount; Teisoro's counter `NameList` made generic. Built on
+branch `teisoro/person-picker` with a minor changeset. Next: its pull
+request, then `PinStep` and `MessageCard`, then one `@scalewing/react`
+release with all three.

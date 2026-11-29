@@ -76,6 +76,7 @@ import {
   DescriptionListTermWidthSection,
 } from './sections/description-list.js';
 import { ListGroupSection } from './sections/list-group.js';
+import { PersonPickerSection } from './sections/person-picker.js';
 import { FixtureCardSection } from './sections/fixture-card.js';
 import { FixtureRowSection } from './sections/fixture-row.js';
 import { FixtureRowScoreSection } from './sections/fixture-row-score.js';
@@ -422,6 +423,12 @@ export const catalog = [
     label: 'ListGroup',
     group: 'data',
     Section: ListGroupSection,
+  },
+  {
+    id: 'person-picker',
+    label: 'PersonPicker',
+    group: 'data',
+    Section: PersonPickerSection,
   },
   {
     id: 'fixture-row',
