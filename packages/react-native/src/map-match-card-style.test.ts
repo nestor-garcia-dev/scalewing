@@ -2,34 +2,17 @@ import { darkTheme, lightTheme } from '@scalewing/tokens';
 import { describe, expect, it } from 'vitest';
 
 import { mapCardViewStyle } from './map-card-style.js';
+import { mapCrestStyle } from './map-crest-style.js';
 import {
   assertMatchCardDetails,
-  mapMatchCardCrestStyle,
   mapMatchCardSideStyle,
   mapMatchCardSidesStyle,
   mapMatchCardStyle,
   mapMatchCardVersusStyle,
-  matchCardInitials,
   matchCardName,
   matchCardStacksSides,
 } from './map-match-card-style.js';
 import { bracketShowsNextRound } from './map-bracket-style.js';
-
-describe('matchCardInitials', () => {
-  it('takes the first letter of the first two words', () => {
-    expect(matchCardInitials('Seaport FC')).toBe('SF');
-    expect(matchCardInitials('  north   end rovers ')).toBe('NE');
-  });
-
-  it('takes the first two letters of a one-word name', () => {
-    expect(matchCardInitials('Heron')).toBe('HE');
-    expect(matchCardInitials('Ñu')).toBe('ÑU');
-  });
-
-  it('is empty for an empty name', () => {
-    expect(matchCardInitials('   ')).toBe('');
-  });
-});
 
 describe('matchCardName', () => {
   const sides = [
@@ -113,22 +96,12 @@ describe('sides layout', () => {
   });
 
   it('sets "vs" level with the centre of the marks', () => {
-    const crest = mapMatchCardCrestStyle(lightTheme);
+    const crest = mapCrestStyle(lightTheme);
     const caption = lightTheme.typography.caption.lineHeight;
     const versus = mapMatchCardVersusStyle(lightTheme, false);
     expect((versus.paddingTop as number) * 2 + caption).toBe(crest.height);
     expect(mapMatchCardVersusStyle(lightTheme, true)).toEqual({
       alignSelf: 'center',
-    });
-  });
-
-  it('draws a round mark on the border grey', () => {
-    expect(mapMatchCardCrestStyle(darkTheme)).toMatchObject({
-      backgroundColor: darkTheme.colors.border,
-      borderRadius: darkTheme.radius.pill,
-      height: darkTheme.space[6],
-      overflow: 'hidden',
-      width: darkTheme.space[6],
     });
   });
 });
