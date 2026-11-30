@@ -49,6 +49,7 @@ import { AppShellSection } from './sections/app-shell.js';
 import { BadgeSection } from './sections/badge.js';
 import { BarChartSection } from './sections/bar-chart.js';
 import { ChartLegendSection } from './sections/chart-legend.js';
+import { LevelGridSection } from './sections/level-grid.js';
 import { ColumnChartSection } from './sections/column-chart.js';
 import { LineChartSection } from './sections/line-chart.js';
 import { DataBarSection } from './sections/data-bar.js';
@@ -528,6 +529,12 @@ export const catalog = [
     label: 'ChartLegend',
     group: 'data',
     Section: ChartLegendSection,
+  },
+  {
+    id: 'level-grid',
+    label: 'LevelGrid',
+    group: 'data',
+    Section: LevelGridSection,
   },
   {
     id: 'column-chart',

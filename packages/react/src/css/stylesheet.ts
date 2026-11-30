@@ -65,6 +65,7 @@ import { buttonClassCatalog } from './css-button.js';
 import { buttonLinkClassCatalog } from './css-button-link.js';
 import { barChartClassCatalog } from './css-bar-chart.js';
 import { chartLegendClassCatalog } from './css-chart-legend.js';
+import { levelGridClassCatalog } from './css-level-grid.js';
 import { chartPlotClassCatalog } from './css-chart-plot.js';
 import { lineChartClassCatalog } from './css-line-chart.js';
 import { dataBarClassCatalog } from './css-data-bar.js';
@@ -122,6 +123,7 @@ export function utilityClassCatalog(): string[] {
     ...dataBarClassCatalog(),
     ...chartToneClassCatalog(),
     ...chartLegendClassCatalog(),
+    ...levelGridClassCatalog(),
     ...chartPlotClassCatalog(),
     ...lineChartClassCatalog(),
     ...paginationClassCatalog(),
