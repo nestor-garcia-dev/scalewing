@@ -1,5 +1,0 @@
----
-'@scalewing/react': minor
----
-
-`LineChart` gains `comparison` (a second, lighter series in the line's tone on the same scale, such as last year on this year's dates; the time axis spans both), `level` (a dashed level line such as a goal, in a stroke tone, `neutral` by default), `bands` with `bandsLabel` (shaded spans of dates, each named) and a marker `description` (the table's words for a lettered marker). Each is a column of the hidden table, which gains a row for every date either series has. `ChartLegend` gains the `comparison`, `level` and `band` swatches. A tick's refusal now reads "tick must fall within the dates drawn". The line's last value now sits beside the line's own end (the plot's end unless a comparison runs further). New exports `LineChartComparison`, `LineChartLevel`, `LineChartBand`. Blank words, a comparison with no points, unordered, same-date or non-finite comparison points, a non-finite level, a band that ends before it starts, bands without `bandsLabel` or an unknown tone throw a `RangeError`. No new tokens or dependencies. Request: `docs/requests/teisoro-line-chart-overlays.md`.

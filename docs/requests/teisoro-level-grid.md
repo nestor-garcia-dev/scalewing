@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/level-grid` (requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's busy hours, board D-23).
+Status: released in `@scalewing/react` 1.74.0 (PR #331; requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's busy hours, board D-23).
 Renderer: react
 Missing surface: `LevelGrid`, rows by columns whose cells are each at one of four levels, with a key and optional values, a text equivalent, turned on a phone.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the board's busy hours are weekdays by hours, each cell one of four levels (with the amount in it on request) and a key under it. Teisoro would have to invent the level fills (hex or mixes in JSX), the cell tiles and a phone layout.

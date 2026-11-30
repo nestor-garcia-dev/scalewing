@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/section-nav-segmented` (requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's view switch, board D-23).
+Status: released in `@scalewing/react` 1.74.0 (PR #333; requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's view switch, board D-23).
 Renderer: react
 Missing surface: `SectionNav` `appearance="segmented"`, a page-level segmented control that switches a page's views by link, so the address keeps the view, and scrolls sideways inside itself on a phone.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the board's Sales area switches its views (Overview, Items, Trends, Suppliers, Holidays) with a segmented control whose choice must live in the page address (links, back and forward, a shared link opens the same view) and that scrolls inside its own row on a phone.

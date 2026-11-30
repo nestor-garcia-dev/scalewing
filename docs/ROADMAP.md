@@ -918,5 +918,6 @@ four levels with a key, turned on a phone (`teisoro-level-grid.md`, #331);
 `LineChart` `comparison`, `level`, `bands` and marker `description`, with
 the legend's `comparison`, `level` and `band` swatches
 (`teisoro-line-chart-overlays.md`, #332); `SectionNav` `appearance="segmented"`,
-a page's view switch that keeps the address (`teisoro-section-nav-segmented.md`).
-Next: one `@scalewing/react` release Teisoro pins.
+a page's view switch that keeps the address (`teisoro-section-nav-segmented.md`, #333).
+Released in `@scalewing/react` 1.74.0. Next: Teisoro pins react 1.74.0
+(F-020-S08), then builds S09 onward on the pieces.
