@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/section-nav-segmented-fixes` (requested 2026-11-30; Teisoro CAP-01 F-020-S09, the Sales views, follow-ups from F-020-S08 task 3370's review).
+Status: released in `@scalewing/react` 1.76.0 (PR #337; requested 2026-11-30; Teisoro CAP-01 F-020-S09, the Sales views, follow-ups from F-020-S08 task 3370's review).
 Renderer: react
 Missing surface: none new. Two fixes to `SectionNav appearance="segmented"` (`teisoro-section-nav-segmented.md`, released in 1.74.0).
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the behaviour and the CSS are inside SectionNav; a consumer cannot scroll its private track or share its generated rules.
