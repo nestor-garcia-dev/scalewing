@@ -925,5 +925,5 @@ Released in `@scalewing/react` 1.74.0. Next: Teisoro pins react 1.74.0
 Teisoro CAP-01 F-020-S23, Store settings as sections (board D-24):
 `SectionNav` item `tag`, a short status after a section's label (and its
 count), read in the link's name, at the item's end in a side list
-(`teisoro-section-nav-tag.md`). Next: one `@scalewing/react` release
-Teisoro pins.
+(`teisoro-section-nav-tag.md`, #335). Released in `@scalewing/react`
+1.75.0. Next: Teisoro pins react 1.75.0 (F-020-S23).
