@@ -11,6 +11,7 @@ import {
 import { sectionNavSegmentedClass } from '../css/css-section-nav-segmented.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
+import { hasSlot } from './slot.js';
 import {
   assertNavItems,
   navItemAriaCurrent,
@@ -45,6 +46,15 @@ export type SectionNavItem = {
    * assistive technology. Needs `count`.
    */
   countLabel?: string;
+  /**
+   * A short status after the label (and after the count pill, if any),
+   * such as `<Badge tone="warning">Needs setup</Badge>`: inside the link,
+   * so it is read as part of its name ("Sales Needs setup"). In a row it
+   * follows the label; in a side list it sits at the item's end. Not with
+   * `appearance="segmented"`. Words or a Badge, never a control: it is
+   * inside the link.
+   */
+  tag?: ReactNode;
 };
 
 export type SectionNavProps = AccessibleName & {
@@ -68,7 +78,7 @@ export type SectionNavProps = AccessibleName & {
    * sub-navigation beside its name; `segmented`, a page's views as a
    * segmented control (a grey track, the current one raised) that keeps
    * the address, on one row that scrolls sideways inside itself when it
-   * does not fit. Not with `verticalFrom`.
+   * does not fit. Not with `verticalFrom` or an item's `tag`.
    */
   appearance?: SectionNavAppearance;
 };
@@ -99,6 +109,10 @@ export function SectionNav({
   if (appearance === 'segmented' && verticalFrom)
     throw new RangeError(
       'SectionNav segmented is one row; it takes no verticalFrom',
+    );
+  if (appearance === 'segmented' && items.some((item) => hasSlot(item.tag)))
+    throw new RangeError(
+      'SectionNav segmented is a row of views; its items take no tag',
     );
   return (
     <nav
@@ -149,6 +163,12 @@ export function SectionNav({
                   >
                     {item.count}
                   </span>
+                </>
+              ) : null}
+              {hasSlot(item.tag) ? (
+                <>
+                  {' '}
+                  <span className="sw-section-nav-tag">{item.tag}</span>
                 </>
               ) : null}
             </a>

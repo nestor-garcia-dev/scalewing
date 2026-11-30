@@ -24,7 +24,8 @@ export function sectionNavVerticalClass(breakpoint: Breakpoint): string {
 /*
  * From the breakpoint up the row becomes a side list: one item per line,
  * the full width of its column, the current one marked by an accent bar at
- * its inline start instead of the underline.
+ * its inline start instead of the underline. An item's tag moves to the
+ * link's end, the label keeping its start.
  */
 function verticalRules(): string {
   return breakpoints
@@ -52,6 +53,8 @@ function verticalRules(): string {
   ${nav} .sw-section-nav-link[aria-current] {
     border-inline-start-color: var(--sw-color-accent);
   }
+
+  ${nav} .sw-section-nav-tag { margin-inline-start: auto; }
 }`;
     })
     .join('\n\n');
@@ -115,6 +118,16 @@ export function cssSectionNavClasses(): string {
   flex: none;
 }
 
+/*
+ * An item's tag (a Badge) follows the label after the link's gap, never
+ * shrunk or wrapped, so a long label wraps beside it instead.
+ */
+.sw-section-nav-tag {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+}
+
 ${verticalRules()}
 
 ${cssSectionNavFilledClasses()}
@@ -137,6 +150,7 @@ export function sectionNavClassCatalog(): string[] {
     'sw-section-nav-list',
     'sw-section-nav-link',
     'sw-section-nav-icon',
+    'sw-section-nav-tag',
     ...breakpoints.map(sectionNavVerticalClass),
     ...sectionNavFilledClassCatalog(),
     ...sectionNavSegmentedClassCatalog(),
