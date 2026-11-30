@@ -184,7 +184,7 @@ describe('LineChart', () => {
         /marker tone must be one of/,
       ],
       [{ markersLabel: undefined }, /markersLabel must not be empty/],
-      [{ ticks: ['2026-10-01'] }, /tick must fall within the points' dates/],
+      [{ ticks: ['2026-10-01'] }, /tick must fall within the dates drawn/],
       [
         { highlight: { from: '2026-10-08', to: '2026-10-05' } },
         /highlight must not end before it starts/,
@@ -214,7 +214,7 @@ describe('LineChart CSS', () => {
       '.sw-chart-marker-label {\n  fill: var(--sw-chart-ink);',
     );
     expect(css).toContain(
-      '@media (forced-colors: active) {\n  .sw-chart-area { fill: none; }\n  .sw-chart-marker,\n  .sw-chart-marker-label { fill: CanvasText; }\n}',
+      '@media (forced-colors: active) {\n  .sw-chart-area { fill: none; }\n  .sw-chart-marker,\n  .sw-chart-marker-label { fill: CanvasText; }\n  .sw-chart-comparison { stroke: GrayText; }\n  .sw-chart-level { stroke: CanvasText; }\n  .sw-chart-band { fill: none; stroke: GrayText; stroke-dasharray: 5 4; }\n}',
     );
     for (const name of [
       'sw-chart-area',

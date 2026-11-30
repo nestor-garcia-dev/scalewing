@@ -1,22 +1,31 @@
 import { dayNumber } from './chart-dates.js';
 import { type ChartStrokeTone, chartStrokeTones } from './css/chart-tones.js';
 import { isOneOf } from './is-one-of.js';
+import {
+  assertLineChartOverlays,
+  type LineChartOverlays,
+} from './line-chart-overlays.js';
 import { type LineChartCurve, lineChartCurves } from './line-chart-path.js';
 
 /** A value on a date (`YYYY-MM-DD`). */
 export type LineChartPoint = { x: string; y: number };
 
-/** A downward triangle on the line at one of its points' dates, with words. */
+/**
+ * A downward triangle on the line at one of its points' dates, with words:
+ * a word or a letter ("P") drawn beside it, and optionally the longer
+ * words the table says instead ("Price change").
+ */
 export type LineChartMarker = {
   x: string;
   label: string;
   tone: ChartStrokeTone;
+  description?: string;
 };
 
 /** A period to box, from its first date to its last. */
 export type LineChartPeriod = { from: string; to: string };
 
-export type LineChartInput = {
+export type LineChartInput = LineChartOverlays & {
   label: string;
   valueLabel?: string;
   points: readonly LineChartPoint[];
@@ -53,11 +62,48 @@ function assertTone(what: string, tone: unknown): void {
 }
 
 /**
+ * The first and last day the time axis spans: the line's points and the
+ * comparison's together, or none when neither has a point.
+ */
+export function lineChartDomain(
+  input: Pick<LineChartInput, 'points' | 'comparison'>,
+): { first: number; last: number } | null {
+  const dates = [
+    input.points[0]?.x,
+    input.points.at(-1)?.x,
+    input.comparison?.points[0]?.x,
+    input.comparison?.points.at(-1)?.x,
+  ].filter((date): date is string => date !== undefined);
+  if (dates.length === 0) return null;
+  const days = dates.map((date) => lineChartDay('x', date));
+  return { first: Math.min(...days), last: Math.max(...days) };
+}
+
+/**
+ * The dates the time axis labels when the consumer names none: the first
+ * and last of the dates drawn, the line's and the comparison's together.
+ */
+export function lineChartDefaultTicks(
+  input: Pick<LineChartInput, 'points' | 'comparison'>,
+): string[] {
+  const domain = lineChartDomain(input);
+  if (domain === null) return [];
+  const ends = [...input.points, ...(input.comparison?.points ?? [])]
+    .map((point) => point.x)
+    .filter((date) => {
+      const day = lineChartDay('x', date);
+      return day === domain.first || day === domain.last;
+    });
+  return [...new Set(ends)].sort();
+}
+
+/**
  * Refuses what a line chart cannot draw, with a `RangeError`: empty words,
  * a date that is not `YYYY-MM-DD`, points out of date order, a value that
  * is not finite, an unknown curve or tone, a marker off the points' dates
- * or markers without `markersLabel`, a tick outside the points' dates, and
- * a period that ends before it starts.
+ * or markers without `markersLabel`, a blank marker description, a tick
+ * outside the dates drawn, a period that ends before it starts, and the
+ * overlays' own refusals (`line-chart-overlays.ts`).
  */
 export function assertLineChartInput(input: LineChartInput): void {
   assertWords('label', input.label);
@@ -85,18 +131,16 @@ export function assertLineChartInput(input: LineChartInput): void {
     if (!dates.has(marker.x))
       refuse(`marker x must be one of the points' dates: ${String(marker.x)}`);
     assertWords('marker label', marker.label);
+    if (marker.description !== undefined)
+      assertWords('marker description', marker.description);
     assertTone('marker tone', marker.tone);
   }
-  const first = input.points[0]?.x;
-  const last = input.points.at(-1)?.x;
+  assertLineChartOverlays(input, { assertWords, day: lineChartDay, refuse });
+  const domain = lineChartDomain(input);
   for (const tick of input.ticks ?? []) {
     const day = lineChartDay('tick', tick);
-    if (
-      first === undefined ||
-      day < lineChartDay('point x', first) ||
-      day > lineChartDay('point x', last!)
-    )
-      refuse(`tick must fall within the points' dates: ${tick}`);
+    if (domain === null || day < domain.first || day > domain.last)
+      refuse(`tick must fall within the dates drawn: ${tick}`);
   }
   if (input.highlight) {
     const from = lineChartDay('highlight from', input.highlight.from);

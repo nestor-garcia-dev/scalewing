@@ -22,16 +22,17 @@ export { chartFillTones, chartLegendSwatches, chartStrokeTones };
  * filled mark (a column, a range bar) and takes a fill tone: a categorical
  * colour for a chart's series, or a range bar's statement tone (`danger`
  * is DataBar's light shortage fill: for a shortage only, never for cash
- * leaving). A `line`,
- * a `marker` (a downward triangle) and a `box` (the boxed current period)
- * are drawn strokes and take a stroke tone. Each swatch is the colour of
- * the mark it names in the same tone.
+ * leaving). A `line`, a `marker` (a downward triangle), a `box` (the
+ * boxed current period), a `comparison` (a line's lighter comparison
+ * series), a `level` (a dashed level line) and a `band` (a shaded span)
+ * are drawn in a stroke tone. Each swatch is the colour of the mark it
+ * names in the same tone.
  */
 export type ChartLegendItem =
   | { label: string; swatch: 'bar'; tone: ChartFillTone }
   | {
       label: string;
-      swatch: 'line' | 'marker' | 'box';
+      swatch: 'line' | 'marker' | 'box' | 'comparison' | 'level' | 'band';
       tone: ChartStrokeTone;
     };
 

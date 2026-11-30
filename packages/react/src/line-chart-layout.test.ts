@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chartTextWidth } from './chart-metrics.js';
+import { chartGap, chartTextWidth } from './chart-metrics.js';
 import {
   lineChartLayout,
   type LineChartLayoutInput,
@@ -18,6 +18,9 @@ function input(overrides: Partial<LineChartLayoutInput> = {}) {
     points,
     curve: 'linear',
     area: false,
+    comparison: [],
+    level: null,
+    bands: [],
     markers: [],
     ticks: [
       { day: 100, text: 'Day 100' },
@@ -111,6 +114,11 @@ describe('line chart layout', () => {
     expect(marker.triangle.split(' ')[0]).toBe(
       `${closing.x - 6},${closing.y + 4}`,
     );
+  });
+
+  it("keeps a lone point's last value past the plot, not on its middle", () => {
+    const layout = lineChartLayout(input({ points: [{ day: 100, y: 5000 }] }));
+    expect(layout.end?.x).toBe(layout.plot.right + chartGap);
   });
 
   it('draws one point in the middle and nothing for no points', () => {
