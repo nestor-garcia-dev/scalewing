@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: in implementation on branch `teisoro/person-picker` (requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces). Not released yet.
+Status: released in `@scalewing/react` 1.73.0 (PR #325; requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces).
 Renderer: react
 Missing surface: `PersonPicker`, people to choose from as large tiles, with a search past a dozen and the tiles scrolling inside their panel.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Teisoro's shared counter composes the board itself (`counter/NameList.tsx`: a `ListGroup` of `lg` tiles, a search `Field` from 13 people, a starts-with filter that ignores capitals and accents, a muted status when nobody matches, the first name focused on open). Teisoro's point-of-sale lane is a separate product that may not import Teisoro code, and needs the same board on its sign-in screen. Copying the composition and the filter into a second app is the parallel control `docs/CONSUMER_REQUESTS.md` forbids; the board is generic (people, a tag, a search), so it belongs here.

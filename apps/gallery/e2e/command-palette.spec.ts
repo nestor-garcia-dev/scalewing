@@ -18,7 +18,9 @@ async function openSection(page: Page) {
 }
 
 const trigger = (page: Page) =>
-  page.getByRole('button', { name: 'Search', exact: true });
+  page
+    .locator('#command-palette')
+    .getByRole('button', { name: 'Search', exact: true });
 
 test('CommandPalette opens from its trigger, filters, moves and chooses', async ({
   page,

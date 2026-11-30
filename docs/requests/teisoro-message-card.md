@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: in implementation on branch `teisoro/message-card` (requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces). Not released yet.
+Status: released in `@scalewing/react` 1.73.0 (PR #327; requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces).
 Renderer: react
 Missing surface: `MessageCard`, a centred message on an outlined card: a muted glyph, a title, a line or two and one button, by default an alert whose button takes the focus.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Teisoro's counter composes it (`counter/CounterNotice.tsx`, six states: nobody has a PIN, the store is paused, the names could not load, a locked PIN, PIN sign-in off until a time, a computer that is no longer a counter). The point-of-sale lane is a separate product that may not import Teisoro code and has seven more such states. A copy per app would drift in its centring, its alert role and its focus.
