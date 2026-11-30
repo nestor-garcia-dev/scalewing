@@ -28,6 +28,7 @@ import { SkeletonSection } from './sections/skeleton.js';
 import { LiveRegionSection } from './sections/live-region.js';
 import { SelectDisabledSection } from './sections/select-disabled.js';
 import { EmptyStateSection } from './sections/empty-state.js';
+import { MessageCardSection } from './sections/message-card.js';
 import { ProgressSection } from './sections/progress.js';
 import { NoticeSection } from './sections/notice.js';
 import { GlyphTileSection } from './sections/glyph-tile.js';
@@ -282,6 +283,12 @@ export const catalog = [
     label: 'EmptyState',
     group: 'controls',
     Section: EmptyStateSection,
+  },
+  {
+    id: 'message-card',
+    label: 'MessageCard',
+    group: 'controls',
+    Section: MessageCardSection,
   },
   {
     id: 'progress',

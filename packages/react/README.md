@@ -48,6 +48,7 @@ import {
   DescriptionList,
   DescriptionItem,
   EmptyState,
+  MessageCard,
   FixtureCard,
   FixtureGroup,
   FixtureRow,
@@ -1071,6 +1072,25 @@ Use `LiveRegion` rather than your own `role="status"` or `aria-live` whenever wo
       </Button>
     </>
   }
+/>
+```
+
+`MessageCard` is a centred message on an outlined card where a screen cannot go on, or has nothing to show yet, such as a paused account, a list that could not load or a device that was removed: an optional `icon` over the `title`, up to two muted `lines`, and one `action`. The card is a `Card` (`variant="outlined"`, padding 6) holding a centred `Stack` (gap 3). `icon` is your Lucide glyph at spacing step 5 (`size={24} strokeWidth={1.75}`), drawn in the muted colour and hidden from assistive technology. `title` is a heading-size heading at `headingAs` (`messageCardHeadingElements`: `"h2"` by default, `"h1"` where the card is the whole page), centred. `lines` are muted centred paragraphs: two or fewer (more is allowed but not advised). An empty `icon` (nothing, `false`, `''`) draws no box. `action` is `{ label, onPress, variant?, icon? }`, a `Button` under them (padded by step 2) of `variant` `"neutral"` (the default, grey) or `"primary"` (where it is the page's one way on, `messageCardActionVariants`), its `icon` (a glyph at step 4) before its words. `alert` (default `true`) makes the card `role="alert"`, read when it appears, and gives its action the focus; `alert={false}` is a plain statement, nothing announced or focused, for a state the person did not cause. Use `EmptyState` for an empty list inside a page and `Notice` for a note in a page's flow. A blank title, line or action label, or an unknown `headingAs` or variant, throws a `RangeError`.
+
+```tsx
+<MessageCard
+  icon={<CirclePause size={24} strokeWidth={1.75} aria-hidden />}
+  title="This list is paused."
+  lines={['Its owner can turn it back on.']}
+  action={{ label: 'Go back', onPress: goBack }}
+/>
+
+<MessageCard
+  alert={false}
+  icon={<Users size={24} strokeWidth={1.75} aria-hidden />}
+  title="Nobody is set up yet"
+  lines={['Add someone in Settings to use this page.']}
+  action={{ label: 'Open Settings', onPress: openSettings }}
 />
 ```
 
