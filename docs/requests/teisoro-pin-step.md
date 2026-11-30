@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: in implementation on branch `teisoro/pin-step` (requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces). Not released yet.
+Status: released in `@scalewing/react` 1.73.0 (PR #326; requested 2026-11-29; Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane app's pieces).
 Renderer: react
 Missing surface: `PinStep`, the step where someone enters a PIN on a shared screen, around `PinField`.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Teisoro's counter composes the step inline (`counter/CounterSignIn.tsx`, the `pad` view: a ghost Back, the person's name over an `h1`, `PinField` with `pad` and the focus, a spinner and a status line while the code is checked, a ghost "Forgot your PIN?"). The point-of-sale lane is a separate product that may not import Teisoro code and needs the same step (without the forgot action). A second hand-made copy would drift in order, focus and spacing; the step is generic.
