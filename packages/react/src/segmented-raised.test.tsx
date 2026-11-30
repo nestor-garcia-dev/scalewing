@@ -68,8 +68,8 @@ describe('SegmentedControl variant raised', () => {
     expect(utilityClassCatalog()).toContain('sw-segmented-raised');
     expect(css).toContain(`.sw-segmented.sw-segmented-raised {
   background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);
-  border-color: transparent;
   border-radius: calc(var(--sw-radius-sm) + 2px);
+  border-color: transparent;
 }`);
     expect(css)
       .toContain(`.sw-segmented.sw-segmented-raised .sw-segmented-item {

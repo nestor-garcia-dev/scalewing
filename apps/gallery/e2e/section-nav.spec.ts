@@ -234,6 +234,41 @@ test('SectionNav segmented switches a page’s views by link on a raised track t
   });
 });
 
+test('SectionNav segmented opened on a later view shows it in the track, the page not scrolled sideways', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/#section-nav?view=seasons');
+  const nav = page
+    .getByTestId('section-nav-segmented')
+    .getByRole('navigation', { name: 'Survey views' });
+  const seasons = nav.getByRole('link', { name: 'Seasons' });
+  await expect(seasons).toHaveAttribute('aria-current', 'page');
+  const list = nav.locator('.sw-section-nav-list');
+  // The track's content box: inside its border and inline padding.
+  const track = await list.evaluate((node) => {
+    const bounds = node.getBoundingClientRect();
+    const style = getComputedStyle(node);
+    const start = bounds.left + node.clientLeft;
+    return {
+      left: start + parseFloat(style.paddingLeft),
+      right: start + node.clientWidth - parseFloat(style.paddingRight),
+    };
+  });
+  const link = await seasons.evaluate((node) =>
+    node.getBoundingClientRect().toJSON(),
+  );
+  // Wholly inside it, whether or not the track scrolls.
+  expect(link.left).toBeGreaterThanOrEqual(Math.floor(track.left));
+  expect(link.right).toBeLessThanOrEqual(Math.ceil(track.right));
+  if (testInfo.project.name === 'mobile-es')
+    expect(await list.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBe(0);
+});
+
 test('SectionNav item tag follows the label in a row, sits at the end of a side list, and stays whole when the label wraps', async ({
   page,
 }, testInfo) => {

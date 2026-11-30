@@ -3,13 +3,22 @@ import { useState } from 'react';
 
 const views = ['Overview', 'Species', 'Trends', 'Habitats', 'Seasons'] as const;
 
+/** The view an address names (`#section-nav?view=seasons`), else the first. */
+function viewInAddress(): string {
+  const named = new URLSearchParams(window.location.hash.split('?')[1]).get(
+    'view',
+  );
+  return views.find((label) => label.toLowerCase() === named) ?? views[0];
+}
+
 /**
- * A page's views on the segmented track. The gallery keeps the view in
- * state; a product's router keeps it in the address (each `href`) and
- * moves on `onNavigate`.
+ * A page's views on the segmented track. The gallery starts on the view
+ * the address names and then keeps it in state; a product's router keeps
+ * it in the address (each `href`) and moves on `onNavigate`. Opened on a
+ * later view on a phone, the track scrolls that view into sight.
  */
 export function SegmentedViews() {
-  const [view, setView] = useState<string>(views[0]);
+  const [view, setView] = useState<string>(viewInAddress);
   const items: SectionNavItem[] = views.map((label) => ({
     id: label,
     label,
