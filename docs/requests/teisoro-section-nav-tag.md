@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/section-nav-tag` (requested 2026-11-30; Teisoro CAP-01 F-020-S23, Store settings as sections, board D-24).
+Status: released in `@scalewing/react` 1.75.0 (PR #335; requested 2026-11-30; Teisoro CAP-01 F-020-S23, Store settings as sections, board D-24).
 Renderer: react
 Missing surface: `SectionNavItem.tag`, a short status after a section link's label (and its count pill), read in the link's name.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Store settings lists its sections in a SectionNav side list, and a feature's section shows "Needs setup" until its first setup is finished. The status must be inside the link (so it is read with the section's name) and sit at the item's end in the side list; a consumer cannot put a Badge inside SectionNav's link, since `label` is a string.
