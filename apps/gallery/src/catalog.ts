@@ -10,6 +10,7 @@ import { DocsLayoutSection } from './sections/docs-layout.js';
 import { ContextSwitcherSection } from './sections/context-switcher.js';
 import { FileFieldSection } from './sections/file-field.js';
 import { PinFieldSection } from './sections/pin-field.js';
+import { PinStepSection } from './sections/pin-step.js';
 import { DocumentViewerSection } from './sections/document-viewer.js';
 import { SwitchSection } from './sections/switch.js';
 import { ActionBarSection } from './sections/action-bar.js';
@@ -212,6 +213,12 @@ export const catalog = [
     label: 'PinField',
     group: 'controls',
     Section: PinFieldSection,
+  },
+  {
+    id: 'pin-step',
+    label: 'PinStep',
+    group: 'controls',
+    Section: PinStepSection,
   },
   { id: 'steps', label: 'Steps', group: 'controls', Section: StepsSection },
   { id: 'select', label: 'Select', group: 'controls', Section: SelectSection },

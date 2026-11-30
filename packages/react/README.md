@@ -65,6 +65,7 @@ import {
   Field,
   FileField,
   PinField,
+  PinStep,
   Article,
   Stepper,
   Steps,
@@ -314,6 +315,27 @@ The digits are never in the page. The input's own value is a mask, one `•` per
   onChange={setCode}
   onComplete={check}
   error={refused ? 'That code is not right. Try again.' : undefined}
+/>
+```
+
+`PinStep` is the step where someone enters a PIN on a shared screen, around `PinField`: an optional `back` (`{ label, onPress }`, a ghost Button at the top), an `eyebrow` (such as the person's name, label text) over the `heading` (heading size; `headingAs` `"h1"` by default, or `"h2"` under a page heading, `pinStepHeadingElements`), then `PinField` with its pad, focused on mount (`autoFocus`, true by default here), then while `busy` is set a decorative `Spinner` beside its words in a polite status line, a `LiveRegion` always mounted under the field (empty and taking no room while idle, so its words are read when they appear; pass `disabled` with it: busy does not disable the field), and an optional `secondaryAction` (`{ label, onPress }`, a ghost Button under it, such as "Forgot your PIN?"). It takes every other `PinField` prop (`label`, `labelVisuallyHidden`, `value`, `onChange`, `onComplete`, `length`, `disabled`, `description`, `error`, `labels`, `id`) and forwards its ref to the input, so you can put the focus back after a refused code. Spacing is a `Stack` gap 4, the eyebrow and heading gap 1. A blank heading, eyebrow, busy line or action label, or an unknown `headingAs`, throws a `RangeError`.
+
+```tsx
+<PinStep
+  ref={field}
+  back={{ label: 'Back', onPress: backToNames }}
+  eyebrow={person.name}
+  heading="Enter your PIN"
+  label={`PIN for ${person.name}`}
+  labelVisuallyHidden
+  value={pin}
+  onChange={setPin}
+  onComplete={send}
+  disabled={checking}
+  busy={checking ? 'Checking…' : undefined}
+  description="Your four to six digits."
+  error={refused ? 'That PIN is not right.' : undefined}
+  secondaryAction={{ label: 'Forgot your PIN?', onPress: forgot }}
 />
 ```
 
