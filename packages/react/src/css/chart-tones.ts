@@ -136,6 +136,30 @@ export function chartStroke(tone: ChartStrokeTone): string {
  */
 export const chartAreaShare = 0.12;
 
+/**
+ * How much of a line's stroke a comparison series keeps, mixed into the
+ * surface: the same hue, lighter, so the line it is compared with leads.
+ */
+export const chartComparisonShare = 0.45;
+
+/**
+ * How much of a band's stroke tone its shade takes, over transparency: a
+ * quiet span behind the line, decorative (the table names each band).
+ */
+export const chartBandShare = 0.14;
+
+/** How much of a band's stroke tone its legend swatch's hairline edge takes. */
+export const chartBandEdgeShare = 0.4;
+
+/** A comparison series' stroke, read from the tone class around it. */
+export const chartComparisonStroke = `color-mix(in srgb, var(--sw-chart-stroke) ${Math.round(chartComparisonShare * 100)}%, var(--sw-color-surface))`;
+
+/** A band's shade, read from its tone class. */
+export const chartBandFill = `color-mix(in srgb, var(--sw-chart-stroke) ${Math.round(chartBandShare * 100)}%, transparent)`;
+
+/** A band swatch's hairline edge, read from its tone class. */
+export const chartBandEdge = `color-mix(in srgb, var(--sw-chart-stroke) ${Math.round(chartBandEdgeShare * 100)}%, transparent)`;
+
 /** How much of a hue's colour its words keep, moved toward the text colour. */
 export const categoricalInkShare = 0.3;
 

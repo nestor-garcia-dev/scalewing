@@ -142,7 +142,15 @@ describe('ChartLegend', () => {
   });
 
   it('exports its swatches and the tones each takes', () => {
-    expect(chartLegendSwatches).toEqual(['bar', 'line', 'marker', 'box']);
+    expect(chartLegendSwatches).toEqual([
+      'bar',
+      'line',
+      'marker',
+      'box',
+      'comparison',
+      'level',
+      'band',
+    ]);
     expect(chartFillTones).toContain('purple');
     expect(chartStrokeTones).toContain('warning');
   });
@@ -174,7 +182,7 @@ describe('ChartLegend CSS', () => {
       '  flex: none;\n  /* Centred on the first line of the words, however many lines they wrap to. */\n  margin-block-start: calc((18px - var(--sw-space-3)) / 2);',
     );
     expect(css).toContain(
-      '.sw-chart-legend-line {\n  margin-block-start: calc((18px - 2px) / 2);\n}',
+      '.sw-chart-legend-line,\n.sw-chart-legend-comparison {\n  margin-block-start: calc((18px - 2px) / 2);\n}',
     );
   });
 
@@ -198,9 +206,9 @@ describe('ChartLegend CSS', () => {
     );
   });
 
-  it('draws every swatch in the system text colour in forced colours', () => {
+  it('draws every swatch in the system colours of its mark in forced colours', () => {
     expect(css).toContain(
-      '@media (forced-colors: active) {\n  .sw-chart-legend-bar,\n  .sw-chart-legend-line,\n  .sw-chart-legend-marker { background: CanvasText; }\n  .sw-chart-legend-box { border-color: CanvasText; }\n}',
+      '@media (forced-colors: active) {\n  .sw-chart-legend-bar,\n  .sw-chart-legend-line,\n  .sw-chart-legend-marker { background: CanvasText; }\n  .sw-chart-legend-box { border-color: CanvasText; }\n  .sw-chart-legend-comparison { background: GrayText; }\n  .sw-chart-legend-level { border-top-color: CanvasText; }\n  .sw-chart-legend-band { background: Canvas; border: 1px dashed GrayText; }\n}',
     );
   });
 });

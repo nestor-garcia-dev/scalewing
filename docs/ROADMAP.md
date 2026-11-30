@@ -914,5 +914,7 @@ in #327; released in `@scalewing/react` 1.73.0. Next: Teisoro pins react
 Teisoro CAP-01 F-020-S08, the sales dashboard's pieces (board D-23), one
 PR each: `StatTile` `change`, `secondary` and `compactBelow`
 (`teisoro-stat-tile-change.md`, #330); `LevelGrid`, rows by columns of
-four levels with a key, turned on a phone (`teisoro-level-grid.md`). Next: the `LineChart` comparison series,
-level line, bands and lettered markers, `SectionNav` as a view switch, then one `@scalewing/react` release Teisoro pins.
+four levels with a key, turned on a phone (`teisoro-level-grid.md`, #331);
+`LineChart` `comparison`, `level`, `bands` and marker `description`, with
+the legend's `comparison`, `level` and `band` swatches
+(`teisoro-line-chart-overlays.md`). Next: `SectionNav` as a view switch, then one `@scalewing/react` release Teisoro pins.

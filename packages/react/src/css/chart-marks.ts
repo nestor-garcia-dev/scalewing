@@ -13,6 +13,12 @@ export const chartHairline = 1;
 /** The boxed period's dashes: 3 px drawn, 3 px left out. */
 export const chartBoxDash = '3 3';
 
+/** A level line's thickness, between a hairline and a line. */
+export const chartLevelWidth = 1.5;
+
+/** A level line's dashes: 5 px drawn, 4 px left out. */
+export const chartLevelDash = '5 4';
+
 /** A callout's leader: finer dashes, 2 px drawn, 2 px left out. */
 export const chartLeaderDash = '2 2';
 

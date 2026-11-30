@@ -251,6 +251,9 @@ export {
 } from './components/ColumnChart.js';
 export {
   LineChart,
+  type LineChartBand,
+  type LineChartComparison,
+  type LineChartLevel,
   type LineChartCurve,
   type LineChartMarker,
   type LineChartPeriod,

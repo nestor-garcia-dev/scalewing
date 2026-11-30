@@ -4,7 +4,6 @@ import {
   endGutter,
   labelGutter,
   labelInside,
-  periodBox,
   valueTicks,
   valueY,
 } from './chart-axis.js';
@@ -17,6 +16,7 @@ import {
 } from './chart-metrics.js';
 import { chartScale, extentThroughZero } from './chart-scale.js';
 import { placeMarkers, type PlacedMarker } from './line-chart-markers.js';
+import { spanBox, type SpanBox } from './line-chart-spans.js';
 import { closingIndexes } from './line-chart-points.js';
 import {
   areaPath,
@@ -29,6 +29,12 @@ export type LineChartLayoutInput = {
   width: number;
   /** The points as day counts, in date order. */
   points: readonly { day: number; y: number }[];
+  /** The comparison's points as day counts, in date order; none without one. */
+  comparison: readonly { day: number; y: number }[];
+  /** The level's value, or none. */
+  level: number | null;
+  /** Each shaded band's first and last days. */
+  bands: readonly { from: number; to: number }[];
   curve: LineChartCurve;
   area: boolean;
   /** Each marker's day (one of the points') and words. */
@@ -49,11 +55,16 @@ export type LineChartLayout = {
   plot: ChartPlot;
   ticks: ChartTick[];
   path: ChartPoint[];
+  comparison: ChartPoint[];
+  /** The level line's height, or none. */
+  level: number | null;
+  /** Each band's box, in band order (null when it falls outside the dates drawn). */
+  bands: (SpanBox | null)[];
   area: ChartPoint[];
   last: ChartPoint | null;
   end: { x: number; y: number; text: string } | null;
   dateLabels: { day: number; x: number; y: number; text: string }[];
-  highlight: { x: number; y: number; width: number; height: number } | null;
+  highlight: SpanBox | null;
   markers: PlacedMarker[];
 };
 
@@ -94,7 +105,13 @@ function dateLabels(
 export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
   const { width, points } = input;
   const compact = width < chartCompactWidth;
-  const scale = chartScale(extentThroughZero(points.map((p) => p.y)));
+  const scale = chartScale(
+    extentThroughZero([
+      ...points.map((p) => p.y),
+      ...input.comparison.map((p) => p.y),
+      ...(input.level === null ? [] : [input.level]),
+    ]),
+  );
   const left = labelGutter(scale.ticks.map(input.formatTick));
   const right = Math.max(
     left + 1,
@@ -110,8 +127,10 @@ export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
     bottom: top + chartPlotHeight(compact),
   };
 
-  const first = points[0]?.day ?? 0;
-  const span = (points.at(-1)?.day ?? first) - first;
+  // The time axis spans the line's and the comparison's dates together.
+  const days = [...points, ...input.comparison].map((p) => p.day);
+  const first = days.length > 0 ? Math.min(...days) : 0;
+  const span = days.length > 0 ? Math.max(...days) - first : 0;
   const dayWidth = span > 0 ? (right - left) / span : right - left;
   const x = (day: number) =>
     span > 0 ? left + (day - first) * dayWidth : (left + right) / 2;
@@ -120,6 +139,14 @@ export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
     y: valueY(p.y, scale, plot),
   }));
   const path = linePath(placed, input.curve);
+  const comparison = linePath(
+    input.comparison.map((p) => ({ x: x(p.day), y: valueY(p.y, scale, plot) })),
+    input.curve,
+  );
+  const box = (period: { from: number; to: number }) =>
+    days.length > 0
+      ? spanBox(period, { first, span, x, dayWidth, plot })
+      : null;
   const last = placed.at(-1) ?? null;
 
   // A marker sits on its day's last point, the day's closing value.
@@ -137,11 +164,21 @@ export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
     plot,
     ticks: valueTicks(scale, plot, input.formatTick),
     path,
+    comparison,
+    level: input.level === null ? null : valueY(input.level, scale, plot),
+    bands: input.bands.map((band) => box(band)),
     area: input.area ? areaPath(path, valueY(0, scale, plot)) : [],
     last,
     end:
       last && input.endLabel
-        ? { x: right + chartGap, y: last.y, text: input.endLabel }
+        ? // Beside the line's own end, which comes before the plot's
+          // when a comparison runs further; a chart of one date keeps it
+          // past the plot, its lone point being in the middle.
+          {
+            x: (span > 0 ? last.x : right) + chartGap,
+            y: last.y,
+            text: input.endLabel,
+          }
         : null,
     dateLabels: dateLabels(
       input.ticks,
@@ -149,31 +186,7 @@ export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
       width,
       plot.bottom + chartGap + chartType.fontSize,
     ),
-    highlight:
-      points.length > 0
-        ? highlightBox(input.highlight, first, span, x, dayWidth, plot)
-        : null,
+    highlight: input.highlight ? box(input.highlight) : null,
     markers: placeMarkers(markerPoints, plot),
   };
-}
-
-/**
- * The boxed period: its days, half a day past each end, clipped to the
- * plot. On a chart of one date it is the whole plot when the period holds
- * that date and nothing otherwise.
- */
-function highlightBox(
-  period: LineChartLayoutInput['highlight'],
-  first: number,
-  span: number,
-  x: (day: number) => number,
-  dayWidth: number,
-  plot: ChartPlot,
-): LineChartLayout['highlight'] {
-  if (!period) return null;
-  if (span === 0 && (period.from > first || period.to < first)) return null;
-  const from = Math.max(x(period.from) - dayWidth / 2, plot.left);
-  const to = Math.min(x(period.to) + dayWidth / 2, plot.right);
-  if (to < from) return null;
-  return periodBox(from, to - from, plot, 0);
 }

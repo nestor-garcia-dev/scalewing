@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
+import { axeViolations } from './axe-scan.js';
 import { systemColor, tokenColor } from './contrast.js';
 
 const roost = 'Birds roosting at the reserve each night';
@@ -131,4 +132,90 @@ test('LineChart steps a value that changes on a day, in its own tone, in dark to
   await chartNamed(page, roost).screenshot({
     path: testInfo.outputPath('line-chart-dark.png'),
   });
+});
+
+test('LineChart compares with a lighter series, a dashed level, shaded bands and lettered markers, each keyed and in the table', async ({
+  page,
+}, testInfo) => {
+  const forced = testInfo.project.name === 'forced-colors';
+  if (forced) await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/#line-chart');
+  const name = 'Herons counted at the estuary each day';
+  const chart = page.getByTestId('line-chart-compare');
+  await chart.scrollIntoViewIfNeeded();
+  const table = page.getByRole('table', { name });
+  await expect(table.getByRole('columnheader')).toHaveText([
+    'This October',
+    'Last October',
+    'Target: 70',
+    'Tide',
+    'Event',
+  ]);
+  // A row for every day either series has: 28 this year, 3 more last year.
+  await expect(table.locator('tbody tr')).toHaveCount(31);
+  await expect(table.getByRole('row', { name: /^Oct 14 / })).toContainText(
+    'Ringing day',
+  );
+  await expect(table.getByRole('row', { name: /^Oct 7 / })).toContainText(
+    'Spring tide',
+  );
+
+  const svg = chart.locator('svg');
+  await expect(svg.locator('.sw-chart-band')).toHaveCount(2);
+  await expect(svg.locator('.sw-chart-marker-label')).toHaveText(['R', 'S']);
+  const level = svg.locator('.sw-chart-level');
+  await expect(level).toHaveCSS('stroke-dasharray', '5px, 4px');
+  const comparison = svg.locator('.sw-chart-comparison');
+  const line = svg.locator('.sw-chart-line');
+  const stroke = (node: Element) => getComputedStyle(node).stroke;
+  const comparisonStroke = await comparison.evaluate(stroke);
+  // The legend's swatches are the colours of the marks they name.
+  const key = page.getByRole('list', { name: 'Herons key' });
+  const swatch = (kind: string) =>
+    key.locator(`.sw-chart-legend-${kind}`).first();
+  if (forced) {
+    expect(comparisonStroke).toBe(await systemColor(page, 'GrayText'));
+    expect(await line.evaluate(stroke)).toBe(
+      await systemColor(page, 'Highlight'),
+    );
+    await expect(swatch('comparison')).toHaveCSS(
+      'background-color',
+      await systemColor(page, 'GrayText'),
+    );
+  } else {
+    expect(comparisonStroke).not.toBe(await line.evaluate(stroke));
+    await expect(swatch('comparison')).toHaveCSS(
+      'background-color',
+      comparisonStroke,
+    );
+    await expect(swatch('level')).toHaveCSS(
+      'border-top-color',
+      await level.evaluate(stroke),
+    );
+    await expect(swatch('band')).toHaveCSS(
+      'background-color',
+      await svg
+        .locator('.sw-chart-band')
+        .first()
+        .evaluate((node) => getComputedStyle(node).fill),
+    );
+    expect(await line.evaluate(stroke)).toBe(await tokenColor(page, 'accent'));
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    ),
+  ).toBe(0);
+  expect(
+    await axeViolations(page, '[data-testid="line-chart-compare"]'),
+  ).toEqual([]);
+  await chart
+    .locator('xpath=..')
+    .screenshot({ path: testInfo.outputPath('line-chart-compare.png') });
+  if (!forced) {
+    await page.getByRole('radio', { name: 'Dark', exact: true }).check();
+    await chart
+      .locator('xpath=..')
+      .screenshot({ path: testInfo.outputPath('line-chart-compare-dark.png') });
+  }
 });
