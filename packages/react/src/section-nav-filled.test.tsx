@@ -38,7 +38,7 @@ describe('SectionNav count and filled appearance', () => {
     );
     rerender(<SectionNav aria-label="Vault" items={items} />);
     expect(screen.getByRole('navigation').className).toBe('sw-section-nav');
-    expect(sectionNavAppearances).toEqual(['underline', 'filled']);
+    expect(sectionNavAppearances).toEqual(['underline', 'filled', 'segmented']);
   });
 
   it('fails closed on an unknown appearance or a count that is not a whole number', () => {

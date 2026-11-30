@@ -9,6 +9,10 @@ import {
   cssSectionNavFilledClasses,
   sectionNavFilledClassCatalog,
 } from './css-section-nav-filled.js';
+import {
+  cssSectionNavSegmentedClasses,
+  sectionNavSegmentedClassCatalog,
+} from './css-section-nav-segmented.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 
 const label = typographyVariants.label;
@@ -115,6 +119,8 @@ ${verticalRules()}
 
 ${cssSectionNavFilledClasses()}
 
+${cssSectionNavSegmentedClasses()}
+
 @media ${coarsePointerQuery} {
   [data-theme] .sw-section-nav-link { min-height: ${touchTarget}; }
 }
@@ -133,5 +139,6 @@ export function sectionNavClassCatalog(): string[] {
     'sw-section-nav-icon',
     ...breakpoints.map(sectionNavVerticalClass),
     ...sectionNavFilledClassCatalog(),
+    ...sectionNavSegmentedClassCatalog(),
   ];
 }

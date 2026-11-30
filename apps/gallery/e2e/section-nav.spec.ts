@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+import { axeViolations } from './axe-scan.js';
+import { textContrast } from './contrast.js';
+
 test('SectionNav marks the current section, a row on a phone and a side list from md', async ({
   page,
 }, testInfo) => {
@@ -160,4 +163,73 @@ test('SectionNav filled as a side list fills the current link instead of a start
   await expect(
     page.getByRole('link', { name: 'Rangers 2 walks to assign' }),
   ).toBeVisible();
+});
+
+test('SectionNav segmented switches a page’s views by link on a raised track that scrolls inside itself on a phone', async ({
+  page,
+}, testInfo) => {
+  const forced = testInfo.project.name === 'forced-colors';
+  if (forced) await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/#section-nav');
+  const box = page.getByTestId('section-nav-segmented');
+  const nav = box.getByRole('navigation', { name: 'Survey views' });
+  await nav.scrollIntoViewIfNeeded();
+  const overview = nav.getByRole('link', { name: 'Overview' });
+  const trends = nav.getByRole('link', { name: 'Trends' });
+  await expect(overview).toHaveAttribute('aria-current', 'page');
+  await expect(trends).toHaveAttribute('href', '#section-nav?view=trends');
+
+  // Keyboard: Tab reaches a view and Enter switches to it.
+  await overview.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(trends).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(trends).toHaveAttribute('aria-current', 'page');
+  await expect(overview).not.toHaveAttribute('aria-current');
+  await expect(box.getByText('Showing Trends')).toBeVisible();
+
+  const list = nav.locator('.sw-section-nav-list');
+  const phone = testInfo.project.name === 'mobile-es';
+  const links = nav.getByRole('link');
+  const tops = await links.evaluateAll((all) =>
+    all.map((link) => Math.round(link.getBoundingClientRect().top)),
+  );
+  // One row at every width.
+  expect(new Set(tops).size).toBe(1);
+  const overflow = await list.evaluate(
+    (node) => node.scrollWidth - node.clientWidth,
+  );
+  if (phone) {
+    // Five views do not fit 390 px: the track scrolls, never the page.
+    expect(overflow).toBeGreaterThan(0);
+    await expect(trends).toHaveCSS('min-height', '44px');
+  } else expect(overflow).toBe(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBe(0);
+
+  if (forced) {
+    await expect(trends).toHaveCSS('outline-style', 'solid');
+    await expect(list).toHaveCSS('border-top-width', '1px');
+  } else {
+    // The current view is raised on the grey track.
+    await expect(trends).not.toHaveCSS('box-shadow', 'none');
+    const fill = (node: Element) => getComputedStyle(node).backgroundColor;
+    expect(await trends.evaluate(fill)).not.toBe(await list.evaluate(fill));
+    for (const scheme of ['Light', 'Dark']) {
+      await page.getByRole('radio', { name: scheme, exact: true }).check();
+      for (const link of [trends, overview])
+        expect(await textContrast(link)).toBeGreaterThanOrEqual(4.5);
+    }
+    await expect(trends).toHaveCSS('box-shadow', /inset/);
+  }
+  expect(
+    await axeViolations(page, '[data-testid="section-nav-segmented"]'),
+  ).toEqual([]);
+  await box.screenshot({
+    path: testInfo.outputPath('section-nav-segmented.png'),
+  });
 });

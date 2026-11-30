@@ -5,7 +5,11 @@ import { coarsePointerQuery, touchTarget } from './touch-target.js';
 const label = typographyVariants.label;
 
 /** How a section navigation marks its current item. */
-export const sectionNavAppearances = ['underline', 'filled'] as const;
+export const sectionNavAppearances = [
+  'underline',
+  'filled',
+  'segmented',
+] as const;
 export type SectionNavAppearance = (typeof sectionNavAppearances)[number];
 
 export function assertSectionNavAppearance(appearance: unknown): void {
