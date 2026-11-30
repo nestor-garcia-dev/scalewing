@@ -931,5 +931,5 @@ count), read in the link's name, at the item's end in a side list
 Teisoro CAP-01 F-020-S09, the Sales views (S08 review follow-ups):
 the raised track defined once for `SegmentedControl` raised and `SectionNav`
 segmented, and the segmented track scrolling its current view into sight on a
-phone (`teisoro-section-nav-segmented-fixes.md`). Next: one `@scalewing/react`
-patch release Teisoro pins.
+phone (`teisoro-section-nav-segmented-fixes.md`, #337). Released in
+`@scalewing/react` 1.76.0. Next: Teisoro pins react 1.76.0 (F-020-S09).
