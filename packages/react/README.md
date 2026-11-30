@@ -958,6 +958,28 @@ A bar in its own column reads as empty cells to assistive technology, which is f
 />
 ```
 
+`LevelGrid` is rows by columns whose cells are each at one of four levels, such as how busy each hour of each weekday is. `label` names it (its table's caption, visually hidden), `columns` are the column headers, `rows` (`LevelGridRow[]`) are each a `label` and a cell per column (`LevelGridCell`: a `level` of `0` to `3`, `levelGridLevels`, `LevelGridLevel`, and an optional `value` the consumer has written), and `levels` names the four levels, lowest first: the key under the grid and each cell's hidden level name. It is a real table (a header per column and per row), each cell a rounded tile in its level's fill, so the table is its own text equivalent: a cell reads as its value and its level ("14, Busy"), or its level alone. The levels are the accent moved toward the text colour, mixed into the surface at four shares, so they step apart in lightness in every palette and scheme; a value sits on a small surface pill in the text colour, which keeps 4.5:1 on every level. The key is ChartLegend's `bar` swatches in the levels' fills. `transposeBelow="md"` turns the grid below `md`, its columns becoming rows, for a wide grid of few rows on a phone (two tables are rendered and one is hidden on each side of the breakpoint). Forced colours draw the levels as an outline, a thick outline, the grey text colour and the highlight colour. Empty words, other than four level names, a row without a cell per column, a level outside 0 to 3, or a `transposeBelow` other than `md` throw a `RangeError`.
+
+```tsx
+<LevelGrid
+  label="Birds at the feeder by hour"
+  columns={['6a', '8a', '10a']}
+  rows={[
+    { label: 'Mon', cells: [{ level: 1 }, { level: 2 }, { level: 0 }] },
+    {
+      label: 'Tue',
+      cells: [
+        { level: 1, value: '8' },
+        { level: 3, value: '19' },
+        { level: 0, value: '3' },
+      ],
+    },
+  ]}
+  levels={['Few', 'Some', 'Many', 'Most']}
+  transposeBelow="md"
+/>
+```
+
 `ColumnChart` draws columns for each of its `categories` (weeks, months: each a row header in its table), one per series (`ColumnChartSeries`: a unique `id`, a `label`, a value per category and a categorical `tone`). `mode` (`ColumnChartMode`, listed in `columnChartModes`) is `'stacked'` by default, a category's positive values stacked up from zero and its negative values down from it, or `'grouped'`, side by side, each from zero; negative values always run below the zero line. `line` (`ColumnChartLine`: `label`, a value per category, `endLabel`) draws an accent line over the columns, such as a running total, on its own right-hand scale whose zero and grid lines are level with the columns' (each scale keeps its own round step); its last value is written beside that axis, in the accent's ink, unless `endLabel` is `false`. `highlight` boxes one category (a dashed accent outline, the current period), and its table row is `aria-current`. `callouts` (`ColumnChartCallout[]`: a category `index`, its `text` and an optional categorical `tone` for its words) are pinned in rows above the plot, each beside a dashed leader down to its column. `formatValue` writes the figures (the table and the line's last value; a plain number with at most one decimal by default) and `formatTick` the axes (defaulting to `formatValue`). The chart fills its container's width and is laid out for it in its own pixels, so its words stay the caption size; under 480 px it is compact: a shorter plot, fewer category labels (always the last) and its callouts listed under the plot, so it never scrolls sideways. The drawing is hidden from assistive technology: a visually hidden table captioned by `label` carries every figure, and the callouts stay a list. Fills, strokes and words come from the chart tones, so a `ChartLegend` above it names each series (`bar` in its tone), the line (`line`, `'accent'`) and the box (`box`, `'accent'`); put both on the surface (a `Card`). Forced colors draw the columns in the text color (outlined in the canvas color), the line in the highlight color and every word in the text color. Empty words, a series or line without one finite value per category, a repeated series id, a tone off the categorical scale, or a highlight or callout that is not a category's index throw a `RangeError`.
 
 ```tsx

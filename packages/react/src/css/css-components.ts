@@ -20,6 +20,7 @@ import { cssMarkdownClasses } from './css-markdown.js';
 import { cssCountPillClasses } from './css-count-pill.js';
 import { cssBarChartClasses } from './css-bar-chart.js';
 import { cssChartLegendClasses } from './css-chart-legend.js';
+import { cssLevelGridClasses } from './css-level-grid.js';
 import { cssChartPlotClasses } from './css-chart-plot.js';
 import { cssLineChartClasses } from './css-line-chart.js';
 import { cssDataBarClasses } from './css-data-bar.js';
@@ -205,6 +206,8 @@ ${cssDataBarClasses()}
 ${cssChartToneClasses()}
 
 ${cssChartLegendClasses()}
+
+${cssLevelGridClasses()}
 
 ${cssChartPlotClasses()}
 

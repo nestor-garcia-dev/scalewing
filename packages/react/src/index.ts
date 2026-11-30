@@ -233,6 +233,14 @@ export {
   chartStrokeTones,
 } from './components/ChartLegend.js';
 export {
+  LevelGrid,
+  type LevelGridCell,
+  type LevelGridLevel,
+  levelGridLevels,
+  type LevelGridProps,
+  type LevelGridRow,
+} from './components/LevelGrid.js';
+export {
   ColumnChart,
   type ColumnChartCallout,
   type ColumnChartLine,
