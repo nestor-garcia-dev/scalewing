@@ -921,3 +921,9 @@ the legend's `comparison`, `level` and `band` swatches
 a page's view switch that keeps the address (`teisoro-section-nav-segmented.md`, #333).
 Released in `@scalewing/react` 1.74.0. Next: Teisoro pins react 1.74.0
 (F-020-S08), then builds S09 onward on the pieces.
+
+Teisoro CAP-01 F-020-S23, Store settings as sections (board D-24):
+`SectionNav` item `tag`, a short status after a section's label (and its
+count), read in the link's name, at the item's end in a side list
+(`teisoro-section-nav-tag.md`). Next: one `@scalewing/react` release
+Teisoro pins.

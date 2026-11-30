@@ -233,3 +233,113 @@ test('SectionNav segmented switches a page’s views by link on a raised track t
     path: testInfo.outputPath('section-nav-segmented.png'),
   });
 });
+
+test('SectionNav item tag follows the label in a row, sits at the end of a side list, and stays whole when the label wraps', async ({
+  page,
+}, testInfo) => {
+  const forced = testInfo.project.name === 'forced-colors';
+  if (forced) await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/#section-nav');
+  const nav = page.getByRole('navigation', { name: 'Reserve office' });
+  await nav.scrollIntoViewIfNeeded();
+  // The tag is inside the link, read in its name.
+  const hides = nav.getByRole('link', { name: 'Hides and boardwalks Shut' });
+  const tag = hides.locator('.sw-section-nav-tag');
+  await expect(tag).toHaveText('Shut');
+  const parts = () =>
+    hides.evaluate((link) => {
+      const range = document.createRange();
+      // The label's words: the link's first text node (after its glyph).
+      const label = [...link.childNodes].find(
+        (node) => node.nodeType === Node.TEXT_NODE,
+      )!;
+      range.selectNodeContents(label);
+      const words = range.getBoundingClientRect();
+      const box = link.getBoundingClientRect();
+      const mark = link
+        .querySelector('.sw-section-nav-tag')!
+        .getBoundingClientRect();
+      return {
+        link: {
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        },
+        words: {
+          left: words.left,
+          right: words.right,
+          lines: range.getClientRects().length,
+        },
+        tag: {
+          left: mark.left,
+          right: mark.right,
+          top: mark.top,
+          bottom: mark.bottom,
+        },
+        padding: parseFloat(getComputedStyle(link).paddingInlineEnd),
+        border: parseFloat(getComputedStyle(link).borderInlineEndWidth),
+      };
+    });
+  const inside = (p: Awaited<ReturnType<typeof parts>>) => {
+    expect(p.tag.left).toBeGreaterThanOrEqual(p.link.left - 0.5);
+    expect(p.tag.right).toBeLessThanOrEqual(p.link.right + 0.5);
+    expect(p.tag.top).toBeGreaterThanOrEqual(p.link.top - 0.5);
+    expect(p.tag.bottom).toBeLessThanOrEqual(p.link.bottom + 0.5);
+  };
+
+  const phone = testInfo.project.name === 'mobile-es';
+  const row = await parts();
+  inside(row);
+  // On the label's line, after it.
+  expect(row.tag.left).toBeGreaterThan(row.words.right);
+  if (phone) {
+    // A row: the usual small gap after the label; the 44 px target.
+    expect(row.tag.left - row.words.right).toBeLessThanOrEqual(12);
+    expect(row.link.bottom - row.link.top).toBeGreaterThanOrEqual(44);
+  } else {
+    // A side list: the tag at the link's end, the label at its start.
+    expect(
+      row.link.right - row.padding - row.border - row.tag.right,
+    ).toBeLessThanOrEqual(1);
+    expect(row.tag.left - row.words.right).toBeGreaterThan(12);
+
+    // Right to left, the tag is at the (left) end.
+    await nav.evaluate((node) => node.setAttribute('dir', 'rtl'));
+    const rtl = await parts();
+    inside(rtl);
+    expect(rtl.tag.right).toBeLessThan(rtl.words.left);
+    expect(
+      rtl.tag.left - rtl.link.left - rtl.padding - rtl.border,
+    ).toBeLessThanOrEqual(1);
+    await nav.evaluate((node) => node.removeAttribute('dir'));
+
+    // A narrow list: the label wraps, the tag stays whole inside the link.
+    await nav.evaluate((node) => (node.style.width = '150px'));
+    const narrow = await parts();
+    expect(narrow.words.lines).toBeGreaterThan(1);
+    inside(narrow);
+    await nav.evaluate((node) => node.style.removeProperty('width'));
+  }
+
+  // The focus ring stays on the link that holds the tag.
+  await hides.focus();
+  await expect(hides).toHaveCSS('outline-style', 'solid');
+
+  // Filled: the tag follows the label inside the page button.
+  const filled = page.getByRole('navigation', { name: 'Reserve pages' });
+  const reports = filled.getByRole('link', { name: 'Reports Needs setup' });
+  await expect(reports.locator('.sw-section-nav-tag')).toBeVisible();
+  if (!phone)
+    expect(Math.round((await reports.boundingBox())!.height)).toBe(32);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBe(0);
+  for (const name of ['Reserve office', 'Reserve pages'])
+    expect(await axeViolations(page, `nav[aria-label="${name}"]`)).toEqual([]);
+  await nav
+    .locator('..')
+    .screenshot({ path: testInfo.outputPath('section-nav-tag.png') });
+});

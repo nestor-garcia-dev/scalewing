@@ -1,4 +1,5 @@
 import {
+  Badge,
   Box,
   Card,
   Grid,
@@ -29,8 +30,8 @@ const reserveSections = [
   },
   {
     id: 'hides',
-    label: 'Hides',
-    note: 'Opening times of the four hides.',
+    label: 'Hides and boardwalks',
+    note: 'Opening times of the four hides; two are shut for nesting.',
     glyph: 'M2 8l6-5 6 5 M4 7v7h8V7',
   },
 ] as const;
@@ -50,6 +51,8 @@ export function SectionNavSection() {
     ...(item.id === 'rangers'
       ? { count: 2, countLabel: '2 walks to assign' }
       : {}),
+    // Hides carries a status: a tag at the link's end, read in its name.
+    ...(item.id === 'hides' ? { tag: <Badge tone="warning">Shut</Badge> } : {}),
     // A detail page inside a section keeps the section current.
     current:
       item.id === section
@@ -63,7 +66,7 @@ export function SectionNavSection() {
   return (
     <Section
       id="section-nav"
-      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; appearance segmented is a page's views as a segmented control (a grey track, the current view raised) that switches them by link, so the address keeps the view, on one row whose track scrolls sideways inside itself when it does not fit; an item's count is a filled pill after its label, part of the link's name. Use Tabs for panels on one page and Nav for a workspace's destinations."
+      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; appearance segmented is a page's views as a segmented control (a grey track, the current view raised) that switches them by link, so the address keeps the view, on one row whose track scrolls sideways inside itself when it does not fit; an item's count is a filled pill after its label, part of the link's name; an item's tag is a short status (a Badge) after the label and any count, also part of the link's name, at the item's end in a side list (not in segmented). Use Tabs for panels on one page and Nav for a workspace's destinations."
       title="SectionNav"
       usage={`<SectionNav
   aria-label="Reserve office"
@@ -71,6 +74,7 @@ export function SectionNavSection() {
   items={[
     { id: 'counts', label: 'Counts', href: '/office/counts', current: 'page', icon: <ChartGlyph /> },
     { id: 'rangers', label: 'Rangers', href: '/office/rangers' },
+    { id: 'hides', label: 'Hides and boardwalks', href: '/office/hides', tag: <Badge tone="warning">Shut</Badge> },
   ]}
   onNavigate={(item) => navigate(item.href)}
 />
@@ -118,7 +122,7 @@ export function SectionNavSection() {
           </Card>
         </Grid>
         <Text variant="label">
-          Filled, beside the area&apos;s name, with a count
+          Filled, beside the area&apos;s name, with a count and a tag
         </Text>
         <Inline gap={4} justify="between" wrap>
           <Text as="h3" variant="title">
@@ -136,7 +140,12 @@ export function SectionNavSection() {
               },
               { id: 'tasks', label: 'Tasks', href: '#section-nav', count: 3 },
               { id: 'sightings', label: 'Sightings', href: '#section-nav' },
-              { id: 'reports', label: 'Reports', href: '#section-nav' },
+              {
+                id: 'reports',
+                label: 'Reports',
+                href: '#section-nav',
+                tag: <Badge tone="warning">Needs setup</Badge>,
+              },
             ]}
           />
         </Inline>
