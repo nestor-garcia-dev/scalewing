@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { axeViolations } from './axe-scan.js';
 import { textContrast } from './contrast.js';
 
 test('StatTile fills the primary figure and tones the others', async ({
@@ -104,4 +105,78 @@ test('StatTile plain sits in a card, four in a row with hairlines between, two b
       path: testInfo.outputPath('stat-tile-plain-dark.png'),
     });
   }
+});
+
+test('StatTile change says the move in signed words beside an arrow, a second figure under a hairline, compact on a phone', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/#stat-tile');
+  const section = page.locator('#stat-tile');
+  const week = section.locator('.sw-stat-tile', { hasText: 'This week' });
+  const change = week.locator('.sw-stat-tile-change').first();
+  await expect(change).toContainText('−3.1%');
+  const arrow = change.locator('.sw-stat-tile-arrow-down');
+  await expect(arrow).toHaveAttribute('aria-hidden', 'true');
+  const [arrowBox, wordsBox] = await Promise.all([
+    arrow.boundingBox(),
+    change.locator('.sw-stat-tile-change-value').boundingBox(),
+  ]);
+  expect(arrowBox?.width).toBe(8);
+  // The arrow leads the words, inside their line.
+  expect(arrowBox?.x ?? 0).toBeLessThan((wordsBox?.x ?? 0) + 2);
+  const secondary = week.locator('.sw-stat-tile-secondary');
+  await expect(secondary).toHaveCSS('border-top-width', '1px');
+  await expect(secondary).toContainText('Adults 58.0%');
+
+  const phone = testInfo.project.name === 'mobile-es';
+  const detail = change.locator('.sw-stat-tile-change-detail');
+  const caption = week.locator('.sw-stat-tile-caption');
+  if (phone) {
+    await expect(detail).toBeHidden();
+    await expect(caption).toBeHidden();
+    await expect(week).toHaveCSS('padding-top', '12px');
+    await expect(week.locator('.sw-stat-tile-value')).toHaveCSS(
+      'font-size',
+      '20px',
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      ),
+    ).toBe(0);
+  } else {
+    await expect(detail).toBeVisible();
+    await expect(caption).toBeVisible();
+    await expect(week).toHaveCSS('padding-top', '16px');
+  }
+  const grid = section.getByTestId('stat-tile-change');
+  await expect(grid.locator('.sw-stat-tile-compact-below-md')).toHaveCount(3);
+  expect(await axeViolations(page, '[data-testid="stat-tile-change"]')).toEqual(
+    [],
+  );
+  await grid.screenshot({ path: testInfo.outputPath('stat-tile-change.png') });
+
+  if (testInfo.project.name === 'forced-colors') {
+    await expect(arrow).toHaveCSS('background-color', /rgb/);
+    return;
+  }
+  for (const scheme of ['Light', 'Dark']) {
+    await page.getByRole('radio', { name: scheme, exact: true }).check();
+    for (const words of ['+8.2%', '−3.1%', '−1.4 pts', '0.0 pts', '+6%'])
+      expect(
+        await textContrast(
+          section.locator('.sw-stat-tile-change-value', { hasText: words }),
+        ),
+      ).toBeGreaterThanOrEqual(4.5);
+    expect(
+      await textContrast(
+        section.locator('.sw-stat-tile-change-value', {
+          hasText: 'No earlier season',
+        }),
+      ),
+    ).toBeGreaterThanOrEqual(4.5);
+  }
+  await grid.screenshot({
+    path: testInfo.outputPath('stat-tile-change-dark.png'),
+  });
 });

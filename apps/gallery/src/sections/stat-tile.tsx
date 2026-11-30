@@ -44,11 +44,50 @@ const plainAnswers = [
   },
 ] as const;
 
+const changeTiles = [
+  {
+    label: 'Last night',
+    value: '212',
+    change: {
+      direction: 'up',
+      tone: 'success',
+      value: '+8.2%',
+      detail: 'vs 196 a year ago',
+    },
+    secondary: {
+      value: 'Adults 61.3%',
+      change: { direction: 'down', tone: 'warning', value: '−1.4 pts' },
+    },
+  },
+  {
+    label: 'This week',
+    value: '1,284',
+    caption: 'Mon to Sun',
+    change: {
+      direction: 'down',
+      tone: 'danger',
+      value: '−3.1%',
+      detail: 'vs 1,325 a year ago',
+    },
+    secondary: {
+      value: 'Adults 58.0%',
+      change: { direction: 'flat', value: '0.0 pts' },
+    },
+  },
+  {
+    label: 'Season so far',
+    value: '9,410',
+    caption: 'since the first thaw',
+    change: { tone: 'muted', value: 'No earlier season to compare' },
+    secondary: { value: 'Not enough ringed birds', caption: 'Ringed 64%' },
+  },
+] as const;
+
 export function StatTileSection() {
   return (
     <Section
       id="stat-tile"
-      purpose="StatTile is one prominent figure with its label: the tiles a report or a list opens with. The consumer formats the number and supplies the glyph; tone colours the value; emphasis primary fills the one figure a page leads with. appearance plain drops the tile's surface, edge and padding for figures inside a card, such as four answers in a row with hairlines between them (Grid and a vertical Separator; two by two on a phone)."
+      purpose="StatTile is one prominent figure with its label: the tiles a report or a list opens with. The consumer formats the number and supplies the glyph; tone colours the value; emphasis primary fills the one figure a page leads with. appearance plain drops the tile's surface, edge and padding for figures inside a card, such as four answers in a row with hairlines between them (Grid and a vertical Separator; two by two on a phone). change is how the figure moved, on a line under it: the consumer's words with their sign, an optional arrow (up, down, flat), a tone the consumer picks (up is not always good) and muted detail; never colour alone. secondary is a second figure under a hairline. compactBelow md tightens the tile on a phone and leaves out the caption and each change's detail."
       title="StatTile"
       usage={`<StatTile label="Sightings" value="1,284" glyph={<Binoculars />} />
 
@@ -60,6 +99,14 @@ export function StatTileSection() {
 />
 
 <StatTile label="Range change" value="-3" tone="danger" />
+
+<StatTile
+  compactBelow="md"
+  label="This week"
+  value="1,284"
+  change={{ direction: 'down', tone: 'danger', value: '−3.1%', detail: 'vs 1,325 a year ago' }}
+  secondary={{ value: 'Adults 58.0%', change: { direction: 'flat', value: '0.0 pts' } }}
+/>
 
 <Card padding={5}>
   <Grid columns={4} columnsBelow={{ md: 2 }} gap={4}>
@@ -80,6 +127,12 @@ export function StatTileSection() {
       <Stack gap={4}>
         <StatTile
           caption="42 species across 6 habitats this season"
+          change={{
+            detail: 'vs last season',
+            direction: 'up',
+            tone: 'success',
+            value: '+6%',
+          }}
           emphasis="primary"
           glyph={<Glyph grid={24} path={paw} size={20} />}
           label="Total sightings"
@@ -100,6 +153,20 @@ export function StatTileSection() {
             tone="danger"
             value="-3"
           />
+        </Grid>
+        <Grid
+          columns={3}
+          columnsBelow={{ md: 1 }}
+          data-testid="stat-tile-change"
+          gap={3}
+        >
+          {changeTiles.map((changeTile) => (
+            <StatTile
+              compactBelow="md"
+              key={changeTile.label}
+              {...changeTile}
+            />
+          ))}
         </Grid>
         <Card padding={5}>
           <Stack gap={4}>

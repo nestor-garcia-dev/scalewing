@@ -7,10 +7,40 @@ import {
   type StatTileTone,
   statTileTones,
 } from '../css/css-stat-tile.js';
+import {
+  type StatTileChangeDirection,
+  statTileChangeDirections,
+  type StatTileChangeTone,
+  statTileChangeTones,
+  statTileCompactClass,
+} from '../css/css-stat-tile-change.js';
+import {
+  assertStatTileChange,
+  type StatTileChange,
+  StatTileChangeLine,
+  statTileWordsColor,
+} from './stat-tile/StatTileChange.js';
+import {
+  assertStatTileSecondary,
+  type StatTileSecondary,
+  StatTileSecondaryBlock,
+} from './stat-tile/StatTileSecondary.js';
 import { Text } from './Text.js';
 
-export type { StatTileAppearance, StatTileTone };
-export { statTileAppearances, statTileTones };
+export type {
+  StatTileAppearance,
+  StatTileChange,
+  StatTileChangeDirection,
+  StatTileChangeTone,
+  StatTileSecondary,
+  StatTileTone,
+};
+export {
+  statTileAppearances,
+  statTileChangeDirections,
+  statTileChangeTones,
+  statTileTones,
+};
 
 export type StatTileEmphasis = 'default' | 'primary';
 
@@ -23,8 +53,22 @@ export type StatTileProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   glyph?: ReactNode;
   /** Colours the value through `Text color`: the sign of a variance, a count that needs attention. */
   tone?: StatTileTone;
+  /**
+   * How the value moved against what it is compared with, on a line under
+   * it: the words with their sign, an optional arrow, a tone and muted
+   * words after them. Never colour alone: the sign is in the words.
+   */
+  change?: StatTileChange;
   /** A second line under the value: a breakdown, a unit, a comparison. */
   caption?: ReactNode;
+  /** A second figure under a hairline, such as a margin under a total. */
+  secondary?: StatTileSecondary;
+  /**
+   * Below this breakpoint the tile is compact, for a phone: tighter, the
+   * value at the title size, and the caption and each change's detail left
+   * out (put nothing there the tile needs).
+   */
+  compactBelow?: 'md';
   /** `primary` fills the tile in the accent for the one figure a page leads with. */
   emphasis?: StatTileEmphasis;
   /**
@@ -36,12 +80,20 @@ export type StatTileProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   appearance?: StatTileAppearance;
 };
 
-function assertStatTile(appearance: unknown, emphasis: StatTileEmphasis) {
+function assertStatTile(
+  appearance: unknown,
+  emphasis: StatTileEmphasis,
+  compactBelow: unknown,
+) {
   if (!(statTileAppearances as readonly unknown[]).includes(appearance))
     throw new RangeError(`Unknown StatTile appearance: ${String(appearance)}`);
   if (appearance === 'plain' && emphasis === 'primary')
     throw new RangeError(
       'A plain StatTile has no surface to fill; emphasis primary needs appearance card',
+    );
+  if (compactBelow !== undefined && compactBelow !== 'md')
+    throw new RangeError(
+      `StatTile compactBelow must be md; received ${String(compactBelow)}`,
     );
 }
 
@@ -53,15 +105,20 @@ function assertStatTile(appearance: unknown, emphasis: StatTileEmphasis) {
 export function StatTile({
   appearance = 'card',
   caption,
+  change,
   className,
+  compactBelow,
   emphasis = 'default',
   glyph,
   label,
+  secondary,
   tone = 'default',
   value,
   ...rest
 }: StatTileProps) {
-  assertStatTile(appearance, emphasis);
+  assertStatTile(appearance, emphasis, compactBelow);
+  if (change) assertStatTileChange('change', change);
+  if (secondary) assertStatTileSecondary(secondary);
   const primary = emphasis === 'primary';
 
   return (
@@ -70,6 +127,8 @@ export function StatTile({
         'sw-stat-tile',
         appearance === 'plain' && 'sw-stat-tile-plain',
         primary && 'sw-stat-tile-primary',
+        (change || secondary) && 'sw-stat-tile-stacked',
+        compactBelow && statTileCompactClass(compactBelow),
         className,
       )}
       {...rest}
@@ -91,11 +150,14 @@ export function StatTile({
         <Text
           as="strong"
           className="sw-stat-tile-value"
-          color={primary ? 'onAccent' : tone === 'default' ? 'text' : tone}
+          color={statTileWordsColor(tone, primary)}
           variant="heading"
         >
           {value}
         </Text>
+        {change ? (
+          <StatTileChangeLine change={change} onAccent={primary} />
+        ) : null}
         {caption ? (
           <Text
             as="span"
@@ -105,6 +167,9 @@ export function StatTile({
           >
             {caption}
           </Text>
+        ) : null}
+        {secondary ? (
+          <StatTileSecondaryBlock onAccent={primary} secondary={secondary} />
         ) : null}
       </span>
     </section>
