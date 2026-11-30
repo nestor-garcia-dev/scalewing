@@ -62,6 +62,13 @@ export {
   type PinFieldProps,
 } from './components/PinField.js';
 export {
+  PinStep,
+  pinStepHeadingElements,
+  type PinStepAction,
+  type PinStepHeadingElement,
+  type PinStepProps,
+} from './components/PinStep.js';
+export {
   DocumentViewer,
   type DocumentViewerLabels,
   type DocumentViewerProps,

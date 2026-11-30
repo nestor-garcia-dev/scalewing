@@ -893,7 +893,13 @@ Teisoro CAP-02 F-001-S04 task 3220, the point-of-sale lane's pieces
 (`teisoro-person-picker.md`): `PersonPicker`, people to choose from as
 large tiles with a search from 13 people (starts with, capitals and
 accents ignored) and the tiles scrolling four rows at a time, the first
-tile focused on mount; Teisoro's counter `NameList` made generic. Built on
-branch `teisoro/person-picker` with a minor changeset. Next: its pull
-request, then `PinStep` and `MessageCard`, then one `@scalewing/react`
-release with all three.
+tile focused on mount; Teisoro's counter `NameList` made generic. Merged
+in #325 with a minor changeset; not released yet. Next: one
+`@scalewing/react` release with `PinStep` and `MessageCard`.
+
+Teisoro CAP-02 F-001-S04 task 3220 (`teisoro-pin-step.md`): `PinStep`, the
+enter-PIN step around `PinField` (an optional back, a name over the
+heading, the pad focused, a busy status line, an optional secondary
+action, the ref to the input); Teisoro's counter step made generic. Built
+on branch `teisoro/pin-step` with a minor changeset. Next: its pull
+request, then `MessageCard`, then one `@scalewing/react` release.
