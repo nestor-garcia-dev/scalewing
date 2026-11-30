@@ -144,10 +144,13 @@ ${cssSectionNavSegmentedClasses()}
 }`;
 }
 
+/** The list of a SectionNav's links: the row, the side list or the segmented track. */
+export const sectionNavListClass = 'sw-section-nav-list';
+
 export function sectionNavClassCatalog(): string[] {
   return [
     'sw-section-nav',
-    'sw-section-nav-list',
+    sectionNavListClass,
     'sw-section-nav-link',
     'sw-section-nav-icon',
     'sw-section-nav-tag',

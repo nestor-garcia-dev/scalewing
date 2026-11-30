@@ -22,4 +22,4 @@ The piece is named "ViewSwitch" by the board the product owner approved on 2026-
 
 Evidence: `packages/react/src/section-nav-segmented.test.tsx` (a labelled nav of links with `href` and `aria-current`, `onNavigate` on a plain press and the browser on a modified one, the `verticalFrom` refusal, the generated rules); gallery "SectionNav" (five survey views, switched by link) and `apps/gallery/e2e/section-nav.spec.ts` on desktop-en, mobile-es and forced-colors (Tab and Enter switch views, one row at every width, the track scrolling inside itself on a phone with 44 px links and no page scroll, the current link raised, text at 4.5:1 in light and dark, the dark ring, forced-colours outlines, axe WCAG A/AA).
 
-Not verified: Safari and Firefox. The current view is not scrolled into the track's view on load (SectionNav renders without script); put the views a phone opens to first.
+Not verified: Safari and Firefox. The current view was not scrolled into the track's view on load; `teisoro-section-nav-segmented-fixes.md` adds it.

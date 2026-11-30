@@ -3,7 +3,10 @@ import { type ReactNode } from 'react';
 import { type AccessibleName } from '../accessible-name.js';
 import { cx } from '../class-names.js';
 import { type Breakpoint, breakpoints } from '../css/breakpoints.js';
-import { sectionNavVerticalClass } from '../css/css-section-nav.js';
+import {
+  sectionNavListClass,
+  sectionNavVerticalClass,
+} from '../css/css-section-nav.js';
 import {
   assertSectionNavAppearance,
   type SectionNavAppearance,
@@ -11,6 +14,7 @@ import {
 import { sectionNavSegmentedClass } from '../css/css-section-nav-segmented.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
+import { CurrentInTrack } from './CurrentInTrack.js';
 import { hasSlot } from './slot.js';
 import {
   assertNavItems,
@@ -103,14 +107,15 @@ export function SectionNav({
   verticalFrom,
   ...label
 }: SectionNavProps) {
+  const segmented = appearance === 'segmented';
   assertNavItems('SectionNav', items);
   assertBreakpoint(verticalFrom);
   assertSectionNavAppearance(appearance);
-  if (appearance === 'segmented' && verticalFrom)
+  if (segmented && verticalFrom)
     throw new RangeError(
       'SectionNav segmented is one row; it takes no verticalFrom',
     );
-  if (appearance === 'segmented' && items.some((item) => hasSlot(item.tag)))
+  if (segmented && items.some((item) => hasSlot(item.tag)))
     throw new RangeError(
       'SectionNav segmented is a row of views; its items take no tag',
     );
@@ -120,11 +125,18 @@ export function SectionNav({
         'sw-section-nav',
         verticalFrom && sectionNavVerticalClass(verticalFrom),
         appearance === 'filled' && 'sw-section-nav-filled',
-        appearance === 'segmented' && sectionNavSegmentedClass,
+        segmented && sectionNavSegmentedClass,
       )}
       {...label}
     >
-      <ul className="sw-section-nav-list">
+      {segmented ? (
+        // The current view scrolled into the track's view on a phone.
+        <CurrentInTrack
+          current={items.find((item) => item.current)?.id}
+          rowSelector={`:scope > .${sectionNavListClass}`}
+        />
+      ) : null}
+      <ul className={sectionNavListClass}>
         {items.map((item) => (
           <li key={item.id}>
             <a
