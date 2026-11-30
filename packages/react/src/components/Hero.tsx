@@ -2,6 +2,7 @@ import { type HTMLAttributes, type ReactNode, useId } from 'react';
 
 import { cx } from '../class-names.js';
 import { Text } from './Text.js';
+import { isBlankNode } from '../blank-node.js';
 
 export type HeroProps = Omit<
   HTMLAttributes<HTMLElement>,
@@ -25,15 +26,6 @@ export type HeroProps = Omit<
   media?: ReactNode;
 };
 
-function isBlank(node: ReactNode): boolean {
-  return (
-    node === undefined ||
-    node === null ||
-    node === false ||
-    (typeof node === 'string' && node.trim() === '')
-  );
-}
-
 /**
  * A public page's opening, as a `section` named by its title: an optional
  * eyebrow, the title (`h1`, `hero` size), an optional lead (`lead` size)
@@ -50,8 +42,8 @@ export function Hero({
   ...rest
 }: HeroProps) {
   const titleId = useId();
-  if (isBlank(title)) throw new RangeError('A Hero needs a title');
-  const withMedia = !isBlank(media);
+  if (isBlankNode(title)) throw new RangeError('A Hero needs a title');
+  const withMedia = !isBlankNode(media);
   return (
     <section
       {...rest}
@@ -59,7 +51,7 @@ export function Hero({
       className={cx('sw-hero', withMedia && 'sw-hero-with-media', className)}
     >
       <div className="sw-hero-text">
-        {isBlank(eyebrow) ? null : (
+        {isBlankNode(eyebrow) ? null : (
           <Text color="muted" as="p" variant="label">
             {eyebrow}
           </Text>
@@ -67,8 +59,8 @@ export function Hero({
         <Text id={titleId} variant="hero">
           {title}
         </Text>
-        {isBlank(lead) ? null : <Text variant="lead">{lead}</Text>}
-        {isBlank(actions) ? null : (
+        {isBlankNode(lead) ? null : <Text variant="lead">{lead}</Text>}
+        {isBlankNode(actions) ? null : (
           <div className="sw-hero-actions">{actions}</div>
         )}
       </div>

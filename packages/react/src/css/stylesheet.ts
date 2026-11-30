@@ -44,6 +44,7 @@ import { siteFooterClassCatalog } from './css-site-footer.js';
 import { siteHeaderClassCatalog } from './css-site-header.js';
 import { docsLayoutClassCatalog } from './css-docs-layout.js';
 import { statTileClassCatalog } from './css-stat-tile.js';
+import { statTileChangeClassCatalog } from './css-stat-tile-change.js';
 import { descriptionListClassCatalog } from './css-description-list.js';
 import { tabsClassCatalog } from './css-tabs.js';
 import { responsiveClassCatalog } from './css-responsive.js';
@@ -173,6 +174,7 @@ export function utilityClassCatalog(): string[] {
     ...siteHeaderClassCatalog(),
     ...docsLayoutClassCatalog(),
     ...statTileClassCatalog(),
+    ...statTileChangeClassCatalog(),
     ...descriptionListClassCatalog(),
     ...tabsClassCatalog(),
     ...filterChipsClassCatalog(),

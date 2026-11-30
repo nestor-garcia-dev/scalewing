@@ -1407,6 +1407,29 @@ The frame is centred at `SiteHeader`'s bar width with its gutters, so the naviga
 
 `StatTile` is one prominent figure with its label: a `label`, a consumer-formatted `value` (tabular figures; `tone` `accent`, `success`, `danger` or `warning` colours it), an optional `caption` under it and an optional `glyph` in a tinted circle. `emphasis="primary"` fills the one figure a page leads with in the accent. `appearance="plain"` (default `"card"`, `statTileAppearances`) drops the tile's surface, edge, radius and padding, top-aligned, for figures inside a card that already has them, such as four answers in a row divided by hairlines: compose a `Grid` and a vertical `Separator` before every tile but the first, hiding the one that would start a row below `md` (`Inline hideBelow="md"` around it). A plain tile cannot be `primary` (there is no surface to fill), and an unknown appearance throws a `RangeError`.
 
+`change` is how the value moved, on a line under it: `{ value, direction?, tone?, detail? }` (`StatTileChange`). `value` is the consumer's words with their sign ("+12.4%", "−0.6 pts", "4 → 66 units"); `direction` (`up`, `down` or `flat`, `statTileChangeDirections`) draws a decorative arrow before them; `tone` (`default`, `muted`, `success`, `danger` or `warning`, `statTileChangeTones`) colours the words and the arrow, and the consumer decides which move is good, since up is not always; `muted` is a change with nothing to compare. `detail` is muted words after them ("vs $12,340 last year"). The sign is in the words, so a move never rests on colour or the arrow alone. `secondary` is a second figure under a hairline after the caption, such as a margin under a total: `{ label?, value, change?, caption? }` (`StatTileSecondary`). A tile with either aligns to its top so a row of tiles lines up. `compactBelow="md"` is a phone form: below `md` a tighter tile, the value at the title size, and the caption and every change's `detail` left out (`display: none`, so assistive technology does not read them there either), so put nothing there the tile needs. Blank words, or an unknown direction, tone or breakpoint, throw a `RangeError`.
+
+```tsx
+<Grid columns={3} columnsBelow={{ md: 1 }} gap={3}>
+  <StatTile
+    compactBelow="md"
+    label="This week"
+    value="1,284"
+    caption="Mon to Sun"
+    change={{
+      direction: 'down',
+      tone: 'danger',
+      value: '−3.1%',
+      detail: 'vs 1,325 a year ago',
+    }}
+    secondary={{
+      value: 'Adults 58.0%',
+      change: { direction: 'flat', value: '0.0 pts' },
+    }}
+  />
+</Grid>
+```
+
 ```tsx
 <Card padding={5}>
   <Grid columns={4} columnsBelow={{ md: 2 }} gap={4}>

@@ -910,3 +910,9 @@ title, up to two lines, one button), by default an alert whose button
 takes the focus; Teisoro's `CounterNotice` layout made generic. Merged
 in #327; released in `@scalewing/react` 1.73.0. Next: Teisoro pins react
 1.73.0 for the counter and the lane.
+
+Teisoro CAP-01 F-020-S08, the sales dashboard's pieces (board D-23), one
+PR each: `StatTile` `change`, `secondary` and `compactBelow`
+(`teisoro-stat-tile-change.md`). Next: the `LineChart` comparison series,
+level line, bands and lettered markers, `SectionNav` as a view switch and
+`LevelGrid`, then one `@scalewing/react` release Teisoro pins.

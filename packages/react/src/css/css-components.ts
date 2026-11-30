@@ -63,6 +63,7 @@ import { cssSiteFooterClasses } from './css-site-footer.js';
 import { cssSiteHeaderClasses } from './css-site-header.js';
 import { cssDocsLayoutClasses } from './css-docs-layout.js';
 import { cssStatTileClasses } from './css-stat-tile.js';
+import { cssStatTileChangeClasses } from './css-stat-tile-change.js';
 import { cssDescriptionListClasses } from './css-description-list.js';
 import { cssTabsClasses } from './css-tabs.js';
 import { cssResponsiveClasses } from './css-responsive.js';
@@ -279,6 +280,7 @@ ${cssInfoTipClasses()}
 ${cssSeparatorClasses()}
 
 ${cssStatTileClasses()}
+${cssStatTileChangeClasses()}
 
 ${cssDescriptionListClasses()}
 

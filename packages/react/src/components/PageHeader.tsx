@@ -6,6 +6,7 @@ import { cx } from '../class-names.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
 import { Text } from './Text.js';
+import { isBlankNode } from '../blank-node.js';
 
 /** The link back to where the page was reached from, above the title. */
 export type PageHeaderBack = {
@@ -43,21 +44,12 @@ export type PageHeaderProps = Omit<
   below?: ReactNode;
 };
 
-function isBlank(node: ReactNode): boolean {
-  return (
-    node === undefined ||
-    node === null ||
-    node === false ||
-    (typeof node === 'string' && node.trim() === '')
-  );
-}
-
 /** Fails closed on a header with no title or a back link with nothing to say. */
 function assertPageHeader({
   back,
   title,
 }: Pick<PageHeaderProps, 'back' | 'title'>): void {
-  if (isBlank(title)) throw new RangeError('A PageHeader needs a title');
+  if (isBlankNode(title)) throw new RangeError('A PageHeader needs a title');
   if (back !== undefined && (!back.label?.trim() || !back.href?.trim()))
     throw new RangeError('A PageHeader back link needs a label and an href');
 }
@@ -103,17 +95,17 @@ export function PageHeader({
           <Text as="h1" variant="heading">
             {title}
           </Text>
-          {isBlank(subtitle) ? null : (
+          {isBlankNode(subtitle) ? null : (
             <Text as="p" color="muted" variant="bodySm">
               {subtitle}
             </Text>
           )}
         </div>
-        {isBlank(actions) ? null : (
+        {isBlankNode(actions) ? null : (
           <div className="sw-page-header-actions">{actions}</div>
         )}
       </div>
-      {isBlank(below) ? null : (
+      {isBlankNode(below) ? null : (
         <div className="sw-page-header-below">{below}</div>
       )}
     </header>
