@@ -154,6 +154,15 @@ export {
   type EmptyStateTitleElement,
 } from './components/EmptyState.js';
 export {
+  MessageCard,
+  messageCardActionVariants,
+  messageCardHeadingElements,
+  type MessageCardAction,
+  type MessageCardActionVariant,
+  type MessageCardHeadingElement,
+  type MessageCardProps,
+} from './components/MessageCard.js';
+export {
   GlyphTile,
   glyphTileSizes,
   type GlyphTileHue,

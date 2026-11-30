@@ -901,5 +901,12 @@ Teisoro CAP-02 F-001-S04 task 3220 (`teisoro-pin-step.md`): `PinStep`, the
 enter-PIN step around `PinField` (an optional back, a name over the
 heading, the pad focused, a busy status line, an optional secondary
 action, the ref to the input); Teisoro's counter step made generic. Built
-on branch `teisoro/pin-step` with a minor changeset. Next: its pull
-request, then `MessageCard`, then one `@scalewing/react` release.
+with a minor changeset and merged in #326; not released yet. Next: one
+`@scalewing/react` release with `PersonPicker` and `MessageCard`.
+
+Teisoro CAP-02 F-001-S04 task 3220 (`teisoro-message-card.md`):
+`MessageCard`, a centred message on an outlined card (a muted glyph, a
+title, up to two lines, one button), by default an alert whose button
+takes the focus; Teisoro's `CounterNotice` layout made generic. Built on
+branch `teisoro/message-card` with a minor changeset. Next: its pull
+request, then one `@scalewing/react` release with all three.
