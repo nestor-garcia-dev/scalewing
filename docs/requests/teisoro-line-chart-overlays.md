@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/line-chart-comparison` (requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's charts, board D-23).
+Status: released in `@scalewing/react` 1.74.0 (PR #332; requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's charts, board D-23).
 Renderer: react
 Missing surface: `LineChart` `comparison` (a lighter second series), `level` (a dashed level line), `bands` (shaded spans of dates) and a marker `description` (a lettered marker), each in the hidden table and with a `ChartLegend` swatch (`comparison`, `level`, `band`).
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the board's charts show this year against last year (lighter), a margin goal as a dashed line, sale periods shaded and price and cost changes as lettered markers ("P", "C"), each in the legend and the "as a table" equivalent. Only the chart can draw them on its own scale.

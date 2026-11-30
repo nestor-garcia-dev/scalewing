@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/stat-tile-change` (requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's tiles, board D-23).
+Status: released in `@scalewing/react` 1.74.0 (PR #330; requested 2026-11-30; Teisoro CAP-01 F-020-S08, the sales dashboard's tiles, board D-23).
 Renderer: react
 Missing surface: `StatTile` `change` (how the figure moved: signed words, an arrow, a tone, muted detail), `secondary` (a second figure under a hairline) and `compactBelow="md"` (a phone form).
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the board's tiles are a label, a figure, a change line ("▲ +8.2% vs $1,960 last year") and a margin block under a divider, three to a row; composing them in Teisoro would repeat a tile Scalewing already has and invent an arrow glyph and a compact phone size there.
