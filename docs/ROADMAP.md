@@ -917,4 +917,6 @@ PR each: `StatTile` `change`, `secondary` and `compactBelow`
 four levels with a key, turned on a phone (`teisoro-level-grid.md`, #331);
 `LineChart` `comparison`, `level`, `bands` and marker `description`, with
 the legend's `comparison`, `level` and `band` swatches
-(`teisoro-line-chart-overlays.md`). Next: `SectionNav` as a view switch, then one `@scalewing/react` release Teisoro pins.
+(`teisoro-line-chart-overlays.md`, #332); `SectionNav` `appearance="segmented"`,
+a page's view switch that keeps the address (`teisoro-section-nav-segmented.md`).
+Next: one `@scalewing/react` release Teisoro pins.

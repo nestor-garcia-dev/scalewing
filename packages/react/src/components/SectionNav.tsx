@@ -8,6 +8,7 @@ import {
   assertSectionNavAppearance,
   type SectionNavAppearance,
 } from '../css/css-section-nav-filled.js';
+import { sectionNavSegmentedClass } from '../css/css-section-nav-segmented.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
 import {
@@ -64,7 +65,10 @@ export type SectionNavProps = AccessibleName & {
    * How the current item is marked: `underline` (default) under a hairline
    * row, or a bar at its start in a side list; `filled`, a quiet row of
    * page buttons whose current one takes a soft fill, for an area's
-   * sub-navigation beside its name.
+   * sub-navigation beside its name; `segmented`, a page's views as a
+   * segmented control (a grey track, the current one raised) that keeps
+   * the address, on one row that scrolls sideways inside itself when it
+   * does not fit. Not with `verticalFrom`.
    */
   appearance?: SectionNavAppearance;
 };
@@ -92,12 +96,17 @@ export function SectionNav({
   assertNavItems('SectionNav', items);
   assertBreakpoint(verticalFrom);
   assertSectionNavAppearance(appearance);
+  if (appearance === 'segmented' && verticalFrom)
+    throw new RangeError(
+      'SectionNav segmented is one row; it takes no verticalFrom',
+    );
   return (
     <nav
       className={cx(
         'sw-section-nav',
         verticalFrom && sectionNavVerticalClass(verticalFrom),
         appearance === 'filled' && 'sw-section-nav-filled',
+        appearance === 'segmented' && sectionNavSegmentedClass,
       )}
       {...label}
     >

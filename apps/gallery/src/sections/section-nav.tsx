@@ -10,6 +10,7 @@ import {
 import { useState } from 'react';
 
 import { Glyph } from '../glyph.js';
+import { SegmentedViews } from './section-nav-segmented.js';
 import { Section } from '../layout/Section.js';
 
 const reserveSections = [
@@ -62,7 +63,7 @@ export function SectionNavSection() {
   return (
     <Section
       id="section-nav"
-      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; an item's count is a filled pill after its label, part of the link's name. Use Tabs for panels on one page and Nav for a workspace's destinations."
+      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; appearance segmented is a page's views as a segmented control (a grey track, the current view raised) that switches them by link, so the address keeps the view, on one row whose track scrolls sideways inside itself when it does not fit; an item's count is a filled pill after its label, part of the link's name. Use Tabs for panels on one page and Nav for a workspace's destinations."
       title="SectionNav"
       usage={`<SectionNav
   aria-label="Reserve office"
@@ -72,6 +73,15 @@ export function SectionNavSection() {
     { id: 'rangers', label: 'Rangers', href: '/office/rangers' },
   ]}
   onNavigate={(item) => navigate(item.href)}
+/>
+
+<SectionNav
+  appearance="segmented"
+  aria-label="Survey views"
+  items={[
+    { id: 'overview', label: 'Overview', href: '?view=overview', current: 'page' },
+    { id: 'species', label: 'Species', href: '?view=species' },
+  ]}
 />`}
     >
       <Stack gap={4}>
@@ -130,6 +140,11 @@ export function SectionNavSection() {
             ]}
           />
         </Inline>
+        <Text variant="label">
+          Segmented: a page&apos;s views, keeping the address; the track scrolls
+          inside itself on a phone
+        </Text>
+        <SegmentedViews />
         <Text variant="label">Filled as a side list from md up</Text>
         <Grid columns={4} columnsBelow={{ md: 1 }} gap={4}>
           <SectionNav
