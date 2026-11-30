@@ -43,7 +43,9 @@ test('ButtonGroup attached is one joined control that keeps its row on a phone',
   await page.goto('/#button-group');
   const forced = testInfo.project.name === 'forced-colors';
   if (forced) await page.emulateMedia({ forcedColors: 'active' });
-  const group = page.getByRole('group', { name: 'Survey day' });
+  const group = page
+    .locator('#button-group')
+    .getByRole('group', { name: 'Survey day', exact: true });
   const previous = group.getByRole('button', { name: 'Previous day' });
   const today = group.getByRole('button', { name: 'Today' });
   const next = group.getByRole('button', { name: 'Next day' });

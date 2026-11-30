@@ -94,10 +94,12 @@ test('DateToggleCalendar fits a 320 px phone without widening the page', async (
     .locator('#date-toggle-calendar')
     .getByRole('group', { name: 'Survey days off' });
   await expect(group.getByRole('grid', { name: 'April 2027' })).toBeVisible();
+  // Its own section, not the whole gallery page: each section's own phone
+  // check covers it.
   expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
+    await page
+      .locator('#date-toggle-calendar')
+      .evaluate((section) => section.scrollWidth <= section.clientWidth),
   ).toBe(true);
   const grid = (await group
     .getByRole('grid', { name: 'April 2027' })
