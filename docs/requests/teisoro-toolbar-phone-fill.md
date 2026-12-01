@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: requested 2026-12-01, Teisoro CAP-01 F-020-S27 task 3780 (the Holidays picker, owner decision D-27).
+Status: released in `@scalewing/react` 1.78.2 (PR #349; requested 2026-12-01, Teisoro CAP-01 F-020-S27 task 3780, the Holidays picker, owner decision D-27).
 Renderer: react
 Missing surface: below `md`, a `Toolbar`'s end controls take the row's width, and a `PeriodPicker` given that width fills it.
 Why Toolbar and PeriodPicker cannot do this today: below `md` the end takes its own row but its controls keep their content width. A short period such as "Christmas Dec 25" leaves half the row empty under the chips; the approved mockups show the period as one full-width field under the chips on a phone. Teisoro may not write the media query itself.
