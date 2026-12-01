@@ -937,5 +937,5 @@ phone (`teisoro-section-nav-segmented-fixes.md`, #337). Released in
 Teisoro CAP-01 F-020-S20, the feature review's storyboards (task 3755):
 `Select`'s open list on the popover layer, so a Table's scroll box never cuts
 it off, and a sized `Field` asking a table column for its own width
-(`teisoro-select-top-layer.md`). Next: one `@scalewing/react` patch release
-Teisoro pins.
+(`teisoro-select-top-layer.md`, #339). Released in `@scalewing/react` 1.76.1.
+Next: Teisoro pins react 1.76.1 (F-020-S20 task 3755).
