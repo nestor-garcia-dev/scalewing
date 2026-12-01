@@ -5,8 +5,9 @@ import { breakpointQuery } from './breakpoints.js';
  * chips) and its end (such as the period), each a wrapping row of
  * controls, centred on one line so controls of one height share a
  * baseline, a space-3 apart, the end pushed to the row's end. Below md the
- * start and the end take a row each, the end at the start edge, so a
- * phone reads the scope, then the period. Every control in it should take
+ * start and the end take a row each, the end at the start edge and its
+ * controls sharing the row's width, so a phone reads the scope, then the
+ * period across the screen. Every control in it should take
  * one size (all md, or all sm): the toolbar sets no heights of its own.
  */
 export function cssToolbarClasses(): string {
@@ -35,6 +36,7 @@ export function cssToolbarClasses(): string {
 @media ${breakpointQuery('below', 'md')} {
   .sw-toolbar { align-items: stretch; flex-direction: column; }
   .sw-toolbar-end { justify-content: flex-start; margin-inline-start: 0; }
+  .sw-toolbar-end > * { flex: 1 1 auto; }
 }`;
 }
 

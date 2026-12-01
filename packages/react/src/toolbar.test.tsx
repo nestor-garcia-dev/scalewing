@@ -39,6 +39,10 @@ describe('Toolbar', () => {
     expect(css).toContain(
       '@media not all and (min-width: 48rem) {\n  .sw-toolbar { align-items: stretch; flex-direction: column; }',
     );
+    // Below md the end's controls share its row's width.
+    expect(css).toContain(
+      '  .sw-toolbar-end { justify-content: flex-start; margin-inline-start: 0; }\n  .sw-toolbar-end > * { flex: 1 1 auto; }\n}',
+    );
     expect(utilityClassCatalog()).toEqual(
       expect.arrayContaining([
         'sw-toolbar',

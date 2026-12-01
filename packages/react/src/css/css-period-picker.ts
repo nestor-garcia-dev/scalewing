@@ -9,8 +9,10 @@ import { coarsePointerQuery, touchTarget } from './touch-target.js';
  * a down chevron) and the optional next step, each step divided from the
  * trigger by the frame's hairline. Its height is the md or sm control's,
  * 44 px on a coarse pointer. A step at its end looks off (quiet chevron, no
- * hover) but stays focusable. The menu reuses Select's list; an option's
- * span and marker are muted after its label.
+ * hover) but stays focusable. Given more width than its words need (a
+ * phone's Toolbar end), the frame and the trigger fill it, the chevron at
+ * the trigger's end. The menu reuses Select's list; an option's span and
+ * marker are muted after its label.
  */
 export function cssPeriodPickerClasses(): string {
   return `.sw-period-picker {
@@ -26,6 +28,7 @@ export function cssPeriodPickerClasses(): string {
   border-radius: var(--sw-control-radius);
   box-sizing: border-box;
   display: inline-flex;
+  flex: 1 1 auto;
   max-width: 100%;
   min-width: 0;
   overflow: clip;
@@ -50,6 +53,7 @@ export function cssPeriodPickerClasses(): string {
   display: inline-flex;
   flex: 1 1 auto;
   gap: var(--sw-space-3);
+  justify-content: space-between;
   min-width: 0;
   padding-inline: var(--sw-control-md-padding-inline);
   text-align: start;

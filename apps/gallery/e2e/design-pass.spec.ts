@@ -93,9 +93,13 @@ test('Toolbar keeps chips and the period at one height, a row each on a phone', 
   const chipBox = (await chip.boundingBox())!;
   const fieldBox = (await field.boundingBox())!;
   expect(Math.round(chipBox.height)).toBe(Math.round(fieldBox.height));
-  if (testInfo.project.name === 'mobile-es')
+  if (testInfo.project.name === 'mobile-es') {
     expect(fieldBox.y).toBeGreaterThan(chipBox.y + chipBox.height - 1);
-  else
+    // The period takes the row's width under the chips.
+    const barBox = (await section.locator('.sw-toolbar').boundingBox())!;
+    expect(Math.round(fieldBox.x)).toBe(Math.round(barBox.x));
+    expect(Math.round(fieldBox.width)).toBe(Math.round(barBox.width));
+  } else
     expect(Math.round(fieldBox.y + fieldBox.height / 2)).toBe(
       Math.round(chipBox.y + chipBox.height / 2),
     );

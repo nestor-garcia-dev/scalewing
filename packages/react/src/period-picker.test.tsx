@@ -170,6 +170,11 @@ describe('PeriodPicker', () => {
     expect(css).toContain(
       '  .sw-period-picker-step { width: var(--sw-control-md-min-height); }',
     );
+    // Given a wider row, the frame and the trigger fill it, the chevron at the end.
+    expect(css).toMatch(/\.sw-period-picker-frame \{[^}]*flex: 1 1 auto;/);
+    expect(css).toMatch(
+      /\.sw-period-picker-trigger \{[^}]*justify-content: space-between;/,
+    );
     expect(utilityClassCatalog()).toEqual(
       expect.arrayContaining(['sw-period-picker', 'sw-period-picker-step']),
     );
