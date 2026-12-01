@@ -961,3 +961,8 @@ Teisoro CAP-01 F-020-S27 task 3765, follow-up: below `md` a done `Step`'s
 summary takes its own line under the title instead of wrapping beside it
 (`teisoro-steps-summary-wrap.md`, #347). Released in `@scalewing/react`
 1.78.1. Next: Teisoro pins react 1.78.1 (F-020-S27 task 3765).
+
+Teisoro CAP-01 F-020-S27 task 3780: below `md` a `Toolbar`'s end controls
+share the end's row, and a `PeriodPicker` given that width fills it with the
+chevron at its end (`teisoro-toolbar-phone-fill.md`). Next: one
+`@scalewing/react` patch release Teisoro pins.
