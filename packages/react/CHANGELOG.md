@@ -1,5 +1,15 @@
 # @scalewing/react
 
+## 1.77.0
+
+### Minor Changes
+
+- a06d6fc: Design pass pieces on existing components (Teisoro F-020 D-27). `Badge` gains `appearance` (`outline` default, `dot`: a quiet dot-and-words status with no edge, fill, padding or least height; `soft`: the tone's tint and ink, no edge; as with a danger `Notice`, a danger soft badge's ink is under 4.5:1 only in harvest and mocha dark, whose own danger is); exports `badgeAppearances`, `BadgeAppearance`; classes `sw-badge-dot`, `sw-badge-soft`. `--sw-control-radius` (the small radius) is the one corner of every field frame (native text controls, Select, MultiSelect, DateField and its calendar entry); the corner is unchanged. `FilterChips` gains `selectedStyle="neutral"` (the text colour's fill with the surface's words) and `size` (`sm`, `md`; unset keeps the chips' height); exports `filterChipsSizes`, `FilterChipsSize`. `Table` gains `flush` (first and last cells lose their inline padding, for a table level with its Card) and group-header rules for `scope="colgroup"` and a two-row `rowSpan` header. `LevelGridCell` gains `compactValue`, shown in the value's place below `md`. `LineChart` gains `domain` (`zero` default, `fit`: a padded axis fitted to the values); exports `chartDomains`, `ChartDomain`.
+
+  Default changes, each a look to take on the next upgrade: every `Badge` keeps its words on one line (`white-space: nowrap`); a sortable `Table` column that is not sorted shows its quiet arrow pair only on hover or focus where a pointer can hover (touch screens and forced colours keep it); `LevelGrid` values stay on one line (`nowrap` in place of `overflow-wrap: anywhere`). No new tokens or dependencies. Requests: `docs/requests/teisoro-badge-appearance.md`, `teisoro-control-radius.md`, `teisoro-filter-chips-neutral.md`, `teisoro-table-flush-groups.md`, `teisoro-level-grid-compact.md`, `teisoro-line-chart-fit.md`.
+
+- dc3a1b4: New design pass surfaces (Teisoro F-020 D-27). `Toolbar`: a page's control row, a start and an end on one centred line, a row each below `md`. `PeriodPicker`: a period as one field `‹ label · span ⌄ ›` in the control radius, a menu of options with spans and markers (Select's list), a `custom` entry that opens DateRangeButton's range calendar, and `previous`/`next` steps whose ends stay Tab stops; exports `periodPickerSizes` and its types. `FigureStrip`: a period's figures as one card of one to four columns with equal rows by subgrid, a secondary row of aligned figures, a footer line, one full-width column, rows below `md`; exports `figureStripColumnLimit`, `figureStripSecondaryValueLimit` and its types. `ListRow` gains `facts` (up to three labelled facts in fixed columns) and `cells`, and `ListGroup` `columns` (a pinned header of 2 to 8 labels over the rows' cells); exports `listRowFactLimit`, `listColumnCounts` and their types. DateRangeButton's calendar moves into a shared private `RangeCalendar` with no change in behaviour. No default changes, new tokens or dependencies. Requests: `docs/requests/teisoro-toolbar.md`, `teisoro-period-picker.md`, `teisoro-figure-strip.md`, `teisoro-list-row-facts.md`.
+
 ## 1.76.1
 
 ### Patch Changes

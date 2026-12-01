@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `FigureStrip`, a period's figures as one card.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: three StatTiles are three cards of uneven height; a past month leaves one tile at a third of the row; on a phone they stack to 540 px; the margin is a sentence. One card with columns of equal rows needs subgrid and a phone layout, which is Scalewing's CSS.

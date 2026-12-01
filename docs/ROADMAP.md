@@ -939,3 +939,12 @@ Teisoro CAP-01 F-020-S20, the feature review's storyboards (task 3755):
 it off, and a sized `Field` asking a table column for its own width
 (`teisoro-select-top-layer.md`, #339). Released in `@scalewing/react` 1.76.1.
 Next: Teisoro pins react 1.76.1 (F-020-S20 task 3755).
+
+Teisoro CAP-01 F-020-S27, the design pass (owner decision D-27, task 3760):
+`Badge` `appearance` dot and soft, never wrapping; `--sw-control-radius`;
+`FilterChips` neutral chosen style and `size`; `Table` `flush`, group headers
+and hover-only sort marks; `LevelGrid` `compactValue`; `LineChart`
+`domain="fit"`; `Toolbar`; `PeriodPicker`; `FigureStrip`; `ListRow` `facts`
+and `cells` with `ListGroup` `columns` (the ten `teisoro-*` requests of #341).
+Released in `@scalewing/react` 1.77.0. Next: Teisoro pins react 1.77.0
+(F-020-S27 task 3760), then adopts the pieces in tasks 3765 to 3780.

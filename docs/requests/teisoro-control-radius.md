@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: one public corner for fields, `--sw-control-radius`.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the design pass sets one shape per meaning (a field is a rounded rectangle, a choice a pill, a container a card). Each field's rule names `--sw-radius-sm` on its own, so a new field (the period picker) cannot say "a field's corner".
