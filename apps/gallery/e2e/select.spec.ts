@@ -17,6 +17,50 @@ test('Select in a glass card opens over the card below it', async ({
   await expect(section.getByRole('listbox')).toHaveCount(0);
 });
 
+test('Select in a Table scroll box opens over the page, not cut off by the table', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/#select');
+  const section = page.locator('#select');
+  const table = section.getByRole('table', { name: 'Den habitats' });
+  const trigger = table.getByRole('combobox', { name: 'Heron roost habitat' });
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.click();
+  const list = page.getByRole('listbox', { name: 'Heron roost habitat' });
+  await expect(list).toBeVisible();
+  // Teisoro F-020: the list opened inside sw-table-wrap (overflow auto), so
+  // its options lay under the scroll box's edge. Each option now paints on
+  // top where it is, wholly inside the viewport, beside the trigger.
+  const viewport = page.viewportSize();
+  for (const option of await list.getByRole('option').all()) {
+    const box = await option.boundingBox();
+    if (!box || !viewport) throw new Error('The option has no box');
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+    const onTop = await option.evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      const hit = document.elementFromPoint(
+        rect.x + rect.width / 2,
+        rect.y + rect.height / 2,
+      );
+      return hit !== null && node.contains(hit);
+    });
+    expect(onTop).toBe(true);
+  }
+  // Its options start at the inline start, though the cell is end-aligned.
+  await expect(list).toHaveCSS('text-align', 'start');
+  const listBox = await list.boundingBox();
+  const triggerBox = await trigger.boundingBox();
+  expect(listBox?.width ?? 0).toBeGreaterThanOrEqual(
+    (triggerBox?.width ?? 0) - 1,
+  );
+  await page.screenshot({ path: testInfo.outputPath('select-in-table.png') });
+  await list.getByRole('option', { name: 'Ocean' }).click();
+  await expect(trigger).toHaveText('Ocean');
+  await expect(list).toHaveCount(0);
+});
+
 test('Select keeps its width when the value changes and centres its text', async ({
   page,
 }, testInfo) => {

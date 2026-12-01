@@ -10,6 +10,7 @@ import {
 
 import { cx } from '../../class-names.js';
 import { Badge } from '../Badge.js';
+import { useAnchorWidth } from '../use-anchor-width.js';
 import { useAnchoredPopover } from '../use-anchored-popover.js';
 import { type ComboboxEntry } from './entries.js';
 import { type ComboboxBadge, type ComboboxGroup } from './types.js';
@@ -64,25 +65,13 @@ export function ComboboxPopup({
   onDismiss,
 }: ComboboxPopupProps) {
   const popupRef = useRef<HTMLDivElement>(null);
+  // At least as wide as the input, and kept so when the input resizes;
+  // set first, so the first placement measures it.
+  useAnchorWidth(popupRef, inputRef, 'min-width');
   useAnchoredPopover(popupRef, inputRef, inputRef, onDismiss, {
     align: 'start',
     flipInline: true,
   });
-
-  // At least as wide as the input, and kept so when the input resizes.
-  useLayoutEffect(() => {
-    const popup = popupRef.current;
-    const input = inputRef.current;
-    if (!popup || !input) return;
-    const fit = () => {
-      popup.style.minWidth = `${input.offsetWidth}px`;
-    };
-    fit();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(fit);
-    observer.observe(input);
-    return () => observer.disconnect();
-  }, [inputRef]);
 
   useLayoutEffect(() => {
     if (activeId)

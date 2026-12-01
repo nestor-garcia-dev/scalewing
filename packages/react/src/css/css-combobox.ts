@@ -2,6 +2,7 @@ import { typographyVariants } from '@scalewing/tokens';
 
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const caption = typographyVariants.caption;
 const label = typographyVariants.label;
@@ -34,8 +35,8 @@ export function cssComboboxClasses(): string {
   color: var(--sw-color-text);
   inset: auto;
   margin: 0;
-  max-height: min(var(--sw-select-max), calc(100% - var(--sw-space-2) - var(--sw-space-2)));
-  max-width: calc(100% - var(--sw-space-2) - var(--sw-space-2));
+  max-height: min(var(--sw-select-max), ${popoverViewportCap});
+  max-width: ${popoverViewportCap};
   overflow: auto;
   padding: var(--sw-space-1);
   position: fixed;

@@ -104,6 +104,7 @@ export function Select({
   const optionIdPrefix = useId();
   const errorId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const selected = options[selectedSelectIndex(options, value)];
   const showsPlaceholder =
     placeholder !== undefined &&
@@ -116,7 +117,7 @@ export function Select({
     openList,
     setHighlight,
     setOpen,
-  } = useSelectList({ action, onChange, options, rootRef, value });
+  } = useSelectList({ action, onChange, options, value });
   // A control turned off while its list is open closes it.
   if (disabled && open) setOpen(false);
 
@@ -176,6 +177,7 @@ export function Select({
               openList();
             }}
             onKeyDown={onTriggerKeyDown}
+            ref={triggerRef}
             role="combobox"
             tabIndex={tabStop}
             type="button"
@@ -190,13 +192,16 @@ export function Select({
           {open ? (
             <SelectListbox
               actionLabel={action?.label}
+              anchorRef={triggerRef}
               highlight={highlight}
               id={listId}
               labelId={labelId}
               onCommit={commit}
+              onDismiss={() => setOpen(false)}
               onHighlight={setHighlight}
               optionIdPrefix={optionIdPrefix}
               options={options}
+              rootRef={rootRef}
               value={value}
             />
           ) : null}

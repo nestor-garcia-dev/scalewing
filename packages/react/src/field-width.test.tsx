@@ -76,6 +76,10 @@ describe('Field width', () => {
     expect(css).toContain(
       `.sw-field-sized > :is(${typedInputs}, select, .sw-field-adorned, .sw-field-search) {\n  align-self: flex-start;\n  box-sizing: border-box;\n  inline-size: min(100%, var(--sw-field-width));\n  max-inline-size: 100%;\n}`,
     );
+    // A frame asks a content-sized column for its cap, not its input's width.
+    expect(css).toContain(
+      '.sw-field.sw-field-sized > :is(.sw-field-adorned, .sw-field-search) {\n  inline-size: var(--sw-field-width);\n}',
+    );
     expect(css).toContain(
       '[data-theme] .sw-field-sized > select {\n  height: var(--sw-control-md-min-height);\n}',
     );

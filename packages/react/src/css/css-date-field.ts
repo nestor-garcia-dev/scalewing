@@ -11,6 +11,7 @@ import {
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
 import { rangeBand, rangeBandHover } from './range-band.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const body = typographyVariants.body;
 const label = typographyVariants.label;
@@ -162,7 +163,7 @@ function calendarRules(): string {
   inset: auto;
   margin: 0;
   /* On the top layer 100% is the viewport without a classic scrollbar. */
-  max-width: calc(100% - var(--sw-space-2) - var(--sw-space-2));
+  max-width: ${popoverViewportCap};
   overflow: visible;
   padding: var(--sw-space-3);
   position: fixed;

@@ -1,4 +1,15 @@
-import { Button, Field, Inline, Stack, Text } from '@scalewing/react';
+import {
+  Button,
+  Field,
+  Inline,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
+  Text,
+} from '@scalewing/react';
 import { useId, useState } from 'react';
 
 import { Section } from '../layout/Section.js';
@@ -232,6 +243,38 @@ export function FieldSection() {
             ))}
           </select>
         </Field>
+        <Table aria-label="Tail lengths" density="compact">
+          <TableHeader>
+            <TableRow>
+              <TableCell as="th">Bird</TableCell>
+              <TableCell as="th" numeric>
+                Tail
+              </TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Grey heron</TableCell>
+              <TableCell numeric>
+                <Inline justify="end">
+                  <Field
+                    error="Enter a tail length from 1 to 90 cm, or leave it empty."
+                    label="Grey heron tail"
+                    labelVisuallyHidden
+                    suffix="cm"
+                    width="sm"
+                  >
+                    <input
+                      defaultValue="120"
+                      inputMode="decimal"
+                      name="sized-tail"
+                    />
+                  </Field>
+                </Inline>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
         <BandNumbers />
         <Text variant="label">A search box</Text>
         <BirdSearch />

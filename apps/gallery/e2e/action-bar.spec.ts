@@ -119,13 +119,27 @@ test('An open Select in an Accordion paints over the stuck ActionBar', async ({
     const box = element.getBoundingClientRect();
     window.scrollBy(0, box.top + box.height / 2 - center);
   }, barCenter);
+  // The list follows its trigger on the scroll event, which fires with the
+  // next frame: measure after it.
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
   const option = await last.boundingBox();
   const stuck = await bar.boundingBox();
   expect(option && stuck).toBeTruthy();
   if (!option || !stuck) return;
   const optionCenter = option.y + option.height / 2;
-  expect(optionCenter).toBeGreaterThan(stuck.y);
-  expect(optionCenter).toBeLessThan(stuck.y + stuck.height);
+  // The list is on the top layer and stays inside the viewport beside its
+  // trigger: where it fits, its last option sits across the bar (1280); on a
+  // phone it opens above the trigger instead, clear of the bar. Either way
+  // the option paints on top.
+  if (testInfo.project.name !== 'mobile-es') {
+    expect(optionCenter).toBeGreaterThan(stuck.y);
+    expect(optionCenter).toBeLessThan(stuck.y + stuck.height);
+  }
   const onTop = await page.evaluate(
     ([x, y]) => document.elementFromPoint(x, y)?.textContent,
     [option.x + option.width / 2, optionCenter],

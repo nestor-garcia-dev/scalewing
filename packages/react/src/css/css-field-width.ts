@@ -26,11 +26,18 @@ export function assertFieldWidth(width: unknown): void {
  */
 const control = `:is(${typedInputs}, select, .sw-field-adorned, .sw-field-search)`;
 
+/** The frame round an adorned or search input: a box, not a native control. */
+const frame = ':is(.sw-field-adorned, .sw-field-search)';
+
 /*
  * A sized field keeps its label, description and error at the column's
  * width and caps only its control, at the start of the column, never wider
  * than the column on a narrow screen. Every capped control measures its
- * border box, and a resized textarea stays inside the column. A select
+ * border box, and a resized textarea stays inside the column. A frame
+ * states its width instead of `min(100%, …)`: in a column that sizes to its
+ * content (a table's) a frame's percentage width cannot resolve, so it
+ * would ask for its native input's own width (about 15rem); a native
+ * control's percentage width lets it shrink there, as before. A select
  * is a content box in the canvas (its height leaves out its two
  * hairlines), so a sized one states the whole control height instead, at
  * md or xs.
@@ -49,6 +56,12 @@ export function cssFieldWidthClasses(): string {
   box-sizing: border-box;
   inline-size: min(100%, var(--sw-field-width));
   max-inline-size: 100%;
+}
+
+/* The typed inputs in the rule above outrank a class: the field's own class
+   lifts this one past them. */
+.sw-field.sw-field-sized > ${frame} {
+  inline-size: var(--sw-field-width);
 }
 
 [data-theme] .sw-field-sized > select {

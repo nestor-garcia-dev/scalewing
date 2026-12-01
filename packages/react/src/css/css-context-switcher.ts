@@ -8,6 +8,7 @@ import {
 import { quietFill } from './quiet-fill.js';
 import { zIndex } from './stacking.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const caption = typographyVariants.caption;
 const label = typographyVariants.label;
@@ -18,8 +19,6 @@ const popupMinWidth = '15rem';
 /** The trigger's width, set on the open popup so it is never narrower. */
 export const contextSwitcherTriggerWidthVariable =
   '--sw-context-switcher-trigger-width';
-
-const viewportCap = 'calc(100% - var(--sw-space-2) - var(--sw-space-2))';
 
 /*
  * The popup: a glass panel on the top layer beside the trigger (placed by
@@ -43,9 +42,9 @@ function popupRules(): string {
   gap: var(--sw-space-1);
   inset: auto;
   margin: 0;
-  max-height: ${viewportCap};
-  max-width: min(max(var(--sw-dialog-max), var(${contextSwitcherTriggerWidthVariable}, 0px)), ${viewportCap});
-  min-width: min(max(${popupMinWidth}, var(${contextSwitcherTriggerWidthVariable}, 0px)), ${viewportCap});
+  max-height: ${popoverViewportCap};
+  max-width: min(max(var(--sw-dialog-max), var(${contextSwitcherTriggerWidthVariable}, 0px)), ${popoverViewportCap});
+  min-width: min(max(${popupMinWidth}, var(${contextSwitcherTriggerWidthVariable}, 0px)), ${popoverViewportCap});
   padding: var(--sw-space-1);
   position: fixed;
   width: max-content;

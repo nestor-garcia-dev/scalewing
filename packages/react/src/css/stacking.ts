@@ -61,8 +61,9 @@ export function zIndex(layer: StackingLayer): string {
 }
 
 const openPopups = [
+  // Select's list and ActionMenu's list. Each rendered only while open; on
+  // the top layer where the popover API exists.
   '.sw-select-list',
-  // Rendered only while open; on the top layer where the popover API exists.
   '.sw-action-menu-list',
   // MultiSelect's panel. Rendered only while open; on the top layer where
   // the popover API exists.

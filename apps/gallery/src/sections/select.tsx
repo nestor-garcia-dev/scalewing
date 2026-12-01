@@ -7,6 +7,11 @@ import {
   Inline,
   Select,
   Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
   Text,
 } from '@scalewing/react';
 import { useId, useState } from 'react';
@@ -51,6 +56,7 @@ export function SelectSection() {
   const [arabicHabitat, setArabicHabitat] = useState('forest');
   const [toolbarFilter, setToolbarFilter] = useState('all');
   const [denHabitat, setDenHabitat] = useState('forest');
+  const [heronHabitat, setHeronHabitat] = useState('forest');
   const denHabitatId = useId();
 
   return (
@@ -219,6 +225,36 @@ export function SelectSection() {
         </Card>
         <Text color="muted" variant="caption">
           A Select in a glass card opens over the card below it.
+        </Text>
+        <Card padding={4}>
+          <Table aria-label="Den habitats" density="compact">
+            <TableHeader>
+              <TableRow>
+                <TableCell as="th">Den</TableCell>
+                <TableCell as="th" numeric>
+                  Habitat
+                </TableCell>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>Heron roost</TableCell>
+                <TableCell numeric>
+                  <Select
+                    label="Heron roost habitat"
+                    labelVisuallyHidden
+                    onChange={setHeronHabitat}
+                    options={sampleHabitats}
+                    value={heronHabitat}
+                  />
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </Card>
+        <Text color="muted" variant="caption">
+          In a Table's scroll box the open list is on the popover layer, beside
+          its trigger, so the table never cuts it off.
         </Text>
         <Card padding={4}>
           <Stack gap={3}>
