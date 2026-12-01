@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/steps-summary-wrap` for Teisoro F-020-S27 task 3765; pending review and release.
+Status: shipped in `@scalewing/react` 1.77.1 (#343), for Teisoro F-020-S27 task 3765.
 Renderer: react
 Missing surface: a done `Step`'s summary that a phone shows whole.
 Why Steps cannot do this today: the summary is one line cut with an ellipsis at every width. Beside a title on a 390 px screen it keeps about a quarter of the header, so Teisoro's first-time setup reads "3 de 3 em…" and "Archivo de exportación del …" on a phone, and the person cannot see what the done step holds without opening it again.

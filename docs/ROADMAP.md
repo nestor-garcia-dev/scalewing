@@ -951,5 +951,6 @@ Released in `@scalewing/react` 1.77.0. Next: Teisoro pins react 1.77.0
 
 Teisoro CAP-01 F-020-S27, the design pass's step 1 (task 3765): a done
 `Step`'s summary wraps below `md` instead of ending in "…", so the first-time
-setup's done steps read whole on a phone (`teisoro-steps-summary-wrap.md`).
-Next: one `@scalewing/react` patch release Teisoro pins.
+setup's done steps read whole on a phone (`teisoro-steps-summary-wrap.md`,
+#343). Released in `@scalewing/react` 1.77.1. Next: Teisoro pins react 1.77.1
+(F-020-S27 task 3765).
