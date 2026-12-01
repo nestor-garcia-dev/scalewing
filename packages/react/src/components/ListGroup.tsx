@@ -15,6 +15,12 @@ import {
   type ListGroupSize,
   type ListGroupVariant,
 } from '../list-options.js';
+import {
+  assertListColumns,
+  ListColumnsContext,
+  type ListGroupColumn,
+} from '../list-line.js';
+import { ListColumnsHead } from './list/ListColumnsHead.js';
 import { ListRowContainer } from './list/list-row-container.js';
 import { ScrollRegion } from './ScrollRegion.js';
 
@@ -51,6 +57,14 @@ export type ListGroupProps = {
    * the rows add up to, such as a `ListRow` with the count and the sum.
    */
   footer?: ReactNode;
+  /**
+   * Number rows under a pinned header, for a table read on a phone: the
+   * columns' labels (2 to 8, figures at the end unless `align: 'start'`)
+   * in a header pinned to the top of the page, or of the group's region
+   * with `maxHeight`; each row's `cells` sit in the same columns under its
+   * title, each read after its column's label. Not with `tiles`.
+   */
+  columns?: readonly ListGroupColumn[];
   className?: string;
   id?: string;
 };
@@ -72,11 +86,17 @@ export const ListGroup = forwardRef<HTMLDivElement, ListGroupProps>(
       size = 'md',
       maxHeight,
       footer,
+      columns,
       className,
       id,
     },
     ref,
   ) {
+    if (columns !== undefined) {
+      assertListColumns(columns);
+      if (variant === 'tiles')
+        throw new RangeError('ListGroup columns are not for tiles');
+    }
     assertListGroup({
       label,
       labelledBy,
@@ -87,17 +107,22 @@ export const ListGroup = forwardRef<HTMLDivElement, ListGroupProps>(
       hasFooter: footer !== undefined,
     });
     const list = (
-      <ul
-        aria-label={label}
-        aria-labelledby={labelledBy}
-        className="sw-list"
-        // A list styled without bullets loses its role in Safari.
-        role="list"
-      >
-        <ListRowContainer.Provider value="li">
-          {children}
-        </ListRowContainer.Provider>
-      </ul>
+      <>
+        {columns === undefined ? null : <ListColumnsHead columns={columns} />}
+        <ul
+          aria-label={label}
+          aria-labelledby={labelledBy}
+          className="sw-list"
+          // A list styled without bullets loses its role in Safari.
+          role="list"
+        >
+          <ListColumnsContext.Provider value={columns ?? null}>
+            <ListRowContainer.Provider value="li">
+              {children}
+            </ListRowContainer.Provider>
+          </ListColumnsContext.Provider>
+        </ul>
+      </>
     );
     return (
       <div

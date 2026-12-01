@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, useContext, useId } from 'react';
 
 import { cx } from '../class-names.js';
 import { type BadgeTone } from '../css/css-data.js';
@@ -11,10 +11,17 @@ import {
   type ListRowTone,
   type ListRowValueTone,
 } from '../list-options.js';
+import {
+  assertListRowLine,
+  ListColumnsContext,
+  type ListRowCell,
+  type ListRowFact,
+} from '../list-line.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
 import { ListRowContent } from './list/ListRowContent.js';
 import { ListRowItem } from './list/ListRowItem.js';
+import { ListRowLine } from './list/ListRowLine.js';
 import { rowNaming } from './list/row-naming.js';
 
 export type ListRowProps = {
@@ -101,6 +108,20 @@ export type ListRowProps = {
    * detail lines are its description.
    */
   'aria-label'?: string;
+  /**
+   * Up to three labelled facts on a line under the title and the value,
+   * across the row, in three fixed columns so they line up from row to
+   * row ("Units 13,298", "vs last year +5.1%", "Margin 26.5%"), each with
+   * an optional tone; a pressable row is described by them. Not with
+   * `cells`.
+   */
+  facts?: readonly ListRowFact[];
+  /**
+   * The row's numbers in its ListGroup's `columns`, one per column, on a
+   * line under the title, each read after its column's label. Not with
+   * `facts`.
+   */
+  cells?: readonly ListRowCell[];
 };
 
 /**
@@ -133,7 +154,11 @@ export function ListRow({
   action,
   truncate = false,
   'aria-label': ariaLabel,
+  facts,
+  cells,
 }: ListRowProps) {
+  const columns = useContext(ListColumnsContext);
+  assertListRowLine(facts, cells, columns);
   const pressable = onPress !== undefined || href !== undefined;
   assertListRow({
     title,
@@ -152,30 +177,42 @@ export function ListRow({
   });
   const id = useId();
   const kind = listRowAccessory({ pressable, selected, accessory });
+  const lined = facts !== undefined || cells !== undefined;
   const content = (
-    <ListRowContent
-      accessory={kind}
-      detail={detail}
-      id={id}
-      leading={leading}
-      tag={tag}
-      title={title}
-      titleAppearance={titleAppearance}
-      titleLang={titleLang}
-      tone={tone}
-      truncate={truncate}
-      unreadLabel={unread ? unreadLabel : undefined}
-      value={value}
-      valueBadge={valueBadge}
-      valueDetail={valueDetail}
-      valueTone={valueTone}
-    />
+    <>
+      <ListRowContent
+        accessory={kind}
+        detail={detail}
+        id={id}
+        leading={leading}
+        tag={tag}
+        title={title}
+        titleAppearance={titleAppearance}
+        titleLang={titleLang}
+        tone={tone}
+        truncate={truncate}
+        unreadLabel={unread ? unreadLabel : undefined}
+        value={value}
+        valueBadge={valueBadge}
+        valueDetail={valueDetail}
+        valueTone={valueTone}
+      />
+      {lined ? (
+        <ListRowLine
+          cells={cells}
+          columns={columns}
+          facts={facts}
+          id={`${id}-line`}
+        />
+      ) : null}
+    </>
   );
   const className = cx(
     'sw-list-row',
     pressable && 'sw-list-row-pressable',
     disabled && 'sw-list-row-disabled',
     truncate && 'sw-list-row-truncate',
+    lined && 'sw-list-row-lined',
   );
   const naming = rowNaming(id, {
     'aria-label': ariaLabel,
@@ -184,6 +221,7 @@ export function ListRow({
     valueDetail,
     unread,
     tag,
+    lined,
   });
 
   let row: ReactNode;

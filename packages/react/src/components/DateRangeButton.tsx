@@ -3,8 +3,6 @@
 import { forwardRef, useCallback, type ForwardedRef } from 'react';
 
 import { type WeekStart } from '../calendar-month.js';
-import { breakpointQuery } from '../css/breakpoints.js';
-import { latestPick, rangeDayCount, sameRange } from '../date-range-draft.js';
 import {
   assertDateRangeInput,
   type DateRangePreset,
@@ -13,15 +11,13 @@ import {
   resolveDateRangeButtonLabels,
   type DateRangeButtonLabels,
 } from '../date-range-labels.js';
-import { formatRangeLong, formatRangeShort } from '../date-range-words.js';
-import { todayDateOnly, type DateOnlyRange } from '../date-only.js';
+import { formatRangeShort } from '../date-range-words.js';
+import { type DateOnlyRange } from '../date-only.js';
 import { Button, type ButtonSize, type ButtonVariant } from './Button.js';
 import { DateFieldGlyph } from './date-field/DateFieldGlyph.js';
 import { useLangLocale } from './date-field/use-lang-locale.js';
-import { DateRangePopover } from './date-range/DateRangePopover.js';
-import { DateRangeSheet } from './date-range/DateRangeSheet.js';
+import { RangeCalendar } from './date-range/RangeCalendar.js';
 import { useRangePopup } from './date-range/use-range-popup.js';
-import { useMediaQuery } from './use-media-query.js';
 
 export type { DateRangeButtonLabels, DateRangePreset };
 
@@ -127,7 +123,6 @@ export const DateRangeButton = forwardRef<
   const words = resolveDateRangeButtonLabels(labels);
   const popup = useRangePopup(value, disabled, onChange);
   const resolvedLocale = useLangLocale(locale, popup.buttonRef);
-  const wide = useMediaQuery(breakpointQuery('from', 'md'), true);
   const { buttonRef } = popup;
   const setButton = useCallback(
     (node: HTMLButtonElement | null) => {
@@ -137,9 +132,7 @@ export const DateRangeButton = forwardRef<
     [buttonRef, ref],
   );
 
-  const { range } = popup.draft;
   const shown = formatRangeShort(value, resolvedLocale);
-  const Panel = wide ? DateRangePopover : DateRangeSheet;
   return (
     <>
       <Button
@@ -160,31 +153,18 @@ export const DateRangeButton = forwardRef<
         <DateFieldGlyph name="calendar" />
         <span aria-hidden="true">{shown}</span>
       </Button>
-      {popup.shown ? (
-        <Panel
-          buttonRef={buttonRef}
-          count={words.dayCount(rangeDayCount(range))}
-          draft={popup.draft}
-          id={popup.id}
-          label={label}
-          labels={words}
-          latest={latestPick(popup.draft, max, maxDays)}
-          line={formatRangeLong(range, resolvedLocale)}
-          locale={resolvedLocale}
-          max={max}
-          min={min}
-          onApply={() => popup.apply(range)}
-          onCancel={popup.cancel}
-          onChoosePreset={(preset) => popup.apply(preset.range)}
-          onPress={popup.press}
-          presets={presets}
-          pressedPresetId={
-            presets.find((preset) => sameRange(preset.range, range))?.id
-          }
-          today={today ?? todayDateOnly()}
-          weekStartsOn={weekStartsOn}
-        />
-      ) : null}
+      <RangeCalendar
+        label={label}
+        labels={words}
+        locale={resolvedLocale}
+        max={max}
+        maxDays={maxDays}
+        min={min}
+        popup={popup}
+        presets={presets}
+        today={today}
+        weekStartsOn={weekStartsOn}
+      />
     </>
   );
 });

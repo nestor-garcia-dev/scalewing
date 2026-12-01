@@ -44,11 +44,14 @@ import { siteFooterClassCatalog } from './css-site-footer.js';
 import { siteHeaderClassCatalog } from './css-site-header.js';
 import { docsLayoutClassCatalog } from './css-docs-layout.js';
 import { statTileClassCatalog } from './css-stat-tile.js';
+import { figureStripClassCatalog } from './css-figure-strip.js';
 import { statTileChangeClassCatalog } from './css-stat-tile-change.js';
 import { descriptionListClassCatalog } from './css-description-list.js';
 import { tabsClassCatalog } from './css-tabs.js';
 import { responsiveClassCatalog } from './css-responsive.js';
 import { filterChipsClassCatalog } from './css-filter-chips.js';
+import { toolbarClassCatalog } from './css-toolbar.js';
+import { periodPickerClassCatalog } from './css-period-picker.js';
 import { fontMonoClassCatalog } from './css-font-mono.js';
 import { gridClassCatalog } from './css-grid.js';
 import { gridSpanClassCatalog } from './css-grid-span.js';
@@ -176,10 +179,13 @@ export function utilityClassCatalog(): string[] {
     ...siteHeaderClassCatalog(),
     ...docsLayoutClassCatalog(),
     ...statTileClassCatalog(),
+    ...figureStripClassCatalog(),
     ...statTileChangeClassCatalog(),
     ...descriptionListClassCatalog(),
     ...tabsClassCatalog(),
     ...filterChipsClassCatalog(),
+    ...toolbarClassCatalog(),
+    ...periodPickerClassCatalog(),
     ...fontMonoClassCatalog(),
     ...gridClassCatalog(),
     ...gridSpanClassCatalog(),

@@ -97,6 +97,14 @@ export {
 } from './components/MarkdownView.js';
 export { ListRow, type ListRowProps } from './components/ListRow.js';
 export {
+  listColumnCounts,
+  listRowFactLimit,
+  type ListColumnCount,
+  type ListGroupColumn,
+  type ListRowCell,
+  type ListRowFact,
+} from './list-line.js';
+export {
   listGroupSizes,
   listGroupVariants,
   listRowTitleAppearances,
@@ -711,6 +719,27 @@ export {
   filterChipTones,
 } from './components/FilterChips.js';
 export { FilterChipsRow } from './components/FilterChipsRow.js';
+export { Toolbar, type ToolbarProps } from './components/Toolbar.js';
+export {
+  PeriodPicker,
+  periodPickerSizes,
+  type PeriodPickerCustom,
+  type PeriodPickerDisplay,
+  type PeriodPickerOption,
+  type PeriodPickerProps,
+  type PeriodPickerSize,
+  type PeriodPickerStep,
+} from './components/PeriodPicker.js';
+export {
+  FigureStrip,
+  type FigureStripColumn,
+  type FigureStripProps,
+  type FigureStripSecondary,
+} from './components/FigureStrip.js';
+export {
+  figureStripColumnLimit,
+  figureStripSecondaryValueLimit,
+} from './figure-strip-input.js';
 export type { FilterChipsRowProps } from './components/FilterChipsRow.js';
 export type {
   FilterChipCountAppearance,

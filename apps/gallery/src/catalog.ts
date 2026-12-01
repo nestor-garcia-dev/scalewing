@@ -43,6 +43,10 @@ import { FilterChipsNeutralSection } from './sections/filter-chips-neutral.js';
 import { BadgeAppearanceSection } from './sections/badge-appearance.js';
 import { TableFlushSection } from './sections/table-flush.js';
 import { LineChartFitSection } from './sections/line-chart-fit.js';
+import { ListRowFactsSection } from './sections/list-row-facts.js';
+import { ToolbarSection } from './sections/toolbar.js';
+import { PeriodPickerSection } from './sections/period-picker.js';
+import { FigureStripSection } from './sections/figure-strip.js';
 import { FilterChipsRowSection } from './sections/filter-chips-row.js';
 import { DenominationGridSection } from './sections/denomination-grid.js';
 import { type ComponentType } from 'react';
@@ -332,6 +336,18 @@ export const catalog = [
     Section: FilterChipsSection,
   },
   {
+    id: 'toolbar',
+    label: 'Toolbar',
+    group: 'controls',
+    Section: ToolbarSection,
+  },
+  {
+    id: 'period-picker',
+    label: 'PeriodPicker',
+    group: 'controls',
+    Section: PeriodPickerSection,
+  },
+  {
     id: 'filter-chips-neutral',
     label: 'FilterChips neutral and size',
     group: 'controls',
@@ -454,6 +470,18 @@ export const catalog = [
     label: 'ListGroup',
     group: 'data',
     Section: ListGroupSection,
+  },
+  {
+    id: 'figure-strip',
+    label: 'FigureStrip',
+    group: 'data',
+    Section: FigureStripSection,
+  },
+  {
+    id: 'list-row-facts',
+    label: 'ListRow facts and columns',
+    group: 'data',
+    Section: ListRowFactsSection,
   },
   {
     id: 'person-picker',

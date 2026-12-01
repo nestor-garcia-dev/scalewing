@@ -63,6 +63,8 @@ type SelectListboxProps = {
   value: string;
   onCommit: (index: number) => void;
   onHighlight: (index: number) => void;
+  /** The words of the option at an index; its label by default. */
+  optionContent?: (index: number) => ReactNode;
 };
 
 /**
@@ -86,6 +88,7 @@ export function SelectListbox({
   value,
   onCommit,
   onHighlight,
+  optionContent,
 }: SelectListboxProps) {
   const listRef = useRef<HTMLDivElement>(null);
   // Its least width first, so the first placement measures it.
@@ -112,7 +115,7 @@ export function SelectListbox({
           onHighlight={() => onHighlight(index)}
           selected={option.value === value}
         >
-          {option.label}
+          {optionContent ? optionContent(index) : option.label}
         </SelectListOption>
       ))}
       {actionLabel === undefined ? null : (

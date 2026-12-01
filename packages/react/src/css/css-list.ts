@@ -1,4 +1,5 @@
 import { cssListRowClasses, listRowClassCatalog } from './css-list-row.js';
+import { cssListLineClasses, listLineClassCatalog } from './css-list-line.js';
 import {
   cssListRowTrailingClasses,
   listRowTrailingClassCatalog,
@@ -96,6 +97,8 @@ ${cssListRowTrailingClasses()}
 
 ${cssListRowTruncateClasses()}
 
+${cssListLineClasses()}
+
 ${cssListSizeClasses()}
 
 ${cssListTilesClasses()}
@@ -117,5 +120,6 @@ export function listClassCatalog(): string[] {
     ...listRowClassCatalog(),
     ...listRowTrailingClassCatalog(),
     ...listRowTruncateClassCatalog(),
+    ...listLineClassCatalog(),
   ];
 }
