@@ -280,6 +280,19 @@ export {
   dataBarTones,
 } from './components/DataBar.js';
 export {
+  DataTable,
+  dataTableMaxRows,
+  type DataTableColumn,
+  type DataTableListRow,
+  type DataTablePagedLabels,
+  type DataTablePagedProps,
+  type DataTablePages,
+  type DataTablePhoneShape,
+  type DataTableProps,
+  type DataTableScrollNote,
+  type DataTableTotalProps,
+} from './components/DataTable.js';
+export {
   Pagination,
   type PaginationLabels,
   type PaginationProps,

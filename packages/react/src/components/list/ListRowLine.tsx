@@ -1,3 +1,4 @@
+import { isBlankText } from '../../blank-text.js';
 import { cx } from '../../class-names.js';
 import {
   type ListGroupColumn,
@@ -44,19 +45,22 @@ export function ListRowLine({ id, facts, cells, columns }: ListRowLineProps) {
       className={cx('sw-list-row-cells', `sw-list-columns-${columns.length}`)}
       id={id}
     >
-      {cells.map((cell, index) => (
-        <span
-          className={cx(
-            'sw-list-row-cell',
-            columns[index]!.align === 'start' && 'sw-list-cell-start',
-            cell.tone && `sw-list-row-value-${cell.tone}`,
-          )}
-          key={index}
-        >
-          <span className="sw-sr-only">{columns[index]!.label} </span>
-          {cell.value}
-        </span>
-      ))}
+      {cells.map((cell, index) => {
+        const className = cx(
+          'sw-list-row-cell',
+          columns[index]!.align === 'start' && 'sw-list-cell-start',
+          cell.tone && `sw-list-row-value-${cell.tone}`,
+        );
+        // A blank cell keeps its column's place and says nothing.
+        if (isBlankText(cell.value))
+          return <span aria-hidden="true" className={className} key={index} />;
+        return (
+          <span className={className} key={index}>
+            <span className="sw-sr-only">{columns[index]!.label} </span>
+            {cell.value}
+          </span>
+        );
+      })}
     </span>
   );
 }

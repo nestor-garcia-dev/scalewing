@@ -23,6 +23,7 @@ import { ListRowContent } from './list/ListRowContent.js';
 import { ListRowItem } from './list/ListRowItem.js';
 import { ListRowLine } from './list/ListRowLine.js';
 import { rowNaming } from './list/row-naming.js';
+import { hasSlot } from './slot.js';
 
 export type ListRowProps = {
   title: string;
@@ -118,10 +119,17 @@ export type ListRowProps = {
   facts?: readonly ListRowFact[];
   /**
    * The row's numbers in its ListGroup's `columns`, one per column, on a
-   * line under the title, each read after its column's label. Not with
-   * `facts`.
+   * line under the title, each read after its column's label; a blank one
+   * is an empty cell, not read. Not with `facts`.
    */
   cells?: readonly ListRowCell[];
+  /**
+   * A short line across the row, under its title and any facts or cells,
+   * such as what needs doing ("Count again before dusk."): words, or words
+   * with a consumer glyph, never a colour alone and no control.
+   * It describes the row, pressable or not (a statement row by it alone).
+   */
+  note?: ReactNode;
 };
 
 /**
@@ -129,8 +137,9 @@ export type ListRowProps = {
  * a chevron, the whole row pressing), picks one option in place
  * (`selected`), or only states something (neither). `unread` marks it new,
  * `tag` adds a status before its end, `action` a control beside it,
- * `truncate` keeps its title and detail to one line each, and `titleLang`
- * marks a title in another language than the page's.
+ * `truncate` keeps its title and detail to one line each, `titleLang`
+ * marks a title in another language than the page's, and `note` adds a
+ * line across it.
  */
 export function ListRow({
   title,
@@ -156,6 +165,7 @@ export function ListRow({
   'aria-label': ariaLabel,
   facts,
   cells,
+  note,
 }: ListRowProps) {
   const columns = useContext(ListColumnsContext);
   assertListRowLine(facts, cells, columns);
@@ -178,6 +188,7 @@ export function ListRow({
   const id = useId();
   const kind = listRowAccessory({ pressable, selected, accessory });
   const lined = facts !== undefined || cells !== undefined;
+  const noted = hasSlot(note);
   const content = (
     <>
       <ListRowContent
@@ -205,6 +216,11 @@ export function ListRow({
           id={`${id}-line`}
         />
       ) : null}
+      {noted ? (
+        <span className="sw-list-row-note" id={`${id}-note`}>
+          {note}
+        </span>
+      ) : null}
     </>
   );
   const className = cx(
@@ -212,7 +228,7 @@ export function ListRow({
     pressable && 'sw-list-row-pressable',
     disabled && 'sw-list-row-disabled',
     truncate && 'sw-list-row-truncate',
-    lined && 'sw-list-row-lined',
+    (lined || noted) && 'sw-list-row-lined',
   );
   const naming = rowNaming(id, {
     'aria-label': ariaLabel,
@@ -222,6 +238,7 @@ export function ListRow({
     unread,
     tag,
     lined,
+    noted,
   });
 
   let row: ReactNode;
@@ -265,6 +282,8 @@ export function ListRow({
   else
     row = (
       <div
+        // A statement row is described by its note alone.
+        aria-describedby={noted ? `${id}-note` : undefined}
         aria-label={ariaLabel}
         className={className}
         role={ariaLabel ? 'group' : undefined}

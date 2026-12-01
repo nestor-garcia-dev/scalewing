@@ -949,8 +949,10 @@ and `cells` with `ListGroup` `columns` (the ten `teisoro-*` requests of #341).
 Released in `@scalewing/react` 1.77.0. Next: Teisoro pins react 1.77.0
 (F-020-S27 task 3760), then adopts the pieces in tasks 3765 to 3780.
 
-Teisoro CAP-01 F-020-S27, the design pass's step 1 (task 3765): a done
-`Step`'s summary wraps below `md` instead of ending in "…", so the first-time
-setup's done steps read whole on a phone (`teisoro-steps-summary-wrap.md`,
-#343). Released in `@scalewing/react` 1.77.1. Next: Teisoro pins react 1.77.1
-(F-020-S27 task 3765).
+Teisoro CAP-02 F-001-S11, one table for both products (task 3815, D-79):
+`DataTable`, a list's rows as a `Table` on a wide screen and `ListRow`s on a
+phone, every row bounded with its total pinned or a page at a time, columns
+marked as a phone's facts or cells, and `rowNote` under a row on both widths;
+`ListRow` `note` (`teisoro-data-table.md`). Next: review and release in
+`@scalewing/react`, then Teisoro pins it and makes `ReportTable` its one-file
+adapter (task 3815 phase B).

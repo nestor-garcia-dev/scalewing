@@ -62,7 +62,8 @@ export type ListGroupProps = {
    * columns' labels (2 to 8, figures at the end unless `align: 'start'`)
    * in a header pinned to the top of the page, or of the group's region
    * with `maxHeight`; each row's `cells` sit in the same columns under its
-   * title, each read after its column's label. Not with `tiles`.
+   * title, each read after its column's label, and so do a footer
+   * row's. Not with `tiles`.
    */
   columns?: readonly ListGroupColumn[];
   className?: string;
@@ -116,47 +117,48 @@ export const ListGroup = forwardRef<HTMLDivElement, ListGroupProps>(
           // A list styled without bullets loses its role in Safari.
           role="list"
         >
-          <ListColumnsContext.Provider value={columns ?? null}>
-            <ListRowContainer.Provider value="li">
-              {children}
-            </ListRowContainer.Provider>
-          </ListColumnsContext.Provider>
+          <ListRowContainer.Provider value="li">
+            {children}
+          </ListRowContainer.Provider>
         </ul>
       </>
     );
+    // The footer's total row shares the rows' columns, so its cells line up.
     return (
-      <div
-        className={cx(
-          'sw-list-group',
-          `sw-list-group-${variant}`,
-          variant === 'tiles' && listTileColumnsClass(tileColumns ?? 3),
-          size === 'lg' && listGroupLargeClass,
-          className,
-        )}
-        id={id}
-        ref={ref}
-      >
-        {maxHeight === undefined ? (
-          list
-        ) : (
-          <ScrollRegion
-            aria-label={label}
-            aria-labelledby={labelledBy}
-            className="sw-list-group-scroll"
-            style={listMaxHeightStyle(maxHeight)}
-          >
-            {list}
-          </ScrollRegion>
-        )}
-        {footer === undefined ? null : (
-          <div className="sw-list-group-footer">
-            {/* A footer row is no list item, even in a list inside a row. */}
-            <ListRowContainer.Provider value="div">
-              {footer}
-            </ListRowContainer.Provider>
-          </div>
-        )}
-      </div>
+      <ListColumnsContext.Provider value={columns ?? null}>
+        <div
+          className={cx(
+            'sw-list-group',
+            `sw-list-group-${variant}`,
+            variant === 'tiles' && listTileColumnsClass(tileColumns ?? 3),
+            size === 'lg' && listGroupLargeClass,
+            className,
+          )}
+          id={id}
+          ref={ref}
+        >
+          {maxHeight === undefined ? (
+            list
+          ) : (
+            <ScrollRegion
+              aria-label={label}
+              aria-labelledby={labelledBy}
+              className="sw-list-group-scroll"
+              style={listMaxHeightStyle(maxHeight)}
+            >
+              {list}
+            </ScrollRegion>
+          )}
+          {footer === undefined ? null : (
+            <div className="sw-list-group-footer">
+              {/* A footer row is no list item, even in a list inside a row. */}
+              <ListRowContainer.Provider value="div">
+                {footer}
+              </ListRowContainer.Provider>
+            </div>
+          )}
+        </div>
+      </ListColumnsContext.Provider>
     );
   },
 );

@@ -113,6 +113,16 @@ describe('ListGroup columns and ListRow cells', () => {
     ).toThrow('ListRow cells must be one per column (4); received 1');
     expect(() =>
       render(
+        <ListGroup aria-label="Waders" columns={weeks.slice(0, 2)}>
+          <ListRow
+            cells={[{ value: '1' }, { value: 2 as never }]}
+            title="Heron"
+          />
+        </ListGroup>,
+      ),
+    ).toThrow('ListRow cell value must be text');
+    expect(() =>
+      render(
         <ListGroup aria-label="Waders" columns={[{ label: 'Only' }]}>
           <ListRow title="Heron" />
         </ListGroup>,
@@ -141,5 +151,72 @@ describe('ListGroup columns and ListRow cells', () => {
     expect(utilityClassCatalog()).toEqual(
       expect.arrayContaining(['sw-list-row-facts', 'sw-list-columns-head']),
     );
+  });
+});
+
+describe('ListRow note', () => {
+  it('draws a line across a statement row, after its facts, read in place', () => {
+    render(
+      <ListGroup aria-label="Species">
+        <ListRow
+          facts={[{ label: 'Seen', value: '4' }]}
+          note="Count again before dusk."
+          title="Avocet"
+        />
+      </ListGroup>,
+    );
+    const note = screen.getByText('Count again before dusk.');
+    expect(note.className).toBe('sw-list-row-note');
+    expect(note.previousElementSibling!.className).toBe('sw-list-row-facts');
+    expect(note.closest('.sw-list-row')!.className).toContain(
+      'sw-list-row-lined',
+    );
+  });
+
+  it('describes a pressable row by its note and draws nothing for an empty one', () => {
+    const { rerender } = render(
+      <ListRow
+        note="Count again before dusk."
+        onPress={() => undefined}
+        title="Avocet"
+      />,
+    );
+    const row = screen.getByRole('button', { name: 'Avocet' });
+    expect(
+      document.getElementById(row.getAttribute('aria-describedby')!)!
+        .textContent,
+    ).toBe('Count again before dusk.');
+    rerender(<ListRow note={false} onPress={() => undefined} title="Avocet" />);
+    expect(document.querySelector('.sw-list-row-note')).toBeNull();
+    expect(row.hasAttribute('aria-describedby')).toBe(false);
+    expect(row.className).not.toContain('sw-list-row-lined');
+  });
+});
+
+describe('ListRow note on a statement row', () => {
+  it('describes it by the note alone, and leaves a row without one undescribed', () => {
+    const { rerender } = render(
+      <ListRow
+        detail="Reed bed"
+        facts={[{ label: 'Seen', value: '4' }]}
+        note="Count again before dusk."
+        tag={<span>New</span>}
+        title="Avocet"
+      />,
+    );
+    const note = screen.getByText('Count again before dusk.');
+    const row = note.closest('.sw-list-row')!;
+    expect(row.getAttribute('aria-describedby')).toBe(note.id);
+    rerender(
+      <ListRow
+        detail="Reed bed"
+        facts={[{ label: 'Seen', value: '4' }]}
+        tag={<span>New</span>}
+        title="Avocet"
+      />,
+    );
+    expect(
+      document.querySelector('.sw-list-row')!.hasAttribute('aria-describedby'),
+    ).toBe(false);
   });
 });
