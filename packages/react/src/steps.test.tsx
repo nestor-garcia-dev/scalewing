@@ -322,20 +322,28 @@ describe('Steps CSS', () => {
     expect(reduce).toContain('.sw-steps-item');
   });
 
-  it("cuts a done step's summary to one line from md up and wraps it below md", () => {
+  it("cuts a done step's summary to one line from md up, and below md gives it its own wrapping line under the title", () => {
     const summary = css.indexOf('.sw-steps-summary {');
     expect(css.slice(summary, css.indexOf('}', summary))).toContain(
       'white-space: nowrap;',
     );
     const start = css.indexOf('@media not all and (min-width: 48rem)');
-    // The phone's summary rule alone: up to its own closing brace.
-    const phone = css.slice(start, css.indexOf('}', start) + 1);
-    expect(phone).toMatch(
-      /^@media not all and \(min-width: 48rem\) \{\s*\.sw-steps-summary \{[^}]*\}$/,
-    );
+    // The media block ends at the first unindented closing brace after it.
+    const end = css.indexOf('\n}', css.indexOf('.sw-steps-summary {', start));
+    const phone = css.slice(start, end);
     for (const declaration of [
+      'flex-wrap: wrap;',
+      'row-gap: 0;',
+      '.sw-steps-header > .sw-steps-title,',
+      '.sw-steps-header > .sw-steps-title-line {',
+      'flex: 1 1 0;',
+      'box-sizing: border-box;',
+      'padding-block: 0;',
+      'flex: 0 0 100%;',
+      'order: 1;',
       'overflow: visible;',
-      'overflow-wrap: anywhere;',
+      'overflow-wrap: break-word;',
+      'padding-inline-start: calc(var(--sw-control-xs-min-height) + var(--sw-space-3));',
       'text-overflow: clip;',
       'white-space: normal;',
     ])

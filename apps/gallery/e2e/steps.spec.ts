@@ -48,6 +48,35 @@ test('Steps opens steps in order, folds done ones and moves focus to the step th
     (element) => element.scrollWidth > element.clientWidth,
   );
   expect(cut).toBe(!phone);
+  // On a phone it has its own line under the title, lined up with it.
+  const title = (await statuses
+    .getByRole('listitem')
+    .first()
+    .locator('.sw-steps-title')
+    .boundingBox())!;
+  expect(box.y >= title.y + title.height - 1).toBe(phone);
+  const wordsStart = await summary.evaluate(
+    (element) =>
+      element.getBoundingClientRect().left +
+      Number.parseFloat(getComputedStyle(element).paddingInlineStart),
+  );
+  expect(Math.abs(wordsStart - title.x) <= 1).toBe(phone);
+  // Every title, a long one too, stays on its marker's row beside it, and a
+  // done step's Edit with them.
+  for (const item of await statuses.getByRole('listitem').all()) {
+    const [marker, heading] = await Promise.all([
+      item.locator('.sw-steps-marker').boundingBox(),
+      item.locator('.sw-steps-title').boundingBox(),
+    ]);
+    expect(heading!.x).toBeGreaterThanOrEqual(marker!.x + marker!.width);
+    expect(heading!.y).toBeLessThan(marker!.y + marker!.height);
+  }
+  const done = statuses.getByRole('listitem').first();
+  const [doneMarker, doneEdit] = await Promise.all([
+    done.locator('.sw-steps-marker').boundingBox(),
+    done.getByRole('button', { name: /^Edit/ }).boundingBox(),
+  ]);
+  expect(doneEdit!.y).toBeLessThan(doneMarker!.y + doneMarker!.height);
   await expect(
     statuses.getByRole('heading', { level: 3, name: 'Skipped · not needed' }),
   ).toBeVisible();
