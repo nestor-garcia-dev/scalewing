@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on `teisoro/select-top-layer` (requested 2026-12-01; Teisoro CAP-01 F-020-S20 task 3755, findings of the feature review's storyboards).
+Status: released in `@scalewing/react` 1.76.1 (PR #339; requested 2026-12-01; Teisoro CAP-01 F-020-S20 task 3755, findings of the feature review's storyboards).
 Renderer: react
 Missing surface: none new. Two fixes: `Select`'s open list, and a sized `Field` in a table column.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the list's placement and the sized control's width are Scalewing's generated CSS and Select's private markup; Teisoro owns no CSS.
