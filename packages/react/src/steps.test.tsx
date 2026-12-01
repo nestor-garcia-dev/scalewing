@@ -322,6 +322,26 @@ describe('Steps CSS', () => {
     expect(reduce).toContain('.sw-steps-item');
   });
 
+  it("cuts a done step's summary to one line from md up and wraps it below md", () => {
+    const summary = css.indexOf('.sw-steps-summary {');
+    expect(css.slice(summary, css.indexOf('}', summary))).toContain(
+      'white-space: nowrap;',
+    );
+    const start = css.indexOf('@media not all and (min-width: 48rem)');
+    // The phone's summary rule alone: up to its own closing brace.
+    const phone = css.slice(start, css.indexOf('}', start) + 1);
+    expect(phone).toMatch(
+      /^@media not all and \(min-width: 48rem\) \{\s*\.sw-steps-summary \{[^}]*\}$/,
+    );
+    for (const declaration of [
+      'overflow: visible;',
+      'overflow-wrap: anywhere;',
+      'text-overflow: clip;',
+      'white-space: normal;',
+    ])
+      expect(phone).toContain(declaration);
+  });
+
   it('draws from tokens: the xs control marker, status colors and a connector', () => {
     expect(css).toContain('height: var(--sw-control-xs-min-height);');
     expect(css).toContain('background: var(--sw-color-accent);');

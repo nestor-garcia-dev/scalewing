@@ -1,4 +1,5 @@
 import { typographyVariants } from '@scalewing/tokens';
+import { breakpointQuery } from './breakpoints.js';
 import { checkStrokeIn } from './chevron.js';
 import {
   cssStepsTitleDetailClasses,
@@ -187,6 +188,16 @@ export function cssStepsClasses(): string {
   padding-block: calc((${marker} - ${label.lineHeight}px) / 2);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* A phone has no room to cut a summary short: it wraps on its own lines. */
+@media ${breakpointQuery('below', 'md')} {
+  .sw-steps-summary {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
 }
 
 .sw-button.sw-steps-edit {

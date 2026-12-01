@@ -27,7 +27,10 @@ import { StepTitleWords } from './StepTitleWords.js';
 export type StepProps = {
   status: StepStatus;
   title: string;
-  /** One line beside a done step's title, such as "Cash · $480.00"; truncated. */
+  /**
+   * One line beside a done step's title, such as "Cash · $480.00":
+   * truncated from `md` up; below it the line wraps, so a phone shows it all.
+   */
   summary?: ReactNode;
   /** Reopens a done step; needs `editLabel`. */
   onEdit?: () => void;
