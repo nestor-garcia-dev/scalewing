@@ -1,7 +1,15 @@
-import { type PointerEvent, type ReactNode } from 'react';
+import {
+  useRef,
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 
 import { cx } from '../../class-names.js';
+import { selectTriggerWidthVariable } from '../../css/css-select.js';
 import { type SelectOption } from '../../select-list.js';
+import { useAnchorWidth } from '../use-anchor-width.js';
+import { useAnchoredPopover } from '../use-anchored-popover.js';
 
 function SelectListOption({
   action = false,
@@ -41,6 +49,12 @@ function SelectListOption({
 type SelectListboxProps = {
   /** The trailing command's label, after the options; never the value. */
   actionLabel?: string;
+  /** The trigger the list opens beside, and is at least as wide as. */
+  anchorRef: RefObject<HTMLElement | null>;
+  /** The Select's root: a press inside it never dismisses the list. */
+  rootRef: RefObject<HTMLElement | null>;
+  /** A press outside the Select. */
+  onDismiss: () => void;
   highlight: number;
   id: string;
   labelId: string;
@@ -54,10 +68,16 @@ type SelectListboxProps = {
 /**
  * The open list: one option per value, then the optional action as the last
  * item (index `options.length`). The trigger keeps DOM focus and points at
- * the highlighted item with `aria-activedescendant`.
+ * the highlighted item with `aria-activedescendant`. The list is on the
+ * popover layer beside the trigger, so a scrolling or clipping ancestor (a
+ * Table's scroll box, a bounded card) never cuts it off, and it is at least
+ * as wide as the trigger.
  */
 export function SelectListbox({
   actionLabel,
+  anchorRef,
+  rootRef,
+  onDismiss,
   highlight,
   id,
   labelId,
@@ -67,12 +87,20 @@ export function SelectListbox({
   onCommit,
   onHighlight,
 }: SelectListboxProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  // Its least width first, so the first placement measures it.
+  useAnchorWidth(listRef, anchorRef, selectTriggerWidthVariable);
+  useAnchoredPopover(listRef, anchorRef, rootRef, onDismiss, {
+    align: 'start',
+    flipInline: true,
+  });
   const actionIndex = options.length;
   return (
     <div
       aria-labelledby={labelId}
       className="sw-select-list"
       id={id}
+      ref={listRef}
       role="listbox"
     >
       {options.map((option, index) => (

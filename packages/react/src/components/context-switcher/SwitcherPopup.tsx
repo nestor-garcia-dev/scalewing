@@ -15,6 +15,7 @@ import {
 import { type InlineAlign } from '../../anchored-position.js';
 import { Button } from '../Button.js';
 import { contextSwitcherTriggerWidthVariable } from '../../css/css-context-switcher.js';
+import { useAnchorWidth } from '../use-anchor-width.js';
 import { useAnchoredPopover } from '../use-anchored-popover.js';
 import { type SwitcherEntry } from './options.js';
 import { SwitcherOption } from './SwitcherOption.js';
@@ -74,28 +75,14 @@ export function SwitcherPopup({
     listId,
     onChoose,
   });
+  // At least as wide as the trigger (the stylesheet keeps its own least
+  // width and the viewport cap), followed while the trigger resizes; set
+  // first, so the first placement measures it.
+  useAnchorWidth(popupRef, triggerRef, contextSwitcherTriggerWidthVariable);
   useAnchoredPopover(popupRef, triggerRef, triggerRef, () => onClose(false), {
     align,
     flipInline: true,
   });
-
-  // At least as wide as the trigger (the stylesheet keeps its own least
-  // width and the viewport cap), followed while the trigger resizes.
-  useLayoutEffect(() => {
-    const popup = popupRef.current;
-    const trigger = triggerRef.current;
-    if (!popup || !trigger) return;
-    const fit = () =>
-      popup.style.setProperty(
-        contextSwitcherTriggerWidthVariable,
-        `${trigger.offsetWidth}px`,
-      );
-    fit();
-    if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(fit);
-    observer.observe(trigger);
-    return () => observer.disconnect();
-  }, [triggerRef]);
 
   // The last place the pointer moved to: a list scrolled under a still
   // pointer can report a move with no movement, which must not take the

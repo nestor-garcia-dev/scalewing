@@ -9,6 +9,7 @@ import {
 import { zIndex } from './stacking.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 import { quietFill } from './quiet-fill.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const caption = typographyVariants.caption;
 const label = typographyVariants.label;
@@ -67,7 +68,7 @@ export function cssActionMenuClasses(): string {
   margin: 0;
   max-height: var(--sw-select-max);
   /* On the top layer 100% is the viewport without a classic scrollbar. */
-  max-width: calc(100% - var(--sw-space-2) - var(--sw-space-2));
+  max-width: ${popoverViewportCap};
   /* Never narrower than a touch target. */
   min-width: var(--sw-control-md-min-height);
   overflow: auto;

@@ -372,7 +372,7 @@ describe('generated CSS', () => {
       '.sw-select-full .sw-select-trigger {\n  width: 100%;\n}',
     );
     expect(selectCss).toContain(
-      '.sw-select-full .sw-select-list {\n  width: 100%;\n}',
+      '.sw-select-full .sw-select-list {\n  width: min(var(--sw-select-trigger-width), calc(100% - var(--sw-space-2) - var(--sw-space-2)));\n}',
     );
     // In an Inline row it takes the leftover space, not the whole row.
     expect(selectCss).toContain(

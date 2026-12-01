@@ -4,9 +4,13 @@ import { chevronStroke } from './chevron.js';
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const caption = typographyVariants.caption;
 const label = typographyVariants.label;
+
+/** The trigger's width, set on the open list so it is never narrower. */
+export const selectTriggerWidthVariable = '--sw-select-trigger-width';
 
 export function cssSelectClasses(): string {
   return `.sw-select {
@@ -148,25 +152,28 @@ export function cssSelectClasses(): string {
   -webkit-backdrop-filter: blur(var(--sw-glass-blur)) saturate(var(--sw-glass-saturate));
   box-sizing: border-box;
   color: var(--sw-color-text);
-  inset-inline-start: 0;
-  margin: var(--sw-space-1) 0 0;
-  max-height: var(--sw-select-max);
-  max-width: var(--sw-dialog-max);
-  min-width: 100%;
+  /* The popover layer's inset: 0 would ignore the placed left in right-to-left. */
+  inset: auto;
+  margin: 0;
+  max-height: min(var(--sw-select-max), ${popoverViewportCap});
+  max-width: min(max(var(--sw-dialog-max), var(${selectTriggerWidthVariable}, 0px)), ${popoverViewportCap});
+  min-width: min(var(${selectTriggerWidthVariable}, 0px), ${popoverViewportCap});
   overflow: auto;
   padding: var(--sw-space-1);
-  position: absolute;
+  position: fixed;
+  /* Its options start at the inline start, even from a numeric table cell. */
+  text-align: start;
   width: max-content;
   ${zIndex('popup')}
 }
 
 /*
- * A full-width field's open list is exactly the trigger's width (min-width
- * already beats the dialog-max cap), so it never runs past a phone's edge;
- * a long option wraps inside it, even a single long word.
+ * A full-width field's open list is exactly the trigger's width (never past
+ * the viewport), so it never runs past a phone's edge; a long option wraps
+ * inside it, even a single long word.
  */
 .sw-select-full .sw-select-list {
-  width: 100%;
+  width: min(var(${selectTriggerWidthVariable}), ${popoverViewportCap});
 }
 
 .sw-select-option {

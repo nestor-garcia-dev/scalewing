@@ -933,3 +933,9 @@ the raised track defined once for `SegmentedControl` raised and `SectionNav`
 segmented, and the segmented track scrolling its current view into sight on a
 phone (`teisoro-section-nav-segmented-fixes.md`, #337). Released in
 `@scalewing/react` 1.76.0. Next: Teisoro pins react 1.76.0 (F-020-S09).
+
+Teisoro CAP-01 F-020-S20, the feature review's storyboards (task 3755):
+`Select`'s open list on the popover layer, so a Table's scroll box never cuts
+it off, and a sized `Field` asking a table column for its own width
+(`teisoro-select-top-layer.md`). Next: one `@scalewing/react` patch release
+Teisoro pins.

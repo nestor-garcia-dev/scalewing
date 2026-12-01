@@ -63,3 +63,27 @@ test('a sized Field caps its control at its width, never past the column', async
   await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
   expect(Math.round(await widthOf(nests))).toBe(Math.min(4 * remPx, column));
 });
+
+test('a sized adorned Field in a table column asks for its own width, not its input’s', async ({
+  page,
+}) => {
+  await page.goto('/#field');
+  const section = page.locator('#field');
+  const table = section.getByRole('table', { name: 'Tail lengths' });
+  const frame = table.locator('input[name="sized-tail"]').locator('xpath=..');
+  // Teisoro F-020 Goals at 390: the frame was capped at 6rem but asked the
+  // table for its native input's width (about 240 px), so in a narrow card
+  // the table ran past its scroll box. A 220 px scroll box, as narrow as
+  // that card's table had left for the column, holds the table whole.
+  await table.evaluate((node) => {
+    if (node.parentElement) node.parentElement.style.width = '220px';
+  });
+  expect(
+    await table.evaluate(
+      (node) =>
+        (node.parentElement?.scrollWidth ?? 0) -
+        (node.parentElement?.clientWidth ?? 0),
+    ),
+  ).toBeLessThanOrEqual(1);
+  expect(Math.round((await frame.boundingBox())?.width ?? 0)).toBe(96);
+});

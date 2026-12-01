@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 
 import {
   selectIndexForKey,
@@ -11,7 +11,6 @@ type SelectListOptions = {
   action?: SelectAction;
   onChange: (value: string) => void;
   options: readonly SelectOption[];
-  rootRef: RefObject<HTMLElement | null>;
   value: string;
 };
 
@@ -19,13 +18,12 @@ type SelectListOptions = {
  * The open state, highlighted item and keyboard model of a Select: the
  * trigger keeps focus, arrows move the highlight over the options and the
  * trailing action (index `options.length`), Enter or Space commits, Escape
- * and a press outside the root close.
+ * closes. The open list closes itself on a press outside the Select.
  */
 export function useSelectList({
   action,
   onChange,
   options,
-  rootRef,
   value,
 }: SelectListOptions) {
   const [open, setOpen] = useState(false);
@@ -33,23 +31,6 @@ export function useSelectList({
   const selectedIndex = selectedSelectIndex(options, value);
   const actionIndex = options.length;
   const itemCount = action ? actionIndex + 1 : actionIndex;
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    function onPointerDown(event: globalThis.PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    }
-
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
-  }, [open, rootRef]);
 
   function openList() {
     if (itemCount === 0) {

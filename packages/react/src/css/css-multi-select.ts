@@ -3,6 +3,7 @@ import { typographyVariants } from '@scalewing/tokens';
 import { chevronStroke } from './chevron.js';
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
+import { popoverViewportCap } from './popover-viewport.js';
 
 const label = typographyVariants.label;
 const body = typographyVariants.body;
@@ -87,8 +88,8 @@ export function cssMultiSelectClasses(): string {
   margin: 0;
   /* The viewport, not --sw-select-max: the list is short and should show
      whole rather than scroll inside a 22rem cap. */
-  max-height: calc(100% - var(--sw-space-2) - var(--sw-space-2));
-  max-width: calc(100% - var(--sw-space-2) - var(--sw-space-2));
+  max-height: ${popoverViewportCap};
+  max-width: ${popoverViewportCap};
   min-width: var(--sw-select-max);
   overflow: auto;
   padding: var(--sw-space-1);
