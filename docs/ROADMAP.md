@@ -948,3 +948,8 @@ and hover-only sort marks; `LevelGrid` `compactValue`; `LineChart`
 and `cells` with `ListGroup` `columns` (the ten `teisoro-*` requests of #341).
 Released in `@scalewing/react` 1.77.0. Next: Teisoro pins react 1.77.0
 (F-020-S27 task 3760), then adopts the pieces in tasks 3765 to 3780.
+
+Teisoro CAP-01 F-020-S27, the design pass's step 1 (task 3765): a done
+`Step`'s summary wraps below `md` instead of ending in "…", so the first-time
+setup's done steps read whole on a phone (`teisoro-steps-summary-wrap.md`).
+Next: one `@scalewing/react` patch release Teisoro pins.

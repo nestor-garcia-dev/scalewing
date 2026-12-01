@@ -36,11 +36,18 @@ test('Steps opens steps in order, folds done ones and moves focus to the step th
   await edit.click();
   await expect(survey.getByRole('heading', { name: 'The site' })).toBeFocused();
 
-  // A long summary stays on one line.
+  // A long summary stays on one line from md up; a phone wraps it whole.
   const statuses = page.getByRole('list', { name: 'Every status' });
   const summary = statuses.locator('.sw-steps-summary');
   const box = (await summary.boundingBox())!;
-  expect(box.height).toBeLessThan(30);
+  const phone = (page.viewportSize()?.width ?? 0) < 768;
+  if (phone) expect(box.height).toBeGreaterThan(30);
+  else expect(box.height).toBeLessThan(30);
+  // A wide screen cuts it with an ellipsis; a phone never does.
+  const cut = await summary.evaluate(
+    (element) => element.scrollWidth > element.clientWidth,
+  );
+  expect(cut).toBe(!phone);
   await expect(
     statuses.getByRole('heading', { level: 3, name: 'Skipped · not needed' }),
   ).toBeVisible();

@@ -161,7 +161,7 @@ export function StepsSection() {
             editLabel="Edit"
             onEdit={() => undefined}
             status="done"
-            summary="Wetland · a long summary that folds to one line with an ellipsis when it is wider than its panel"
+            summary="Wetland · a long summary, one line ending in an ellipsis on a wide screen and wrapped whole on a phone, so a person sees every word of it there: north marsh, south marsh, reed bed and the heron colony by the old pier"
             title="Done"
           />
           <Step
