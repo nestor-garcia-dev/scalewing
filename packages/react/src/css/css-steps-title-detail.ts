@@ -7,8 +7,9 @@ const label = typographyVariants.label;
  * An open step's muted words after its title ("Optional", "Wetlands done ·
  * Woodlands empty"): the title and the words share one line that wraps, the
  * words on the title's baseline a space-2 after it, or on a line of their
- * own under the title when they do not fit beside it. The line gives way
- * to a done step's summary and Edit in an open list, as the title does.
+ * own under the title when they do not fit beside it. From md up the line
+ * gives way to a done step's summary and Edit in an open list, as the
+ * title does; below md the summary has a line of its own under it.
  * The words are the label size at the body's weight in the muted colour,
  * a skipped step's reason's colour beside its title; a long word breaks
  * rather than pass the panel.

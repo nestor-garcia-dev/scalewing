@@ -190,11 +190,32 @@ export function cssStepsClasses(): string {
   white-space: nowrap;
 }
 
-/* A phone has no room to cut a summary short: it wraps on its own lines. */
+/*
+ * A phone has no room beside the title: the summary takes its own line
+ * under it, lined up with the title, and wraps there whole; the title and
+ * Edit keep the first line.
+ */
 @media ${breakpointQuery('below', 'md')} {
+  .sw-steps-header {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  /* A zero basis keeps a long title on the marker's line, shrinking and
+     wrapping there, so only the summary takes the next line. */
+  .sw-steps-header > .sw-steps-title,
+  .sw-steps-header > .sw-steps-title-line {
+    flex: 1 1 0;
+  }
+
   .sw-steps-summary {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    order: 1;
     overflow: visible;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    padding-block: 0;
+    padding-inline-start: calc(${marker} + var(--sw-space-3));
     text-overflow: clip;
     white-space: normal;
   }

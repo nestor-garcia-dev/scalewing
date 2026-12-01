@@ -39,6 +39,15 @@ test("Step titleDetail draws muted words beside an open step's title, outside it
   const detail = colony.locator('.sw-steps-title-detail');
   await expect(detail).toHaveText('Wetlands done · Woodlands empty');
   await expect(heading.locator('.sw-steps-title-detail')).toHaveCount(0);
+  // The long title stays on its marker's row, beside it, at every width.
+  const [colonyMarker, colonyTitle] = await Promise.all([
+    colony.locator('.sw-steps-marker').first().boundingBox(),
+    heading.boundingBox(),
+  ]);
+  expect(colonyTitle!.x).toBeGreaterThanOrEqual(
+    colonyMarker!.x + colonyMarker!.width,
+  );
+  expect(colonyTitle!.y).toBeLessThan(colonyMarker!.y + colonyMarker!.height);
   await expect(
     notes.getByRole('region', { name: 'A note' }),
   ).toHaveAccessibleDescription('Optional');
@@ -47,15 +56,19 @@ test("Step titleDetail draws muted words beside an open step's title, outside it
   ).toHaveAccessibleDescription('Checked Oct 16');
   const summary = notes.getByText('North marsh', { exact: true });
   await expect(summary).toBeVisible();
-  // A done step's summary follows its title line, on the same row.
+  // A done step's summary follows its title line, on the same row from md
+  // up; a phone gives it its own line under the title.
   const site = notes.getByRole('region', { name: 'The site' });
   const [siteWords, siteSummary] = await Promise.all([
     site.locator('.sw-steps-title-detail').boundingBox(),
     summary.boundingBox(),
   ]);
   expect(siteWords && siteSummary).toBeTruthy();
-  if (siteWords && siteSummary)
-    expect(siteSummary.x).toBeGreaterThanOrEqual(siteWords.x + siteWords.width);
+  if (siteWords && siteSummary) {
+    const phone = testInfo.project.name === 'mobile-es';
+    expect(siteSummary.x >= siteWords.x + siteWords.width).toBe(!phone);
+    expect(siteSummary.y >= siteWords.y + siteWords.height - 1).toBe(phone);
+  }
 
   // The label size at the body's weight, in the muted colour.
   await expect(detail).toHaveCSS('font-size', '15px');

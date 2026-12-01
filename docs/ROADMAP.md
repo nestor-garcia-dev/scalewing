@@ -956,3 +956,8 @@ marked as a phone's facts or cells, and `rowNote` under a row on both widths;
 `ListRow` `note` (`teisoro-data-table.md`). Next: review and release in
 `@scalewing/react`, then Teisoro pins it and makes `ReportTable` its one-file
 adapter (task 3815 phase B).
+
+Teisoro CAP-01 F-020-S27 task 3765, follow-up: below `md` a done `Step`'s
+summary takes its own line under the title instead of wrapping beside it
+(`teisoro-steps-summary-wrap.md`). Next: one `@scalewing/react` patch release
+Teisoro pins.

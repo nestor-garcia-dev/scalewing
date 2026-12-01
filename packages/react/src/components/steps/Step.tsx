@@ -29,7 +29,9 @@ export type StepProps = {
   title: string;
   /**
    * One line beside a done step's title, such as "Cash · $480.00":
-   * truncated from `md` up; below it the line wraps, so a phone shows it all.
+   * truncated from `md` up; below it the summary takes its own line under
+   * the title and wraps there, so a phone shows it all. Text only: below
+   * `md` it is drawn under Edit, which follows it in the document.
    */
   summary?: ReactNode;
   /** Reopens a done step; needs `editLabel`. */
