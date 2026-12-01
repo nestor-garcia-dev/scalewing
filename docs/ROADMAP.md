@@ -959,5 +959,5 @@ adapter (task 3815 phase B).
 
 Teisoro CAP-01 F-020-S27 task 3765, follow-up: below `md` a done `Step`'s
 summary takes its own line under the title instead of wrapping beside it
-(`teisoro-steps-summary-wrap.md`). Next: one `@scalewing/react` patch release
-Teisoro pins.
+(`teisoro-steps-summary-wrap.md`, #347). Released in `@scalewing/react`
+1.78.1. Next: Teisoro pins react 1.78.1 (F-020-S27 task 3765).
