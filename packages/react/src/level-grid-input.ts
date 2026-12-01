@@ -1,7 +1,15 @@
 import { type LevelGridLevel, levelGridLevels } from './css/css-level-grid.js';
 
-/** One cell: its level, and optionally a value the consumer has written. */
-export type LevelGridCell = { level: LevelGridLevel; value?: string };
+/**
+ * One cell: its level, and optionally a value the consumer has written, with
+ * a shorter form of it (`compactValue`, such as "$1.4K" for "$1,440") shown
+ * below `md` in its place.
+ */
+export type LevelGridCell = {
+  level: LevelGridLevel;
+  value?: string;
+  compactValue?: string;
+};
 
 /** One row: its header and a cell per column, in column order. */
 export type LevelGridRow = { label: string; cells: readonly LevelGridCell[] };
@@ -25,7 +33,7 @@ function assertWords(what: string, value: unknown): void {
 /**
  * Refuses what a level grid cannot draw, with a `RangeError`: empty words,
  * other than four level names, a row whose cells do not match the columns,
- * and a level outside 0 to 3.
+ * a level outside 0 to 3, and a compact value without a value.
  */
 export function assertLevelGridInput(input: LevelGridInput): void {
   assertWords('label', input.label);
@@ -47,6 +55,10 @@ export function assertLevelGridInput(input: LevelGridInput): void {
           `cell level must be one of ${levelGridLevels.join(', ')}; received ${String(cell.level)}`,
         );
       if (cell.value !== undefined) assertWords('cell value', cell.value);
+      if (cell.compactValue !== undefined) {
+        if (cell.value === undefined) refuse('cell compactValue needs a value');
+        assertWords('cell compactValue', cell.compactValue);
+      }
     }
   }
 }

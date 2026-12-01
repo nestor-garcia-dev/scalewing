@@ -100,6 +100,13 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
    * is as tall as its rows.
    */
   maxHeight?: TableMaxHeight;
+  /**
+   * Sets the table flush with a Card's padding: every row's first cell
+   * loses its inline-start padding and its last cell its inline-end
+   * padding, so the columns line up with the card's title. Not with
+   * selected rows, whose bar is drawn in that padding. Default `false`.
+   */
+  flush?: boolean;
 };
 
 /**
@@ -112,6 +119,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
     className,
     columnRules = false,
     density = 'comfortable',
+    flush = false,
     layout = 'auto',
     maxHeight,
     stickyHeader = true,
@@ -143,6 +151,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
           stickyHeader === 'page' && 'sw-table-sticky-page',
           verticalAlign === 'top' && 'sw-table-top',
           columnRules && 'sw-table-column-rules',
+          flush && 'sw-table-flush',
           className,
         )}
         {...rest}

@@ -1,28 +1,35 @@
 import { typographyVariants } from '@scalewing/tokens';
 
+import {
+  badgeAppearanceClassCatalog,
+  badgeAppearances,
+  type BadgeAppearance,
+  cssBadgeAppearanceClasses,
+} from './css-badge-appearance.js';
+import { badgeTones, type BadgeTone } from './badge-tones.js';
 import { webButtonVariants } from './css-button.js';
 
-export const badgeTones = [
-  'neutral',
-  'accent',
-  'success',
-  'danger',
-  'warning',
-] as const;
-
-export type BadgeTone = (typeof badgeTones)[number];
+export { badgeTones, type BadgeTone };
 
 export const badgeSizes = ['sm', 'md'] as const;
 
 export type BadgeSize = (typeof badgeSizes)[number];
+
+export { badgeAppearances, type BadgeAppearance };
 
 const caption = typographyVariants.caption;
 
 export function badgeClassNames(
   tone: BadgeTone,
   size: BadgeSize = 'md',
+  appearance: BadgeAppearance = 'outline',
 ): string[] {
-  return ['sw-badge', `sw-badge-${tone}`, `sw-badge-${size}`];
+  return [
+    'sw-badge',
+    `sw-badge-${tone}`,
+    `sw-badge-${size}`,
+    ...(appearance === 'outline' ? [] : [`sw-badge-${appearance}`]),
+  ];
 }
 
 /*
@@ -53,6 +60,7 @@ export function cssDataClasses(): string {
   font-weight: 600;
   letter-spacing: ${caption.letterSpacing}px;
   line-height: ${caption.lineHeight}px;
+  white-space: nowrap;
 }
 
 .sw-badge-md {
@@ -94,7 +102,9 @@ export function cssDataClasses(): string {
   color: var(--sw-color-warning);
 }
 
-${badgeOnFilledButtonRules()}`;
+${badgeOnFilledButtonRules()}
+
+${cssBadgeAppearanceClasses()}`;
 }
 
 export function dataClassCatalog(): string[] {
@@ -102,5 +112,6 @@ export function dataClassCatalog(): string[] {
     'sw-badge',
     ...badgeTones.map((tone) => `sw-badge-${tone}`),
     ...badgeSizes.map((size) => `sw-badge-${size}`),
+    ...badgeAppearanceClassCatalog(),
   ];
 }

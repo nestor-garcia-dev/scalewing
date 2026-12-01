@@ -37,7 +37,7 @@ describe('FilterChips selectedStyle', () => {
     expect(screen.getByRole('group').className).toBe(
       'sw-filter-chips sw-filter-chips-selected-subtle',
     );
-    expect(filterChipsSelectedStyles).toEqual(['solid', 'subtle']);
+    expect(filterChipsSelectedStyles).toEqual(['solid', 'subtle', 'neutral']);
     expect(utilityClassCatalog()).toContain('sw-filter-chips-selected-subtle');
   });
 

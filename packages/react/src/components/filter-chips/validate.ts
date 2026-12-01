@@ -4,6 +4,7 @@ import {
   type FilterChipsProps,
   filterChipsOverflows,
   filterChipsSelectedStyles,
+  filterChipsSizes,
   filterChipTones,
 } from './options.js';
 
@@ -17,11 +18,11 @@ function chosenValues(props: FilterChipsProps): readonly string[] {
 }
 
 /**
- * Fails closed on chips it cannot draw: an empty label, no options, blank
- * or repeated values, a chosen value that is no option, a count that is
- * not a whole number from 0, an unknown chip tone, count appearance,
- * overflow or selected style, and a multiple choice asked to be required or given a value
- * that is not a list.
+ * Fails closed on chips it cannot draw: an empty label, no options, blank or
+ * repeated values, a chosen value that is no option, a count that is not a
+ * whole number from 0, an unknown chip tone, count appearance, overflow,
+ * selected style or size, and a multiple choice asked to be required or
+ * given a value that is not a list.
  */
 export function assertFilterChips(props: FilterChipsProps): void {
   const { label, options } = props;
@@ -80,4 +81,9 @@ export function assertFilterChips(props: FilterChipsProps): void {
     throw new RangeError(
       `Unknown FilterChips selectedStyle: ${String(selectedStyle)}`,
     );
+  if (
+    props.size !== undefined &&
+    !(filterChipsSizes as readonly unknown[]).includes(props.size)
+  )
+    throw new RangeError(`Unknown FilterChips size: ${String(props.size)}`);
 }

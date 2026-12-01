@@ -125,7 +125,7 @@ describe('DateField entry="calendar"', () => {
   it('draws the button as a field control with the danger edge', () => {
     const css = generateStylesheet();
     expect(css).toContain(
-      '.sw-button.sw-date-field-calendar-entry {\n  align-self: flex-start;\n  border-radius: var(--sw-radius-sm);',
+      '.sw-button.sw-date-field-calendar-entry {\n  align-self: flex-start;\n  border-radius: var(--sw-control-radius);',
     );
     expect(css).toContain(
       '.sw-button.sw-date-field-calendar-entry.sw-date-field-calendar-entry-invalid {\n  border-color: var(--sw-color-danger);\n}',

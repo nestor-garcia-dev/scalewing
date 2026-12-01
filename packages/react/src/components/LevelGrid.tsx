@@ -39,7 +39,9 @@ export type LevelGridProps = Omit<
  * such as how busy each hour of each weekday is: a table whose cells are
  * tiles in their level's fill, optionally holding a value, with a key of
  * the levels under it. The table is the text equivalent: every cell reads
- * as its value and its level's name. `transposeBelow` turns it on a phone.
+ * as its value and its level's name. `transposeBelow` turns it on a phone,
+ * and a cell's `compactValue` takes its value's place below `md`. A value
+ * stays on one line.
  * Input it cannot draw throws a `RangeError`.
  */
 export const LevelGrid = forwardRef<HTMLDivElement, LevelGridProps>(

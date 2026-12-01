@@ -43,6 +43,13 @@ function glassDeclarations(theme: Theme): string {
   --sw-glass-specular: ${theme.glass.specular};`;
 }
 
+/**
+ * The one corner every field takes (a text input, a select, a search, a
+ * date field, a period picker): a field is a rounded rectangle, a choice a
+ * pill, a container a card.
+ */
+export const controlRadiusStep = 'sm' satisfies keyof typeof radiusScale;
+
 function sharedDeclarations(theme: Theme): string {
   const space = spacingSteps
     .map((step) => `  --sw-space-${step}: ${spacingScale[step]}px;`)
@@ -61,6 +68,7 @@ function sharedDeclarations(theme: Theme): string {
   return `${space}
 ${radius}
 ${control}
+  --sw-control-radius: var(--sw-radius-${controlRadiusStep});
   --sw-font-sans: ${theme.fontFamily};
   --sw-elevation-sm: ${theme.elevation.sm};
   --sw-elevation-md: ${theme.elevation.md};

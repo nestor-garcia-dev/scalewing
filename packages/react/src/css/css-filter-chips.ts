@@ -10,6 +10,10 @@ import {
   filterChipsLayoutClassCatalog,
 } from './css-filter-chips-layout.js';
 import {
+  cssFilterChipsSizeClasses,
+  filterChipsSizeClassCatalog,
+} from './css-filter-chips-size.js';
+import {
   cssFilterChipsRowClasses,
   filterChipsRowClassCatalog,
 } from './css-filter-chips-row.js';
@@ -22,9 +26,15 @@ const caption = typographyVariants.caption;
  * How a chosen chip looks: `solid` (the default) is the accent fill with its
  * on-colour words; `subtle` is the accent's quiet tint with the accent's
  * words inside an accent edge, for a page where the chosen chip should not
- * outweigh the page's primary action.
+ * outweigh the page's primary action; `neutral` is the text colour's dark
+ * fill with the surface's words, for filters on a page whose one accent is
+ * its form's or sheet's action.
  */
-export const filterChipsSelectedStyles = ['solid', 'subtle'] as const;
+export const filterChipsSelectedStyles = [
+  'solid',
+  'subtle',
+  'neutral',
+] as const;
 export type FilterChipsSelectedStyle =
   (typeof filterChipsSelectedStyles)[number];
 
@@ -48,6 +58,20 @@ function selectedSubtleRules(): string {
   background: ${toneTintFill('accent')};
   border-color: var(--sw-color-accent);
   color: ${toneTintInk('accent')};
+}`;
+}
+
+/*
+ * `selectedStyle="neutral"`: the text colour as the fill and the surface as
+ * the words, 4.5:1 or more in every palette and scheme (the text colour's
+ * own contrast on the surface), dark in light and light in dark. Held at the
+ * chosen chip's own specificity as `subtle` is.
+ */
+function selectedNeutralRules(): string {
+  return `:where(.sw-filter-chips-selected-neutral) .sw-filter-chip-input:checked + .sw-filter-chip-face {
+  background: var(--sw-color-text);
+  border-color: var(--sw-color-text);
+  color: var(--sw-color-surface);
 }`;
 }
 
@@ -140,6 +164,8 @@ export function cssFilterChipsClasses(): string {
 
 ${selectedSubtleRules()}
 
+${selectedNeutralRules()}
+
 .sw-filter-chip-input:checked + .sw-filter-chip-face .sw-filter-chip-count {
   color: inherit;
 }
@@ -177,6 +203,8 @@ ${selectedSubtleRules()}
 
 ${cssFilterChipsLayoutClasses()}
 
+${cssFilterChipsSizeClasses()}
+
 ${cssFilterChipToneClasses()}
 
 ${cssFilterChipsRowClasses()}
@@ -208,6 +236,7 @@ export function filterChipsClassCatalog(): string[] {
       .map((style) => `sw-filter-chips-selected-${style}`),
     'sw-filter-chips-error',
     ...filterChipsLayoutClassCatalog(),
+    ...filterChipsSizeClassCatalog(),
     ...filterChipToneClassCatalog(),
     ...filterChipsRowClassCatalog(),
   ];

@@ -8,7 +8,8 @@ import { coarsePointerQuery, touchTarget } from './touch-target.js';
  * or a ghost button. The sorted column's name is the text color. The glyph
  * is the stroked chevron Accordion and Select draw: up for ascending, down
  * for descending, and a quieter up-and-down pair on a column that can be
- * sorted but is not. In an end-aligned (numeric) column the glyph goes
+ * sorted but is not (shown on hover and focus only where a pointer can
+ * hover). In an end-aligned (numeric) column the glyph goes
  * before the name, so the name's end lines up with the figures under it.
  */
 function glyphRules(): string {
@@ -51,6 +52,20 @@ function glyphRules(): string {
 }`;
 }
 
+/*
+ * Where a pointer can hover, a column that can be sorted but is not shows
+ * its quiet pair only while its header is hovered or focused, so a table's
+ * header reads as names, and the sorted column's single chevron is the one
+ * mark. The pair keeps its room, so nothing moves when it shows. A touch
+ * screen, which cannot hover, keeps the pair, and so do forced colours.
+ */
+function hoverOnlyRules(): string {
+  return `@media (hover: hover) {
+  .sw-table-sort-none { opacity: 0; }
+  .sw-table-sort:is(:hover, :focus-visible) .sw-table-sort-none { opacity: var(--sw-quiet-opacity); }
+}`;
+}
+
 export function cssTableSortClasses(): string {
   return `.sw-table-sort {
   align-items: center;
@@ -87,6 +102,8 @@ export function cssTableSortClasses(): string {
 }
 
 ${glyphRules()}
+
+${hoverOnlyRules()}
 
 @media ${coarsePointerQuery} {
   .sw-table-sort { min-height: ${touchTarget}; }

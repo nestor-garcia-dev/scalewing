@@ -52,7 +52,7 @@ function fieldRules(): string {
 ${input} {
   background: var(--sw-glass-fill);
   border: 1px solid var(--sw-color-border);
-  border-radius: var(--sw-radius-sm);
+  border-radius: var(--sw-control-radius);
   box-sizing: border-box;
   color: var(--sw-color-text);
   font-family: var(--sw-font-sans);

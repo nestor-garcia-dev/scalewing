@@ -205,9 +205,11 @@ export {
 } from './components/AppHeader.js';
 export {
   Badge,
+  type BadgeAppearance,
   type BadgeProps,
   type BadgeSize,
   type BadgeTone,
+  badgeAppearances,
   badgeSizes,
   badgeTones,
 } from './components/Badge.js';
@@ -251,6 +253,8 @@ export {
 } from './components/ColumnChart.js';
 export {
   LineChart,
+  type ChartDomain,
+  chartDomains,
   type LineChartBand,
   type LineChartComparison,
   type LineChartLevel,
@@ -703,6 +707,7 @@ export {
   filterChipCountAppearances,
   filterChipsOverflows,
   filterChipsSelectedStyles,
+  filterChipsSizes,
   filterChipTones,
 } from './components/FilterChips.js';
 export { FilterChipsRow } from './components/FilterChipsRow.js';
@@ -713,5 +718,6 @@ export type {
   FilterChipsOverflow,
   FilterChipsProps,
   FilterChipsSelectedStyle,
+  FilterChipsSize,
   FilterChipTone,
 } from './components/FilterChips.js';

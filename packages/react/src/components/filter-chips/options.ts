@@ -2,9 +2,18 @@ import {
   filterChipsSelectedStyles,
   type FilterChipsSelectedStyle,
 } from '../../css/css-filter-chips.js';
+import {
+  filterChipsSizes,
+  type FilterChipsSize,
+} from '../../css/css-filter-chips-size.js';
 import { type RequiredMark } from '../FieldLabelText.js';
 
-export { filterChipsSelectedStyles, type FilterChipsSelectedStyle };
+export {
+  filterChipsSelectedStyles,
+  filterChipsSizes,
+  type FilterChipsSelectedStyle,
+  type FilterChipsSize,
+};
 
 /**
  * A chip's colour while it is not chosen: `neutral` (the default), the
@@ -91,10 +100,19 @@ export type FilterChipsProps = FilterChipsChoice & {
    * How a chosen chip looks: `solid` (the default) is the accent fill;
    * `subtle` is the accent's quiet tint with the accent's ink inside an accent
    * edge (4.5:1 in every palette), for a page where a chosen filter should
-   * not outweigh the page's primary action. Forced colours draw either in
-   * Highlight.
+   * not outweigh the page's primary action; `neutral` is the text colour's
+   * dark fill with the surface's words, so the page's accent stays for its
+   * form's or sheet's action. Forced colours draw each in Highlight.
    */
   selectedStyle?: FilterChipsSelectedStyle;
+  /**
+   * The chips' height. Unset, the chips' own (the md control's, a step
+   * under it in the compact density); `md` the md control's in every
+   * density, so chips stand level with an md Select, Field or Button in one
+   * toolbar; `sm` the sm control's, level with sm Buttons (44 px on a
+   * coarse pointer).
+   */
+  size?: FilterChipsSize;
   /**
    * A message under the chips, such as "Pick a reason": a polite live
    * region linked to the group by `aria-describedby`; the group is marked

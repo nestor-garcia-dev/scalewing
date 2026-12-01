@@ -14,12 +14,14 @@ export {
   filterChipCountAppearances,
   filterChipsOverflows,
   filterChipsSelectedStyles,
+  filterChipsSizes,
   filterChipTones,
   type FilterChipCountAppearance,
   type FilterChipOption,
   type FilterChipsOverflow,
   type FilterChipsProps,
   type FilterChipsSelectedStyle,
+  type FilterChipsSize,
   type FilterChipTone,
 } from './filter-chips/options.js';
 
@@ -48,6 +50,7 @@ export function FilterChips(props: FilterChipsProps) {
     countAppearance = 'figure',
     overflow = 'wrap',
     selectedStyle = 'solid',
+    size,
     error,
     'aria-describedby': describedByProp,
   } = props;
@@ -79,7 +82,9 @@ export function FilterChips(props: FilterChipsProps) {
       className={cx(
         'sw-filter-chips',
         overflow === 'scroll' && 'sw-filter-chips-scroll',
-        selectedStyle === 'subtle' && 'sw-filter-chips-selected-subtle',
+        selectedStyle !== 'solid' &&
+          `sw-filter-chips-selected-${selectedStyle}`,
+        size && `sw-filter-chips-${size}`,
       )}
     >
       <legend

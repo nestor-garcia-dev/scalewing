@@ -31,7 +31,8 @@ type TableHeaderSort = {
    * Makes a header cell (`as="th"`) a sort control: its children become a
    * button in the header's own text style, with a sort glyph after them (an
    * up chevron when `ascending`, a down chevron when `descending`, a muted
-   * pair when `none`), and the cell carries `aria-sort` while it is the
+   * pair when `none`, shown only on hover and focus where a pointer can
+   * hover), and the cell carries `aria-sort` while it is the
    * sorted column. Pass it with `onSort`, on `th` cells only.
    */
   sort?: TableSort;

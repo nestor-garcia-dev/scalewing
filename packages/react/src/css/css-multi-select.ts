@@ -26,7 +26,7 @@ export function cssMultiSelectClasses(): string {
   appearance: none;
   background-color: var(--sw-glass-fill);
   border: 1px solid var(--sw-color-border);
-  border-radius: var(--sw-radius-sm);
+  border-radius: var(--sw-control-radius);
   box-sizing: border-box;
   color: var(--sw-color-text);
   column-gap: var(--sw-space-2);

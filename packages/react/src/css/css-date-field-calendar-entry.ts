@@ -17,7 +17,7 @@ const entry = '.sw-button.sw-date-field-calendar-entry';
 export function cssDateFieldCalendarEntryClasses(): string {
   return `${entry} {
   align-self: flex-start;
-  border-radius: var(--sw-radius-sm);
+  border-radius: var(--sw-control-radius);
   flex: none;
   justify-content: flex-start;
   max-width: 100%;
