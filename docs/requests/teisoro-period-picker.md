@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `PeriodPicker`, a period as one field `‹ label · span ⌄ ›`.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Teisoro composes a `ButtonGroup` + `Select` + `DateRangeButton` twice (Reports' `ui/PeriodControl.tsx`, Sales' `SalesPeriodControl.tsx`): two controls set one value, with three shapes. One field with steps, a menu with spans and markers and a custom-range entry needs Select's list and DateRangeButton's calendar behind one trigger, which only Scalewing can join.

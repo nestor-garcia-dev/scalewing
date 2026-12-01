@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `FilterChips selectedStyle="neutral"` and `FilterChips size`.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the owner's rule is "blue only in a form bar or a sheet" (D-27: chosen chips are neutral dark across the app), and the chips must stand level with the other controls in one toolbar row; both are chip styling Teisoro cannot write.

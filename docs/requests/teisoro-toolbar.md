@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `Toolbar`, a page's control row with a start and an end.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Sales stacks its chips, stepper and date pill in a `Stack`, each hugging the left; the design puts the scope at the start and the period at the end of one row, on one line, and a row each on a phone. `Inline` with a spacer cannot drop the end to its own row below md without a media query, which Teisoro may not write.

@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `ListRow facts`, `ListGroup columns` with `ListRow cells`.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: on a phone a report table becomes ListRows whose one `detail` is a run-on sentence ("200200 · Department Grocery · Supplier … · Units 13,298 · …"); the order sheet buries its week numbers in it. A row needs labelled facts in fixed columns, and number rows need a pinned header with the rows' numbers in its columns. Both are ListRow/ListGroup layout.

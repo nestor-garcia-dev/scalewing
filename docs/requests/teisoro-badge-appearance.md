@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `Badge appearance` (`dot`, `soft`) and words that never wrap.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: a card's status beside its title ("Connection ● Connected") and a row marker after a name ("New") need a quiet dot-and-words state and a filled marker; Teisoro owns no CSS and cannot draw a dot or a tint.

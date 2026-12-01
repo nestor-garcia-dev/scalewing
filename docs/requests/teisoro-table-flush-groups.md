@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: implemented on branch `teisoro/design-pass` (requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
+Status: released in `@scalewing/react` 1.77.0 (PR #341; requested 2026-12-01; Teisoro CAP-01 F-020-S27 task 3760, the design pass, owner decision D-27).
 Renderer: react
 Missing surface: `Table flush`; group headers; sort marks on the active column and on hover only.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: a table inside a Card is inset 8 px from the card's title, so nothing in a card shares a left edge; the order sheet needs one "Week of" header over four week columns; ten quiet sort pairs on the Items header are noise. All three are Table's CSS.
