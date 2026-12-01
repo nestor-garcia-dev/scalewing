@@ -23,7 +23,7 @@ type DataTableWideProps<Row> = Pick<
   | 'onOpen'
   | 'rowNote'
   | 'columnRules'
-  | 'inCard'
+  | 'flush'
 > & {
   rows: readonly Row[];
   /** Bounds a table with a total to this many rows; a page pins its header to the page instead. */
@@ -75,10 +75,11 @@ export function DataTableWide<Row>({
   onOpen,
   rowNote,
   columnRules,
-  inCard,
+  flush,
   maxRows,
   totalRow,
-  ...name
+  'aria-label': label,
+  'aria-labelledby': labelledBy,
 }: DataTableWideProps<Row>) {
   const noteId = useId();
   const body = rows.map((row, place) => {
@@ -123,9 +124,10 @@ export function DataTableWide<Row>({
   });
   return (
     <Table
-      {...name}
+      aria-label={label}
+      aria-labelledby={labelledBy}
       columnRules={columnRules}
-      flush={inCard}
+      flush={flush}
       {...(maxRows === undefined
         ? { stickyHeader: 'page' as const }
         : { maxHeight: { rows: maxRows } })}
