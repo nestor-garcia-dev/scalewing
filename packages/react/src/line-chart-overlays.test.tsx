@@ -268,6 +268,7 @@ describe('line chart layout with overlays', () => {
       { day: 102, y: 30 },
     ],
     curve: 'linear',
+    domain: 'zero',
     area: false,
     markers: [],
     ticks: [],

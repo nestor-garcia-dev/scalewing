@@ -21,7 +21,7 @@ export const typedInputs = [
 /** The frame every native text control draws: fill, hairline border, radius. */
 export const controlSurface = `background-color: var(--sw-glass-fill);
   border: 1px solid var(--sw-color-border);
-  border-radius: var(--sw-radius-sm);
+  border-radius: var(--sw-control-radius);
   color: inherit;
   font-family: inherit;
   font-size: inherit;

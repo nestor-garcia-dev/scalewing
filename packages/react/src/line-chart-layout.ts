@@ -15,6 +15,11 @@ import {
   chartType,
 } from './chart-metrics.js';
 import { chartScale, extentThroughZero } from './chart-scale.js';
+import {
+  type ChartDomain,
+  extentOf,
+  fittedChartScale,
+} from './chart-scale-fit.js';
 import { placeMarkers, type PlacedMarker } from './line-chart-markers.js';
 import { spanBox, type SpanBox } from './line-chart-spans.js';
 import { closingIndexes } from './line-chart-points.js';
@@ -36,6 +41,8 @@ export type LineChartLayoutInput = {
   /** Each shaded band's first and last days. */
   bands: readonly { from: number; to: number }[];
   curve: LineChartCurve;
+  /** `zero` runs the value axis through zero; `fit` fits it to the values. */
+  domain: ChartDomain;
   area: boolean;
   /** Each marker's day (one of the points') and words. */
   markers: readonly { day: number; label: string }[];
@@ -96,22 +103,24 @@ function dateLabels(
 
 /**
  * Lays a line chart out at a width: its value axis on the left (through
- * zero), the line through its points by date (straight or in steps), the
- * area under it, its last value beside the plot's end, the time axis's
- * labels (fewer when they would meet), the boxed period, and each marker's
- * triangle and words. A compact chart (under `chartCompactWidth`) has a
- * shorter plot.
+ * zero, or fitted to the values), the line through its points by date
+ * (straight or in steps), the area under it, its last value beside the
+ * plot's end, the time axis's labels (fewer when they would meet), the boxed
+ * period, and each marker's triangle and words. A compact chart (under
+ * `chartCompactWidth`) has a shorter plot.
  */
 export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
   const { width, points } = input;
   const compact = width < chartCompactWidth;
-  const scale = chartScale(
-    extentThroughZero([
-      ...points.map((p) => p.y),
-      ...input.comparison.map((p) => p.y),
-      ...(input.level === null ? [] : [input.level]),
-    ]),
-  );
+  const values = [
+    ...points.map((p) => p.y),
+    ...input.comparison.map((p) => p.y),
+    ...(input.level === null ? [] : [input.level]),
+  ];
+  const scale =
+    input.domain === 'fit'
+      ? fittedChartScale(extentOf(values))
+      : chartScale(extentThroughZero(values));
   const left = labelGutter(scale.ticks.map(input.formatTick));
   const right = Math.max(
     left + 1,
@@ -167,7 +176,14 @@ export function lineChartLayout(input: LineChartLayoutInput): LineChartLayout {
     comparison,
     level: input.level === null ? null : valueY(input.level, scale, plot),
     bands: input.bands.map((band) => box(band)),
-    area: input.area ? areaPath(path, valueY(0, scale, plot)) : [],
+    // The area closes along zero, or the axis's nearer end when a fitted
+    // axis does not reach zero.
+    area: input.area
+      ? areaPath(
+          path,
+          valueY(Math.min(Math.max(0, scale.min), scale.max), scale, plot),
+        )
+      : [],
     last,
     end:
       last && input.endLabel

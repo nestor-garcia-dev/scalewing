@@ -43,6 +43,11 @@ import {
   tableStickyHeaderClassCatalog,
 } from './css-table-sticky-header.js';
 import {
+  cssTableFlushClasses,
+  cssTableGroupHeaderClasses,
+  tableFlushClassCatalog,
+} from './css-table-flush.js';
+import {
   cssTableSortClasses,
   tableSortClassCatalog,
 } from './css-table-sort.js';
@@ -128,6 +133,10 @@ ${cssTableStickyHeaderClasses()}
 
 ${cssTableLayoutClasses()}
 
+${cssTableFlushClasses()}
+
+${cssTableGroupHeaderClasses()}
+
 ${cssTableSortClasses()}
 
 ${cssTableLedgerClasses()}
@@ -160,6 +169,7 @@ export function tableClassCatalog(): string[] {
     'sw-table-compact',
     'sw-table-row-selected',
     ...tableLayoutClassCatalog(),
+    ...tableFlushClassCatalog(),
     ...tableSortClassCatalog(),
     ...tableLedgerClassCatalog(),
     ...tableTotalRowClassCatalog(),

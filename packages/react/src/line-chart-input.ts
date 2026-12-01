@@ -5,6 +5,7 @@ import {
   assertLineChartOverlays,
   type LineChartOverlays,
 } from './line-chart-overlays.js';
+import { type ChartDomain, chartDomains } from './chart-scale-fit.js';
 import { type LineChartCurve, lineChartCurves } from './line-chart-path.js';
 
 /** A value on a date (`YYYY-MM-DD`). */
@@ -30,6 +31,7 @@ export type LineChartInput = LineChartOverlays & {
   valueLabel?: string;
   points: readonly LineChartPoint[];
   curve: LineChartCurve;
+  domain: ChartDomain;
   tone: ChartStrokeTone;
   markers: readonly LineChartMarker[];
   markersLabel?: string;
@@ -98,11 +100,11 @@ export function lineChartDefaultTicks(
 }
 
 /**
- * Refuses what a line chart cannot draw, with a `RangeError`: empty words,
- * a date that is not `YYYY-MM-DD`, points out of date order, a value that
- * is not finite, an unknown curve or tone, a marker off the points' dates
- * or markers without `markersLabel`, a blank marker description, a tick
- * outside the dates drawn, a period that ends before it starts, and the
+ * Refuses what a line chart cannot draw, with a `RangeError`: empty words, a
+ * date that is not `YYYY-MM-DD`, points out of date order, a value that is
+ * not finite, an unknown curve, domain or tone, a marker off the points'
+ * dates or markers without `markersLabel`, a blank marker description, a
+ * tick outside the dates drawn, a period that ends before it starts, and the
  * overlays' own refusals (`line-chart-overlays.ts`).
  */
 export function assertLineChartInput(input: LineChartInput): void {
@@ -112,6 +114,10 @@ export function assertLineChartInput(input: LineChartInput): void {
   if (!isOneOf(lineChartCurves, input.curve))
     refuse(
       `curve must be one of ${lineChartCurves.join(', ')}; received ${String(input.curve)}`,
+    );
+  if (!isOneOf(chartDomains, input.domain))
+    refuse(
+      `domain must be one of ${chartDomains.join(', ')}; received ${String(input.domain)}`,
     );
   assertTone('tone', input.tone);
   let previous = -Infinity;

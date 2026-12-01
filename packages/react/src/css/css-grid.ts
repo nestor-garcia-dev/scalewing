@@ -62,7 +62,8 @@ export function gridColumnsBelowClass(
   return `sw-grid-cols-below-${breakpoint}-${columns}`;
 }
 
-function columnsRule(className: string, columns: GridColumns): string {
+/** A class's equal columns, never wider than the box: Grid's, a strip's, a list's. */
+export function equalColumnsRule(className: string, columns: number): string {
   return `.${className} { grid-template-columns: repeat(${columns}, minmax(0, 1fr)); }`;
 }
 
@@ -72,12 +73,14 @@ export function cssGridClasses(): string {
   min-width: 0;
 }`;
   const columns = gridColumnCounts.map((count) =>
-    columnsRule(gridColumnsClass(count), count),
+    equalColumnsRule(gridColumnsClass(count), count),
   );
   const below = breakpoints.map(
     (breakpoint) => `@media ${breakpointQuery('below', breakpoint)} {
 ${gridColumnCounts
-  .map((count) => columnsRule(gridColumnsBelowClass(breakpoint, count), count))
+  .map((count) =>
+    equalColumnsRule(gridColumnsBelowClass(breakpoint, count), count),
+  )
   .join('\n')}
 }`,
   );

@@ -17,6 +17,7 @@ function input(overrides: Partial<LineChartLayoutInput> = {}) {
     width: 800,
     points,
     curve: 'linear',
+    domain: 'zero',
     area: false,
     comparison: [],
     level: null,

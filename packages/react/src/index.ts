@@ -97,6 +97,14 @@ export {
 } from './components/MarkdownView.js';
 export { ListRow, type ListRowProps } from './components/ListRow.js';
 export {
+  listColumnCounts,
+  listRowFactLimit,
+  type ListColumnCount,
+  type ListGroupColumn,
+  type ListRowCell,
+  type ListRowFact,
+} from './list-line.js';
+export {
   listGroupSizes,
   listGroupVariants,
   listRowTitleAppearances,
@@ -205,9 +213,11 @@ export {
 } from './components/AppHeader.js';
 export {
   Badge,
+  type BadgeAppearance,
   type BadgeProps,
   type BadgeSize,
   type BadgeTone,
+  badgeAppearances,
   badgeSizes,
   badgeTones,
 } from './components/Badge.js';
@@ -251,6 +261,8 @@ export {
 } from './components/ColumnChart.js';
 export {
   LineChart,
+  type ChartDomain,
+  chartDomains,
   type LineChartBand,
   type LineChartComparison,
   type LineChartLevel,
@@ -703,9 +715,31 @@ export {
   filterChipCountAppearances,
   filterChipsOverflows,
   filterChipsSelectedStyles,
+  filterChipsSizes,
   filterChipTones,
 } from './components/FilterChips.js';
 export { FilterChipsRow } from './components/FilterChipsRow.js';
+export { Toolbar, type ToolbarProps } from './components/Toolbar.js';
+export {
+  PeriodPicker,
+  periodPickerSizes,
+  type PeriodPickerCustom,
+  type PeriodPickerDisplay,
+  type PeriodPickerOption,
+  type PeriodPickerProps,
+  type PeriodPickerSize,
+  type PeriodPickerStep,
+} from './components/PeriodPicker.js';
+export {
+  FigureStrip,
+  type FigureStripColumn,
+  type FigureStripProps,
+  type FigureStripSecondary,
+} from './components/FigureStrip.js';
+export {
+  figureStripColumnLimit,
+  figureStripSecondaryValueLimit,
+} from './figure-strip-input.js';
 export type { FilterChipsRowProps } from './components/FilterChipsRow.js';
 export type {
   FilterChipCountAppearance,
@@ -713,5 +747,6 @@ export type {
   FilterChipsOverflow,
   FilterChipsProps,
   FilterChipsSelectedStyle,
+  FilterChipsSize,
   FilterChipTone,
 } from './components/FilterChips.js';

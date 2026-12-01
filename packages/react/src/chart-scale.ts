@@ -45,7 +45,7 @@ export function extentThroughZero(values: Iterable<number>): {
 }
 
 /** Rounds away the floating-point dust of a step multiple. */
-function tidy(value: number, step: number): number {
+export function tidyScaleValue(value: number, step: number): number {
   // toFixed takes at most 100 digits.
   const decimals = Math.min(
     100,
@@ -57,10 +57,10 @@ function tidy(value: number, step: number): number {
 function scaleFrom(step: number, below: number, above: number): ChartScale {
   const ticks: number[] = [];
   for (let index = -below; index <= above; index += 1)
-    ticks.push(tidy(index * step, step));
+    ticks.push(tidyScaleValue(index * step, step));
   return {
-    min: tidy(-below * step, step),
-    max: tidy(above * step, step),
+    min: tidyScaleValue(-below * step, step),
+    max: tidyScaleValue(above * step, step),
     step,
     ticks,
   };

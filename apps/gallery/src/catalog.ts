@@ -39,6 +39,14 @@ import { ArticleSection } from './sections/article.js';
 import { MarkdownViewSection } from './sections/markdown-view.js';
 import { ResponsiveVisibilitySection } from './sections/responsive-visibility.js';
 import { FilterChipsSection } from './sections/filter-chips.js';
+import { FilterChipsNeutralSection } from './sections/filter-chips-neutral.js';
+import { BadgeAppearanceSection } from './sections/badge-appearance.js';
+import { TableFlushSection } from './sections/table-flush.js';
+import { LineChartFitSection } from './sections/line-chart-fit.js';
+import { ListRowFactsSection } from './sections/list-row-facts.js';
+import { ToolbarSection } from './sections/toolbar.js';
+import { PeriodPickerSection } from './sections/period-picker.js';
+import { FigureStripSection } from './sections/figure-strip.js';
 import { FilterChipsRowSection } from './sections/filter-chips-row.js';
 import { DenominationGridSection } from './sections/denomination-grid.js';
 import { type ComponentType } from 'react';
@@ -191,6 +199,12 @@ export const catalog = [
   },
   { id: 'badge', label: 'Badge', group: 'controls', Section: BadgeSection },
   {
+    id: 'badge-appearance',
+    label: 'Badge appearance',
+    group: 'controls',
+    Section: BadgeAppearanceSection,
+  },
+  {
     id: 'segmented-control',
     label: 'SegmentedControl',
     group: 'controls',
@@ -322,6 +336,24 @@ export const catalog = [
     Section: FilterChipsSection,
   },
   {
+    id: 'toolbar',
+    label: 'Toolbar',
+    group: 'controls',
+    Section: ToolbarSection,
+  },
+  {
+    id: 'period-picker',
+    label: 'PeriodPicker',
+    group: 'controls',
+    Section: PeriodPickerSection,
+  },
+  {
+    id: 'filter-chips-neutral',
+    label: 'FilterChips neutral and size',
+    group: 'controls',
+    Section: FilterChipsNeutralSection,
+  },
+  {
     id: 'filter-chips-row',
     label: 'FilterChipsRow',
     group: 'controls',
@@ -440,6 +472,18 @@ export const catalog = [
     Section: ListGroupSection,
   },
   {
+    id: 'figure-strip',
+    label: 'FigureStrip',
+    group: 'data',
+    Section: FigureStripSection,
+  },
+  {
+    id: 'list-row-facts',
+    label: 'ListRow facts and columns',
+    group: 'data',
+    Section: ListRowFactsSection,
+  },
+  {
     id: 'person-picker',
     label: 'PersonPicker',
     group: 'data',
@@ -495,6 +539,12 @@ export const catalog = [
   },
   { id: 'table', label: 'Table', group: 'data', Section: TableSection },
   {
+    id: 'table-flush',
+    label: 'Table flush and group headers',
+    group: 'data',
+    Section: TableFlushSection,
+  },
+  {
     id: 'table-selection',
     label: 'Table selection',
     group: 'data',
@@ -547,6 +597,12 @@ export const catalog = [
     label: 'LineChart',
     group: 'data',
     Section: LineChartSection,
+  },
+  {
+    id: 'line-chart-fit',
+    label: 'LineChart fitted axis',
+    group: 'data',
+    Section: LineChartFitSection,
   },
   {
     id: 'app-header',

@@ -1,6 +1,8 @@
 import {
+  type BadgeAppearance,
   type BadgeSize,
   type BadgeTone,
+  badgeAppearances,
   badgeClassNames,
   badgeSizes,
   badgeTones,
@@ -9,23 +11,44 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 
 import { cx } from '../class-names.js';
 
-export { badgeSizes, badgeTones };
-export type { BadgeSize, BadgeTone };
+export { badgeAppearances, badgeSizes, badgeTones };
+export type { BadgeAppearance, BadgeSize, BadgeTone };
 
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   children: ReactNode;
+  /**
+   * `md` (the default) is the control-height pill; `sm` has no least
+   * height, so it never makes a table row or a line of text taller: use it
+   * in a table cell and beside words.
+   */
   size?: BadgeSize;
   tone?: BadgeTone;
+  /**
+   * `outline` (the default) is the pill with its tone on its edge; `dot` a
+   * quiet status, a dot in the tone before words in the text colour, no
+   * edge or fill; `soft` the tone's tint with its words in the tone's ink,
+   * a filled marker after a row's name.
+   */
+  appearance?: BadgeAppearance;
 };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
-  { children, className, size = 'md', tone = 'neutral', ...rest },
+  {
+    appearance = 'outline',
+    children,
+    className,
+    size = 'md',
+    tone = 'neutral',
+    ...rest
+  },
   ref,
 ) {
+  if (!(badgeAppearances as readonly unknown[]).includes(appearance))
+    throw new RangeError(`Unknown Badge appearance: ${String(appearance)}`);
   return (
     <span
       ref={ref}
-      className={cx(...badgeClassNames(tone, size), className)}
+      className={cx(...badgeClassNames(tone, size, appearance), className)}
       {...rest}
     >
       {children}

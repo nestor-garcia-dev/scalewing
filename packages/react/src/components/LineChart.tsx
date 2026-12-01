@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { cx } from '../class-names.js';
+import { type ChartDomain, chartDomains } from '../chart-scale-fit.js';
 import { type ChartStrokeTone } from '../css/chart-tones.js';
 import {
   assertLineChartInput,
@@ -31,6 +32,7 @@ import { useChartWidth } from './chart/use-chart-width.js';
 import { LineChartDrawing } from './line-chart/LineChartDrawing.js';
 
 export type {
+  ChartDomain,
   LineChartBand,
   LineChartComparison,
   LineChartCurve,
@@ -39,7 +41,7 @@ export type {
   LineChartPeriod,
   LineChartPoint,
 };
-export { lineChartCurves };
+export { chartDomains, lineChartCurves };
 
 export type LineChartProps = Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -56,7 +58,18 @@ export type LineChartProps = Omit<
    * value until the next date, as a balance that changes on a day does.
    */
   curve?: LineChartCurve;
-  /** Fills the area between the line and zero with a tint of its tone. */
+  /**
+   * The value axis's reach: `zero` (the default) runs through zero, so a
+   * value's height is its size; `fit` runs from a little under the least
+   * value (comparison and level included) to a little over the greatest, in
+   * round steps, never crossing zero for values all on one side of it, so
+   * a line that moves a little, such as a percent, shows its movement.
+   */
+  domain?: ChartDomain;
+  /**
+   * Fills the area between the line and zero with a tint of its tone (the
+   * axis's nearer end when a fitted axis does not reach zero).
+   */
   area?: boolean;
   /** The line's stroke tone (default `accent`). */
   tone?: ChartStrokeTone;
@@ -119,6 +132,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
       className,
       comparison,
       curve = 'linear',
+      domain = 'zero',
       endLabel = true,
       formatDate = sameDate,
       formatTick,
@@ -141,6 +155,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
       valueLabel,
       points,
       curve,
+      domain,
       tone,
       markers,
       markersLabel,
@@ -169,6 +184,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
         to: lineChartDay('to', band.to),
       })),
       curve,
+      domain,
       area,
       markers: markers.map((m) => ({
         day: lineChartDay('x', m.x),

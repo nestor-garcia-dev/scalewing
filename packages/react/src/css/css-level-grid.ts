@@ -116,9 +116,9 @@ function tableRules(): string {
   border-radius: var(--sw-radius-pill);
   color: var(--sw-color-text);
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
   padding-inline: var(--sw-space-1);
   text-align: center;
+  white-space: nowrap;
 }
 
 .${levelGridLevelClass(0)} .sw-chart-legend-swatch,

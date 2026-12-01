@@ -31,6 +31,18 @@ function levelOf(count: number): LevelGridLevel {
   return 0;
 }
 
+/** Wingbeats a minute at the feeder, a figure long enough to need a short form. */
+function wingbeatRows(): LevelGridRow[] {
+  return days.map((label, day) => ({
+    label,
+    cells: counts[day]!.map((count) => ({
+      level: levelOf(count),
+      value: (count * 110).toLocaleString('en-US'),
+      compactValue: `${((count * 110) / 1000).toFixed(1)}K`,
+    })),
+  }));
+}
+
 function feederRows(withValues: boolean): LevelGridRow[] {
   return days.map((label, day) => ({
     label,
@@ -45,7 +57,7 @@ export function LevelGridSection() {
   return (
     <Section
       id="level-grid"
-      purpose="LevelGrid is rows by columns whose cells each sit at one of four levels, such as how busy each hour of each weekday is: a captioned table whose cells are tiles in their level's fill, optionally holding a value, with a key of the four levels under it. The table is its own text equivalent: each cell reads as its value and its level's name. The levels step apart in lightness in every palette; a value sits on a small surface pill so it keeps its contrast on every level. transposeBelow md turns it on a phone, its columns becoming rows."
+      purpose="LevelGrid is rows by columns whose cells each sit at one of four levels, such as how busy each hour of each weekday is: a captioned table whose cells are tiles in their level's fill, optionally holding a value, with a key of the four levels under it. The table is its own text equivalent: each cell reads as its value and its level's name. The levels step apart in lightness in every palette; a value sits on a small surface pill so it keeps its contrast on every level. transposeBelow md turns it on a phone, its columns becoming rows. A value stays on one line; a cell's compactValue (1.4K for 1,430) takes its place below md."
       title="LevelGrid"
       usage={`<LevelGrid
   label="Birds at the feeder by hour"
@@ -85,6 +97,20 @@ export function LevelGridSection() {
               label="Birds at the feeder by hour, counted"
               levels={levels}
               rows={feederRows(true)}
+              transposeBelow="md"
+            />
+          </Stack>
+        </Card>
+        <Card padding={5}>
+          <Stack gap={3}>
+            <Text as="h3" variant="title">
+              Wingbeats a minute at the feeder
+            </Text>
+            <LevelGrid
+              columns={hours}
+              label="Wingbeats a minute at the feeder"
+              levels={levels}
+              rows={wingbeatRows()}
               transposeBelow="md"
             />
           </Stack>
