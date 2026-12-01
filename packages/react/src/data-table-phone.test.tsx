@@ -1,0 +1,369 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { DataTable, type DataTableColumn } from './components/DataTable.js';
+import { assertDataTableColumns } from './components/data-table/assert-columns.js';
+import {
+  base,
+  columns,
+  labels,
+  pages,
+  type Sighting,
+  sightings,
+  stubWidth,
+} from './data-table.test-support.js';
+
+beforeEach(() => stubWidth(true));
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+const factColumns: DataTableColumn<Sighting>[] = [
+  columns[0]!,
+  { ...columns[1]!, phone: 'fact' },
+  { id: 'site', header: 'Site', phone: 'fact', cell: (row) => row.site },
+];
+
+const cellColumns: DataTableColumn<Sighting>[] = [
+  columns[0]!,
+  { ...columns[1]!, phone: 'cell' },
+  {
+    id: 'site',
+    header: 'Site',
+    phone: 'cell',
+    cell: (row) => row.site,
+    total: 'All sites',
+  },
+];
+
+describe('DataTable on a phone', () => {
+  it('lists the rows as ListRows named by the label, no table', () => {
+    render(<DataTable {...base} rows={sightings} />);
+    expect(screen.queryByRole('table')).toBeNull();
+    const list = screen.getByRole('list', { name: 'Sightings' });
+    expect(list.querySelectorAll('.sw-list-row')).toHaveLength(2);
+    expect(list.closest('.sw-list-group')!.className).toContain(
+      'sw-list-group-panel',
+    );
+  });
+
+  it('turns the columns marked as facts into each row labelled facts, toned, a blank one left out', () => {
+    render(
+      <DataTable
+        {...base}
+        columns={factColumns}
+        rows={[...sightings, { species: 'Dunlin', count: 4, site: ' ' }]}
+      />,
+    );
+    const avocet = screen.getByText('Avocet').closest('.sw-list-row')!;
+    const facts = avocet.querySelectorAll('.sw-list-row-fact');
+    expect([...facts].map((fact) => fact.textContent)).toEqual([
+      'Count -3',
+      'Site Lagoon',
+    ]);
+    expect(avocet.querySelector('.sw-list-row-value-danger')!.textContent).toBe(
+      '-3',
+    );
+    const dunlin = screen.getByText('Dunlin').closest('.sw-list-row')!;
+    expect(dunlin.querySelectorAll('.sw-list-row-fact')).toHaveLength(1);
+  });
+
+  it('takes the facts a row gives itself when no column is marked', () => {
+    render(
+      <DataTable
+        {...base}
+        listRow={(row) => ({
+          title: row.species,
+          facts: [{ label: 'Where', value: row.site }],
+        })}
+        rows={sightings}
+      />,
+    );
+    expect(screen.getByText('Reed bed').className).toBe(
+      'sw-list-row-fact-value',
+    );
+  });
+
+  it('refuses a row own facts beside marked columns', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() =>
+      render(
+        <DataTable
+          {...base}
+          columns={factColumns}
+          listRow={(row) => ({
+            title: row.species,
+            facts: [{ label: 'Where', value: row.site }],
+          })}
+          rows={sightings}
+        />,
+      ),
+    ).toThrow(RangeError);
+  });
+
+  it('puts the columns marked as cells under a pinned header, the total in them too', () => {
+    render(
+      <DataTable
+        {...base}
+        columns={cellColumns}
+        rows={sightings}
+        total={{ title: 'Total' }}
+      />,
+    );
+    const head = document.querySelector('.sw-list-columns-head')!;
+    expect(head.textContent).toBe('CountSite');
+    expect(head.querySelectorAll('.sw-list-cell-start')).toHaveLength(1);
+    const footer = document.querySelector('.sw-list-group-footer')!;
+    expect(footer.querySelector('.sw-list-row-cells')!.textContent).toBe(
+      'Count 9Site All sites',
+    );
+  });
+
+  it('bounds a list with a total, pins the total and says the list scrolls', () => {
+    render(
+      <DataTable
+        {...base}
+        maxRows={1}
+        rows={sightings}
+        scrollNote={{
+          table: () => 'the table scrolls',
+          list: (count) => `${count} sightings · the list scrolls`,
+        }}
+        total={{ title: 'Total', value: '9' }}
+      />,
+    );
+    expect(document.querySelector('.sw-list-group-scroll')).not.toBeNull();
+    expect(
+      document.querySelector('.sw-list-group-footer')!.textContent,
+    ).toContain('Total');
+    expect(screen.getByText('2 sightings · the list scrolls')).toBeTruthy();
+  });
+
+  it('draws rows without a panel of their own in a card', () => {
+    render(<DataTable {...base} inCard rows={sightings} />);
+    expect(document.querySelector('.sw-list-group-plain')).not.toBeNull();
+  });
+
+  it('presses a row with onOpen, or with its own onPress without one', () => {
+    const onOpen = vi.fn();
+    const onPress = vi.fn();
+    const { rerender } = render(
+      <DataTable {...base} onOpen={onOpen} rows={sightings} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Avocet -3' }));
+    expect(onOpen).toHaveBeenCalledWith(sightings[1]);
+    rerender(
+      <DataTable
+        {...base}
+        listRow={(row) => ({ title: row.species, onPress })}
+        rows={sightings}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Grey heron' }));
+    expect(onPress).toHaveBeenCalled();
+  });
+
+  it('bounds a list without a total to maxRows', () => {
+    render(<DataTable {...base} maxRows={1} rows={sightings} />);
+    expect(document.querySelector('.sw-list-group-scroll')).not.toBeNull();
+    expect(document.querySelector('.sw-list-group-footer')).toBeNull();
+  });
+
+  it('reads a null or undefined fact or cell as blank', () => {
+    const { rerender } = render(
+      <DataTable
+        {...base}
+        columns={[
+          columns[0]!,
+          { ...columns[1]!, phone: 'fact' },
+          {
+            id: 'site',
+            header: 'Site',
+            phone: 'fact',
+            cell: (row) => (row.count < 0 ? null : undefined),
+          },
+        ]}
+        rows={sightings}
+      />,
+    );
+    const avocet = screen.getByText('Avocet').closest('.sw-list-row')!;
+    expect(avocet.querySelectorAll('.sw-list-row-fact')).toHaveLength(1);
+    rerender(
+      <DataTable
+        {...base}
+        columns={[
+          columns[0]!,
+          { ...columns[1]!, phone: 'cell' },
+          {
+            id: 'site',
+            header: 'Site',
+            phone: 'cell',
+            cell: () => null,
+          },
+        ]}
+        rows={sightings}
+      />,
+    );
+    const cells = screen
+      .getByText('Avocet')
+      .closest('.sw-list-row')!
+      .querySelectorAll('.sw-list-row-cell');
+    expect(cells[1]!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('draws a row note inside the row, describing a pressable row', () => {
+    render(
+      <DataTable
+        {...base}
+        onOpen={() => undefined}
+        rowNote={(row) => (row.count < 0 ? 'Count again before dusk.' : null)}
+        rows={sightings}
+      />,
+    );
+    const note = screen.getByText('Count again before dusk.');
+    expect(note.className).toBe('sw-list-row-note');
+    const row = screen.getByRole('button', { name: 'Avocet -3' });
+    expect(row.contains(note)).toBe(true);
+    expect(row.getAttribute('aria-describedby')).toContain(note.id);
+    expect(row.className).toContain('sw-list-row-lined');
+  });
+});
+
+describe('DataTable phone columns', () => {
+  it('refuses a marked column whose cell is not text', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() =>
+      render(
+        <DataTable
+          {...base}
+          columns={[
+            columns[0]!,
+            {
+              ...columns[1]!,
+              phone: 'fact',
+              cell: (row) => <b>{row.count}</b>,
+            },
+          ]}
+          rows={sightings}
+        />,
+      ),
+    ).toThrow("A DataTable phone column's cell and total must be text: count");
+  });
+});
+
+describe('DataTable a page at a time on a phone', () => {
+  const paged = {
+    ...base,
+    labels,
+    rangeLabel: () => 'range',
+    listedLabel: (shown: number, all: number) => `${shown} of ${all} shown`,
+    loading: null,
+    error: null,
+  };
+
+  it('lists every page read, with a button for the next one and the listed line', () => {
+    const list = pages();
+    render(<DataTable {...paged} pages={list} />);
+    expect(screen.queryByRole('navigation')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show 25 more' }));
+    expect(list.showMore).toHaveBeenCalled();
+    expect(screen.getByText('2 of 60 shown')).toBeTruthy();
+  });
+
+  it('turns the button to Try again with an alert when the next page failed, and holds it while it reads', () => {
+    const { rerender } = render(
+      <DataTable {...paged} pages={pages({ more: 'failed' })} />,
+    );
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toBe('Could not read more.');
+    rerender(<DataTable {...paged} pages={pages({ more: 'loading' })} />);
+    expect(
+      (
+        screen.getByRole('button', {
+          name: 'Show 25 more',
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
+  });
+
+  it('draws no button once every page is read', () => {
+    render(<DataTable {...paged} pages={pages({ hasMore: false })} />);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('assertDataTableColumns', () => {
+  const fact = (id: string): DataTableColumn<Sighting> => ({
+    id,
+    header: id,
+    phone: 'fact',
+    cell: () => id,
+  });
+
+  it('refuses facts and cells in one table, more than three facts, too few cells, an unknown phone', () => {
+    expect(() =>
+      assertDataTableColumns([...factColumns, { ...cellColumns[2]!, id: 'x' }]),
+    ).toThrow('facts or cells, not both');
+    expect(() =>
+      assertDataTableColumns(['a', 'b', 'c', 'd'].map(fact)),
+    ).toThrow('at most 3');
+    expect(() => assertDataTableColumns(cellColumns.slice(0, 2))).toThrow(
+      RangeError,
+    );
+    expect(() =>
+      assertDataTableColumns([{ ...fact('a'), phone: 'chip' as never }]),
+    ).toThrow('Unknown DataTable column phone: chip');
+    expect(() => assertDataTableColumns(factColumns)).not.toThrow();
+    expect(() => assertDataTableColumns(cellColumns)).not.toThrow();
+  });
+});
+
+describe('DataTable blank phone cells and notes', () => {
+  it('draws a cell column without a total, and a blank cell, as empty cells that are not read', () => {
+    render(
+      <DataTable
+        {...base}
+        columns={[
+          columns[0]!,
+          { ...columns[1]!, phone: 'cell', total: undefined },
+          {
+            id: 'site',
+            header: 'Site',
+            phone: 'cell',
+            cell: (row) => (row.count < 0 ? '' : row.site),
+            total: 'All sites',
+          },
+        ]}
+        rows={sightings}
+        total={{ title: 'Total' }}
+      />,
+    );
+    const footer = document.querySelector('.sw-list-group-footer')!;
+    const totals = footer.querySelectorAll('.sw-list-row-cell');
+    expect(totals[0]!.getAttribute('aria-hidden')).toBe('true');
+    expect(totals[0]!.textContent).toBe('');
+    expect(totals[1]!.textContent).toBe('Site All sites');
+    const avocet = screen.getByText('Avocet').closest('.sw-list-row')!;
+    const cells = avocet.querySelectorAll('.sw-list-row-cell');
+    expect(cells[1]!.getAttribute('aria-hidden')).toBe('true');
+    expect(avocet.querySelector('.sw-list-row-cells')!.textContent).toBe(
+      'Count -3',
+    );
+  });
+
+  it('describes a row that does not press by its note', () => {
+    render(
+      <DataTable
+        {...base}
+        rowNote={(row) => (row.count < 0 ? 'Count again before dusk.' : null)}
+        rows={sightings}
+      />,
+    );
+    const note = screen.getByText('Count again before dusk.');
+    const row = note.closest('.sw-list-row')!;
+    expect(row.tagName).toBe('DIV');
+    expect(row.getAttribute('aria-describedby')).toBe(note.id);
+  });
+});

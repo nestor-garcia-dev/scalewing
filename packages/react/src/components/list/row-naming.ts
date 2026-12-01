@@ -9,8 +9,8 @@ function ids(...parts: (string | false)[]): string | undefined {
 
 /**
  * A pressable row's name (its title, the unread words and its value) and
- * description (its detail lines, its tag and its line of facts or
- * cells), by the ids its parts carry.
+ * description (its detail lines, its tag, its line of facts or cells and
+ * its note), by the ids its parts carry.
  */
 export function rowNaming(
   id: string,
@@ -23,6 +23,8 @@ export function rowNaming(
     tag?: ReactNode;
     /** The row has a line of facts or cells under its title. */
     lined?: boolean;
+    /** The row has a note across it. */
+    noted?: boolean;
   },
 ) {
   const hasTag = hasSlot(row.tag);
@@ -40,6 +42,7 @@ export function rowNaming(
       Boolean(row.valueDetail) && `${id}-value-detail`,
       hasTag && `${id}-tag`,
       Boolean(row.lined) && `${id}-line`,
+      Boolean(row.noted) && `${id}-note`,
     ),
   };
 }

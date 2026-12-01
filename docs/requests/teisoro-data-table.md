@@ -1,0 +1,27 @@
+Scalewing request from Teisoro.
+
+Status: staged for review (requested 2026-12-01; Teisoro CAP-02 F-001-S11 task 3815, one table for both products, decision D-79; agreed with the F-020 coordinator to build on the 1.77.0 design pass pieces, `teisoro-list-row-facts.md` and `teisoro-table-flush-groups.md`).
+Renderer: react
+Missing surface: `DataTable`, a list's rows as a `Table` on a wide screen and as `ListRow`s on a phone, and `ListRow note`.
+Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: Teisoro's 27 list pages share one table (its `ReportTable`): a table on a wide screen, list rows on a phone, when every row shows at once (with or without a total), bounded to 12 rows that scroll with the header pinned and the total pinned under them when there is one, as `ReportTable` does today; otherwise 25 a page with ‹ and › when it does not. Its point of sale (a second app) needs the same table for its Lanes page and cannot import Teisoro's code, so the one copy moves here rather than being built twice. The Lanes page also needs a line under a row (what a lane needs) on both widths, which no table or row draws.
+Existing surface this might already be: `Table` with `maxHeight`, `TableFooter sticky`, `stickyHeader="page"` and `flush`; `ListGroup` with `maxHeight`, `footer` and `columns`; `ListRow` with `facts` and `cells`; `Pagination`; `breakpointQuery`. `DataTable` composes them and adds no table or list styling of its own beyond the row note; the rule of which to draw at which width, and how a column becomes a phone fact or cell, is what moves.
+Teisoro use: `ReportTable` becomes a one-file adapter passing Teisoro's catalog words to `DataTable` (the 27 pages untouched); the POS back office's Lanes page draws its lanes with it and its attention line as `rowNote`.
+
+## API (2026-12-01)
+
+- `DataTable` props, every word the consumer's:
+  - The name: `aria-label` or `aria-labelledby` (the table, its region, the phone's list and the `Pagination` landmark).
+  - `columns: DataTableColumn<Row>[]`: `id`, `header`, `cell(row)`, `numeric`, `tone(row)`, `width`, `sort` with `onSort`, `total`, `totalTone`, `headerHidden`. A column marked `phone: 'fact'` or `'cell'` has text for its `cell` and `total` (checked when drawn, so a page may build its columns from shared helpers): a fact is labelled by the `header` and toned by `tone`, up to three, a blank cell leaving that row's fact out; cells (two to eight columns) sit under a `ListGroup columns` header (`numeric` at the end, else the start), every cell given. Facts or cells, not both. Unmarked columns draw only on a wide screen.
+  - `rowKey(row, index)`, `listRow(row)` (`DataTableListRow`: `ListRow`'s `title`, `titleLang`, `detail`, `value`, `valueDetail`, `valueTone`, `valueBadge`, `leading`, `tag`, `action`, `onPress`, `facts`; its own `facts` only when no column is marked), `onOpen(row)` (the whole row presses on both widths), `empty`, `columnRules`, `inCard` (wide: `Table flush`; phone: `ListGroup plain`).
+  - `rowNote(row)`: an optional node. Wide: a row of its own under the row, one cell across every column, the noted row without its hairline. Phone: `ListRow note`. Both: the row's `aria-describedby`. Words carry the meaning, never a colour alone.
+  - Every row at once (`rows`), always bounded to `maxRows` whether or not there is a total: `total` (the phone's total `DataTableListRow`; its presence draws the columns' `total` row on a wide screen), `maxRows` (default `dataTableMaxRows`, 12), `scrollNote` (`{ table(count), list(count) }`, a caption once the rows are more than `maxRows`).
+  - A page at a time: `pages` (`DataTablePages`, the consumer's paging state: `status`, `rows`, `listed`, `page`, `pageCount`, `first`, `last`, `total`, `hasMore`, `more`, `goTo`, `showMore`), `rangeLabel(first, last, total)`, `listedLabel(shown, total)`, `labels` (`previous`, `next`, `showMore`, `tryAgain`, `moreFailed`), `loading` and `error` (nodes for the first page's read). The paging hook stays the consumer's.
+- `ListRow note?: ReactNode`: a line across the row under its title and any facts or cells; a pressable row is described by it.
+- `ListGroup columns` now reach a `footer` row too, so a total row's `cells` line up with the rows'.
+- A blank phone cell (`null` or `undefined` too), or a cell column without a `total` in the total row, is an empty cell (`ListRow cells` now take a blank value: an empty cell hidden from assistive technology, its column's label not read). A row's note describes it on a phone whether it presses or not: a statement row's `aria-describedby` is its note alone, and a statement row without a note is unchanged.
+- Fails closed (`RangeError`): more than three fact columns, facts and cells in one table, cell columns outside two to eight, an unknown `phone`, a marked column's cell or total that is not text, a row's own `facts` beside marked columns; ListRow's and ListGroup's own refusals stand.
+- The phone switch is `breakpointQuery('below', 'md')` in script; without `matchMedia` it draws the table.
+- New classes: `sw-table-row-noted`, `sw-table-note`, `sw-list-row-note`. New export `dataTableMaxRows`.
+- Not here: a joined detail line built from the columns. The phone row's line of columns is facts or cells; `detail` stays `ListRow`'s free line for words that are no column. A consumer moving pages over may compute a row's `facts` itself until it marks columns.
+
+Evidence: `packages/react/src/data-table.test.tsx`, `data-table-phone.test.tsx`, `list-row-line.test.tsx` (note); gallery "DataTable".

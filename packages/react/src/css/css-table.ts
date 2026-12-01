@@ -48,6 +48,10 @@ import {
   tableFlushClassCatalog,
 } from './css-table-flush.js';
 import {
+  cssTableNoteClasses,
+  tableNoteClassCatalog,
+} from './css-table-note.js';
+import {
   cssTableSortClasses,
   tableSortClassCatalog,
 } from './css-table-sort.js';
@@ -145,6 +149,8 @@ ${cssTableTotalRowClasses()}
 
 ${cssTableRowRuleClasses()}
 
+${cssTableNoteClasses()}
+
 ${cssTableFooterClasses()}
 
 ${cssTablePagePinClasses()}
@@ -174,6 +180,7 @@ export function tableClassCatalog(): string[] {
     ...tableLedgerClassCatalog(),
     ...tableTotalRowClassCatalog(),
     ...tableRowRuleClassCatalog(),
+    ...tableNoteClassCatalog(),
     ...tableFooterClassCatalog(),
     ...tablePagePinClassCatalog(),
     ...tableBoundedClassCatalog(),

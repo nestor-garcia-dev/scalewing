@@ -42,6 +42,7 @@ import { FilterChipsSection } from './sections/filter-chips.js';
 import { FilterChipsNeutralSection } from './sections/filter-chips-neutral.js';
 import { BadgeAppearanceSection } from './sections/badge-appearance.js';
 import { TableFlushSection } from './sections/table-flush.js';
+import { DataTableSection } from './sections/data-table.js';
 import { LineChartFitSection } from './sections/line-chart-fit.js';
 import { ListRowFactsSection } from './sections/list-row-facts.js';
 import { ToolbarSection } from './sections/toolbar.js';
@@ -543,6 +544,12 @@ export const catalog = [
     label: 'Table flush and group headers',
     group: 'data',
     Section: TableFlushSection,
+  },
+  {
+    id: 'data-table',
+    label: 'DataTable',
+    group: 'data',
+    Section: DataTableSection,
   },
   {
     id: 'table-selection',

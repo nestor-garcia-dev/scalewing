@@ -21,7 +21,11 @@ export type ListRowFact = {
   tone?: ListRowValueTone;
 };
 
-/** One number in a row of a ListGroup with `columns`: its value and a tone. */
+/**
+ * One number in a row of a ListGroup with `columns`: its value and a tone.
+ * A blank value is a column with no figure in this row: an empty cell,
+ * hidden from assistive technology, so its column's label is not read.
+ */
 export type ListRowCell = { value: string; tone?: ListRowValueTone };
 
 /**
@@ -57,9 +61,10 @@ export function assertListColumns(columns: readonly ListGroupColumn[]): void {
 }
 
 /**
- * Refuses a row line it cannot draw: more than three facts, a blank label
- * or value, an unknown tone, cells outside a ListGroup with `columns` or
- * not one per column, and facts and cells on one row.
+ * Refuses a row line it cannot draw: more than three facts, a blank fact
+ * label or value, a cell value that is not text, an unknown tone, cells
+ * outside a ListGroup with `columns` or not one per column, and facts and
+ * cells on one row.
  */
 export function assertListRowLine(
   facts: readonly ListRowFact[] | undefined,
@@ -87,8 +92,8 @@ export function assertListRowLine(
         `ListRow cells must be one per column (${columns.length}); received ${cells.length}`,
       );
     for (const cell of cells) {
-      if (isBlankText(cell.value))
-        throw new RangeError('ListRow cell value must be non-empty text');
+      if (typeof cell.value !== 'string')
+        throw new RangeError('ListRow cell value must be text');
       assertTone('cell', cell.tone);
     }
   }

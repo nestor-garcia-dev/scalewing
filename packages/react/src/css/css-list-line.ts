@@ -23,7 +23,8 @@ function columnCountRules(): string {
  * says so), in tabular numerals at the label size. The header over them is
  * the table header's type, on the surface, pinned to the top of the page or
  * of the group's own scroll region with the row padding's inset, so its
- * columns are the rows' columns.
+ * columns are the rows' columns. A note runs across the row under all of
+ * it, in the row's own text.
  */
 export function cssListLineClasses(): string {
   return `.sw-list-row-lined { flex-wrap: wrap; row-gap: var(--sw-space-1); }
@@ -37,6 +38,12 @@ export function cssListLineClasses(): string {
 }
 
 ${equalColumnsRule('sw-list-row-facts', listRowFactLimit)}
+
+.sw-list-row-note {
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 .sw-list-row-fact {
   display: flex;
@@ -102,6 +109,7 @@ export function listLineClassCatalog(): string[] {
     'sw-list-row-fact-value',
     'sw-list-row-cells',
     'sw-list-row-cell',
+    'sw-list-row-note',
     'sw-list-columns-head',
     'sw-list-column',
     'sw-list-cell-start',
