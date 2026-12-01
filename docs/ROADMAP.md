@@ -964,5 +964,5 @@ summary takes its own line under the title instead of wrapping beside it
 
 Teisoro CAP-01 F-020-S27 task 3780: below `md` a `Toolbar`'s end controls
 share the end's row, and a `PeriodPicker` given that width fills it with the
-chevron at its end (`teisoro-toolbar-phone-fill.md`). Next: one
-`@scalewing/react` patch release Teisoro pins.
+chevron at its end (`teisoro-toolbar-phone-fill.md`). Released in
+`@scalewing/react` 1.78.2; next: Teisoro pins it.
