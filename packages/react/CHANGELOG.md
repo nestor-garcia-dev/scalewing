@@ -1,5 +1,11 @@
 # @scalewing/react
 
+## 1.78.0
+
+### Minor Changes
+
+- bfd9123: New `DataTable`: a list's rows as a `Table` on a wide screen and as `ListRow`s on a phone (below `md`), every word the consumer's. Every row at once, bounded to `maxRows` (`dataTableMaxRows`, 12) with the header and any total pinned and a scroll line; or a page at a time with `Pagination`, and on a phone a button that lists the next page. Columns marked `phone: 'fact'` or `'cell'` become a phone row's labelled facts or its cells under a pinned header; `rowNote` is a line under a row on both widths, read as its description; `inCard` sets the table `flush`. `ListRow` gains `note`, which describes the row whether it presses or not (other statement rows are unchanged); `ListRow` `cells` take a blank value as an empty cell (no longer a `RangeError`); `ListGroup` `columns` now reach its `footer` row. Exports its types. New classes `sw-table-row-noted`, `sw-table-note`, `sw-list-row-note`. No new tokens or dependencies. Request: `docs/requests/teisoro-data-table.md`.
+
 ## 1.77.1
 
 ### Patch Changes
