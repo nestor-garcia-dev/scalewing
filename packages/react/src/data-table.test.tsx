@@ -106,11 +106,56 @@ describe('DataTable on a wide screen', () => {
     expect(screen.queryByText('scrolls')).toBeNull();
   });
 
-  it('sits flush in a card, with column rules', () => {
-    render(<DataTable {...base} columnRules inCard rows={sightings} />);
-    const table = screen.getByRole('table');
-    expect(table.className).toContain('sw-table-flush');
-    expect(table.className).toContain('sw-table-column-rules');
+  it('sits flush with inCard as in 1.78.0, flush deciding on its own when given', () => {
+    const table = () => screen.getByRole('table').className;
+    const { rerender } = render(
+      <DataTable {...base} columnRules inCard rows={sightings} />,
+    );
+    expect(table()).toContain('sw-table-flush');
+    expect(table()).toContain('sw-table-column-rules');
+    rerender(<DataTable {...base} flush={false} inCard rows={sightings} />);
+    expect(table()).not.toContain('sw-table-flush');
+    rerender(<DataTable {...base} flush rows={sightings} />);
+    expect(table()).toContain('sw-table-flush');
+    rerender(<DataTable {...base} rows={sightings} />);
+    expect(table()).not.toContain('sw-table-flush');
+  });
+
+  it('puts no row prop on the table element', () => {
+    // React drops a function prop on a DOM element with an error, so both count.
+    const error = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    const onOpen = vi.fn();
+    const { rerender } = render(
+      <DataTable
+        {...base}
+        flush
+        inCard
+        onOpen={onOpen}
+        rowNote={() => 'Note'}
+        rows={sightings}
+        total={total}
+      />,
+    );
+    const names = () =>
+      [...screen.getByRole('table').attributes].map((attribute) =>
+        attribute.name.toLowerCase(),
+      );
+    const allowed = ['aria-label', 'class'];
+    expect(names().filter((name) => !allowed.includes(name))).toEqual([]);
+    rerender(
+      <DataTable
+        {...base}
+        error={null}
+        labels={labels}
+        loading={null}
+        pages={pages()}
+        rangeLabel={() => 'range'}
+      />,
+    );
+    expect(names().filter((name) => !allowed.includes(name))).toEqual([]);
+    expect(error).not.toHaveBeenCalled();
   });
 
   it('presses a whole row with onOpen and keeps hidden and sortable headings', () => {

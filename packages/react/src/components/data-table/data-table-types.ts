@@ -136,10 +136,16 @@ export type DataTableBaseProps<Row> = AccessibleName & {
   columnRules?: boolean;
   /**
    * The table sits in a card: flush with the card's padding on a wide
-   * screen (`Table flush`), rows with no panel of their own on a phone
-   * (`ListGroup variant="plain"`).
+   * screen (`Table flush`, unless `flush` says otherwise), rows with no
+   * panel of their own on a phone (`ListGroup variant="plain"`).
    */
   inCard?: boolean;
+  /**
+   * Decides the wide table's flush on its own when given, over `inCard`
+   * (`inCard` with `flush={false}`: plain phone rows, a table that is not
+   * flush). Left out, `inCard` decides. A phone's rows never read it.
+   */
+  flush?: boolean;
 };
 
 /**

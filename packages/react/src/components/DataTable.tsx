@@ -2,7 +2,6 @@
 
 import { type ReactNode } from 'react';
 
-import { type AccessibleName } from '../accessible-name.js';
 import { breakpointQuery } from '../css/breakpoints.js';
 import { Button } from './Button.js';
 import { ButtonGroup } from './ButtonGroup.js';
@@ -14,6 +13,12 @@ import {
   type DataTableTotalProps,
 } from './data-table/data-table-types.js';
 import { assertDataTableColumns } from './data-table/assert-columns.js';
+import {
+  isPaged,
+  nameOf,
+  rowParts,
+  wideFlush,
+} from './data-table/data-table-parts.js';
 import { Pagination } from './Pagination.js';
 import { Stack } from './Stack.js';
 import { Text } from './Text.js';
@@ -35,32 +40,6 @@ export type {
 export const dataTableMaxRows = 12;
 
 const belowMd = breakpointQuery('below', 'md');
-
-/** The table's name, given one way, as `Pagination` and the list take it. */
-function nameOf<Row>(props: DataTableProps<Row>): AccessibleName {
-  return props['aria-labelledby'] === undefined
-    ? { 'aria-label': props['aria-label']! }
-    : { 'aria-labelledby': props['aria-labelledby'] };
-}
-
-/** What both widths draw the rows from. */
-function rowParts<Row>(props: DataTableProps<Row>) {
-  return {
-    ...nameOf(props),
-    columns: props.columns,
-    rowKey: props.rowKey,
-    listRow: props.listRow,
-    onOpen: props.onOpen,
-    rowNote: props.rowNote,
-    inCard: props.inCard,
-  };
-}
-
-function isPaged<Row>(
-  props: DataTableProps<Row>,
-): props is DataTablePagedProps<Row> {
-  return props.pages !== undefined;
-}
 
 function Empty({ words }: { words: string }) {
   return <Text color="muted">{words}</Text>;
@@ -95,11 +74,17 @@ function TotalTable<Row>({
   const shared = { ...rowParts(props), rows, maxRows };
   return withLine(
     phone ? (
-      <DataTablePhone {...shared} total={total} />
+      <DataTablePhone
+        {...shared}
+        inCard={props.inCard}
+        listRow={props.listRow}
+        total={total}
+      />
     ) : (
       <DataTableWide
         {...shared}
         columnRules={props.columnRules}
+        flush={wideFlush(props)}
         totalRow={total !== undefined}
       />
     ),
@@ -125,7 +110,12 @@ function PagedTable<Row>({
   if (phone)
     return (
       <Stack gap={3}>
-        <DataTablePhone {...shared} rows={pages.listed} />
+        <DataTablePhone
+          {...shared}
+          inCard={props.inCard}
+          listRow={props.listRow}
+          rows={pages.listed}
+        />
         {pages.hasMore ? (
           <ButtonGroup justify="start">
             <Button
@@ -150,6 +140,7 @@ function PagedTable<Row>({
       <DataTableWide
         {...shared}
         columnRules={props.columnRules}
+        flush={wideFlush(props)}
         rows={pages.rows}
         totalRow={false}
       />
@@ -176,7 +167,9 @@ function PagedTable<Row>({
  * phone, and the consumer's `loading` and `error` for the first page.
  * Columns marked `phone` become each phone row's labelled facts or its
  * cells under a pinned header; `rowNote` adds a line under a row on both
- * widths. Invalid phone columns throw a `RangeError`.
+ * widths. `inCard` sets the wide table flush with a card's padding and a
+ * phone's rows with no panel; `flush`, when given, decides the wide table's
+ * flush on its own. Invalid phone columns throw a `RangeError`.
  */
 export function DataTable<Row>(props: DataTableProps<Row>) {
   assertDataTableColumns(props.columns);

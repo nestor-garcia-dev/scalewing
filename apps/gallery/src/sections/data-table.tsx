@@ -109,7 +109,7 @@ export function DataTableSection() {
   return (
     <Section
       id="data-table"
-      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. Columns marked phone 'fact' are each phone row's labelled facts (phone 'cell' columns sit under a pinned header instead). rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows."
+      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. inCard sets the wide table level with its card's padding and draws a phone's rows with no panel; flush, when given, decides the wide table's flush on its own (inCard with flush={false} keeps the table's own padding). Columns marked phone 'fact' are each phone row's labelled facts (phone 'cell' columns sit under a pinned header instead). rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows."
       title="DataTable"
       usage={`<DataTable
   aria-label="Colonies"
@@ -147,24 +147,37 @@ export function DataTableSection() {
             />
           </Stack>
         </Card>
-        <DataTable
-          {...shared}
-          aria-label="Colonies, five at a time"
-          error={<Text color="danger">The colonies could not be read.</Text>}
-          labels={{
-            previous: 'Previous page',
-            next: 'Next page',
-            showMore: 'Show 5 more',
-            tryAgain: 'Try again',
-            moreFailed: 'The next colonies could not be read.',
-          }}
-          listedLabel={(shown, total) => `${shown} of ${total} colonies shown`}
-          loading={<Text>Reading the colonies…</Text>}
-          pages={pages}
-          rangeLabel={(first, last, total) =>
-            `${first}–${last} of ${total} colonies`
-          }
-        />
+        <Card padding={5}>
+          <Stack gap={3}>
+            <Text as="h3" variant="title">
+              Colonies, five at a time
+            </Text>
+            <DataTable
+              {...shared}
+              aria-label="Colonies, five at a time"
+              flush={false}
+              inCard
+              error={
+                <Text color="danger">The colonies could not be read.</Text>
+              }
+              labels={{
+                previous: 'Previous page',
+                next: 'Next page',
+                showMore: 'Show 5 more',
+                tryAgain: 'Try again',
+                moreFailed: 'The next colonies could not be read.',
+              }}
+              listedLabel={(shown, total) =>
+                `${shown} of ${total} colonies shown`
+              }
+              loading={<Text>Reading the colonies…</Text>}
+              pages={pages}
+              rangeLabel={(first, last, total) =>
+                `${first}–${last} of ${total} colonies`
+              }
+            />
+          </Stack>
+        </Card>
         <DataTable {...shared} aria-label="Colonies at dawn" rows={[]} />
       </Stack>
     </Section>

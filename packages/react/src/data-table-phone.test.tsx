@@ -141,9 +141,16 @@ describe('DataTable on a phone', () => {
     expect(screen.getByText('2 sightings · the list scrolls')).toBeTruthy();
   });
 
-  it('draws rows without a panel of their own in a card', () => {
-    render(<DataTable {...base} inCard rows={sightings} />);
-    expect(document.querySelector('.sw-list-group-plain')).not.toBeNull();
+  it('draws rows without a panel with inCard, whatever flush says', () => {
+    const group = () => document.querySelector('.sw-list-group')!.className;
+    const { rerender } = render(
+      <DataTable {...base} inCard rows={sightings} />,
+    );
+    expect(group()).toContain('sw-list-group-plain');
+    rerender(<DataTable {...base} flush={false} inCard rows={sightings} />);
+    expect(group()).toContain('sw-list-group-plain');
+    rerender(<DataTable {...base} flush rows={sightings} />);
+    expect(group()).toContain('sw-list-group-panel');
   });
 
   it('presses a row with onOpen, or with its own onPress without one', () => {
