@@ -54,6 +54,7 @@ import { type ComponentType } from 'react';
 
 import { AccordionSection } from './sections/accordion.js';
 import { AppHeaderSection } from './sections/app-header.js';
+import { AppHeaderControlRowSection } from './sections/app-header-control-row.js';
 import { AppShellSection } from './sections/app-shell.js';
 import { BadgeSection } from './sections/badge.js';
 import { BarChartSection } from './sections/bar-chart.js';
@@ -616,6 +617,12 @@ export const catalog = [
     label: 'AppHeader',
     group: 'chrome',
     Section: AppHeaderSection,
+  },
+  {
+    id: 'app-header-control-row',
+    label: 'AppHeader control row',
+    group: 'chrome',
+    Section: AppHeaderControlRowSection,
   },
   { id: 'nav', label: 'Nav', group: 'chrome', Section: NavSection },
   {

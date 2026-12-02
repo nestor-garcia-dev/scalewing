@@ -4,6 +4,10 @@ import {
   appHeaderBarClassCatalog,
   cssAppHeaderBarClasses,
 } from './css-app-header-bar.js';
+import {
+  appHeaderRowClassCatalog,
+  cssAppHeaderRowClasses,
+} from './css-app-header-row.js';
 import { typedInputs } from './css-document.js';
 import { cssNavWordsClasses, navWordsClassCatalog } from './css-nav-words.js';
 import { zIndex } from './stacking.js';
@@ -23,6 +27,8 @@ export function cssChromeClasses(): string {
 }
 
 ${cssAppHeaderBarClasses()}
+
+${cssAppHeaderRowClasses()}
 
 .sw-app-header-sticky {
   position: sticky;
@@ -106,6 +112,7 @@ export function chromeClassCatalog(): string[] {
     'sw-app-header',
     'sw-app-header-sticky',
     ...appHeaderBarClassCatalog(),
+    ...appHeaderRowClassCatalog(),
     'sw-nav',
     ...navWordsClassCatalog(),
     'sw-field-xs',

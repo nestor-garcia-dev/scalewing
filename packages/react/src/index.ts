@@ -208,7 +208,9 @@ export {
 export {
   AppHeader,
   appHeaderAppearances,
+  appHeaderControlRows,
   type AppHeaderAppearance,
+  type AppHeaderControlRow,
   type AppHeaderProps,
 } from './components/AppHeader.js';
 export {
