@@ -16,4 +16,4 @@ Proposed API: a utility class `sw-container-reading`.
 - As with `sw-container`, the width is the content box's: padding or a border goes on a child.
 - No new tokens, layers or dependencies. New class `sw-container-reading` in the layout utilities.
 
-Evidence: `css/container-reading.test.ts` (the rule, the variable it reads, the catalog beside `sw-container`); gallery "Layout" (a ranger's sighting report column, and the class in the bounded classes list); `apps/gallery/e2e/layout.spec.ts` on desktop-en, mobile-es and forced-colors (46rem wide and centred at 1280, full width at 390).
+Evidence: `css/container-width.test.ts` (the rule, the variable it reads, the catalog beside `sw-container`); gallery "Layout" (a ranger's sighting report column, and the class in the bounded classes list); `apps/gallery/e2e/layout.spec.ts` on desktop-en, mobile-es and forced-colors (46rem wide and centred at 1280, full width at 390).
