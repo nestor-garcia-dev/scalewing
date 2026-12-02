@@ -9,7 +9,12 @@
  * A flush table must fit its card, so its text never forces the table
  * wider: a text cell wraps even in a `min` column (which elsewhere keeps
  * its text on one line at the least width), and such a column shares the
- * room like any other. Only figures (`numeric`) stay on one line.
+ * room like any other. Figures wrap or keep one line as in any table.
+ * A sortable header's button reaches a step into its cell's padding for
+ * its focus ring; at a flush edge there is no padding, so there it keeps
+ * to the cell, or it would widen the table past its card. Its edge then
+ * meets the scroll region's, which would clip a ring drawn outside it, so
+ * there the ring is drawn inside the button and stays inside the table.
  */
 export function cssTableFlushClasses(): string {
   return `.sw-table-flush :is(th, td):first-child {
@@ -20,13 +25,23 @@ export function cssTableFlushClasses(): string {
   padding-inline-end: 0;
 }
 
-.sw-table-flush .sw-table-numeric {
-  white-space: nowrap;
-}
-
 .sw-table-flush .sw-table-col-min:not(.sw-table-numeric) {
   white-space: normal;
   width: auto;
+}
+
+.sw-table-flush th:first-child .sw-table-sort {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.sw-table-flush th:last-child .sw-table-sort {
+  margin-inline-end: 0;
+  padding-inline-end: 0;
+}
+
+.sw-table-flush :is(th:first-child, th:last-child) .sw-table-sort:focus-visible {
+  outline-offset: calc(-1 * var(--sw-focus-ring-width));
 }`;
 }
 

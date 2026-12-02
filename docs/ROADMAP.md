@@ -975,3 +975,10 @@ total row by the same roles, and a flush table's text wrapping with only
 figures on one line (`teisoro-data-table.md`). Staged as `@scalewing/react`
 2.0.0 (a released prop replaced); next: review and release, then Teisoro pins
 react 2.0.0 and `ReportTable` becomes its adapter.
+
+Teisoro task 3815, follow-up: 2.0.0's flush rule kept figures on one line,
+which widened Teisoro's store-settings cards; figures wrap as before 2.0.0,
+and a sortable header's button at a flush table's edge keeps inside its cell
+(the cause of Sales › Items overflowing its card). Staged as
+`@scalewing/react` 2.0.1 (`teisoro-data-table.md`); next: review and
+release, then Teisoro pins react 2.0.1.
