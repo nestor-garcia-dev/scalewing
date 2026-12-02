@@ -213,3 +213,13 @@ before committing. Never let the implementing agent approve its own work.
 - Flag arbitrary-value utility classes (`sw-padding-top-13px`).
 - Flag adding Tailwind or another utility framework.
 - Flag a glass-utility matrix or a second visual skin beside the generated canvas.
+
+## Build for the next maintainer
+
+Work for an engineer, or an agent session, that starts 4 or 9 months from now with only this repository. They must be able to find what exists, why it is that way, and how to change, verify, and undo it. Nothing may depend on chat history, agent memory, or one person's recollection.
+
+- Cloud resources and their permissions, where this project has any, are code (Terraform, or the infrastructure tool the project already uses). Never create or change one by hand; when that is unavoidable (an account, a secret value, an emergency fix), record it in the repository the same day: what, why, where, and how to undo it. Never record the secret itself.
+- A recurring or recovery operation (release, deploy, rollback, restore, rotate a key, regain access) has written steps with exact commands and the expected result.
+- A decision that is costly to reverse is recorded with its reasons and the options rejected. Other surprising choices get a short comment saying why, beside the code.
+- Update the docs in the change that makes them wrong. State what is planned and what exists separately.
+- Prefer the plainer, standard tool that is easier to hand over.
