@@ -1,14 +1,15 @@
 import { Fragment, type ReactNode, useId } from 'react';
 
+import { isBlankText } from '../../blank-text.js';
 import { hasSlot } from '../slot.js';
 import {
   Table,
   TableBody,
   TableCell,
   TableFooter,
-  TableHeader,
   TableRow,
 } from '../Table.js';
+import { DataTableHeader } from './DataTableHeader.js';
 import {
   type DataTableBaseProps,
   type DataTableColumn,
@@ -30,6 +31,11 @@ type DataTableWideProps<Row> = Pick<
   maxRows?: number;
   /** Draws the total row from the columns' `total`. */
   totalRow: boolean;
+  /**
+   * The total's title (`totalItem`), drawn in the first total cell when the
+   * first column gives no `total`, so both widths name the total alike.
+   */
+  totalTitle?: string;
 };
 
 /** `min` keeps a column's text on one line, so it goes on every cell; a size is the header's alone. */
@@ -37,36 +43,17 @@ function oneLine<Row>(column: DataTableColumn<Row>): 'min' | undefined {
   return column.width === 'min' ? 'min' : undefined;
 }
 
-function HeaderCell<Row>({ column }: { column: DataTableColumn<Row> }) {
-  const shared = {
-    as: 'th' as const,
-    scope: 'col',
-    numeric: column.numeric,
-    width: column.width,
-  };
-  if (column.onSort)
-    return (
-      <TableCell {...shared} onSort={column.onSort} sort={column.sort}>
-        {column.header}
-      </TableCell>
-    );
-  return (
-    <TableCell {...shared}>
-      {column.headerHidden ? (
-        <span className="sw-sr-only">{column.header}</span>
-      ) : (
-        column.header
-      )}
-    </TableCell>
-  );
+/** No total in a column: none, or blank words; anything else draws as is. */
+function noTotal(total: ReactNode): boolean {
+  return total == null || (typeof total === 'string' && isBlankText(total));
 }
 
 /**
- * The wide screen's table: a header of the columns, a row per row (its
- * first cell the row header, the whole row pressing with `onOpen`), a
- * row's note on a row of its own under it, and the total pinned under the
- * rows. A table with a total is bounded to `maxRows`; a page pins its
- * header to the page.
+ * The wide screen's table: a header of the columns (two rows under group
+ * headers), a row per row (its first cell the row header, the whole row
+ * pressing with `onOpen`), a row's note on a row of its own under it, and
+ * the total pinned under the rows. A table with a total is bounded to
+ * `maxRows`; a page pins its header to the page.
  */
 export function DataTableWide<Row>({
   columns,
@@ -78,6 +65,7 @@ export function DataTableWide<Row>({
   flush,
   maxRows,
   totalRow,
+  totalTitle,
   'aria-label': label,
   'aria-labelledby': labelledBy,
 }: DataTableWideProps<Row>) {
@@ -132,13 +120,7 @@ export function DataTableWide<Row>({
         ? { stickyHeader: 'page' as const }
         : { maxHeight: { rows: maxRows } })}
     >
-      <TableHeader>
-        <TableRow>
-          {columns.map((column) => (
-            <HeaderCell column={column} key={column.id} />
-          ))}
-        </TableRow>
-      </TableHeader>
+      <DataTableHeader columns={columns} />
       <TableBody>{body}</TableBody>
       {totalRow ? (
         <TableFooter sticky>
@@ -151,7 +133,9 @@ export function DataTableWide<Row>({
                 width={oneLine(column)}
                 {...(index === 0 ? { as: 'th' as const, scope: 'row' } : {})}
               >
-                {column.total}
+                {index === 0 && noTotal(column.total)
+                  ? totalTitle
+                  : column.total}
               </TableCell>
             ))}
           </TableRow>

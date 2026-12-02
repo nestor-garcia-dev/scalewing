@@ -5,6 +5,11 @@
  * keep their own block padding and hairlines. A selected row's accent bar
  * is drawn in the first cell's padding, which a flush table has not, so do
  * not pair it with selected rows.
+ *
+ * A flush table must fit its card, so its text never forces the table
+ * wider: a text cell wraps even in a `min` column (which elsewhere keeps
+ * its text on one line at the least width), and such a column shares the
+ * room like any other. Only figures (`numeric`) stay on one line.
  */
 export function cssTableFlushClasses(): string {
   return `.sw-table-flush :is(th, td):first-child {
@@ -13,6 +18,15 @@ export function cssTableFlushClasses(): string {
 
 .sw-table-flush :is(th, td):last-child {
   padding-inline-end: 0;
+}
+
+.sw-table-flush .sw-table-numeric {
+  white-space: nowrap;
+}
+
+.sw-table-flush .sw-table-col-min:not(.sw-table-numeric) {
+  white-space: normal;
+  width: auto;
 }`;
 }
 

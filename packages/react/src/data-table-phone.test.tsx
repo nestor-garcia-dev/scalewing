@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DataTable, type DataTableColumn } from './components/DataTable.js';
-import { assertDataTableColumns } from './components/data-table/assert-columns.js';
+import { phonePlan } from './components/data-table/phone-plan.js';
 import {
   base,
   columns,
@@ -26,13 +26,13 @@ const factColumns: DataTableColumn<Sighting>[] = [
   { id: 'site', header: 'Site', phone: 'fact', cell: (row) => row.site },
 ];
 
+/** A grid's cells: every column without a role. */
 const cellColumns: DataTableColumn<Sighting>[] = [
-  columns[0]!,
-  { ...columns[1]!, phone: 'cell' },
+  { ...columns[0]!, phone: 'hidden' },
+  columns[1]!,
   {
     id: 'site',
     header: 'Site',
-    phone: 'cell',
     cell: (row) => row.site,
     total: 'All sites',
   },
@@ -86,7 +86,7 @@ describe('DataTable on a phone', () => {
     );
   });
 
-  it('refuses a row own facts beside marked columns', () => {
+  it('refuses a row own facts beside phone roles', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() =>
       render(
@@ -103,11 +103,12 @@ describe('DataTable on a phone', () => {
     ).toThrow(RangeError);
   });
 
-  it('puts the columns marked as cells under a pinned header, the total in them too', () => {
+  it('puts a grid table columns as cells under a pinned header, the total in them too', () => {
     render(
       <DataTable
         {...base}
         columns={cellColumns}
+        phoneLayout="grid"
         rows={sightings}
         total={{ title: 'Total' }}
       />,
@@ -201,15 +202,11 @@ describe('DataTable on a phone', () => {
       <DataTable
         {...base}
         columns={[
-          columns[0]!,
-          { ...columns[1]!, phone: 'cell' },
-          {
-            id: 'site',
-            header: 'Site',
-            phone: 'cell',
-            cell: () => null,
-          },
+          { ...columns[0]!, phone: 'hidden' },
+          columns[1]!,
+          { id: 'site', header: 'Site', cell: () => null },
         ]}
+        phoneLayout="grid"
         rows={sightings}
       />,
     );
@@ -301,29 +298,41 @@ describe('DataTable a page at a time on a phone', () => {
   });
 });
 
-describe('assertDataTableColumns', () => {
+describe('phonePlan', () => {
   const fact = (id: string): DataTableColumn<Sighting> => ({
     id,
     header: id,
     phone: 'fact',
     cell: () => id,
   });
+  const plan =
+    (
+      planColumns: DataTableColumn<Sighting>[],
+      phoneLayout?: 'facts' | 'grid',
+    ) =>
+    () =>
+      phonePlan({ columns: planColumns, phoneLayout, listRow: base.listRow });
 
-  it('refuses facts and cells in one table, more than three facts, too few cells, an unknown phone', () => {
-    expect(() =>
-      assertDataTableColumns([...factColumns, { ...cellColumns[2]!, id: 'x' }]),
-    ).toThrow('facts or cells, not both');
-    expect(() =>
-      assertDataTableColumns(['a', 'b', 'c', 'd'].map(fact)),
-    ).toThrow('at most 3');
-    expect(() => assertDataTableColumns(cellColumns.slice(0, 2))).toThrow(
-      RangeError,
+  it('refuses a fact in a grid, more than three facts, too few cells, an unknown role or layout', () => {
+    expect(plan([...cellColumns, fact('x')], 'grid')).toThrow(
+      "A grid DataTable's cells are its columns without a role; x is marked fact",
     );
-    expect(() =>
-      assertDataTableColumns([{ ...fact('a'), phone: 'chip' as never }]),
-    ).toThrow('Unknown DataTable column phone: chip');
-    expect(() => assertDataTableColumns(factColumns)).not.toThrow();
-    expect(() => assertDataTableColumns(cellColumns)).not.toThrow();
+    expect(plan(['a', 'b', 'c', 'd'].map(fact))).toThrow('at most 3');
+    expect(plan(cellColumns.slice(0, 2), 'grid')).toThrow(RangeError);
+    expect(plan([{ ...fact('a'), phone: 'chip' as never }])).toThrow(
+      'Unknown DataTable column phone: chip (a)',
+    );
+    expect(plan(factColumns, 'list' as never)).toThrow(
+      'Unknown DataTable phoneLayout: list',
+    );
+    expect(plan(factColumns)).not.toThrow();
+    expect(plan(cellColumns, 'grid')).not.toThrow();
+  });
+
+  it('keeps a table with no role and a facts layout on listRow alone', () => {
+    expect(plan(columns)().roles).toBe(false);
+    expect(plan(columns, 'facts')().roles).toBe(false);
+    expect(plan(factColumns)().roles).toBe(true);
   });
 });
 
@@ -333,16 +342,16 @@ describe('DataTable blank phone cells and notes', () => {
       <DataTable
         {...base}
         columns={[
-          columns[0]!,
-          { ...columns[1]!, phone: 'cell', total: undefined },
+          { ...columns[0]!, phone: 'hidden' },
+          { ...columns[1]!, total: undefined },
           {
             id: 'site',
             header: 'Site',
-            phone: 'cell',
             cell: (row) => (row.count < 0 ? '' : row.site),
             total: 'All sites',
           },
         ]}
+        phoneLayout="grid"
         rows={sightings}
         total={{ title: 'Total' }}
       />,

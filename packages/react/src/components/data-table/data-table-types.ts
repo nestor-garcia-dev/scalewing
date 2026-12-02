@@ -6,28 +6,26 @@ import { type ListRowProps } from '../ListRow.js';
 import { type TableColumnWidth, type TableSort } from '../table/TableCell.js';
 
 /**
- * One column: its heading, each row's cell and the total under it. A
- * column marked `phone` shows on a phone too, so its `cell` returns text
- * and its `total` is text (the consumer formats numbers; `null` or
- * `undefined` reads as blank, and anything else throws a `RangeError` when
- * drawn): `fact`, a labelled fact under the row's title (its `header` the
- * label, up to three such columns; a blank cell leaves that row's fact
- * out), or `cell`, a figure in the list's columns under a pinned header of
- * their `header`s (two to eight such columns; a blank cell or a missing
- * total is an empty cell). A table marks facts or cells, not both. An
- * unmarked column shows on a wide screen only.
+ * One column: its heading, each row's cell and the total under it. On a
+ * wide screen every column draws; `phone` gives it a role in a phone's row
+ * (see `DataTablePhoneRole`), and a column with a role that draws words
+ * has text for its `cell` and `total` (the consumer formats numbers; `null`
+ * or `undefined` reads as blank, and anything else throws a `RangeError`
+ * when drawn). The columns' roles are checked on every render; a row's
+ * values (text, and a slot given by a role and by `listRow`) only when a
+ * phone draws the row.
  */
 export type DataTableColumn<Row> = {
   id: string;
-  /** The column's heading; on a phone, the label of its fact or cell. */
-  header: string;
   /**
-   * The cell for a row; the first column's names the row. Text in a
-   * column marked `phone`.
+   * The column's whole name: its heading (or, under a `group`, its read
+   * name), and on a phone the label of its fact or cell unless `phoneLabel`.
    */
+  header: string;
+  /** The cell for a row; the first column's names the row. */
   cell: (row: Row) => ReactNode;
   numeric?: boolean;
-  /** A cell's colour for a row, as `TableCell tone`; a phone's fact or cell takes it too. */
+  /** A cell's colour for a row, as `TableCell tone`; a phone's figure, fact or cell takes it too. */
   tone?: (row: Row) => TableCellTone | undefined;
   /** As `TableCell width`: `min` goes on every cell of the column, a size on its header. */
   width?: TableColumnWidth;
@@ -40,32 +38,74 @@ export type DataTableColumn<Row> = {
   totalTone?: TableCellTone;
   /** The heading is read, not drawn, for a column whose cells say what they are. */
   headerHidden?: boolean;
-  /** Shows the column on a phone too, as each row's fact or cell. */
-  phone?: DataTablePhoneShape;
+  /**
+   * A wide table's group header over this column and its neighbours with
+   * the same `label`, and this column's short `header` under it ("Week of"
+   * over "Sep 1"). Adjacent columns with one label share one header cell
+   * (`scope="colgroup"`); the other columns' headings span both header
+   * rows. A phone never draws it.
+   */
+  group?: DataTableColumnGroup;
+  /** The column's role in a phone's row; none follows the table's rule. */
+  phone?: DataTablePhoneRole;
+  /** A phone fact's or cell's label when not `header`, such as a shorter word. */
+  phoneLabel?: string;
 };
 
-export type DataTablePhoneShape = 'fact' | 'cell';
+/** A column's place under a wide table's group header. */
+export type DataTableColumnGroup = {
+  /** The group header's words, shared by adjacent columns. */
+  label: string;
+  /** The column's short heading under the group header. */
+  header: ReactNode;
+};
 
 /**
- * A row as a phone lists it: a `ListRow`'s words and slots. `facts` are
- * given here only when no column is marked `phone`, such as facts a
- * consumer works out on its own; `onPress` presses a row when the table
+ * A column's role in a phone's `ListRow`, at most one column each except
+ * `fact`: `title`, the row's name; `subtitle`, the quiet line under it
+ * (`detail`); `figure`, the one value at the row's end, toned as the
+ * column; `fact`, one of up to three labelled facts in fixed columns (a
+ * blank one left out); `hidden`, not on a phone. In a `grid` table `fact`
+ * is refused and every column without a role is a cell. Without a role in
+ * a `facts` table a column is wide-only, as `hidden`.
+ */
+export type DataTablePhoneRole =
+  'title' | 'subtitle' | 'figure' | 'fact' | 'hidden';
+
+/**
+ * How a phone lays out a row's columns: `facts` (the default), labelled
+ * facts under the title; `grid`, a number grid, each row's cells in the
+ * list's columns under a pinned header of their labels (two to eight; a
+ * blank cell, or a missing total, an empty cell).
+ */
+export type DataTablePhoneLayout = 'facts' | 'grid';
+
+/**
+ * A row as a phone lists it: a `ListRow`'s words and slots. With no phone
+ * role and a `facts` layout it is the whole row, as `title` and the rest
+ * (its `facts` here, such as facts the consumer works out). Once roles or
+ * a `grid` layout are used, the columns build the row and this adds only
+ * what no role fills (`leading`, `tag`, `action`, `onPress`, `titleLang`,
+ * a slot whose role has no value); a slot given both ways, or `facts`, is
+ * a `RangeError` naming the column. `onPress` presses a row when the table
  * has no `onOpen`.
  */
-export type DataTableListRow = Pick<
-  ListRowProps,
-  | 'title'
-  | 'titleLang'
-  | 'detail'
-  | 'value'
-  | 'valueDetail'
-  | 'valueTone'
-  | 'valueBadge'
-  | 'leading'
-  | 'tag'
-  | 'action'
-  | 'onPress'
-  | 'facts'
+export type DataTableListRow = Partial<
+  Pick<
+    ListRowProps,
+    | 'title'
+    | 'titleLang'
+    | 'detail'
+    | 'value'
+    | 'valueDetail'
+    | 'valueTone'
+    | 'valueBadge'
+    | 'leading'
+    | 'tag'
+    | 'action'
+    | 'onPress'
+    | 'facts'
+  >
 >;
 
 /** A list read a page at a time, as the consumer's paging state holds it. */
@@ -118,8 +158,13 @@ export type DataTableBaseProps<Row> = AccessibleName & {
   columns: readonly DataTableColumn<Row>[];
   /** A row's key among those shown; `index` is its place, for rows that repeat. */
   rowKey: (row: Row, index: number) => string;
-  /** The row as a phone lists it. */
-  listRow: (row: Row) => DataTableListRow;
+  /**
+   * The row as a phone lists it; with phone roles, what they leave (left
+   * out, a `title` column names the row).
+   */
+  listRow?: (row: Row) => DataTableListRow;
+  /** How a phone lays out a row's columns (`facts` by default). */
+  phoneLayout?: DataTablePhoneLayout;
   /** Opens a row: the whole row presses, on both widths. */
   onOpen?: (row: Row) => void;
   /** Said when there is no row. */
@@ -154,7 +199,11 @@ export type DataTableBaseProps<Row> = AccessibleName & {
  */
 export type DataTableTotalProps<Row> = DataTableBaseProps<Row> & {
   rows: readonly Row[];
-  /** The total row as a phone shows it, pinned under the list; none draws no total. */
+  /**
+   * The total row, drawn from the columns' `total` on both widths (on a
+   * phone by the same roles, with this row's own slots as `listRow`'s, or
+   * all of it without roles), pinned under the rows; none draws no total.
+   */
   total?: DataTableListRow;
   /** How many rows show before the rest scroll (12 by default). */
   maxRows?: number;

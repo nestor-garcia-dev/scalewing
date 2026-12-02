@@ -966,3 +966,12 @@ Teisoro CAP-01 F-020-S27 task 3780: below `md` a `Toolbar`'s end controls
 share the end's row, and a `PeriodPicker` given that width fills it with the
 chevron at its end (`teisoro-toolbar-phone-fill.md`). Released in
 `@scalewing/react` 1.78.2; next: Teisoro pins it.
+
+Teisoro CAP-02 F-001-S11 task 3815, the last step (D-79): `DataTable` covers
+all of Teisoro's `ReportTable`: column `group` headers on a wide screen, phone
+roles (`title`, `subtitle`, `figure`, `fact`, `hidden`, with `phoneLabel`) and
+`phoneLayout` `facts` or `grid` in place of `phone: 'fact' | 'cell'`, the
+total row by the same roles, and a flush table's text wrapping with only
+figures on one line (`teisoro-data-table.md`). Staged as `@scalewing/react`
+2.0.0 (a released prop replaced); next: review and release, then Teisoro pins
+react 2.0.0 and `ReportTable` becomes its adapter.

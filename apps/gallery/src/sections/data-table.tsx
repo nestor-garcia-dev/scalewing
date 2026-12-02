@@ -40,13 +40,14 @@ const columns: DataTableColumn<Colony>[] = [
   {
     id: 'species',
     header: 'Species',
+    phone: 'title',
     cell: (row) => row.species,
     total: 'All colonies',
   },
   {
     id: 'site',
     header: 'Site',
-    phone: 'fact',
+    phone: 'subtitle',
     cell: (row) => row.site,
   },
   {
@@ -62,7 +63,7 @@ const columns: DataTableColumn<Colony>[] = [
     header: 'Fledged',
     numeric: true,
     width: 'min',
-    phone: 'fact',
+    phone: 'figure',
     cell: (row) => `${row.fledged}%`,
     tone: (row) => (row.fledged < 65 ? 'danger' : undefined),
   },
@@ -71,13 +72,47 @@ const columns: DataTableColumn<Colony>[] = [
 const shared = {
   columns,
   rowKey: (row: Colony) => row.species,
-  listRow: (row: Colony) => ({ title: row.species }),
   rowNote: (row: Colony) =>
     row.fledged < 65
       ? 'Under two in three fledged: count the nests again this week.'
       : undefined,
   empty: 'No colonies counted yet.',
 };
+
+const weeks = ['Jun 2', 'Jun 9', 'Jun 16'];
+
+/** Nests by week under one group header, and a phone's number grid. */
+const weekColumns: DataTableColumn<Colony>[] = [
+  {
+    id: 'species',
+    header: 'Species',
+    phone: 'title',
+    cell: (row) => row.species,
+  },
+  {
+    id: 'habitat',
+    header: 'Habitat',
+    width: 'min',
+    phone: 'subtitle',
+    cell: (row) => `${row.site}, by the old sluice gate`,
+  },
+  ...weeks.map((week, index): DataTableColumn<Colony> => ({
+    id: `week-${week}`,
+    header: `Nests, week of ${week}`,
+    phoneLabel: week,
+    numeric: true,
+    group: { label: 'Nests, week of', header: week },
+    cell: (row) => String(row.nests - index * 3),
+  })),
+  {
+    id: 'fledged',
+    header: 'Fledged',
+    numeric: true,
+    phoneLabel: 'Fledged',
+    cell: (row) => `${row.fledged}%`,
+    tone: (row) => (row.fledged < 65 ? 'danger' : undefined),
+  },
+];
 
 const pageSize = 5;
 
@@ -109,19 +144,20 @@ export function DataTableSection() {
   return (
     <Section
       id="data-table"
-      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. inCard sets the wide table level with its card's padding and draws a phone's rows with no panel; flush, when given, decides the wide table's flush on its own (inCard with flush={false} keeps the table's own padding). Columns marked phone 'fact' are each phone row's labelled facts (phone 'cell' columns sit under a pinned header instead). rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows."
+      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. inCard sets the wide table level with its card's padding (its text wraps; only figures keep one line) and draws a phone's rows with no panel; flush, when given, decides the wide table's flush on its own. A column's group puts a group header over it and its neighbours. A column's phone role places it in a phone's row: the title, the subtitle under it, the one figure at its end, up to three labelled facts, or hidden; the total row follows the same roles. phoneLayout grid makes every column without a role a cell under a pinned header, for a grid of numbers. Without roles, listRow is the whole row. rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows."
       title="DataTable"
       usage={`<DataTable
   aria-label="Colonies"
   columns={[
-    { id: 'species', header: 'Species', cell: (row) => row.species, total: 'All colonies' },
+    { id: 'species', header: 'Species', phone: 'title', cell: (row) => row.species, total: 'All colonies' },
+    { id: 'site', header: 'Site', phone: 'subtitle', cell: (row) => row.site },
     { id: 'nests', header: 'Nests', numeric: true, phone: 'fact', cell: (row) => String(row.nests), total: '362' },
+    { id: 'jun-2', header: 'Nests, week of Jun 2', group: { label: 'Nests, week of', header: 'Jun 2' }, numeric: true, phone: 'hidden', cell: (row) => String(row.june2) },
   ]}
   rowKey={(row) => row.species}
-  listRow={(row) => ({ title: row.species })}
   rowNote={(row) => (row.fledged < 65 ? 'Count the nests again this week.' : undefined)}
   rows={colonies}
-  total={{ title: 'All colonies' }}
+  total={{}}
   scrollNote={{ table: (n) => \`\${n} colonies · the table scrolls\`, list: (n) => \`\${n} colonies · the list scrolls\` }}
   empty="No colonies counted yet."
 />`}
@@ -143,7 +179,22 @@ export function DataTableSection() {
                 list: (count) =>
                   `${count} colonies · the list scrolls · the total is all ${count}`,
               }}
-              total={{ title: 'All colonies' }}
+              total={{}}
+            />
+          </Stack>
+        </Card>
+        <Card padding={5}>
+          <Stack gap={3}>
+            <Text as="h3" variant="title">
+              Nests by week
+            </Text>
+            <DataTable
+              {...shared}
+              aria-label="Nests by week"
+              columns={weekColumns}
+              inCard
+              phoneLayout="grid"
+              rows={colonies.slice(0, 6)}
             />
           </Stack>
         </Card>
