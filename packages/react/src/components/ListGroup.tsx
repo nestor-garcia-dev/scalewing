@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, type ReactNode, useRef } from 'react';
 
 import { cx } from '../class-names.js';
 import { listGroupLargeClass } from '../css/css-list-size.js';
@@ -21,6 +21,7 @@ import {
   type ListGroupColumn,
 } from '../list-line.js';
 import { ListColumnsHead } from './list/ListColumnsHead.js';
+import { useListFitHeight } from './list/use-list-fit-height.js';
 import { ListRowContainer } from './list/list-row-container.js';
 import { ScrollRegion } from './ScrollRegion.js';
 
@@ -49,7 +50,10 @@ export type ListGroupProps = {
    * Bounds the list to a row count of its own region, `{ rows }` rows of a
    * title and one detail line, where the rest scroll; the region is a named
    * keyboard stop and shades an edge with more rows past it. With `tiles`
-   * it counts rows of tiles, the grid scrolling inside the region.
+   * it counts rows of tiles, the grid scrolling inside the region, and
+   * the tiles fade out at an edge with more past it. `{ rows: 'fit' }` is
+   * as many whole rows as the window has room for, so the page fits it:
+   * every row, without a scroll, when they all fit, and at least one.
    */
   maxHeight?: ListGroupMaxHeight;
   /**
@@ -107,6 +111,8 @@ export const ListGroup = forwardRef<HTMLDivElement, ListGroupProps>(
       tileColumns,
       hasFooter: footer !== undefined,
     });
+    const region = useRef<HTMLDivElement>(null);
+    const fitHeight = useListFitHeight(region, maxHeight?.rows === 'fit');
     const list = (
       <>
         {columns === undefined ? null : <ListColumnsHead columns={columns} />}
@@ -143,8 +149,9 @@ export const ListGroup = forwardRef<HTMLDivElement, ListGroupProps>(
             <ScrollRegion
               aria-label={label}
               aria-labelledby={labelledBy}
+              boxRef={region}
               className="sw-list-group-scroll"
-              style={listMaxHeightStyle(maxHeight)}
+              style={listMaxHeightStyle(maxHeight, fitHeight)}
             >
               {list}
             </ScrollRegion>

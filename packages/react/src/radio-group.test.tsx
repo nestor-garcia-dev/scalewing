@@ -49,6 +49,40 @@ describe('RadioGroup', () => {
     );
   });
 
+  it('keeps a hidden legend as the group name, drawn only by default', () => {
+    render(
+      <>
+        <h2>Which habitat is this?</h2>
+        <RadioGroup
+          legend="Which habitat is this?"
+          legendVisuallyHidden
+          onChange={() => undefined}
+          options={options}
+          value="forest"
+        />
+      </>,
+    );
+    const group = screen.getByRole('group', {
+      name: 'Which habitat is this?',
+    });
+    expect(group.querySelector('legend')?.className).toBe(
+      'sw-radio-group-legend sw-sr-only',
+    );
+    cleanup();
+    render(
+      <RadioGroup
+        legend="Habitat"
+        onChange={() => undefined}
+        options={options}
+        value="forest"
+      />,
+    );
+    expect(
+      screen.getByRole('group', { name: 'Habitat' }).querySelector('legend')
+        ?.className,
+    ).toBe('sw-radio-group-legend');
+  });
+
   it('selects once by pointer and Space, skipping a disabled option', async () => {
     const onChange = vi.fn();
     const user = userEvent.setup();

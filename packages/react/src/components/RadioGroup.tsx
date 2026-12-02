@@ -22,6 +22,12 @@ export {
 
 export type RadioGroupProps = {
   legend: string;
+  /**
+   * Keeps the legend for assistive technology without drawing it, for a
+   * group a visible heading already names (a form step's title that asks
+   * the same question). The group keeps its name; nothing else moves up.
+   */
+  legendVisuallyHidden?: boolean;
   value: string;
   onChange: (value: string) => void;
   options: readonly RadioGroupOption[];
@@ -42,6 +48,7 @@ export type RadioGroupProps = {
 
 export function RadioGroup({
   legend,
+  legendVisuallyHidden = false,
   value,
   onChange,
   options,
@@ -81,7 +88,14 @@ export function RadioGroup({
       )}
       disabled={disabled}
     >
-      <legend className="sw-radio-group-legend">{legend}</legend>
+      <legend
+        className={cx(
+          'sw-radio-group-legend',
+          legendVisuallyHidden && 'sw-sr-only',
+        )}
+      >
+        {legend}
+      </legend>
       {description ? (
         <span className="sw-radio-group-description" id={descriptionId}>
           {description}

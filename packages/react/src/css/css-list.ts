@@ -57,8 +57,13 @@ function groupRules(): string {
  * A bounded list (\`maxHeight\`) is as tall as its row count
  * (\`--sw-list-max-rows\`) of rows with a title and one detail line: the
  * padding twice, the title's line, the detail's line and the hairline.
- * Taller rows show fewer at a time. Its region is the shared scroll
- * region (a named keyboard stop); while rows are past its top or bottom,
+ * Taller rows show fewer at a time. With \`rows: 'fit'\` the height is
+ * the measured \`--sw-list-fit-height\` instead, and with neither set (a
+ * fit list before it is measured, or with room for every row) the
+ * invalid sum leaves the region unbounded. Every region resets the fit
+ * height (\`initial\`), so only its own inline value counts: a bounded list
+ * nested in a fitted one never inherits that height. Its region is the
+ * shared scroll region (a named keyboard stop); while rows are past its top or bottom,
  * that edge draws the scroll shade a spacing step 5 deep, a background
  * layer under the rows. Forced colours draw no shade; printed, every row
  * shows.
@@ -69,7 +74,8 @@ function boundedRules(): string {
   return `${scrollRegionRules(scroll)}
 
 ${scroll} {
-  max-height: calc(var(--sw-list-max-rows) * (${listCountedRowHeight} + 1px));
+  --sw-list-fit-height: initial;
+  max-height: var(--sw-list-fit-height, calc(var(--sw-list-max-rows) * (${listCountedRowHeight} + 1px)));
 }
 
 ${blockEdgeShadeRules({ top, bottom, both: `${top}.sw-scroll-more-bottom` })}

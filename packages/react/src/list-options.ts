@@ -21,9 +21,20 @@ export type ListGroupVariant = (typeof listGroupVariants)[number];
 /**
  * A list's bounded height, counted in rows: as tall as `rows` rows of a
  * title and one detail line, the rest scrolling inside it. Taller rows
- * show fewer at a time, shorter ones more.
+ * show fewer at a time, shorter ones more. `rows: 'fit'` is as many whole
+ * rows as the window has room for, so the page fits the window: the list
+ * gives up the rows the page would overflow by (at least one stays), and
+ * with room for every row it shows them all and does not scroll.
  */
-export type ListGroupMaxHeight = { rows: number };
+export type ListGroupMaxHeight = { rows: number | 'fit' };
+
+/** A bounded list's row count, or `'fit'`, as `maxHeight.rows` takes it. */
+export function isListRowCount(rows: unknown): rows is number | 'fit' {
+  return (
+    rows === 'fit' ||
+    (typeof rows === 'number' && Number.isInteger(rows) && rows >= 1)
+  );
+}
 
 /**
  * How tall a group's rows stand at least: `md` (the default) is as tall as
@@ -63,7 +74,7 @@ export type ListGroupInput = {
 
 /**
  * Fails closed on a ListGroup it cannot draw: an unknown variant or size,
- * a `maxHeight` that is not a whole row count from 1, a bounded list with
+ * a `maxHeight` that is not a whole row count from 1 or `'fit'`, a bounded list with
  * no name (its scroll region is a keyboard stop and must say what it
  * holds), `tileColumns` other than 2, 3 or 4 or on a list that is not
  * tiles, or tiles with a `footer` (tiles do not add up to a total).
@@ -96,9 +107,9 @@ export function assertListGroup({
     typeof maxHeight === 'object' && maxHeight !== null
       ? maxHeight.rows
       : undefined;
-  if (typeof rows !== 'number' || !Number.isInteger(rows) || rows < 1)
+  if (!isListRowCount(rows))
     throw new RangeError(
-      'ListGroup maxHeight must be { rows } with a whole number from 1',
+      "ListGroup maxHeight must be { rows } with a whole number from 1 or 'fit'",
     );
   if (isBlank(label) && isBlank(labelledBy))
     throw new RangeError(
@@ -106,11 +117,21 @@ export function assertListGroup({
     );
 }
 
-/** The row count the generated `sw-list-group-scroll` height reads. */
+/**
+ * What the generated `sw-list-group-scroll` height reads: the row count,
+ * or for `'fit'` the measured height of the rows that fit
+ * (`--sw-list-fit-height`, none until measured or when every row fits, so
+ * the list then shows all its rows).
+ */
 export function listMaxHeightStyle(
   maxHeight: ListGroupMaxHeight,
+  fitHeight: number | null,
 ): CSSProperties {
-  return { '--sw-list-max-rows': maxHeight.rows } as CSSProperties;
+  if (maxHeight.rows !== 'fit')
+    return { '--sw-list-max-rows': maxHeight.rows } as CSSProperties;
+  return (
+    fitHeight === null ? {} : { '--sw-list-fit-height': `${fitHeight}px` }
+  ) as CSSProperties;
 }
 
 export type ListRowInput = {

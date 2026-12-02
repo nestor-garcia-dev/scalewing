@@ -1,75 +1,74 @@
 import { listTileGap } from './css-list-tiles.js';
-import { blockShade } from './css-scroll-region.js';
 import { listCountedRowHeight } from './list-row-metrics.js';
-import { zIndex } from './stacking.js';
 
 const region = '.sw-list-group-tiles > .sw-list-group-scroll';
 
-/* How deep the scroll shade is, as a bounded list's and table's. */
-const shadeDepth = 'var(--sw-space-5)';
+/* How deep the fade at an edge is, as a bounded list's and table's shade. */
+const fadeDepth = 'var(--sw-space-5)';
 
 /* One counted row of tiles: the counted row inside its tile's two hairlines. */
 const tileRow = `(${listCountedRowHeight} + 2px)`;
+
+/* The tiles' alpha from an edge: clear at it, whole a fade's depth in. */
+function fadeFrom(edge: 'top' | 'bottom'): string {
+  const direction = edge === 'top' ? 'bottom' : 'top';
+  return `linear-gradient(to ${direction}, transparent, black ${fadeDepth})`;
+}
+
+const fadeBoth = `linear-gradient(to bottom, transparent, black ${fadeDepth}, black calc(100% - ${fadeDepth}), transparent)`;
 
 /*
  * A bounded grid of tiles (`variant="tiles"` with `maxHeight`) is the
  * same named scroll region as a bounded list, its grid scrolling inside
  * it. `rows` counts rows of tiles: each the counted row (a title and one
  * detail line) inside its tile's two hairlines, with the grid's gap
- * between them, so a phone's one column counts its tiles one by one.
+ * between them, so a phone's one column counts its tiles one by one;
+ * `rows: 'fit'` is the measured `--sw-list-fit-height` of the whole rows
+ * the window has room for.
  *
- * The tiles are opaque panels, so the shade a bounded list paints under
- * its rows would be hidden under them. Here the region's `::before` and
- * `::after` are the shade, stuck to its top and bottom edges over the
- * tiles (the sticky-cell layer of `stacking.ts`, as a table's pinned
- * head is over its scrolling cells) while `ScrollRegion` marks more past
- * that edge: each is a space-5 strip pulled out of the flow by an equal
- * negative margin, so it moves no tile, and takes no press.
+ * The tiles stand on the page, so the cue that more lie past an edge is
+ * the tiles themselves fading into whatever is behind them: while
+ * `ScrollRegion` marks more past the top or bottom, a mask clears the
+ * region's content over a space-5 strip at that edge, whatever the page's
+ * colour. No band is painted and no tile moves. A classic scrollbar
+ * fades with it at that edge: Chromium masks a scroll container's
+ * scrollbar with its padding box, so mask layers cannot leave it out, and
+ * a mask on an inner box would scroll with the tiles; the fade is a strip
+ * a spacing step deep and the thumb stays whole elsewhere. The region's
+ * own focus ring is drawn whole: a region focused from the keyboard drops
+ * the fade.
  *
  * Focus scrolling keeps a space-5 margin at either edge
  * (`scroll-padding-block`), so a tile focused from the keyboard is
- * scrolled fully into view, clear of the shade, its ring whole. The
+ * scrolled fully into view, clear of the fade, its ring whole. The
  * margin is clamped to half of what the region has over one counted row
  * of tiles, so a region one row tall (`rows: 1`) keeps no margin (never a
  * negative one): its focused tile is scrolled fully into view, whole and
- * with its ring, but may sit under both shades, which leave it no room
- * to clear them. Forced colours draw no shade (the system's scrollbar is the
+ * with its ring, but may sit under both fades, which leave it no room to
+ * clear them. Forced colours draw no fade (the system's scrollbar is the
  * cue); printed, every tile shows.
  */
 export function cssListTilesBoundedClasses(): string {
   const rows = 'var(--sw-list-max-rows)';
+  const top = `${region}.sw-scroll-more-top`;
+  const bottom = `${region}.sw-scroll-more-bottom`;
+  const both = `${top}.sw-scroll-more-bottom`;
+  const faded = [top, bottom, both];
   return `${region} {
-  max-height: calc(${rows} * ${tileRow} + (${rows} - 1) * ${listTileGap});
-  scroll-padding-block: max(0px, min(${shadeDepth}, calc((100% - ${tileRow}) / 2)));
+  max-height: var(--sw-list-fit-height, calc(${rows} * ${tileRow} + (${rows} - 1) * ${listTileGap}));
+  scroll-padding-block: max(0px, min(${fadeDepth}, calc((100% - ${tileRow}) / 2)));
 }
 
-${region}::before,
-${region}::after {
-  content: '';
-  display: block;
-  height: ${shadeDepth};
-  pointer-events: none;
-  position: sticky;
-  ${zIndex('stickyCell')}
-}
+${top} { mask-image: ${fadeFrom('top')}; }
 
-${region}::before {
-  margin-block-end: calc(-1 * ${shadeDepth});
-  top: 0;
-}
+${bottom} { mask-image: ${fadeFrom('bottom')}; }
 
-${region}::after {
-  bottom: 0;
-  margin-block-start: calc(-1 * ${shadeDepth});
-}
+${both} { mask-image: ${fadeBoth}; }
 
-${region}.sw-scroll-more-top::before { background-image: ${blockShade('bottom')}; }
-
-${region}.sw-scroll-more-bottom::after { background-image: ${blockShade('top')}; }
+${faded.map((selector) => `${selector}:focus-visible`).join(',\n')} { mask-image: none; }
 
 @media (forced-colors: active) {
-  ${region}::before,
-  ${region}::after { display: none; }
+  ${faded.join(',\n  ')} { mask-image: none; }
 }
 
 @media print {

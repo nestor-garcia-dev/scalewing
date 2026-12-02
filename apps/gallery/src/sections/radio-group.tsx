@@ -103,11 +103,12 @@ export function RadioGroupSection() {
   const [arabicSource, setArabicSource] = useState('observer');
   const [changeCount, setChangeCount] = useState(0);
   const [role, setRole] = useState('counter');
+  const [blind, setBlind] = useState('north');
 
   return (
     <Section
       id="radio-group"
-      purpose="RadioGroup presents one choice from a vertical set of longer form options. The browser supplies grouped radio keyboard behavior; the caller owns labels, values, and validation. An option's icon is a decorative glyph between the radio and its label, in the text color; the option's accessible name stays its label. An option's description is its own muted caption, such as its history: at the row's end while it fits, and on a second line under the label on a phone or in a narrow column. It is the radio's accessible description, and a press on it chooses the option. With descriptionLayout stacked, every description sits on its own line under its label at any width, for long ones such as what a role may do."
+      purpose="RadioGroup presents one choice from a vertical set of longer form options. The browser supplies grouped radio keyboard behavior; the caller owns labels, values, and validation. An option's icon is a decorative glyph between the radio and its label, in the text color; the option's accessible name stays its label. An option's description is its own muted caption, such as its history: at the row's end while it fits, and on a second line under the label on a phone or in a narrow column. It is the radio's accessible description, and a press on it chooses the option. With descriptionLayout stacked, every description sits on its own line under its label at any width, for long ones such as what a role may do. With legendVisuallyHidden the legend still names the group for assistive technology but is not drawn, for a group a visible heading already asks, such as a form step's title."
       title="RadioGroup"
       usage={`<RadioGroup
   legend="Habitat"
@@ -177,6 +178,23 @@ export function RadioGroupSection() {
           options={roleOptions}
           value={role}
         />
+        <Card data-testid="radio-group-heading" padding={4}>
+          <Stack gap={3}>
+            <Text as="h3" variant="label">
+              Which blind are you counting from?
+            </Text>
+            <RadioGroup
+              legend="Which blind are you counting from?"
+              legendVisuallyHidden
+              onChange={setBlind}
+              options={[
+                { value: 'north', label: 'North blind' },
+                { value: 'reed', label: 'Reed-bed blind' },
+              ]}
+              value={blind}
+            />
+          </Stack>
+        </Card>
         <RadioGroup
           disabled
           legend="Archived habitat"

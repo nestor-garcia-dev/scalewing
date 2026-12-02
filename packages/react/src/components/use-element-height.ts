@@ -1,6 +1,16 @@
 'use client';
 
-import { type RefObject, useLayoutEffect, useState } from 'react';
+import { type RefObject } from 'react';
+
+import { useObservedMeasure } from './use-observed-measure.js';
+
+/** The border box's height, or null for an element that draws no box. */
+function readHeight(box: HTMLElement): number | null {
+  const height = box.getBoundingClientRect().height;
+  return height > 0 ? height : null;
+}
+
+const measureHeight = { read: readHeight };
 
 /**
  * Follows the height of an element's border box, in CSS pixels: on
@@ -14,28 +24,5 @@ export function useElementHeight(
   ref: RefObject<HTMLElement | null>,
   enabled = true,
 ): number | null {
-  const [height, setHeight] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    const box = ref.current;
-    if (!box || !enabled) {
-      setHeight(null);
-      return;
-    }
-    function measure() {
-      if (!box) return;
-      const next = box.getBoundingClientRect().height;
-      setHeight(next > 0 ? next : null);
-    }
-    measure();
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', measure);
-      return () => window.removeEventListener('resize', measure);
-    }
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, [ref, enabled]);
-
-  return height;
+  return useObservedMeasure(ref, enabled, measureHeight);
 }

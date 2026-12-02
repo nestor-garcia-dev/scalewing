@@ -1,5 +1,6 @@
 import { expect, type Locator, test } from '@playwright/test';
 
+import { axeViolations } from './axe-scan.js';
 import { systemColor, textContrast, tokenColor } from './contrast.js';
 
 test('RadioGroup uses native arrow navigation and preserves long labels and disabled choices', async ({
@@ -265,4 +266,36 @@ test('RadioGroup option descriptions sit on their own option, describe its radio
   await section.screenshot({
     path: testInfo.outputPath('radio-group-descriptions.png'),
   });
+});
+
+test('RadioGroup legendVisuallyHidden keeps the group named by its legend without drawing it', async ({
+  page,
+}) => {
+  await page.goto('/#radio-group');
+  const card = page.getByTestId('radio-group-heading');
+  const question = 'Which blind are you counting from?';
+  const group = card.getByRole('group', { name: question });
+  await expect(group).toBeVisible();
+  // One drawn question, the heading; the legend is a 1 px hidden box.
+  const legend = group.locator('legend');
+  await expect(legend).toHaveText(question);
+  const box = await legend.boundingBox();
+  expect(box?.width ?? 0).toBeLessThanOrEqual(1);
+  expect(box?.height ?? 0).toBeLessThanOrEqual(1);
+  // The first radio sits under the heading with no legend's line between.
+  const heading = await card
+    .getByRole('heading', { name: question })
+    .boundingBox();
+  const first = await group
+    .getByRole('radio', { name: 'North blind' })
+    .boundingBox();
+  expect(
+    (first?.y ?? 0) - ((heading?.y ?? 0) + (heading?.height ?? 0)),
+  ).toBeLessThan(32);
+  const reed = group.getByRole('radio', { name: 'Reed-bed blind' });
+  await reed.check();
+  await expect(reed).toBeChecked();
+  expect(
+    await axeViolations(page, '[data-testid="radio-group-heading"]'),
+  ).toEqual([]);
 });

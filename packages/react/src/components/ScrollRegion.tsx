@@ -1,6 +1,11 @@
 'use client';
 
-import { type CSSProperties, type ReactNode, useRef } from 'react';
+import {
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+  useRef,
+} from 'react';
 
 import { cx } from '../class-names.js';
 import { useScrollOverflow } from './use-scroll-overflow.js';
@@ -14,6 +19,8 @@ type ScrollRegionProps = {
   markFits?: boolean;
   /** Generated custom properties only, such as a bounded table's row count. */
   style?: CSSProperties;
+  /** Shares the region's box with its owner, such as a list measuring its rows. */
+  boxRef?: RefObject<HTMLDivElement | null>;
 };
 
 /**
@@ -36,8 +43,10 @@ export function ScrollRegion({
   'aria-labelledby': ariaLabelledBy,
   markFits = false,
   style,
+  boxRef,
 }: ScrollRegionProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ownRef = useRef<HTMLDivElement>(null);
+  const ref = boxRef ?? ownRef;
   const overflow = useScrollOverflow(ref);
 
   return (
