@@ -1,6 +1,6 @@
 {
   "name": "@scalewing/react",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Scalewing DOM components and package-owned CSS utilities.",
   "type": "module",
   "license": "MIT",
