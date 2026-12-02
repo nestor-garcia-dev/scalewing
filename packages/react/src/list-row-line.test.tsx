@@ -220,3 +220,70 @@ describe('ListRow note on a statement row', () => {
     ).toBe(false);
   });
 });
+
+describe('ListRow lined top line', () => {
+  it('keeps the tag and the action on a lined row with a long detail beside the title', () => {
+    render(
+      <ListGroup aria-label="Hides" variant="plain">
+        <ListRow
+          action={<button type="button">Remove</button>}
+          detail="Checked 28 Nov 2026, 3:05 p.m. by the north ranger"
+          note="No news from this hide for over a day."
+          tag={<span>Needs a look</span>}
+          title="Hide 3"
+        />
+      </ListGroup>,
+    );
+    const row = document.querySelector('.sw-list-row')!;
+    expect(row.className).toContain('sw-list-row-lined');
+    // The top line's parts, then the note; the action follows the row.
+    expect([...row.children].map((child) => child.className)).toEqual([
+      'sw-list-row-label',
+      'sw-list-row-tag',
+      'sw-list-row-note',
+    ]);
+    expect(row.nextElementSibling!.className).toBe('sw-list-row-action');
+  });
+
+  it('generates a lined label that starts from no width', () => {
+    expect(css).toContain(
+      '.sw-list-row-lined > .sw-list-row-label { flex-basis: 0; }',
+    );
+  });
+
+  it('keeps a lined row’s action on its top line, as tall as an unlined row', () => {
+    expect(css).toContain(
+      '@supports selector(:has(*)) {\n  .sw-list-item-action:has(> .sw-list-row-lined) > .sw-list-row-action {\n    align-items: center;\n    align-self: flex-start;\n    min-height: calc(2 * var(--sw-space-3) + 20px);\n  }',
+    );
+    expect(css).toContain(
+      '.sw-list-item-action:has(> .sw-list-row-lined :is(.sw-list-row-detail, .sw-list-row-value-detail)) > .sw-list-row-action {\n    min-height: calc(2 * var(--sw-space-3) + 20px + 18px);\n  }',
+    );
+  });
+
+  it('sets the note in the row’s text, a Text inside it keeping its colour', () => {
+    expect(css).toMatch(
+      /\.sw-list-row-note \{[^}]*font-size: 15px;[^}]*font-weight: 400;[^}]*line-height: 20px;/,
+    );
+    expect(css).toMatch(
+      /\.sw-list-row-note \.sw-text-body,[^{]*\.sw-list-row-note \.sw-text-caption[^{]*\{ font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; \}/,
+    );
+    expect(css).not.toMatch(/\.sw-list-row-note \.sw-text-[a-z]+ \{[^}]*color/);
+  });
+});
+
+describe('ListRow note in compact density', () => {
+  it('keeps a Text in a note at the note’s type after the compact Card rule', () => {
+    const root = "[data-theme][data-density='compact']";
+    const cardRule = css.indexOf(
+      `${root} :is(.sw-card, .sw-table, .sw-description-list) .sw-text-body {`,
+    );
+    const noteRule = css.indexOf(`${root} .sw-list-row-note .sw-text-body`);
+    expect(cardRule).toBeGreaterThan(-1);
+    // Same specificity as the Card rule, and later, so it wins.
+    expect(noteRule).toBeGreaterThan(cardRule);
+    const block = css.slice(noteRule, css.indexOf('}', noteRule));
+    expect(block).toContain('font-size: inherit;');
+    expect(block).toContain('line-height: inherit;');
+    expect(block).not.toContain('color');
+  });
+});

@@ -32,7 +32,7 @@ export type ListGroupProps = {
   'aria-labelledby'?: string;
   /**
    * `panel` (the default) is one bordered panel; `plain` draws no panel
-   * and a hairline above the first row too, for rows inside a Card;
+   * and no hairline above the first row, for rows inside a Card;
    * `tiles` sets each row on a panel of its own, in `tileColumns` equal
    * columns from `md` up and one a row below it, still one list.
    */

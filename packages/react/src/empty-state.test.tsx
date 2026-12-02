@@ -80,6 +80,49 @@ describe('EmptyState', () => {
     expect(document.querySelector('.sw-empty-state-actions')).not.toBeNull();
   });
 
+  it('draws numbered steps as an ordered list after the line and before the actions', () => {
+    const { container } = render(
+      <EmptyState
+        actions={<Button onPress={() => {}}>Add a hide</Button>}
+        description="Set up a bird hide in three steps."
+        steps={[
+          'Carry the hide to the marsh edge.',
+          'Face its window to the reeds.',
+          'Log the hide in the field notebook.',
+        ]}
+        title="No hides yet"
+      />,
+    );
+    const panel = container.firstElementChild!;
+    const list = screen.getByRole('list');
+    expect(list.tagName).toBe('OL');
+    expect(list.className).toBe('sw-empty-state-steps');
+    expect(
+      screen.getAllByRole('listitem').map((item) => item.textContent),
+    ).toEqual([
+      'Carry the hide to the marsh edge.',
+      'Face its window to the reeds.',
+      'Log the hide in the field notebook.',
+    ]);
+    expect([...panel.children].map((child) => child.className)).toEqual([
+      expect.stringContaining('sw-empty-state-title'),
+      expect.stringContaining('sw-empty-state-description'),
+      'sw-empty-state-steps',
+      'sw-empty-state-actions',
+    ]);
+  });
+
+  it('draws no list for no steps or an empty array', () => {
+    for (const steps of [undefined, []]) {
+      const { container, unmount } = render(
+        <EmptyState steps={steps} title="No hides yet" />,
+      );
+      expect(container.querySelector('ol')).toBeNull();
+      expect(container.firstElementChild!.children).toHaveLength(1);
+      unmount();
+    }
+  });
+
   it('fails closed on blank words or an unknown heading', () => {
     const cases: EmptyStateProps[] = [
       { title: '' },
@@ -87,6 +130,8 @@ describe('EmptyState', () => {
       { title: 'No otters', description: '' },
       { title: 'No otters', description: '  ' },
       { title: 'No otters', titleAs: 'h1' as EmptyStateProps['titleAs'] },
+      { title: 'No otters', steps: ['Walk to the river.', ''] },
+      { title: 'No otters', steps: ['  '] },
     ];
     for (const props of cases)
       expect(() => render(<EmptyState {...props} />)).toThrow(RangeError);
@@ -99,6 +144,7 @@ describe('EmptyState', () => {
         'sw-empty-state-icon',
         'sw-empty-state-title',
         'sw-empty-state-description',
+        'sw-empty-state-steps',
         'sw-empty-state-actions',
       ]),
     );
@@ -124,6 +170,17 @@ describe('EmptyState', () => {
     // A direct-child glyph is drawn at spacing step 5 in a step-8 square.
     expect(css).toContain(
       '.sw-empty-state-icon > svg {\n  height: var(--sw-space-5);\n  width: var(--sw-space-5);\n}',
+    );
+    // The steps: a centred block read from its start, numbers lined up.
+    expect(css).toMatch(
+      /\.sw-empty-state-steps \{[^}]*color: var\(--sw-color-text\);[^}]*font-variant-numeric: tabular-nums;[^}]*list-style: decimal;[^}]*margin: 0;[^}]*max-width: var\(--sw-reading-max\);[^}]*text-align: start;/,
+    );
+    expect(css).toContain(
+      '.sw-empty-state-steps {\n  padding-inline-start: var(--sw-space-5);\n}\n\n.sw-empty-state-steps > li + li { margin-block-start: var(--sw-space-2); }',
+    );
+    // Markdown's lists share the same hanging-list rules.
+    expect(css).toContain(
+      '.sw-markdown-list {\n  padding-inline-start: var(--sw-space-5);\n}\n\n.sw-markdown-list > li + li { margin-block-start: var(--sw-space-2); }',
     );
     expect(css).toMatch(
       /\.sw-empty-state-icon \{[^}]*height: var\(--sw-space-8\);[^}]*width: var\(--sw-space-8\);/,

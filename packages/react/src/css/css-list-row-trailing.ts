@@ -1,4 +1,9 @@
+import { typographyVariants } from '@scalewing/tokens';
+
+import { listCountedRowHeight, listRowPadBlock } from './list-row-metrics.js';
 import { quietFill } from './quiet-fill.js';
+
+const label = typographyVariants.label;
 
 /*
  * The unread dot: an accent circle a space-2 across after the title's last
@@ -44,7 +49,29 @@ function tagRules(): string {
  * after it (a space-4 in a panel, none in a plain list). Where :has() is
  * supported, the hover fill spans the whole item, so the row and its
  * control read as one line; elsewhere the row keeps its own fill.
+ *
+ * A lined row (facts, cells or a note under its top line) keeps the
+ * control on its top line, where an unlined row has it: at the item's top,
+ * centred in a box as tall as an unlined row (the padding round the
+ * title's line, and the detail's when the row has one). Without :has()
+ * the control stays centred on the whole row.
  */
+function linedActionRules(): string {
+  const lined = '.sw-list-item-action:has(> .sw-list-row-lined)';
+  const detailed = `.sw-list-item-action:has(> .sw-list-row-lined :is(.sw-list-row-detail, .sw-list-row-value-detail))`;
+  return `@supports selector(:has(*)) {
+  ${lined} > .sw-list-row-action {
+    align-items: center;
+    align-self: flex-start;
+    min-height: calc(2 * ${listRowPadBlock} + ${label.lineHeight}px);
+  }
+
+  ${detailed} > .sw-list-row-action {
+    min-height: calc(${listCountedRowHeight});
+  }
+}`;
+}
+
 function actionRules(): string {
   return `.sw-list-item-action {
   align-items: center;
@@ -64,6 +91,8 @@ function actionRules(): string {
 }
 
 .sw-list-group-plain .sw-list-row-action { padding-inline-end: 0; }
+
+${linedActionRules()}
 
 @supports selector(:has(*)) {
   @media (hover: hover) {

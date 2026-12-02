@@ -10,8 +10,8 @@ import { isOneOf } from './is-one-of.js';
 
 /**
  * `panel` (the default) is one bordered panel on the surface; `plain`
- * draws no panel and a hairline above the first row too, for rows inside
- * a surface that already has one, such as a Card; `tiles` lays the rows
+ * draws no panel and no hairline above the first row, for rows inside a
+ * surface that already has one, such as a Card; `tiles` lays the rows
  * out as tiles, each its own panel, in equal columns (one a row below
  * `md`).
  */

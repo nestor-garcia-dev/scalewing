@@ -387,10 +387,12 @@ describe('ListGroup CSS', () => {
       expect(catalog).toContain(name);
   });
 
-  it('draws hairlines between rows, above a plain list and over its footer', () => {
+  it('draws hairlines between rows and over its footer, none above a plain list', () => {
     expect(css).toContain(
-      '.sw-list > .sw-list-item + .sw-list-item,\n.sw-list-group-plain .sw-list > .sw-list-item:first-child,\n.sw-list-group-footer {\n  border-top: 1px solid var(--sw-color-border);\n}',
+      '.sw-list > .sw-list-item + .sw-list-item,\n.sw-list-group-footer {\n  border-top: 1px solid var(--sw-color-border);\n}',
     );
+    // A plain list's first row sits under its card's edge or heading.
+    expect(css).not.toContain('.sw-list-item:first-child');
     expect(css).toContain(
       '.sw-list-group-plain .sw-list-row { padding-inline: 0; }',
     );

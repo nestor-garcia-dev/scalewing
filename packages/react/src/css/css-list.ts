@@ -29,8 +29,9 @@ const rowScroll = `.sw-list-group:not(.sw-list-group-tiles) > ${scroll}`;
 /*
  * A ListGroup is one list (`sw-list`) with a hairline between its rows:
  * a bordered panel on the surface, or plain rows inside a surface that
- * already has one, with a hairline above the first row too. A footer sits
- * under the rows, outside any scroll, under a hairline.
+ * already has one, such as a Card, whose own edge is above the first row,
+ * so that row has no hairline. A footer sits under the rows, outside any
+ * scroll, under a hairline.
  */
 function groupRules(): string {
   return `.sw-list {
@@ -40,7 +41,6 @@ function groupRules(): string {
 }
 
 .sw-list > .sw-list-item + .sw-list-item,
-.sw-list-group-plain .sw-list > .sw-list-item:first-child,
 .sw-list-group-footer {
   border-top: 1px solid var(--sw-color-border);
 }
@@ -76,7 +76,6 @@ ${blockEdgeShadeRules({ top, bottom, both: `${top}.sw-scroll-more-bottom` })}
 
 @media (forced-colors: active) {
   .sw-list > .sw-list-item + .sw-list-item,
-  .sw-list-group-plain .sw-list > .sw-list-item:first-child,
   .sw-list-group-footer,
   .sw-list-group-panel { border-color: CanvasText; }
 }

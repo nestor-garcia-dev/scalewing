@@ -1,5 +1,7 @@
 import { typographyVariants } from '@scalewing/tokens';
 
+import { cssHangingListRules } from './css-hanging-list.js';
+
 const { body, title, label, caption } = typographyVariants;
 
 /*
@@ -63,11 +65,7 @@ function flowRules(): string {
  * (still underlined) and photo captions are the text colour.
  */
 function inlineRules(): string {
-  return `.sw-markdown-list {
-  padding-inline-start: var(--sw-space-5);
-}
-
-.sw-markdown-list > li + li { margin-block-start: var(--sw-space-2); }
+  return `${cssHangingListRules('.sw-markdown-list')}
 
 [data-theme] .sw-markdown-link {
   color: var(--sw-color-accent);

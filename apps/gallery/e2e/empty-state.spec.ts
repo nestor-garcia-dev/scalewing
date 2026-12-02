@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { axeViolations } from './axe-scan.js';
+
 test('EmptyState is a centred dashed panel that fits a page column and a card', async ({
   page,
 }, testInfo) => {
@@ -78,4 +80,90 @@ test('EmptyState stays centred in right-to-left', async ({ page }) => {
   expect(
     Math.abs(title.x + title.width / 2 - (box.x + box.width / 2)),
   ).toBeLessThanOrEqual(1);
+});
+
+test('EmptyState steps are a numbered list centred as a block, its numbers lined up', async ({
+  page,
+}, testInfo) => {
+  if (testInfo.project.name === 'forced-colors')
+    await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/#empty-state');
+  const demo = page.getByTestId('empty-state-steps');
+  const panel = demo.locator('.sw-empty-state');
+  const list = panel.getByRole('list');
+  await expect(list).toHaveJSProperty('tagName', 'OL');
+  await expect(list).toHaveCSS('list-style-type', 'decimal');
+  await expect(list).toHaveCSS('text-align', 'start');
+  const items = list.getByRole('listitem');
+  await expect(items).toHaveCount(3);
+  await expect(items.first()).toHaveText(/^Strap the camera/);
+
+  // Centred as a block inside the panel's padding.
+  const box = (await panel.boundingBox())!;
+  const listBox = (await list.boundingBox())!;
+  expect(
+    Math.abs(listBox.x + listBox.width / 2 - (box.x + box.width / 2)),
+  ).toBeLessThanOrEqual(1);
+  expect(listBox.x).toBeGreaterThan(box.x);
+  expect(listBox.x + listBox.width).toBeLessThan(box.x + box.width);
+
+  // Read from its start edge: each item's first letter starts at the same
+  // x (a Range on its first character, not the item's box, which is always
+  // the list's width), so the numbers in the margin line up; the long first
+  // step wraps on a phone.
+  const starts = await items.evaluateAll((elements) =>
+    elements.map((element) => {
+      const range = document.createRange();
+      range.setStart(element.firstChild!, 0);
+      range.setEnd(element.firstChild!, 1);
+      return range.getBoundingClientRect().left;
+    }),
+  );
+  expect(new Set(starts.map(Math.round)).size).toBe(1);
+  // Not centred text: the shorter steps would start further in.
+  const listLeft = (await list.boundingBox())!.x;
+  expect(Math.round(starts[0]! - listLeft)).toBe(24);
+  if (testInfo.project.name === 'mobile-es') {
+    const first = (await items.first().boundingBox())!;
+    expect(first.height).toBeGreaterThan(30);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect(
+    await axeViolations(page, '[data-testid="empty-state-steps"]'),
+  ).toEqual([]);
+  await demo.screenshot({
+    path: testInfo.outputPath('empty-state-steps.png'),
+  });
+});
+
+test('EmptyState steps start from the right in right-to-left', async ({
+  page,
+}) => {
+  await page.goto('/#empty-state');
+  await page.evaluate(() =>
+    document.documentElement.setAttribute('dir', 'rtl'),
+  );
+  const items = page
+    .getByTestId('empty-state-steps')
+    .locator('.sw-empty-state-steps > li');
+  // Each item's words start at the same right edge (the sample words are
+  // left-to-right, so their right end, not their first letter, is where a
+  // right-to-left line starts).
+  const ends = await items.evaluateAll((elements) =>
+    elements.map((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect().right;
+    }),
+  );
+  expect(new Set(ends.map(Math.round)).size).toBe(1);
+  const list = page
+    .getByTestId('empty-state-steps')
+    .locator('.sw-empty-state-steps');
+  await expect(list).toHaveCSS('padding-right', '24px');
+  await expect(list).toHaveCSS('padding-left', '0px');
 });
