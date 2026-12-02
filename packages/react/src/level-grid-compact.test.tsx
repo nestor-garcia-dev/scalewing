@@ -51,6 +51,18 @@ describe('LevelGrid compactValue', () => {
     );
   });
 
+  it('packs a phone’s tiles closer, so a week of compact values fits a narrow card', () => {
+    const css = generateStylesheet();
+    const start = css.indexOf(
+      '@media not all and (min-width: 48rem) {\n  .sw-level-grid-table { border-spacing: 1px; }',
+    );
+    expect(start).toBeGreaterThan(-1);
+    const phone = css.slice(start, css.indexOf('\n}', start));
+    expect(phone).toContain('.sw-level-grid-table th { padding: 0 1px; }');
+    expect(phone).toContain('.sw-level-grid-cell { padding: 1px; }');
+    expect(phone).toContain('.sw-level-grid-value { padding-inline: 2px; }');
+  });
+
   it('keeps a value on one line', () => {
     const css = generateStylesheet();
     const value = /\.sw-level-grid-value \{([^}]*)\}/.exec(css)?.[1] ?? '';

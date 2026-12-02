@@ -1,5 +1,7 @@
 import { typographyVariants } from '@scalewing/tokens';
 
+import { breakpointQuery } from './breakpoints.js';
+
 const caption = typographyVariants.caption;
 
 /** The four levels a cell can be at, lowest first. */
@@ -144,10 +146,28 @@ function forcedColorRules(): string {
 }`;
 }
 
+/*
+ * A phone gives each column a seventh of a narrow card, so below md the
+ * grid packs closer: a hairline of space between tiles, the tile's inset
+ * and the value pill's sides at a pixel, and the headers at the edge of
+ * their words. A short `compactValue` ("1.4K") then fits a week's seven
+ * columns at 390 px without widening the page.
+ */
+function phoneRules(): string {
+  return `@media ${breakpointQuery('below', 'md')} {
+  .sw-level-grid-table { border-spacing: 1px; }
+  .sw-level-grid-table th { padding: 0 1px; }
+  .sw-level-grid-cell { padding: 1px; }
+  .sw-level-grid-value { padding-inline: 2px; }
+}`;
+}
+
 export function cssLevelGridClasses(): string {
   return `${levelRules()}
 
 ${tableRules()}
+
+${phoneRules()}
 
 ${forcedColorRules()}`;
 }
