@@ -6,6 +6,19 @@ import { zIndex } from './stacking.js';
 
 const caption = typographyVariants.caption;
 const label = typographyVariants.label;
+const body = typographyVariants.body;
+
+/**
+ * A Text of any variant inside a note, under `scope` (none, or a root such
+ * as compact density's, whose own Text rule would otherwise outrank it):
+ * it keeps its colour and takes the note's type.
+ */
+export function listRowNoteTextRule(scope = ''): string {
+  const selector = Object.keys(typographyVariants)
+    .map((name) => `${scope}.sw-list-row-note .sw-text-${name}`)
+    .join(', ');
+  return `${selector} { font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }`;
+}
 
 /** The header and row cells' shared columns: equal, never wider than the row. */
 function columnCountRules(): string {
@@ -24,10 +37,19 @@ function columnCountRules(): string {
  * the table header's type, on the surface, pinned to the top of the page or
  * of the group's own scroll region with the row padding's inset, so its
  * columns are the rows' columns. A note runs across the row under all of
- * it, in the row's own text.
+ * it, in the row's own text: the label size at the body weight, never
+ * larger than the title, a Text inside it (such as a muted one) keeping its
+ * colour and taking that type.
+ *
+ * The line and the note wrap to lines of their own, but the top line is
+ * an unlined row's: the label starts from no width (it still grows to fill
+ * the line and wraps its words), so a long detail never pushes the tag or
+ * the value under the title.
  */
 export function cssListLineClasses(): string {
   return `.sw-list-row-lined { flex-wrap: wrap; row-gap: var(--sw-space-1); }
+
+.sw-list-row-lined > .sw-list-row-label { flex-basis: 0; }
 
 .sw-list-row-facts,
 .sw-list-row-cells {
@@ -41,9 +63,15 @@ ${equalColumnsRule('sw-list-row-facts', listRowFactLimit)}
 
 .sw-list-row-note {
   flex: 1 0 100%;
+  font-size: ${label.fontSize}px;
+  font-weight: ${body.fontWeight};
+  letter-spacing: ${label.letterSpacing}px;
+  line-height: ${label.lineHeight}px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+${listRowNoteTextRule()}
 
 .sw-list-row-fact {
   display: flex;
@@ -85,10 +113,6 @@ ${equalColumnsRule('sw-list-row-facts', listRowFactLimit)}
 }
 
 .sw-list-group-plain .sw-list-columns-head { padding-inline: 0; }
-
-.sw-list-group-plain .sw-list-columns-head + .sw-list > .sw-list-item:first-child {
-  border-top: 0;
-}
 
 .sw-list-column { min-width: 0; overflow-wrap: anywhere; text-align: end; }
 

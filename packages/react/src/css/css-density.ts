@@ -4,6 +4,7 @@ import {
   typographyVariants,
 } from '@scalewing/tokens';
 
+import { listRowNoteTextRule } from './css-list-line.js';
 import { tableRowLineVariable } from './css-table-metrics.js';
 import { finePointerQuery } from './touch-target.js';
 
@@ -76,9 +77,11 @@ function bodySmDeclarations(indent: string): string {
  * field's label and its control's words (the same in a Card and outside
  * one). `Text`'s default `body` variant states its own size, so it follows
  * only where the reading text is asked for: in a Card, a Table and a
- * DescriptionList. A rail's smaller link would bury its glyph under the count
- * pill, so the pill moves out into the gutter (the full sidebar's is in flow,
- * where this has no effect).
+ * DescriptionList, though a Text in a ListRow note keeps the note's type
+ * (restated after the Card rule, which would otherwise outrank it). A
+ * rail's smaller link would bury its glyph under the count pill, so the
+ * pill moves out into the gutter (the full sidebar's is in flow, where
+ * this has no effect).
  */
 export function cssDensityClasses(): string {
   return `@media ${finePointerQuery} {
@@ -91,6 +94,8 @@ ${bodySmDeclarations('    ')}
   ${compactRoot} :is(.sw-card, .sw-table, .sw-description-list) .sw-text-body {
 ${bodySmDeclarations('    ')}
   }
+
+  ${listRowNoteTextRule(`${compactRoot} `)}
 
   ${compactRoot} :is(${statedBodyControls}) {
 ${bodySmDeclarations('    ')}

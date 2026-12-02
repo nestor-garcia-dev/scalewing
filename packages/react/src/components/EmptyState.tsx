@@ -15,6 +15,11 @@ export type EmptyStateProps = {
   titleAs?: EmptyStateTitleElement;
   /** A muted line under the title: what to do next. Not blank. */
   description?: string;
+  /**
+   * Numbered steps under the line, in order, such as how to set something
+   * up: an ordered list whose numbers line up at its start. None blank.
+   */
+  steps?: readonly string[];
   /** A decorative glyph over the title (Lucide in the consumer), hidden from assistive technology. */
   icon?: ReactNode;
   /** The ways out, such as Buttons, in a centred row that wraps. */
@@ -22,7 +27,12 @@ export type EmptyStateProps = {
 };
 
 /** Fails closed on blank words or an unknown heading level. */
-function assertEmptyState({ title, titleAs, description }: EmptyStateProps) {
+function assertEmptyState({
+  title,
+  titleAs,
+  description,
+  steps,
+}: EmptyStateProps) {
   if (typeof title !== 'string' || !title.trim())
     throw new RangeError('EmptyState title must be nonempty');
   if (titleAs !== undefined && !isOneOf(emptyStateTitleElements, titleAs))
@@ -32,6 +42,8 @@ function assertEmptyState({ title, titleAs, description }: EmptyStateProps) {
     (typeof description !== 'string' || !description.trim())
   )
     throw new RangeError('EmptyState description must be nonempty');
+  if (steps?.some((step) => typeof step !== 'string' || !step.trim()))
+    throw new RangeError('EmptyState steps must be nonempty');
 }
 
 /**
@@ -54,17 +66,18 @@ function hasContent(node: ReactNode): boolean {
 /**
  * Where a list or a page has nothing yet: a centred panel on the surface
  * with a dashed hairline edge, an optional decorative glyph, a title, a
- * muted line and the actions that fill it. It fills its column, so it fits
- * a page column or a Card.
+ * muted line, numbered steps and the actions that fill it. It fills its
+ * column, so it fits a page column or a Card.
  */
 export function EmptyState({
   title,
   titleAs = 'h2',
   description,
+  steps,
   icon,
   actions,
 }: EmptyStateProps) {
-  assertEmptyState({ title, titleAs, description });
+  assertEmptyState({ title, titleAs, description, steps });
   return (
     <div className="sw-empty-state">
       {hasContent(icon) ? (
@@ -79,6 +92,14 @@ export function EmptyState({
         <Text as="p" className="sw-empty-state-description" color="muted">
           {description}
         </Text>
+      ) : null}
+      {steps !== undefined && steps.length > 0 ? (
+        <ol className="sw-empty-state-steps">
+          {steps.map((step, index) => (
+            // The steps are a fixed list in order, so the place is the key.
+            <li key={index}>{step}</li>
+          ))}
+        </ol>
       ) : null}
       {hasContent(actions) ? (
         <div className="sw-empty-state-actions">{actions}</div>

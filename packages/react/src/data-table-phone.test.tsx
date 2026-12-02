@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DataTable, type DataTableColumn } from './components/DataTable.js';
 import { phonePlan } from './components/data-table/phone-plan.js';
+import { generateStylesheet } from './css/stylesheet.js';
 import {
   base,
   columns,
@@ -152,6 +153,20 @@ describe('DataTable on a phone', () => {
     expect(group()).toContain('sw-list-group-plain');
     rerender(<DataTable {...base} flush rows={sightings} />);
     expect(group()).toContain('sw-list-group-panel');
+  });
+
+  it('draws an inCard phone list with hairlines between rows only, none above the first', () => {
+    render(<DataTable {...base} inCard rows={sightings} />);
+    const items = document.querySelectorAll(
+      '.sw-list-group-plain .sw-list > .sw-list-item',
+    );
+    expect(items.length).toBeGreaterThan(1);
+    const css = generateStylesheet();
+    // The plain list's only hairlines: between rows and over the footer.
+    expect(css).toContain(
+      '.sw-list > .sw-list-item + .sw-list-item,\n.sw-list-group-footer {\n  border-top: 1px solid var(--sw-color-border);\n}',
+    );
+    expect(css).not.toMatch(/\.sw-list-group-plain[^{]*:first-child/);
   });
 
   it('presses a row with onOpen, or with its own onPress without one', () => {

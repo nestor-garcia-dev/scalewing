@@ -982,3 +982,11 @@ and a sortable header's button at a flush table's edge keeps inside its cell
 (the cause of Sales › Items overflowing its card). Staged as
 `@scalewing/react` 2.0.1 (`teisoro-data-table.md`); next: review and
 release, then Teisoro pins react 2.0.1.
+
+Teisoro CAP-02 F-001, the POS Lanes page: `EmptyState` `steps`, numbered
+set-up steps under the line (`teisoro-empty-state-steps.md`), and four
+`ListRow` fixes from the Lanes phone list: a noted row's tag and action kept
+on its top line, its note in the row's text, and no hairline above a plain
+list's first row (`teisoro-list-row-noted-line.md`). Staged as
+`@scalewing/react` 2.1.0; next: review and release, then Teisoro pins react
+2.1.0 for the Lanes page.
