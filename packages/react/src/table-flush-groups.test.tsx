@@ -66,6 +66,18 @@ describe('Table flush', () => {
     );
     expect(css).toContain(last);
   });
+
+  it('wraps text cells, a min column too, and keeps only figures on one line', () => {
+    const figures =
+      '.sw-table-flush .sw-table-numeric {\n  white-space: nowrap;\n}';
+    const text =
+      '.sw-table-flush .sw-table-col-min:not(.sw-table-numeric) {\n  white-space: normal;\n  width: auto;\n}';
+    expect(css).toContain(figures);
+    // After the min column's own one-line rule, which it outranks.
+    expect(css.indexOf(text)).toBeGreaterThan(
+      css.indexOf('.sw-table .sw-table-col-min {'),
+    );
+  });
 });
 
 describe('Table group headers', () => {

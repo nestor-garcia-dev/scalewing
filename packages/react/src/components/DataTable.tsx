@@ -8,17 +8,20 @@ import { ButtonGroup } from './ButtonGroup.js';
 import { DataTablePhone } from './data-table/DataTablePhone.js';
 import { DataTableWide } from './data-table/DataTableWide.js';
 import {
+  type DataTableListRow,
   type DataTablePagedProps,
   type DataTableProps,
   type DataTableTotalProps,
 } from './data-table/data-table-types.js';
-import { assertDataTableColumns } from './data-table/assert-columns.js';
 import {
   isPaged,
   nameOf,
   rowParts,
   wideFlush,
 } from './data-table/data-table-parts.js';
+import { assertColumnGroups } from './data-table/header-runs.js';
+import { totalItem } from './data-table/phone-line.js';
+import { type DataTablePhonePlan, phonePlan } from './data-table/phone-plan.js';
 import { Pagination } from './Pagination.js';
 import { Stack } from './Stack.js';
 import { Text } from './Text.js';
@@ -26,11 +29,13 @@ import { useMediaQuery } from './use-media-query.js';
 
 export type {
   DataTableColumn,
+  DataTableColumnGroup,
   DataTableListRow,
   DataTablePagedLabels,
   DataTablePagedProps,
   DataTablePages,
-  DataTablePhoneShape,
+  DataTablePhoneLayout,
+  DataTablePhoneRole,
   DataTableProps,
   DataTableScrollNote,
   DataTableTotalProps,
@@ -59,12 +64,17 @@ function withLine(content: ReactNode, line: ReactNode): ReactNode {
 
 function TotalTable<Row>({
   phone,
+  plan,
+  total,
   props,
 }: {
   phone: boolean;
+  plan: DataTablePhonePlan<Row>;
+  /** The total's slots and title (`totalItem`); none draws no total. */
+  total: DataTableListRow | undefined;
   props: DataTableTotalProps<Row>;
 }) {
-  const { rows, total, maxRows = dataTableMaxRows, scrollNote } = props;
+  const { rows, maxRows = dataTableMaxRows, scrollNote } = props;
   const note =
     scrollNote && rows.length > maxRows ? (
       <Text color="muted" variant="caption">
@@ -78,14 +88,17 @@ function TotalTable<Row>({
         {...shared}
         inCard={props.inCard}
         listRow={props.listRow}
+        plan={plan}
         total={total}
       />
     ) : (
       <DataTableWide
         {...shared}
         columnRules={props.columnRules}
+        columns={props.columns}
         flush={wideFlush(props)}
         totalRow={total !== undefined}
+        totalTitle={total?.title}
       />
     ),
     note,
@@ -94,9 +107,11 @@ function TotalTable<Row>({
 
 function PagedTable<Row>({
   phone,
+  plan,
   props,
 }: {
   phone: boolean;
+  plan: DataTablePhonePlan<Row>;
   props: DataTablePagedProps<Row>;
 }) {
   const { pages, labels, rangeLabel, listedLabel } = props;
@@ -114,6 +129,7 @@ function PagedTable<Row>({
           {...shared}
           inCard={props.inCard}
           listRow={props.listRow}
+          plan={plan}
           rows={pages.listed}
         />
         {pages.hasMore ? (
@@ -140,6 +156,7 @@ function PagedTable<Row>({
       <DataTableWide
         {...shared}
         columnRules={props.columnRules}
+        columns={props.columns}
         flush={wideFlush(props)}
         rows={pages.rows}
         totalRow={false}
@@ -165,23 +182,34 @@ function PagedTable<Row>({
  * scrolls. With `pages` it shows a page at a time: `Pagination` steps on a
  * wide screen, a button that lists the next page under the others on a
  * phone, and the consumer's `loading` and `error` for the first page.
- * Columns marked `phone` become each phone row's labelled facts or its
- * cells under a pinned header; `rowNote` adds a line under a row on both
+ * A column's `group` draws a group header over it and its neighbours on a
+ * wide screen. A column's `phone` role places it in a phone's row (title,
+ * subtitle, figure, a labelled fact, or hidden), `phoneLayout="grid"`
+ * makes the row's columns cells under a pinned header, and without roles
+ * `listRow` is the whole row; `rowNote` adds a line under a row on both
  * widths. `inCard` sets the wide table flush with a card's padding and a
  * phone's rows with no panel; `flush`, when given, decides the wide table's
- * flush on its own. Invalid phone columns throw a `RangeError`.
+ * flush on its own. Roles a phone cannot draw, a blank group label and a
+ * total row's title given twice or not at all throw a `RangeError` on
+ * every render; a row's values that break its roles throw when a phone
+ * draws the row.
  */
 export function DataTable<Row>(props: DataTableProps<Row>) {
-  assertDataTableColumns(props.columns);
+  assertColumnGroups(props.columns);
+  const plan = phonePlan(props);
   const phone = useMediaQuery(belowMd, false);
   if (!isPaged(props)) {
+    const total =
+      props.total === undefined
+        ? undefined
+        : totalItem(props.columns, plan, props.total);
     if (props.rows.length === 0) return <Empty words={props.empty} />;
-    return <TotalTable phone={phone} props={props} />;
+    return <TotalTable phone={phone} plan={plan} props={props} total={total} />;
   }
   const { pages } = props;
   if (pages.status === 'loading') return <>{props.loading}</>;
   if (pages.status === 'error') return <>{props.error}</>;
   if ((phone ? pages.listed : pages.rows).length === 0)
     return <Empty words={props.empty} />;
-  return <PagedTable phone={phone} props={props} />;
+  return <PagedTable phone={phone} plan={plan} props={props} />;
 }

@@ -103,8 +103,10 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
   /**
    * Sets the table flush with a Card's padding: every row's first cell
    * loses its inline-start padding and its last cell its inline-end
-   * padding, so the columns line up with the card's title. Not with
-   * selected rows, whose bar is drawn in that padding. Default `false`.
+   * padding, so the columns line up with the card's title. Its text wraps,
+   * a `min` column's too, and only `numeric` cells keep one line, so text
+   * never makes it wider than its card. Not with selected rows, whose bar
+   * is drawn in that padding. Default `false`.
    */
   flush?: boolean;
 };

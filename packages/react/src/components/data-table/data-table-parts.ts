@@ -15,7 +15,6 @@ export function nameOf<Row>(props: DataTableProps<Row>): AccessibleName {
 export function rowParts<Row>(props: DataTableProps<Row>) {
   return {
     ...nameOf(props),
-    columns: props.columns,
     rowKey: props.rowKey,
     onOpen: props.onOpen,
     rowNote: props.rowNote,
