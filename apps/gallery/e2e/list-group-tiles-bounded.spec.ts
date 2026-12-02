@@ -97,21 +97,21 @@ test('ListGroup tiles with maxHeight scroll their grid inside one named region',
   const listHeight = await list.evaluate((node) => node.scrollHeight);
   expect(listHeight).toBeGreaterThan(sizes.client);
 
-  // Scrolled to its middle, the region shades both edges over the tiles.
+  // Scrolled to its middle, the tiles fade into the page at both edges:
+  // a mask on the region, no band painted over or under them.
   await region.evaluate((node) => node.scrollTo({ top: 60 }));
   await expect(region).toHaveClass(/sw-scroll-more-top/);
   await expect(region).toHaveClass(/sw-scroll-more-bottom/);
-  const shades = await region.evaluate((node) => ({
-    before: getComputedStyle(node, '::before').backgroundImage,
-    after: getComputedStyle(node, '::after').backgroundImage,
-    display: getComputedStyle(node, '::after').display,
+  const fade = await region.evaluate((node) => ({
+    mask: getComputedStyle(node).maskImage,
+    before: getComputedStyle(node, '::before').content,
+    background: getComputedStyle(node).backgroundImage,
   }));
+  expect(fade.before).toBe('none');
+  expect(fade.background).toBe('none');
   if (test.info().project.name === 'forced-colors')
-    expect(shades.display).toBe('none');
-  else {
-    expect(shades.before).toContain('linear-gradient');
-    expect(shades.after).toContain('linear-gradient');
-  }
+    expect(fade.mask).toBe('none');
+  else expect(fade.mask).toContain('linear-gradient');
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

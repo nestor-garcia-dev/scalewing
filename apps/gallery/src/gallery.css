@@ -194,6 +194,20 @@
   --gallery-frame-height: 73.75rem;
 }
 
+/* The PersonPicker section's window, 30rem tall, its tiles fitting it. */
+.gallery-picker-frame {
+  border: 1px solid var(--sw-color-border);
+  border-radius: var(--sw-radius-sm);
+  overflow: hidden;
+}
+
+.gallery-picker-frame iframe {
+  border: 0;
+  display: block;
+  height: 30rem;
+  width: 100%;
+}
+
 /* A sidebar-wide column for the ContextSwitcher section's full-width trigger. */
 .gallery-switcher-column {
   width: 15rem;

@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { isListRowCount } from '../list-options.js';
 import { peopleStartingWith } from '../person-names.js';
 import { Box } from './Box.js';
 import { Field } from './Field.js';
@@ -40,23 +41,37 @@ export type PersonPickerProps = {
   /**
    * From this many people (13 by default) a search field narrows the
    * tiles to names starting with what was typed, and the tiles scroll
-   * inside their region, four rows at a time.
+   * inside their region, `scrollRows` rows at a time.
    */
   searchFrom?: number;
+  /**
+   * How many rows of tiles the scrolling region shows (with the search):
+   * a whole number (4 by default), or `'fit'`, as many whole rows as the
+   * window has room for, so the page fits it, every tile without a scroll
+   * when they all fit (ListGroup's `maxHeight={{ rows: 'fit' }}`).
+   */
+  scrollRows?: number | 'fit';
   /** Focuses the first tile when the picker mounts. Default true. */
   autoFocus?: boolean;
 };
 
-/** The rows of tiles a scrolling picker shows at a time: 12 names three across. */
-const scrollRows = 4;
+/** The rows of tiles a scrolling picker shows by default: 12 names three across. */
+const defaultScrollRows = 4;
 const defaultSearchFrom = 13;
 
-/** Fails closed on blank words, a bad threshold, or a blank or repeated person. */
+/**
+ * Fails closed on blank words, a bad threshold or row count, or a blank
+ * or repeated person.
+ */
 function assertPersonPicker({
   people,
   labels,
   searchFrom,
-}: Pick<PersonPickerProps, 'people' | 'labels'> & { searchFrom: number }) {
+  scrollRows,
+}: Pick<PersonPickerProps, 'people' | 'labels'> & {
+  searchFrom: number;
+  scrollRows: unknown;
+}) {
   for (const key of ['list', 'find', 'noMatch'] as const) {
     if (typeof labels[key] !== 'string' || labels[key].trim() === '')
       throw new RangeError(`PersonPicker labels.${key} must be nonempty`);
@@ -64,6 +79,10 @@ function assertPersonPicker({
   if (!Number.isInteger(searchFrom) || searchFrom < 1)
     throw new RangeError(
       'PersonPicker searchFrom must be a whole number from 1',
+    );
+  if (!isListRowCount(scrollRows))
+    throw new RangeError(
+      "PersonPicker scrollRows must be a whole number from 1 or 'fit'",
     );
   const ids = new Set<string>();
   for (const person of people) {
@@ -79,8 +98,9 @@ function assertPersonPicker({
  * People to choose from as large tiles: three across from `md`, one a row
  * below it, each a button named by the person. From `searchFrom` people a
  * search field narrows them to names starting with what was typed (case
- * and accents ignored) and the tiles scroll inside a named region, four
- * rows at a time; nobody left is a muted status line. The first tile has
+ * and accents ignored) and the tiles scroll inside a named region,
+ * `scrollRows` rows at a time (four, or as many as the window has room
+ * for); nobody left is a muted status line. The first tile has
  * the focus when the picker mounts.
  */
 export function PersonPicker({
@@ -88,9 +108,10 @@ export function PersonPicker({
   onChoose,
   labels,
   searchFrom = defaultSearchFrom,
+  scrollRows = defaultScrollRows,
   autoFocus = true,
 }: PersonPickerProps) {
-  assertPersonPicker({ people, labels, searchFrom });
+  assertPersonPicker({ people, labels, searchFrom, scrollRows });
   const [typed, setTyped] = useState('');
   const list = useRef<HTMLDivElement | null>(null);
   const searching = people.length >= searchFrom;

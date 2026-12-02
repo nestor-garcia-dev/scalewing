@@ -58,7 +58,11 @@ function rangers(count: number): PersonPickerPerson[] {
 
 function renderPicker(
   people: PersonPickerPerson[],
-  props: { searchFrom?: number; autoFocus?: boolean } = {},
+  props: {
+    searchFrom?: number;
+    autoFocus?: boolean;
+    scrollRows?: number | 'fit';
+  } = {},
 ) {
   const onChoose = vi.fn();
   render(
@@ -120,6 +124,23 @@ describe('PersonPicker', () => {
     );
     // The first name still has the focus, not the search field.
     expect(document.activeElement).toBe(within(list).getAllByRole('button')[0]);
+    // Four rows at a time by default.
+    expect(region.style.getPropertyValue('--sw-list-max-rows')).toBe('4');
+  });
+
+  it('takes its scrolling row count, or fits the window', () => {
+    renderPicker(rangers(13), { scrollRows: 2 });
+    expect(
+      screen
+        .getByRole('group', { name: labels.list })
+        .style.getPropertyValue('--sw-list-max-rows'),
+    ).toBe('2');
+    cleanup();
+    // jsdom lays nothing out, so every tile fits: no bound at all.
+    renderPicker(rangers(13), { scrollRows: 'fit' });
+    const region = screen.getByRole('group', { name: labels.list });
+    expect(region.style.getPropertyValue('--sw-list-max-rows')).toBe('');
+    expect(region.style.getPropertyValue('--sw-list-fit-height')).toBe('');
   });
 
   it('names a tile by its aria-label and shows its tag', () => {
@@ -180,6 +201,10 @@ describe('PersonPicker', () => {
     expect(() => renderPicker(rangers(2), { searchFrom: 0 })).toThrow(
       'searchFrom',
     );
+    for (const scrollRows of [0, 1.5, 'all'])
+      expect(() =>
+        renderPicker(rangers(2), { scrollRows: scrollRows as never }),
+      ).toThrow('scrollRows');
     expect(() => renderPicker([{ id: 'a', name: '  ' }])).toThrow('names');
     expect(() =>
       renderPicker([

@@ -121,7 +121,7 @@ describe('ListGroup', () => {
     expect(() =>
       render(<ListGroup variant={'card' as never}>{null}</ListGroup>),
     ).toThrow('Unknown ListGroup variant: card');
-    for (const rows of [0, 2.5, '3'])
+    for (const rows of [0, 2.5, '3', 'all'])
       expect(() =>
         render(
           <ListGroup aria-label="Nights" maxHeight={{ rows } as never}>
@@ -129,7 +129,7 @@ describe('ListGroup', () => {
           </ListGroup>,
         ),
       ).toThrow(
-        'ListGroup maxHeight must be { rows } with a whole number from 1',
+        "ListGroup maxHeight must be { rows } with a whole number from 1 or 'fit'",
       );
     expect(() =>
       render(<ListGroup maxHeight={{ rows: 3 }}>{null}</ListGroup>),
@@ -400,7 +400,7 @@ describe('ListGroup CSS', () => {
 
   it('bounds a list to its rows of a title and one detail line', () => {
     expect(css).toContain(
-      'max-height: calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 1px));',
+      'max-height: var(--sw-list-fit-height, calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 1px)));',
     );
     // The shade under the rows is a list of rows' only: tiles draw their own.
     expect(css).toMatch(

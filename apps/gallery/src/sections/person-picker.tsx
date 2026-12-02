@@ -10,6 +10,7 @@ import {
 } from '@scalewing/react';
 import { useState } from 'react';
 
+import { personPickerFrameQuery } from '../frames/person-picker-frame.js';
 import { Section } from '../layout/Section.js';
 
 const labels = {
@@ -85,7 +86,7 @@ export function PersonPickerSection() {
   return (
     <Section
       id="person-picker"
-      purpose="PersonPicker is people to choose from as large tiles (a ListGroup of lg tiles, three across from md and one a row on a phone), each a button named by the person, with an optional status tag and a fuller name. From searchFrom people (13 by default) a search field narrows them to names starting with what was typed, ignoring capitals and accents, and the tiles scroll inside a named region four rows at a time; nobody left is a muted status line. The first tile takes the focus when it mounts (autoFocus, on by default). Every word is yours."
+      purpose="PersonPicker is people to choose from as large tiles (a ListGroup of lg tiles, three across from md and one a row on a phone), each a button named by the person, with an optional status tag and a fuller name. From searchFrom people (13 by default) a search field narrows them to names starting with what was typed, ignoring capitals and accents, and the tiles scroll inside a named region, four rows at a time or (scrollRows fit) as many whole rows as the window has room for, so the page fits the window and the tiles scroll only when they do not all fit; at an edge with more past it the tiles fade into the page. Nobody left is a muted status line. The first tile takes the focus when it mounts (autoFocus, on by default). Every word is yours."
       title="PersonPicker"
       usage={`<PersonPicker
   people={[
@@ -98,6 +99,7 @@ export function PersonPickerSection() {
     },
   ]}
   onChoose={(id) => open(id)}
+  scrollRows="fit"
   labels={{
     list: 'Counters at the heron colony',
     find: 'Find your name',
@@ -120,6 +122,20 @@ export function PersonPickerSection() {
             people={fullRoster}
           />
         </Card>
+        <Stack gap={2}>
+          <div className="gallery-picker-frame">
+            <iframe
+              loading="lazy"
+              src={`?${personPickerFrameQuery}`}
+              title="A marsh tally’s species board, its tiles fitting the window"
+            />
+          </div>
+          <Text color="muted" variant="caption">
+            scrollRows fit in a window 30rem tall: the whole rows that fit above
+            the line under them. Open the gallery with ?{personPickerFrameQuery}{' '}
+            after its address and resize the window.
+          </Text>
+        </Stack>
       </Stack>
     </Section>
   );

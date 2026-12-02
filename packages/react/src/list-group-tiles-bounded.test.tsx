@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { ListGroup } from './components/ListGroup.js';
 import { ListRow } from './components/ListRow.js';
-import { stackingOrder } from './css/stacking.js';
 import { generateStylesheet } from './css/stylesheet.js';
 
 afterEach(() => cleanup());
@@ -65,51 +64,47 @@ describe('ListGroup tiles with maxHeight', () => {
 
   it('counts rows of tiles: two hairlines each and the gap between them', () => {
     expect(css).toContain(`${region} {
-  max-height: calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 2px) + (var(--sw-list-max-rows) - 1) * var(--sw-space-3));
+  max-height: var(--sw-list-fit-height, calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 2px) + (var(--sw-list-max-rows) - 1) * var(--sw-space-3)));
   scroll-padding-block: max(0px, min(var(--sw-space-5), calc((100% - (2 * var(--sw-space-3) + 20px + 18px + 2px)) / 2)));
 }`);
-    // The focus margin is the shade's depth, clamped so a region one row
+    // The focus margin is the fade's depth, clamped so a region one row
     // tall keeps none: (64 px − 64 px) / 2 is 0, never a negative margin.
     // It outranks the bounded list's own height, which it replaces.
     expect(css).toContain(
-      '.sw-list-group-scroll {\n  max-height: calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 1px));',
+      '.sw-list-group-scroll {\n  --sw-list-fit-height: initial;\n  max-height: var(--sw-list-fit-height, calc(var(--sw-list-max-rows) * (2 * var(--sw-space-3) + 20px + 18px + 1px)));',
     );
+    // Every region resets the fit height, so a bounded list nested in a
+    // fitted one reads only its own (inline) value, never its parent's.
+    expect(css.match(/--sw-list-fit-height: initial;/g)).toHaveLength(1);
   });
 
-  it('draws the shade over the tiles, stuck to the edge with more past it', () => {
-    expect(css).toContain(`${region}::before,
-${region}::after {
-  content: '';
-  display: block;
-  height: var(--sw-space-5);
-  pointer-events: none;
-  position: sticky;
-  z-index: ${stackingOrder.stickyCell};
-}`);
-    expect(css).toContain(`${region}::before {
-  margin-block-end: calc(-1 * var(--sw-space-5));
-  top: 0;
-}`);
-    expect(css).toContain(`${region}::after {
-  bottom: 0;
-  margin-block-start: calc(-1 * var(--sw-space-5));
-}`);
-    expect(css).toMatch(
-      /\.sw-list-group-tiles > \.sw-list-group-scroll\.sw-scroll-more-top::before \{ background-image: linear-gradient\(to bottom,/,
+  it('fades the tiles into the page at an edge with more past it, painting no band', () => {
+    expect(css).toContain(
+      `${region}.sw-scroll-more-top { mask-image: linear-gradient(to bottom, transparent, black var(--sw-space-5)); }`,
     );
-    expect(css).toMatch(
-      /\.sw-list-group-tiles > \.sw-list-group-scroll\.sw-scroll-more-bottom::after \{ background-image: linear-gradient\(to top,/,
+    expect(css).toContain(
+      `${region}.sw-scroll-more-bottom { mask-image: linear-gradient(to top, transparent, black var(--sw-space-5)); }`,
     );
-    // No shade under the opaque tiles, where it would not show.
+    expect(css).toContain(
+      `${region}.sw-scroll-more-top.sw-scroll-more-bottom { mask-image: linear-gradient(to bottom, transparent, black var(--sw-space-5), black calc(100% - var(--sw-space-5)), transparent); }`,
+    );
+    // The region focused from the keyboard draws its ring whole.
+    expect(css).toContain(
+      `${region}.sw-scroll-more-top.sw-scroll-more-bottom:focus-visible { mask-image: none; }`,
+    );
+    // No shade strips over the tiles, and none under them.
+    expect(css).not.toContain(`${region}::before`);
+    expect(css).not.toContain(`${region}::after`);
     expect(css).not.toMatch(
       /(^|\n)\.sw-list-group-scroll\.sw-scroll-more-(top|bottom)/,
     );
   });
 
-  it('draws no shade in forced colours and every tile in print', () => {
+  it('draws no fade in forced colours and every tile in print', () => {
     expect(css).toContain(`@media (forced-colors: active) {
-  ${region}::before,
-  ${region}::after { display: none; }
+  ${region}.sw-scroll-more-top,
+  ${region}.sw-scroll-more-bottom,
+  ${region}.sw-scroll-more-top.sw-scroll-more-bottom { mask-image: none; }
 }`);
     expect(css).toContain(`@media print {
   ${region} { max-height: none; }
