@@ -1,5 +1,12 @@
 # @scalewing/react
 
+## 2.3.0
+
+### Minor Changes
+
+- 699d4b1: ListGroup `maxHeight={{ rows: 'fit' }}` and PersonPicker `scrollRows` (a whole number, 4 by default, or `'fit'`): a bounded list or grid of tiles takes as many whole rows as the window has room for, so the page fits the window, measured before paint and again when the window, the region, its list or a box holding it changes size (the generated custom property `--sw-list-fit-height`, never less than one row); with room for every row it is not bounded and does not scroll. Bounded tiles now fade into the page at an edge with more past it (a `mask-image` over spacing step 5, none while the region has keyboard focus or in forced colours) instead of painting a grey strip over the tiles; bounded lists of rows and tables keep their shade. A bad `scrollRows` or a `rows` string other than `'fit'` throws a `RangeError`. Type change: `ListGroupMaxHeight` widens from `{ rows: number }` to `{ rows: number | 'fit' }`, so code that reads `maxHeight.rows` as a number must narrow it first; passing a number is unchanged. Every bounded list's region resets `--sw-list-fit-height` to `initial`, so a list nested in a fitted one never inherits its height. A classic (non-overlay) scrollbar fades at the same edge with the tiles: Chromium masks a scroll container's scrollbar with it, and a mask on an inner box would scroll with the tiles.
+- 699d4b1: RadioGroup `legendVisuallyHidden` (opt-in): the legend still names the group for assistive technology but is not drawn (`sw-sr-only`), for a group a visible heading already asks, such as a `Step` titled with the same question. Additive: a RadioGroup without it is unchanged.
+
 ## 2.2.0
 
 ### Minor Changes
