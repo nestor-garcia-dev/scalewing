@@ -13,3 +13,9 @@ Teisoro use: Sales › Overview's busy hours at 390.
 - `.sw-level-grid-value` is `white-space: nowrap` (default change; was `overflow-wrap: anywhere`).
 
 Evidence: `packages/react/src/level-grid-compact.test.tsx`; gallery "LevelGrid" (the wingbeats grid).
+
+## Phone packing (2026-12-02, `@scalewing/react` 2.1.1)
+
+Requested by Teisoro CAP-01 F-020-S27 task 3775 (phone rows): with `compactValue` the busy-hours grid still widened a 390 px page by 18 px (seven day columns, hour row headers, a card's padding). Below `md` the grid packs closer: `border-spacing: 1px`, headers `padding: 0 1px`, tiles `padding: 1px`, the value pill `padding-inline: 2px`. From `md` up nothing changes.
+
+Evidence: `packages/react/src/level-grid-compact.test.tsx` ("packs a phone's tiles closer"); gallery "LevelGrid" at mobile-es (no sideways scroll); Teisoro's Sales overview journey at es 390.
