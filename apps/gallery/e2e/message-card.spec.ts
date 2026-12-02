@@ -32,6 +32,13 @@ test('MessageCard as an alert: centred, read when it appears, its button focused
     const box = (await part.boundingBox())!;
     expect(Math.abs(box.x + box.width / 2 - middle)).toBeLessThanOrEqual(1);
   }
+  // At the form width (420 px) and centred where there is room; the
+  // holder's full width on a phone.
+  const room = (await holder.boundingBox())!;
+  expect(card.width).toBeCloseTo(Math.min(420, room.width), 0);
+  expect(
+    Math.abs(card.x - room.x - (room.x + room.width - card.x - card.width)),
+  ).toBeLessThanOrEqual(1);
   // The glyph is drawn at spacing step 5.
   const glyph = (await alert.locator('svg').first().boundingBox())!;
   expect(Math.round(glyph.width)).toBe(24);

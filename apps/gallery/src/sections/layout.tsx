@@ -6,6 +6,7 @@ import { Section } from '../layout/Section.js';
 const sampleLayoutClasses = [
   'sw-container',
   'sw-container-reading',
+  'sw-container-form',
   'sw-full-width',
   'sw-grow',
   'sw-no-shrink',
@@ -18,7 +19,7 @@ export function LayoutSection() {
   return (
     <Section
       id="layout"
-      purpose="Box is a semantic layout shell. Stack is a column. Inline is a row. Spacing step 4 is 16px, not 4px. border draws a solid hairline; border dashed marks a space to fill in by hand, such as a blank on a printed form. The sw-container class centres a page's column at the container width, and sw-container-reading at the narrower reading width, for a form or text. shrink false on any Box-based component keeps it at its natural size along its parent's main axis when a flex row or column is short of room: its siblings give way instead."
+      purpose="Box is a semantic layout shell. Stack is a column. Inline is a row. Spacing step 4 is 16px, not 4px. border draws a solid hairline; border dashed marks a space to fill in by hand, such as a blank on a printed form. The sw-container class centres a page's column at the container width, sw-container-reading at the narrower reading width, for a form or text, and sw-container-form at the form width, for a short form on its own such as a sign-in card. shrink false on any Box-based component keeps it at its natural size along its parent's main axis when a flex row or column is short of room: its siblings give way instead."
       title="Layout"
       usage={`<Stack gap={3}>
   <Inline gap={2} justify="between">
@@ -75,6 +76,14 @@ export function LayoutSection() {
             <Text variant="caption">
               sw-container-reading: a centred column at the reading width, for a
               form such as a ranger&apos;s sighting report
+            </Text>
+          </Box>
+        </Box>
+        <Box className="sw-container-form" data-testid="layout-form">
+          <Box border padding={3} radius="sm">
+            <Text variant="caption">
+              sw-container-form: a centred column at the form width, for a short
+              form on its own such as a ranger&apos;s sign-in
             </Text>
           </Box>
         </Box>

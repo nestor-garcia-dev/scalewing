@@ -85,9 +85,10 @@ function assertMessageCard({
 }
 
 /**
- * A centred message on an outlined card, such as a screen that cannot go
- * on: a muted glyph, a title, a line or two and one button. By default an
- * alert whose button takes the focus.
+ * A centred message on an outlined card at the form width
+ * (`sw-container-form`, 420 px, full width below it), such as a screen
+ * that cannot go on: a muted glyph, a title, a line or two and one button.
+ * By default an alert whose button takes the focus.
  */
 export function MessageCard(props: MessageCardProps) {
   assertMessageCard(props);
@@ -100,34 +101,37 @@ export function MessageCard(props: MessageCardProps) {
     alert = true,
   } = props;
   return (
-    <Card padding={6} role={alert ? 'alert' : undefined} variant="outlined">
-      <Stack align="center" gap={3}>
-        {hasSlot(icon) ? (
-          <Text aria-hidden="true" as="span" color="muted">
-            {icon}
+    // At the form width, centred: a short message reads as one card.
+    <Box className="sw-container-form">
+      <Card padding={6} role={alert ? 'alert' : undefined} variant="outlined">
+        <Stack align="center" gap={3}>
+          {hasSlot(icon) ? (
+            <Text aria-hidden="true" as="span" color="muted">
+              {icon}
+            </Text>
+          ) : null}
+          <Text align="center" as={headingAs} variant="heading">
+            {title}
           </Text>
-        ) : null}
-        <Text align="center" as={headingAs} variant="heading">
-          {title}
-        </Text>
-        {lines.map((line, index) => (
-          <Text align="center" color="muted" key={index}>
-            {line}
-          </Text>
-        ))}
-        {action ? (
-          <Box paddingTop={2}>
-            <Button
-              autoFocus={alert}
-              onPress={action.onPress}
-              variant={action.variant ?? 'neutral'}
-            >
-              {action.icon}
-              {action.label}
-            </Button>
-          </Box>
-        ) : null}
-      </Stack>
-    </Card>
+          {lines.map((line, index) => (
+            <Text align="center" color="muted" key={index}>
+              {line}
+            </Text>
+          ))}
+          {action ? (
+            <Box paddingTop={2}>
+              <Button
+                autoFocus={alert}
+                onPress={action.onPress}
+                variant={action.variant ?? 'neutral'}
+              >
+                {action.icon}
+                {action.label}
+              </Button>
+            </Box>
+          ) : null}
+        </Stack>
+      </Card>
+    </Box>
   );
 }

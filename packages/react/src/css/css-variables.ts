@@ -81,6 +81,7 @@ ${control}
   --sw-dialog-max-lg: 56rem;
   --sw-dialog-max-xl: 65rem;
   --sw-reading-max: 46rem;
+  --sw-form-max: 26.25rem;
   --sw-select-max: 16rem;
   --sw-split-min: ${splitScale.min}rem;
   --sw-split-size: ${splitScale.size}rem;

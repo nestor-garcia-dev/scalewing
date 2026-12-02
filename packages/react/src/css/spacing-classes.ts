@@ -51,6 +51,7 @@ export const layoutClassNames = [
   'sw-full-width',
   'sw-container',
   'sw-container-reading',
+  'sw-container-form',
   'sw-sr-only',
   'sw-align-start',
   'sw-align-center',

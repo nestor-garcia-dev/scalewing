@@ -48,6 +48,15 @@ function gapRule(axis: GapAxis, step: SpacingStep): string {
   }
 }
 
+/**
+ * A centred column at one of the container widths: the whole width up to
+ * the width variable, then auto inline margins (`sw-container`,
+ * `sw-container-reading`, `sw-container-form`).
+ */
+function containerColumnRule(className: string, widthVariable: string): string {
+  return `.${className} { width: 100%; max-width: var(${widthVariable}); margin-inline: auto; }`;
+}
+
 const layoutRules: Record<(typeof layoutClassNames)[number], string> = {
   'sw-stack':
     '.sw-stack { display: flex; flex-direction: column; min-width: 0; }',
@@ -58,12 +67,19 @@ const layoutRules: Record<(typeof layoutClassNames)[number], string> = {
   // A flex item that keeps its natural width (Box `shrink={false}`).
   'sw-no-shrink': '.sw-no-shrink { flex-shrink: 0; }',
   'sw-full-width': '.sw-full-width { width: 100%; }',
-  'sw-container':
-    '.sw-container { width: 100%; max-width: var(--sw-container-max); margin-inline: auto; }',
+  'sw-container': containerColumnRule('sw-container', '--sw-container-max'),
   // A narrower centred column at the reading width (Article's), for a
   // form or text that reads better than it would across the container.
-  'sw-container-reading':
-    '.sw-container-reading { width: 100%; max-width: var(--sw-reading-max); margin-inline: auto; }',
+  'sw-container-reading': containerColumnRule(
+    'sw-container-reading',
+    '--sw-reading-max',
+  ),
+  // The narrowest centred column, at the form width (420 px): a short
+  // form on its own, such as a sign-in card, or a message card.
+  'sw-container-form': containerColumnRule(
+    'sw-container-form',
+    '--sw-form-max',
+  ),
   'sw-sr-only': `.sw-sr-only { ${visuallyHiddenDeclarations} }`,
   'sw-align-start': '.sw-align-start { align-items: flex-start; }',
   'sw-align-center': '.sw-align-center { align-items: center; }',

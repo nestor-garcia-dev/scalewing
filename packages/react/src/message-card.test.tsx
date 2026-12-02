@@ -27,7 +27,9 @@ describe('MessageCard', () => {
         title="The count could not load"
       />,
     );
-    const card = container.firstElementChild as HTMLElement;
+    const column = container.firstElementChild as HTMLElement;
+    expect(column.className).toBe('sw-container-form');
+    const card = column.firstElementChild as HTMLElement;
     expect(card.getAttribute('role')).toBe('alert');
     expect(card.className).toContain('sw-card-outlined');
     expect(card.className).toContain('sw-padding-6');
@@ -102,14 +104,17 @@ describe('MessageCard', () => {
         title="No codes yet"
       />,
     );
-    expect(container.firstElementChild!.hasAttribute('role')).toBe(false);
+    expect(
+      container.firstElementChild!.firstElementChild!.hasAttribute('role'),
+    ).toBe(false);
     expect(screen.queryByRole('alert')).toBeNull();
     expect(document.activeElement).toBe(document.body);
   });
 
   it('draws only what it is given', () => {
     const { container } = render(<MessageCard title="All quiet" />);
-    const stack = container.firstElementChild!.firstElementChild!;
+    const stack =
+      container.firstElementChild!.firstElementChild!.firstElementChild!;
     expect(stack.children).toHaveLength(1);
     expect(screen.queryByRole('button')).toBeNull();
     // An empty icon slot draws no box (and so no gap).
@@ -117,9 +122,9 @@ describe('MessageCard', () => {
     const { container: again } = render(
       <MessageCard icon={false} title="All quiet" />,
     );
-    expect(again.firstElementChild!.firstElementChild!.children).toHaveLength(
-      1,
-    );
+    expect(
+      again.firstElementChild!.firstElementChild!.firstElementChild!.children,
+    ).toHaveLength(1);
   });
 
   it('fails closed on blank words or an unknown level or variant', () => {
