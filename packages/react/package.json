@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@scalewing/tokens": "workspace:^",
-    "markdown-it": "14.3.2",
+    "markdown-it": "14.3.3",
     "pdfjs-dist": "6.4.299"
   },
   "peerDependencies": {

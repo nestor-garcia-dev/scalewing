@@ -175,7 +175,7 @@ Check:
 - Use `pnpm` and workspace packages.
 - Keep packages separately publishable.
 - React and React Native are peer dependencies of the renderer packages.
-- `@scalewing/react`'s runtime dependencies are `@scalewing/tokens`, `pdfjs-dist` 6.4.299 (DocumentViewer, loaded on first use) and `markdown-it` 14.3.2 (MarkdownView), the two third-party ones owner-approved for Teisoro F-014 with their rationales in the CHANGELOG (rule 14).
+- `@scalewing/react`'s runtime dependencies are `@scalewing/tokens`, `pdfjs-dist` 6.4.299 (DocumentViewer, loaded on first use) and `markdown-it` 14.3.3 (MarkdownView), the two third-party ones owner-approved for Teisoro F-014 with their rationales in the CHANGELOG (rule 14).
 - Packages release independently with semantic versioning from `1.0.0`, one changeset per affected package and one per-package release tag (`tokens-v…`, `react-v…`, `react-native-v…`). A tokens changeset states additive or breaking and needs both renderer agents' sign-off. See `docs/adr/0009-independent-package-releases.md`.
 - Every agent works in its own git worktree on its own branch and reaches `main` only through a reviewed pull request. The shared checkout at `/Users/neto/projects/scalewing` stays on a clean `main`: do not edit it or switch its branch. See `docs/CONTRIBUTING.md`, "Working in parallel".
 - Do not auto-publish every merge. Releases use Changesets and an explicit GitHub Actions dispatch. See `docs/CONTRIBUTING.md`.
