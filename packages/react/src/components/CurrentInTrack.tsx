@@ -4,20 +4,26 @@ import { useLayoutEffect, useRef } from 'react';
 
 import { inlineShiftIntoView } from '../scroll-into-track.js';
 
-/** The span a box's content occupies: inside its border and inline padding. */
+/** The span a box's content occupies: inside its border and inline (or scroll) padding. */
 function contentSpan(box: HTMLElement) {
   const bounds = box.getBoundingClientRect();
   const style = getComputedStyle(box);
   const start = bounds.left + box.clientLeft;
+  // A row with scroll padding keeps its links that far from its edges.
+  const inset = (edge: 'Left' | 'Right') =>
+    Math.max(
+      parseFloat(style[`padding${edge}`]) || 0,
+      parseFloat(style[`scrollPadding${edge}`]) || 0,
+    );
   return {
-    left: start + (parseFloat(style.paddingLeft) || 0),
-    right: start + box.clientWidth - (parseFloat(style.paddingRight) || 0),
+    left: start + inset('Left'),
+    right: start + box.clientWidth - inset('Right'),
   };
 }
 
 /**
  * Keeps the current item of a row that scrolls sideways in the row's view
- * (SectionNav's segmented track on a phone): on mount and whenever
+ * (SectionNav's segmented track or scrolling row on a phone): on mount and whenever
  * `current` changes, before the browser paints the client render, it
  * scrolls `rowSelector`, a sibling inside the same parent, so the item
  * marked `aria-current` is wholly inside the row's content box. Only the

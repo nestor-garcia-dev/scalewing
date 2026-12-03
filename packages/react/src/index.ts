@@ -425,6 +425,11 @@ export {
   type NavProps,
 } from './components/Nav.js';
 export {
+  NavMenu,
+  type NavMenuItem,
+  type NavMenuProps,
+} from './components/NavMenu.js';
+export {
   NavCount,
   navCountTones,
   type NavCountProps,
@@ -508,9 +513,11 @@ export {
 } from './components/AppShell.js';
 export {
   SectionNav,
+  sectionNavOverflows,
   sectionNavAppearances,
   type SectionNavAppearance,
   type SectionNavItem,
+  type SectionNavOverflow,
   type SectionNavProps,
 } from './components/SectionNav.js';
 export {

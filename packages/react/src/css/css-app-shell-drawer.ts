@@ -1,4 +1,5 @@
 import { iconButtonRules } from './css-icon-button.js';
+import { scrimFill } from './scrim.js';
 
 /* The drawer's width, a named geometry of this frame; a phone keeps a strip of backdrop. */
 const drawerWidth = '20rem';
@@ -57,7 +58,7 @@ ${drawer}[open]:dir(rtl) {
 }
 
 ${drawer}::backdrop {
-  background: color-mix(in srgb, var(--sw-color-text) 28%, transparent);
+  background: ${scrimFill};
 }
 
 .sw-app-shell-drawer-top {

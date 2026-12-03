@@ -8,6 +8,7 @@ import {
 } from './css-command-palette-trigger.js';
 import { quietFill } from './quiet-fill.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { scrimFill } from './scrim.js';
 
 const body = typographyVariants.body;
 const caption = typographyVariants.caption;
@@ -53,7 +54,7 @@ function frameRules(): string {
 }
 
 .sw-command-palette::backdrop {
-  background: color-mix(in srgb, var(--sw-color-text) 28%, transparent);
+  background: ${scrimFill};
 }
 
 .sw-command-palette-body {

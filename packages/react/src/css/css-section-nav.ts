@@ -10,6 +10,10 @@ import {
   sectionNavFilledClassCatalog,
 } from './css-section-nav-filled.js';
 import {
+  cssSectionNavScrollClasses,
+  sectionNavScrollClassCatalog,
+} from './css-section-nav-scroll.js';
+import {
   cssSectionNavSegmentedClasses,
   sectionNavSegmentedClassCatalog,
 } from './css-section-nav-segmented.js';
@@ -134,6 +138,8 @@ ${cssSectionNavFilledClasses()}
 
 ${cssSectionNavSegmentedClasses()}
 
+${cssSectionNavScrollClasses()}
+
 @media ${coarsePointerQuery} {
   [data-theme] .sw-section-nav-link { min-height: ${touchTarget}; }
 }
@@ -157,5 +163,6 @@ export function sectionNavClassCatalog(): string[] {
     ...breakpoints.map(sectionNavVerticalClass),
     ...sectionNavFilledClassCatalog(),
     ...sectionNavSegmentedClassCatalog(),
+    ...sectionNavScrollClassCatalog(),
   ];
 }

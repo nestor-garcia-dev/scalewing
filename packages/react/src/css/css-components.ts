@@ -28,6 +28,7 @@ import { cssPaginationClasses } from './css-pagination.js';
 import { cssCheckboxClasses } from './css-checkbox.js';
 import { cssRadioGroupClasses } from './css-radio-group.js';
 import { cssChromeClasses } from './css-chrome.js';
+import { cssNavMenuClasses } from './css-nav-menu.js';
 import { cssSectionNavClasses } from './css-section-nav.js';
 import { cssAppShellClasses } from './css-app-shell.js';
 import { cssDataClasses } from './css-data.js';
@@ -221,6 +222,8 @@ ${cssPaginationClasses()}
 ${cssChromeClasses()}
 
 ${cssSectionNavClasses()}
+
+${cssNavMenuClasses()}
 
 ${cssBandClasses()}
 

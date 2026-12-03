@@ -11,18 +11,25 @@ import {
   assertSectionNavAppearance,
   type SectionNavAppearance,
 } from '../css/css-section-nav-filled.js';
+import {
+  assertSectionNavOverflow,
+  sectionNavScrollClass,
+  type SectionNavOverflow,
+} from '../css/css-section-nav-scroll.js';
 import { sectionNavSegmentedClass } from '../css/css-section-nav-segmented.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
 import { CurrentInTrack } from './CurrentInTrack.js';
 import { hasSlot } from './slot.js';
+import { SectionNavRow } from './section-nav/SectionNavRow.js';
 import {
   assertNavItems,
   navItemAriaCurrent,
   type NavItemCurrent,
 } from './nav-items.js';
 
-export type { SectionNavAppearance };
+export type { SectionNavAppearance, SectionNavOverflow };
+export { sectionNavOverflows } from '../css/css-section-nav-scroll.js';
 export { sectionNavAppearances } from '../css/css-section-nav-filled.js';
 
 export type SectionNavItem = {
@@ -85,6 +92,13 @@ export type SectionNavProps = AccessibleName & {
    * does not fit. Not with `verticalFrom` or an item's `tag`.
    */
   appearance?: SectionNavAppearance;
+  /**
+   * What a `filled` row does when its links do not fit: `wrap` (the
+   * default) onto more lines, or `scroll` sideways inside one line, the
+   * current link brought into view and an edge with more past it faded.
+   * `scroll` is for `filled` rows only.
+   */
+  overflow?: SectionNavOverflow;
 };
 
 function assertBreakpoint(verticalFrom: Breakpoint | undefined) {
@@ -92,6 +106,10 @@ function assertBreakpoint(verticalFrom: Breakpoint | undefined) {
     throw new RangeError(
       `SectionNav verticalFrom must be one of ${breakpoints.join(', ')}`,
     );
+}
+
+function SectionNavList({ children }: { children: ReactNode }) {
+  return <ul className={sectionNavListClass}>{children}</ul>;
 }
 
 /**
@@ -104,13 +122,20 @@ export function SectionNav({
   appearance = 'underline',
   items,
   onNavigate,
+  overflow = 'wrap',
   verticalFrom,
   ...label
 }: SectionNavProps) {
   const segmented = appearance === 'segmented';
+  const scroll = overflow === 'scroll';
   assertNavItems('SectionNav', items);
   assertBreakpoint(verticalFrom);
   assertSectionNavAppearance(appearance);
+  assertSectionNavOverflow(overflow);
+  if (scroll && (appearance !== 'filled' || verticalFrom))
+    throw new RangeError(
+      'SectionNav overflow="scroll" is for a filled row with no verticalFrom',
+    );
   if (segmented && verticalFrom)
     throw new RangeError(
       'SectionNav segmented is one row; it takes no verticalFrom',
@@ -119,6 +144,7 @@ export function SectionNav({
     throw new RangeError(
       'SectionNav segmented is a row of views; its items take no tag',
     );
+  const List = scroll ? SectionNavRow : SectionNavList;
   return (
     <nav
       className={cx(
@@ -126,17 +152,18 @@ export function SectionNav({
         verticalFrom && sectionNavVerticalClass(verticalFrom),
         appearance === 'filled' && 'sw-section-nav-filled',
         segmented && sectionNavSegmentedClass,
+        scroll && sectionNavScrollClass,
       )}
       {...label}
     >
-      {segmented ? (
-        // The current view scrolled into the track's view on a phone.
+      {segmented || scroll ? (
+        // The current link scrolled into its row's view on a phone.
         <CurrentInTrack
           current={items.find((item) => item.current)?.id}
           rowSelector={`:scope > .${sectionNavListClass}`}
         />
       ) : null}
-      <ul className={sectionNavListClass}>
+      <List>
         {items.map((item) => (
           <li key={item.id}>
             <a
@@ -186,7 +213,7 @@ export function SectionNav({
             </a>
           </li>
         ))}
-      </ul>
+      </List>
     </nav>
   );
 }
