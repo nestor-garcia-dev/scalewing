@@ -990,3 +990,9 @@ on its top line, its note in the row's text, and no hairline above a plain
 list's first row (`teisoro-list-row-noted-line.md`). Staged as
 `@scalewing/react` 2.1.0; next: review and release, then Teisoro pins react
 2.1.0 for the Lanes page.
+
+Teisoro CAP-01 F-020-S20, the owner's review: the raised track's selected item
+is a 40 px pill with 4 px of grey around it and a shadow that fits, the item
+itself the track's whole height (`teisoro-segmented-control-raised.md`).
+Staged as `@scalewing/react` 2.4.2; next: review and release, then Teisoro pins
+react 2.4.2.

@@ -27,7 +27,8 @@ export const segmentedSmClass = 'sw-segmented-sm';
  * the label's own block box (`sw-segmented-item-label`; an inline box
  * cannot clip), so a plain segment and a flex item (a
  * filled or marked segment) truncate too; the radio's name still reads
- * the whole label. After every variant's padding.
+ * the whole label. A raised segment is not clipped itself, so the pill's
+ * shadow shows past its sides. After every variant's padding.
  */
 export function cssSegmentedSizingClasses(): string {
   const full = segmentedFullWidthClass('md');
@@ -53,6 +54,10 @@ export function cssSegmentedSizingClasses(): string {
 
 .sw-segmented.${segmentedSmClass}:not(.sw-segmented-with-icons) .sw-segmented-item {
   padding-inline: var(--sw-space-2);
+}
+
+.sw-segmented.sw-segmented-raised.${segmentedSmClass} .sw-segmented-item {
+  overflow: visible;
 }
 
 .${segmentedSmClass} .sw-segmented-item-label {
