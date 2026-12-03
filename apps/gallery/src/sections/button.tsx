@@ -38,7 +38,7 @@ export function ButtonSection() {
   return (
     <Section
       id="button"
-      purpose="Button is a real button element. Use it for press actions. Primary, secondary, and tertiary are the three action tiers; secondary is outlined until a palette fills it (switch to signal to see all three filled). Ghost is text only; danger is destructive. Disabled blocks onPress. Default type is button; forms may pass submit. A toggle button passes aria-pressed: the pressed one gets an accent ring. A glyph and its label, passed as the button's own children, sit one token gap (spacing step 2) apart. neutral (web) is a quiet grey fill in the text color, for a Cancel beside the primary that should not draw the eye; disabledAppearance neutral draws a disabled button on that grey with muted words instead of fading its variant. aria-disabled true looks the same as disabled but stays focusable and pressable: onPress still runs, for a submit that, pressed while off, takes the person to what is missing. width full fills its column, and in an Inline row the space its siblings leave, such as an Edit beside a ••• menu. A button keeps its natural width in a crowded row, so its siblings give way and its words stay on their one line; only where its words are longer than its whole container do they wrap, inside the pill, every word shown. An ActionMenu does the same. shrink false on a Box-based layout, such as the Inline holding a header's actions, keeps that box's natural width too."
+      purpose="Button is a real button element. Use it for press actions. Primary, secondary, and tertiary are the three action tiers; secondary is outlined until a palette fills it (switch to signal to see all three filled). Ghost is text only; danger is destructive. Disabled blocks onPress. Default type is button; forms may pass submit. A toggle button passes aria-pressed: the pressed one gets an accent ring. A glyph and its label, passed as the button's own children, sit one token gap (spacing step 2) apart. neutral (web) is a quiet grey fill in the text color, for a Cancel beside the primary that should not draw the eye; disabledAppearance neutral draws a disabled button on that grey with muted words instead of fading its variant. aria-disabled true looks the same as disabled but stays focusable and pressable: onPress still runs, for a submit that, pressed while off, takes the person to what is missing. width full fills its column, and in an Inline row the space its siblings leave, such as an Edit beside a ••• menu. A button keeps its natural width in a crowded row, so its siblings give way and its words stay on their one line; only where its words are longer than its whole container do they wrap, inside the pill, every word shown. An ActionMenu does the same. keyHint draws the key that presses the button as a small cap after its words, hidden from assistive technology, and sets aria-keyshortcuts, so the button keeps its name; you listen for the key. shrink false on a Box-based layout, such as the Inline holding a header's actions, keeps that box's natural width too."
       title="Button"
       usage={`<Button variant="primary" size="md" onPress={() => undefined}>
   Save
@@ -53,6 +53,8 @@ export function ButtonSection() {
 <Button variant="neutral" onPress={cancel}>Cancel</Button>
 <Button disabled disabledAppearance="neutral" onPress={save}>Save</Button>
 <Button aria-disabled={!ready} disabledAppearance="neutral" onPress={save}>Save</Button>
+
+<Button keyHint="F2" onPress={find} variant="neutral">Find</Button>
 
 <Button onPress={() => undefined}>
   <Plus aria-hidden />
@@ -139,6 +141,33 @@ export function ButtonSection() {
             reset md enabled
           </Button>
         </Inline>
+        <Stack gap={2}>
+          <Text variant="label">With its key</Text>
+          <Inline aria-label="Key buttons" gap={2} role="group" wrap>
+            {webButtonVariants.map((variant, index) => (
+              <Button
+                key={variant}
+                keyHint={`F${index + 2}`}
+                onPress={() => setLastPress(`${variant} key`)}
+                variant={variant}
+              >
+                {`Count ${variant}`}
+              </Button>
+            ))}
+            {webButtonVariants.map((variant, index) => (
+              <Button
+                disabled
+                disabledAppearance="neutral"
+                key={`${variant}-off`}
+                keyHint={`F${index + 2}`}
+                onPress={() => undefined}
+                variant={variant}
+              >
+                {`Off ${variant}`}
+              </Button>
+            ))}
+          </Inline>
+        </Stack>
         <Stack gap={2}>
           <Text variant="label">With a glyph</Text>
           <Inline aria-label="Glyph buttons" gap={2} role="group" wrap>

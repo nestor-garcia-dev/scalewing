@@ -1,5 +1,6 @@
 import { type PointerEvent } from 'react';
 
+import { KeyCap } from '../KeyCap.js';
 import { type CommandPaletteGroup, type CommandPaletteItem } from './types.js';
 
 type PaletteListProps = {
@@ -84,9 +85,12 @@ export function PaletteList({
                     ) : null}
                   </span>
                   {active ? (
-                    <span aria-hidden="true" className="sw-command-palette-key">
+                    <KeyCap
+                      aria-hidden="true"
+                      className="sw-command-palette-key"
+                    >
                       ↵
-                    </span>
+                    </KeyCap>
                   ) : null}
                 </div>
               );

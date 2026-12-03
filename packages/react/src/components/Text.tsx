@@ -58,6 +58,8 @@ const defaultElement: Record<TypographyVariant, TextElement> = {
   caption: 'span',
   data: 'span',
   display: 'h1',
+  figure: 'p',
+  figureLg: 'p',
   heading: 'h2',
   headline: 'h2',
   hero: 'h1',

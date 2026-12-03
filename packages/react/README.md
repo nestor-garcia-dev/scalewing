@@ -466,6 +466,14 @@ A `Button`'s own children are laid out in a row one token gap apart (spacing ste
 
 On the web, `variant="neutral"` is a quiet grey fill (the muted color at 16 %, the fill of an open menu row) with its words in the text color and no border: an action beside the primary that should not draw the eye, such as a sheet's Cancel. It is web only (`webButtonVariants`; the shared `buttonVariants` in `@scalewing/tokens` and React Native do not have it). `disabledAppearance="neutral"` (default `"faded"`) draws a disabled button on that grey with its words in the muted color at 48 % (about #AEAEAE on the grey) and full opacity, whatever its variant, instead of fading its own fill (a disabled accent reads as a paler accent); a `ghost` button, which has no fill, still fades. The button is still a disabled `button`; forced colors draw it as any disabled button. An unknown `disabledAppearance` throws a `RangeError`.
 
+`Button` `keyHint` (opt-in) is the key that presses the button, as it is printed ("F2", "Enter"): a small cap after the words, hidden from assistive technology, so the button keeps its name, and `aria-keyshortcuts`, which announces it. Pass `aria-keyshortcuts` too where the key's `KeyboardEvent.key` is not the printed word (`keyHint="Supr" aria-keyshortcuts="Delete"`). The consumer listens for the key. The cap takes the button's own words' colour; on an enabled `neutral` button it is a key on the surface. A blank hint throws a `RangeError`. `KeyCap` is the same cap (a `kbd`) for a line of words: `Press <KeyCap>F2</KeyCap> to find one`.
+
+```tsx
+<Button keyHint="F2" onPress={find} variant="neutral">
+  Find item
+</Button>
+```
+
 `Button` `width` is `'content'` (the default: as wide as its words) or `'full'`: the button fills its container's inline size in a `Stack`, a `Grid` cell or any column, and in an `Inline` row takes the space its siblings leave, as a full `Select` does, so an Edit beside a ••• `ActionMenu` fills the row and the menu keeps its own square at the end. The row rule holds for a `Button` that is a direct child of the `Inline`; wrapped in another box it fills that box instead. In a wrapping `Inline` (`wrap`) a full button grows from its words' width and moves to a line of its own when the row runs out, rather than shrinking past its words. Inside a `ButtonGroup` it is not needed: the group already stacks its buttons full width below `md`. The words stay centred. An unknown width throws a `RangeError`. The class is `sw-button-full`.
 
 A `Button` (and a `ButtonLink`) keeps its natural width as an item of a flex row (an `Inline` that does not wrap, a header's actions): it gives up none of it (`flex-shrink: 0`), so the row's other items give way first and its words stay on the one line they take at that width, never squeezed onto two or three. It is never wider than its container (`max-width: 100%`): where its words are longer than the whole row or column it is in (a narrow column, a `ButtonGroup` stacked on a phone), they wrap inside the pill, every word shown; they are never cut. A `width="full"` button in an `Inline` still shares the row as before, and so do an attached `ButtonGroup`'s buttons, which shrink to share its one row and wrap their words inside their segments on a narrow phone. Any `Inline` without `wrap` (not wrapping is its default) whose Buttons together are wider than it overflows rather than squeezing them: give it `wrap`, or put the buttons on a row of their own on a narrow screen. A box of several controls that must keep its width as one, such as a header's Button and account menu in their own `Inline`, takes `shrink={false}` (below); an `Inline` otherwise shrinks below its content (`min-width: 0`).
@@ -762,6 +770,30 @@ An option's optional `description` (a `ReactNode`) is secondary text for that op
 
 `appearance="words"` (opt-in; default `"default"`, `navAppearances`) draws every destination, a link or a `Button` of any variant, as plain words: no fill, border or underline, label type, the others in the muted color at medium weight and the current one (`aria-current`, not `"false"`) in the text color at label weight. A Button keeps its size, padding, touch target and focus ring; hover lifts a destination to the text color where the pointer can hover, never a disabled one. The current mark is color and weight, so each destination's words must be visible: a glyph-only destination has no weight to change (keep `default` for a glyph rail). Forced colors draw the current one's border in Highlight and underline its words. An unknown value throws a `RangeError`.
 
+`WorkstationFrame` is a screen worked at all day, such as a counter or a dispatch desk: a `header`, a main column (`main`, the children over `mainFoot`) and a side column (an `aside` named by `sideLabel`, `side` over `sideFoot`) on the surface, 25rem wide, flush to the window's edge with a hairline on its inner side. From `md`, in a window at least 30rem tall, it is exactly the window's height and the page never scrolls: only the main content and the side's content do, each over its pinned foot, and each is a keyboard stop only while it has more to show. In a narrower or shorter window, and printed, it is one column that scrolls with the page. One child fills the main column: a centred `Stack`, or a `Card` holding a `Table maxHeight="fill"`. Put it alone on the page, with an `AppHeader` that is not sticky, on `ThemeProvider canvas="grouped"` so the side stands apart. A row of keys that may wrap is an `Inline wrap` of `Button width="full"`. A side without a name throws a `RangeError`.
+
+```tsx
+<WorkstationFrame
+  header={
+    <AppHeader appearance="bar" padding={2} paddingX={4} sticky={false}>
+      Hide 2
+    </AppHeader>
+  }
+  mainFoot={
+    <Inline gap={2} wrap>
+      <Button keyHint="F2" onPress={find} variant="neutral" width="full">
+        Find bird
+      </Button>
+    </Inline>
+  }
+  side={<LastBird />}
+  sideFoot={<Text variant="figure">{total}</Text>}
+  sideLabel="Total"
+>
+  <BirdsTable />
+</WorkstationFrame>
+```
+
 `NavMenu` is a narrow header's navigation as one button: the word for where the person is opens the destinations as a full-width list of links under the header, the rest of the page dimmed. A dot says something waits at another destination, and the button's name says what. `SectionNav` with `overflow="scroll"` beside it keeps the area's pages on one row:
 
 ```tsx
@@ -948,7 +980,34 @@ A ledger read across as well as down takes `Table` `columnRules` (a hairline at 
 
 `TableFooter` is the table's `tfoot`, for a total: its cells are set at weight 600 under a 2 px rule across its first row (drawn on each cell's `::before`, so forced colors keep it), and a `TableCell as="th" scope="row"` in it names the total. `sticky` pins the footer to the bottom edge on the header's glass (solid under Reduce Transparency, the system canvas in forced colors), on its own layer over the cells and the pinned header. While the table fits its width, a table with a sticky footer stops being a scroll box, so the footer pins to the page's bottom and the sticky header to its top as the page scrolls; a sticky `AppHeader` covers that header. A table wider than its region scrolls sideways in it and pins to the region instead. A sticky `ActionBar` covers a pinned footer, and so does a `Dialog`'s pinned footer, so do not pair them.
 
-`Table` `maxHeight` (opt-in, `{ rows: number }`, type `TableMaxHeight`) bounds the table's height by a row count, and the rest of the rows scroll inside the table's own region: the region is as tall as that many single-line body rows plus the header row and, when there is one, the footer row (from the type and spacing tokens the cells are drawn with, compact density included, a sorting header as tall as its buttons and the 44 px touch target on a coarse pointer; rows of two lines or with controls, a second header or footer row, and a horizontal scrollbar that takes room show fewer at a time). The header pins to the region's top and a `TableFooter sticky` total to its bottom, so a total over every row stays in view while the rows scroll; a non-sticky footer scrolls with the rows. The region stays a keyboard stop named after the table, and while rows are scrolled out past its top or bottom that edge draws the scroll shade (`sw-scroll-more-top`, `sw-scroll-more-bottom`): cast from the pinned header's last row (a header cell spanning rows from an earlier row casts none) or total over the rows under it, or from the region's own edge where nothing is pinned; none in forced colors. While the region has keyboard focus, the pinned header and total carry the part of its focus ring they cover (their side parts on the first and last cells, so avoid `rowSpan` in a bounded table's header). Printed, every row shows. A bounded table never pins to the page, and without `maxHeight` the page pinning above is unchanged. `stickyHeader` `'page'` or `false` with it, a value that is not `{ rows }`, or a row count that is not a whole number from 1 throw a `RangeError`.
+`Table` `maxHeight` (opt-in, `{ rows: number }`, type `TableMaxHeight`, or `'fill'`) bounds the table's height by a row count, and the rest of the rows scroll inside the table's own region: the region is as tall as that many single-line body rows plus the header row and, when there is one, the footer row (from the type and spacing tokens the cells are drawn with, compact density included, a sorting header as tall as its buttons and the 44 px touch target on a coarse pointer; rows of two lines or with controls, a second header or footer row, and a horizontal scrollbar that takes room show fewer at a time). The header pins to the region's top and a `TableFooter sticky` total to its bottom, so a total over every row stays in view while the rows scroll; a non-sticky footer scrolls with the rows. The region stays a keyboard stop named after the table, and while rows are scrolled out past its top or bottom that edge draws the scroll shade (`sw-scroll-more-top`, `sw-scroll-more-bottom`): cast from the pinned header's last row (a header cell spanning rows from an earlier row casts none) or total over the rows under it, or from the region's own edge where nothing is pinned; none in forced colors. While the region has keyboard focus, the pinned header and total carry the part of its focus ring they cover (their side parts on the first and last cells, so avoid `rowSpan` in a bounded table's header). Printed, every row shows. A bounded table never pins to the page, and without `maxHeight` the page pinning above is unchanged. `stickyHeader` `'page'` or `false` with it, a value that is neither, or a row count that is not a whole number from 1 throw a `RangeError`.
+
+`maxHeight="fill"` bounds the table by the room there is: its region takes all the height its flex column has left (a `WorkstationFrame`'s main content, a `Stack` of a set height), the same with one row or forty, and the rows scroll in it as above. Directly inside a `Card` it fills through it: the Card takes that height and clips the rows to its corners, so give it `padding={0}`. In a column with no set height every row shows.
+
+`TableRow` `current` (opt-in) is the one row a person is on, such as the last line scanned: a quiet accent tint edge to edge (its muted words darkened to keep 4.5:1; a Highlight outline in forced colours) and `aria-current="true"`. In a bounded table it is scrolled into view when it becomes the current row, and kept there when the region changes height unless the person had scrolled it away, clear of the pinned header and footer; the page never scrolls. A row that stays current does not scroll again, such as the same line scanned twice. It works with `pressable`. Unlike `selected`, it is a place, not a choice: mark one row at a time.
+
+`TableCell` `labelVisuallyHidden` (opt-in, `as="th"` in a `TableHeader`, not with `sort` or `onPress`) keeps a column heading for assistive technology without drawing its words; the column keeps its `width`. A header row whose headings are all hidden takes no room.
+
+```tsx
+<Card padding={0} variant="outlined">
+  <Table aria-label="Birds counted" maxHeight="fill">
+    <TableHeader>
+      <TableRow>
+        <TableCell as="th" labelVisuallyHidden>
+          Bird
+        </TableCell>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {lines.map((line) => (
+        <TableRow current={line.id === lastId} key={line.id} pressable>
+          <TableCell onPress={() => pick(line.id)}>{line.name}</TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+</Card>
+```
 
 ```tsx
 <Table aria-label="Closeouts" maxHeight={{ rows: 12 }}>
@@ -1260,6 +1319,38 @@ Use `LiveRegion` rather than your own `role="status"` or `aria-live` whenever wo
   </GlyphTile>
   <Text>Reef</Text>
 </Inline>
+```
+
+`PickList` is a field over an always-open list to pick one row from, such as an item by its name in a `Dialog` whose footer adds it. `label` names the field and the list (drawn unless `labelVisuallyHidden`), `query` and `onQueryChange` are its words, and `items` (`PickListItem`: `id`, `label`, optional `description` and `end` value) are the rows the consumer filters from them, best match first. Focus stays in the field: the first row is active, ↑ and ↓ move it (wrapping), Enter or a press calls `onPick(id)`, and typing starts over at the first row. `onActiveChange(id | undefined)` follows the active row for a footer's own button; pass a stable function, such as a state setter. `emptyText` shows, and is announced, with no rows; `countText` is announced otherwise. The list keeps the height of `rows` one-line rows (1 to 12, 6 by default, at most 40 % of the window) whatever it holds, so the dialog does not move. `autoFocus` takes the focus on mount. Filter `items` in the same render as `query`; results that arrive late need no `items` until they match, so Enter never picks a row from older words. Words the consumer sets, such as a cleared query, start at the first row too. Blank words, repeated ids or a bad row count throw a `RangeError`.
+
+```tsx
+<Dialog
+  footer={
+    <Button
+      disabled={activeId === undefined}
+      keyHint="Enter"
+      onPress={() => add(activeId)}
+    >
+      Add item
+    </Button>
+  }
+  onClose={close}
+  open={open}
+  title="Find item"
+>
+  {open ? (
+    <PickList
+      autoFocus
+      emptyText="Nothing matches"
+      items={matches(query)}
+      label="Name or code"
+      onActiveChange={setActiveId}
+      onPick={add}
+      onQueryChange={setQuery}
+      query={query}
+    />
+  ) : null}
+</Dialog>
 ```
 
 `Combobox` is a text input with a list of suggestions, an ARIA 1.2 combobox with list autocomplete. Pass the `label` (drawn above the input unless `labelVisuallyHidden`), the controlled `inputValue` and `onInputChange`, and `groups` you filter from the text yourself: `{ label?, options }`, each option `{ value, label, description?, badge?: { label, tone? }, disabled? }`. Typing, a press on the input or ArrowDown opens the list on the popover layer under the input, at least as wide; each group with a `label` is a `role="group"` under its heading. ArrowDown and ArrowUp move the active option (named by the input's `aria-activedescendant`; focus stays in the input) and wrap; Enter or a press chooses it and calls `onSelect(value)` (set `inputValue` to its label yourself), and a disabled option is shown and read as unavailable but never chosen. `action` (`{ label, onPress, badge? }`) ends the list as one more option, such as adding a new entry. `emptyText` shows when no group has an option, and a polite live region, always in the page, announces it (and, with `countText: (count) => string`, the number of options); `note` is a muted line under the list that describes the input while open. `listLabel` names the list when it differs from the input's label. The active option is held by its value, so it stays put when your results change under it. Escape closes the list and a second Escape empties the input; Alt+ArrowUp, Tab, a blur or a press outside closes it. The input is a `Field` input, so `description`, `error`, `required`, `disabled`, `placeholder` and `size` (`md` or `xs`; `comboboxSizes`) work as on any field. Blank words, duplicate option values, an unknown `size` or badge tone throw a `RangeError`, and an `action` without `onPress` a `TypeError`.
@@ -1945,7 +2036,7 @@ A row can also carry three trailing parts. `unread` marks it new for the person,
 
 `--sw-control-radius` is the one corner every field takes (a text input, a search, a Select, a MultiSelect, a DateField and its calendar entry, a PeriodPicker): the small radius (`--sw-radius-sm`, 8 px) in both schemes. A field is a rounded rectangle, a choice a pill, a container a card; a consumer drawing its own field frame reads this variable rather than a step of the radius scale.
 
-`Text` steps `hero`, `display`, `headline`, `heading` and `lead` down to the compact token sizes below the `md` breakpoint; consumers do not size type per viewport. `hero` (an `h1`), `headline` (an `h2`) and `lead` (a `p`) are a public page's sizes: its one opening title, its section titles and the sentence under them; an app's screens keep `display` and `heading`.
+`Text` steps `figureLg`, `figure`, `hero`, `display`, `headline`, `heading` and `lead` down to the compact token sizes below the `md` breakpoint; consumers do not size type per viewport. `figure` (64 px) and `figureLg` (128 px), paragraphs in tabular figures, are a screen's key number, such as a total or the change due; use one `figureLg` on a screen. `hero` (an `h1`), `headline` (an `h2`) and `lead` (a `p`) are a public page's sizes: its one opening title, its section titles and the sentence under them; an app's screens keep `display` and `heading`.
 
 `sw-container-reading` centres a column at the reading width (`--sw-reading-max`, 46rem, `Article`'s), as `sw-container` centres a page's column at the container width (72rem): `width: 100%`, the max width and auto inline margins, full width below it. Use it for a form or text that reads better narrower than the page, such as an open form of one column. As with `sw-container`, the width is the content box's, so put padding or a border on a child.
 

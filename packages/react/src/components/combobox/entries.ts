@@ -1,3 +1,4 @@
+import { domIdPart } from '../../dom-id-part.js';
 import {
   type ComboboxAction,
   type ComboboxGroup,
@@ -22,21 +23,12 @@ export type ComboboxEntry =
       action: ComboboxAction;
     };
 
-/*
- * Each row's key and DOM id come from its value, not its place, so an
- * option keeps its id (and stays the active one) when the consumer's
- * results change under it, and a new option never inherits an old id.
+/**
+ * The list's rows in order, each with a stable key and a DOM id under
+ * `listId`. Both come from its value, not its place, so an option keeps its
+ * id (and stays the active one) when the consumer's results change under
+ * it, and a new option never inherits an old id.
  */
-const encoder = new TextEncoder();
-
-/** The value as hex, so any value makes a unique, valid id part. */
-function idPart(value: string): string {
-  return Array.from(encoder.encode(value), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
-}
-
-/** The list's rows in order, each with a stable key and a DOM id under `listId`. */
 export function comboboxEntries(
   listId: string,
   groups: readonly ComboboxGroup[],
@@ -48,7 +40,7 @@ export function comboboxEntries(
       entries.push({
         kind: 'option',
         key: `option:${option.value}`,
-        id: `${listId}-option-${idPart(option.value)}`,
+        id: `${listId}-option-${domIdPart(option.value)}`,
         index: entries.length,
         option,
         groupIndex,

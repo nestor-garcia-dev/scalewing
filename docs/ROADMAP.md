@@ -1001,3 +1001,12 @@ Teisoro CAP-01 F-022 S01, the phone top bar: `NavMenu` and `SectionNav`
 `overflow="scroll"` (`teisoro-nav-menu.md`), released in `@scalewing/react`
 2.5.0; the current link kept in view through a resize is 2.5.1. Next: Teisoro
 pins react 2.5.1.
+
+Teisoro CAP-02 F-002, the POS selling screen: `Button keyHint` and `KeyCap`
+(`teisoro-key-cap.md`), `Text` `figure` and `figureLg`
+(`teisoro-figure-type.md`), `WorkstationFrame`
+(`teisoro-workstation-frame.md`), `Table maxHeight="fill"`, `TableRow current`
+and a visually hidden column heading (`teisoro-table-fill.md`), and `PickList`
+(`teisoro-pick-list.md`). Staged as `@scalewing/tokens` 1.10.0 and
+`@scalewing/react` 2.6.0; next: review and release tokens, then react, then
+Teisoro pins both.

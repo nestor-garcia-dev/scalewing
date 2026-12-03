@@ -8,6 +8,10 @@ import {
   PersonPickerFrame,
   personPickerFrameQuery,
 } from './frames/person-picker-frame.js';
+import {
+  WorkstationFrameExample,
+  workstationFrameQuery,
+} from './frames/workstation-frame.js';
 import './gallery.css';
 
 const root = document.getElementById('root');
@@ -16,14 +20,16 @@ if (!root) {
   throw new Error('Missing #root');
 }
 
-// The AppShell section shows its frame in iframes of three widths, and the
-// PersonPicker section a window its tiles fit: each query renders that
+// The AppShell section shows its frame in iframes of three widths, the
+// PersonPicker section a window its tiles fit and the WorkstationFrame
+// section its windows: each query renders that
 // frame alone, at the iframe's size.
 const query = window.location.search.slice(1).split('&');
 
 function Page() {
   if (query.includes(appShellFrameQuery)) return <AppShellFrame />;
   if (query.includes(personPickerFrameQuery)) return <PersonPickerFrame />;
+  if (query.includes(workstationFrameQuery)) return <WorkstationFrameExample />;
   return <App />;
 }
 

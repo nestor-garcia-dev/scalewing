@@ -1,9 +1,7 @@
 'use client';
 
 import {
-  type KeyboardEvent,
   type MouseEvent,
-  type PointerEvent,
   useEffect,
   useId,
   useLayoutEffect,
@@ -12,7 +10,9 @@ import {
 } from 'react';
 
 import { useDialogCloseRequests } from './dialog-close-requests.js';
+import { LiveRegion } from './LiveRegion.js';
 import { PaletteList } from './command-palette/PaletteList.js';
+import { useActiveRow } from './use-active-row.js';
 import { usePaletteShortcut } from './command-palette/shortcut.js';
 import {
   type CommandPaletteItem,
@@ -27,13 +27,6 @@ export {
   type CommandPaletteProps,
   type CommandPaletteShortcut,
 } from './command-palette/types.js';
-
-/** The hex of an item's id, so any id makes a valid DOM id part. */
-function idPart(id: string): string {
-  return Array.from(new TextEncoder().encode(id), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
-}
 
 /** The words the status says: loading, nothing found, or the count. */
 function statusWords(
@@ -72,24 +65,25 @@ export function CommandPalette(props: CommandPaletteProps) {
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<Element | null>(null);
-  const pointerAt = useRef<{ x: number; y: number } | null>(null);
-  const [activeId, setActiveId] = useState<string>();
-  // The status starts empty each time the palette opens and is filled just
-  // after, so its first words are announced as a change.
-  const [announcing, setAnnouncing] = useState(false);
   // Each opening and closing starts the active row over at the first item.
   const [shownOpen, setShownOpen] = useState(open);
+  const items = groups.flatMap((group) => group.items);
+  const {
+    active,
+    activeRowId,
+    forgetPointer,
+    onFieldKeyDown,
+    onRowPointerMove,
+    reset,
+    rowId,
+  } = useActiveRow({ listId, onChoose: choose, rows: items });
   if (shownOpen !== open) {
     setShownOpen(open);
-    setActiveId(undefined);
-    setAnnouncing(false);
+    reset();
   }
   // A chosen item's action, run once the dialog has really closed, so it
   // can move focus to the page.
   const pendingRef = useRef<(() => void) | null>(null);
-  const items = groups.flatMap((group) => group.items);
-  const active = items.find((item) => item.id === activeId) ?? items[0];
-  const rowId = (item: CommandPaletteItem) => `${listId}-${idPart(item.id)}`;
   const { nodeRef, handlers } = useDialogCloseRequests({
     open,
     onClose: () => onOpenChange(false),
@@ -110,11 +104,10 @@ export function CommandPalette(props: CommandPaletteProps) {
 
   useEffect(() => {
     if (open) {
-      pointerAt.current = null;
+      forgetPointer();
       inputRef.current?.focus();
       inputRef.current?.select();
-      const timer = setTimeout(() => setAnnouncing(true), 0);
-      return () => clearTimeout(timer);
+      return;
     }
     const pending = pendingRef.current;
     pendingRef.current = null;
@@ -128,50 +121,11 @@ export function CommandPalette(props: CommandPaletteProps) {
       (nodeRef.current?.contains(focus) ?? false);
     if (lost && opener instanceof HTMLElement && opener.isConnected)
       opener.focus();
-  }, [open, nodeRef]);
-
-  const activeRow = active ? rowId(active) : undefined;
-  const firstActive = active !== undefined && active === items[0];
-  useEffect(() => {
-    if (!activeRow) return;
-    // The first row brings its group's caption back into view too.
-    const list = document.getElementById(listId);
-    if (firstActive && list) list.scrollTop = 0;
-    else
-      document
-        .getElementById(activeRow)
-        ?.scrollIntoView?.({ block: 'nearest' });
-  }, [activeRow, firstActive, listId]);
+  }, [forgetPointer, open, nodeRef]);
 
   function choose(item: CommandPaletteItem) {
     pendingRef.current = item.onSelect;
     onOpenChange(false);
-  }
-
-  function move(step: 1 | -1) {
-    if (items.length === 0) return;
-    const index = active ? items.indexOf(active) : -1;
-    const next = items[(index + step + items.length) % items.length];
-    setActiveId(next?.id);
-  }
-
-  function onFieldKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      move(event.key === 'ArrowDown' ? 1 : -1);
-    } else if (event.key === 'Enter') {
-      event.preventDefault();
-      if (active) choose(active);
-    }
-  }
-
-  function onActivate(item: CommandPaletteItem, event: PointerEvent) {
-    // A list scrolled under a still pointer reports a move with no movement.
-    const last = pointerAt.current;
-    pointerAt.current = { x: event.clientX, y: event.clientY };
-    if (last && last.x === event.clientX && last.y === event.clientY) return;
-    setActiveId(item.id);
   }
 
   // A press anywhere but the field keeps focus in it, so the keys work on.
@@ -191,7 +145,7 @@ export function CommandPalette(props: CommandPaletteProps) {
       {open ? (
         <div className="sw-command-palette-body" onMouseDown={keepFocus}>
           <input
-            aria-activedescendant={activeRow}
+            aria-activedescendant={activeRowId}
             aria-autocomplete="list"
             aria-controls={listId}
             aria-expanded={items.length > 0}
@@ -199,7 +153,7 @@ export function CommandPalette(props: CommandPaletteProps) {
             autoComplete="off"
             className="sw-command-palette-field"
             onChange={(event) => {
-              setActiveId(undefined);
+              reset();
               onQueryChange(event.target.value);
             }}
             onKeyDown={onFieldKeyDown}
@@ -215,7 +169,7 @@ export function CommandPalette(props: CommandPaletteProps) {
             groups={groups}
             label={label}
             listId={listId}
-            onActivate={onActivate}
+            onActivate={onRowPointerMove}
             onChoose={choose}
             rowId={rowId}
           />
@@ -224,9 +178,7 @@ export function CommandPalette(props: CommandPaletteProps) {
               {loading ? loadingText : props.emptyText}
             </p>
           ) : null}
-          <div className="sw-sr-only" role="status">
-            {announcing ? status : ''}
-          </div>
+          <LiveRegion visuallyHidden>{status}</LiveRegion>
           {hint ? <p className="sw-command-palette-hint">{hint}</p> : null}
         </div>
       ) : null}

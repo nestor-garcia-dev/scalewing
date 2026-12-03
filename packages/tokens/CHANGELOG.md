@@ -1,5 +1,13 @@
 # @scalewing/tokens
 
+## 1.10.0
+
+### Minor Changes
+
+- Additive. Typography variants `figure` (64/72/600, −1.9 px) and `figureLg` (128/136/600, −4 px), tabular, for a screen's key number, with compact sizes 40/48 and 64/72. No existing token moves. Renderers pick them up through their caret dependency (ADR 0009): web as `Text` variants, native through `theme.typography`. Request: `docs/requests/teisoro-figure-type.md`.
+
+  Renderer sign-off: Claude for both renderer agents (Bar Raiser review, 2026-12-03, Teisoro CAP-02 F-002); additive, so native needs no change and web maps `figure` and `figureLg` to a paragraph.
+
 ## 1.9.0
 
 ### Minor Changes

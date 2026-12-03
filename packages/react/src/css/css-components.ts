@@ -59,6 +59,9 @@ import { cssInfoTipClasses } from './css-info-tip.js';
 import { cssSeparatorClasses } from './css-separator.js';
 import { cssBandClasses } from './css-band.js';
 import { cssScreenPreviewClasses } from './css-screen-preview.js';
+import { cssKeyCapClasses } from './css-key-cap.js';
+import { cssPickListClasses } from './css-pick-list.js';
+import { cssWorkstationFrameClasses } from './css-workstation-frame.js';
 import { cssHeroClasses } from './css-hero.js';
 import { cssPageHeaderClasses } from './css-page-header.js';
 import { cssSiteFooterClasses } from './css-site-footer.js';
@@ -169,6 +172,8 @@ ${cssButtonClasses()}
 
 ${cssButtonLinkClasses()}
 
+${cssKeyCapClasses()}
+
 ${cssCheckboxClasses()}
 
 ${cssRadioGroupClasses()}
@@ -241,6 +246,8 @@ ${cssDocsLayoutClasses()}
 
 ${cssAppShellClasses()}
 
+${cssWorkstationFrameClasses()}
+
 ${cssDialogClasses()}
 
 ${cssDialogFrameClasses()}
@@ -265,6 +272,8 @@ ${cssCommandPaletteClasses()}
 
 ${cssComboboxClasses()}
 ${cssMultiSelectClasses()}
+
+${cssPickListClasses()}
 
 ${cssActionBarClasses()}
 

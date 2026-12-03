@@ -10,6 +10,8 @@ import {
 describe('compact typography', () => {
   it('steps the titles down and keeps them above a card title', () => {
     expect(Object.keys(compactTypographyVariants)).toEqual([
+      'figureLg',
+      'figure',
       'hero',
       'display',
       'headline',
@@ -48,6 +50,39 @@ describe('showcase sizes', () => {
     expect(lead.fontSize).toBe(title.fontSize);
     expect(lead.fontWeight).toBe(body.fontWeight);
     expect(lead.lineHeight).toBeGreaterThan(title.lineHeight);
+  });
+});
+
+describe('figures', () => {
+  it('sets both in tabular numerals at weight 600, the sizes a screen is read at from a step away', () => {
+    expect(typographyVariants.figure).toEqual({
+      fontSize: 64,
+      lineHeight: 72,
+      fontWeight: 600,
+      letterSpacing: -1.9,
+      tabularNums: true,
+    });
+    expect(typographyVariants.figureLg).toEqual({
+      fontSize: 128,
+      lineHeight: 136,
+      fontWeight: 600,
+      letterSpacing: -4,
+      tabularNums: true,
+    });
+  });
+
+  it('steps a large figure down to a figure on a phone', () => {
+    const { fontSize, lineHeight, letterSpacing } = typographyVariants.figure;
+    expect(compactTypographyVariants.figure).toEqual({
+      fontSize: 40,
+      lineHeight: 48,
+      letterSpacing: -0.8,
+    });
+    expect(compactTypographyVariants.figureLg).toEqual({
+      fontSize,
+      lineHeight,
+      letterSpacing,
+    });
   });
 });
 
