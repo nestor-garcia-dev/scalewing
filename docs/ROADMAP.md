@@ -998,5 +998,6 @@ Staged as `@scalewing/react` 2.4.2; next: review and release, then Teisoro pins
 react 2.4.2.
 
 Teisoro CAP-01 F-022 S01, the phone top bar: `NavMenu` and `SectionNav`
-`overflow="scroll"` (`teisoro-nav-menu.md`). Staged as `@scalewing/react`
-2.5.0; next: review and release, then Teisoro pins react 2.5.0.
+`overflow="scroll"` (`teisoro-nav-menu.md`), released in `@scalewing/react`
+2.5.0; the current link kept in view through a resize is 2.5.1. Next: Teisoro
+pins react 2.5.1.

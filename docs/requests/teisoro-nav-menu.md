@@ -1,6 +1,6 @@
 Scalewing request from Teisoro.
 
-Status: staged for `@scalewing/react` 2.5.0 (accepted 2026-12-02; Teisoro CAP-01 F-022 S01; the owner approved option B of the phone top bar board).
+Status: released in `@scalewing/react` 2.5.0 (#372, #373), the current link kept in view through a resize in 2.5.1 (accepted 2026-12-02; Teisoro CAP-01 F-022 S01; the owner approved option B of the phone top bar board).
 Renderer: react
 Missing surface: `NavMenu`, a narrow header's navigation as one button; and `SectionNav` `overflow="scroll"`, a filled row on one line.
 Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: on a phone Teisoro's areas (seven words) and an area's pages (six) wrap to four rows, 265 of 844 px. The board puts the areas behind the current area's word and the pages beside it. No surface opens links under a header: `ActionMenu` and `ContextSwitcher` hold commands and options (a link could not open in a new tab), and `SiteHeader`'s menu is a public site's own, with its bar.
