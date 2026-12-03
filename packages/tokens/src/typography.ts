@@ -1,4 +1,20 @@
 export const typographyVariants = {
+  /** The one number a whole screen is for, read from a step away. */
+  figureLg: {
+    fontSize: 128,
+    lineHeight: 136,
+    fontWeight: 600,
+    letterSpacing: -4,
+    tabularNums: true,
+  },
+  /** A screen's key number, such as a total beside the list it adds up. */
+  figure: {
+    fontSize: 64,
+    lineHeight: 72,
+    fontWeight: 600,
+    letterSpacing: -1.9,
+    tabularNums: true,
+  },
   /** A public page's one opening title, such as a site's hero. */
   hero: {
     fontSize: 56,
@@ -76,12 +92,14 @@ export type TypographyVariant = keyof typeof typographyVariants;
 
 /**
  * Sizes the largest variants step down to on a compact (phone-width) canvas,
- * so a page title or a panel figure does not dominate a 390px screen; a
+ * so a page title or a figure does not dominate a 390px screen; a
  * `lead` steps down to the body's size. The other variants keep their
  * size. Web applies these below the `md` breakpoint; native may apply them
  * on narrow windows.
  */
 export const compactTypographyVariants = {
+  figureLg: { fontSize: 64, lineHeight: 72, letterSpacing: -1.9 },
+  figure: { fontSize: 40, lineHeight: 48, letterSpacing: -0.8 },
   hero: { fontSize: 36, lineHeight: 40, letterSpacing: -0.7 },
   display: { fontSize: 32, lineHeight: 38, letterSpacing: -0.6 },
   headline: { fontSize: 26, lineHeight: 30, letterSpacing: -0.4 },

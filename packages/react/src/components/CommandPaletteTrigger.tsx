@@ -2,6 +2,7 @@
 
 import { cx } from '../class-names.js';
 import { tabStop } from '../tab-stop.js';
+import { KeyCap } from './KeyCap.js';
 import { type CommandPaletteTriggerProps } from './command-palette/types.js';
 import { assertCommandPaletteTrigger } from './command-palette/validate.js';
 
@@ -42,9 +43,9 @@ export function CommandPaletteTrigger(props: CommandPaletteTriggerProps) {
         <>
           <span className="sw-command-palette-trigger-text">{placeholder}</span>
           {shortcutLabel ? (
-            <span aria-hidden="true" className="sw-command-palette-key">
+            <KeyCap aria-hidden="true" className="sw-command-palette-key">
               {shortcutLabel}
-            </span>
+            </KeyCap>
           ) : null}
         </>
       )}

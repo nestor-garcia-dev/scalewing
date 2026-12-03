@@ -74,12 +74,39 @@ ${sorting} {
 }`;
 }
 
+/*
+ * `Table maxHeight="fill"`: the region takes what its flex column has left
+ * and gives up its own height first, so its rows scroll before anything
+ * beside it shrinks. The basis is a percentage, which a column with no set
+ * height (a stacked WorkstationFrame, a printed page) reads as the
+ * content's, so there every row shows. A Card holding one directly is the
+ * same flex item in its turn, and clips the rows to its corners.
+ */
+function fillRules(): string {
+  const card = '.sw-card:has(> .sw-table-fill)';
+  return `.sw-table-bounded.sw-table-fill { max-height: none; }
+
+.sw-table-fill,
+${card} {
+  flex: 1 1 0%;
+  min-height: 0;
+}
+
+${card} {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}`;
+}
+
 export function cssTableBoundedClasses(): string {
   return `${heightRules()}
+
+${fillRules()}
 
 ${cssTableBoundedEdgeClasses()}`;
 }
 
 export function tableBoundedClassCatalog(): string[] {
-  return ['sw-table-bounded'];
+  return ['sw-table-bounded', 'sw-table-fill'];
 }

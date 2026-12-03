@@ -1,5 +1,16 @@
 # @scalewing/react
 
+## 2.6.0
+
+### Minor Changes
+
+- The parts of a screen worked at all day. `Button keyHint` draws the key that presses it as a small cap and sets `aria-keyshortcuts`, keeping the name; `KeyCap` is the cap alone. `Text` takes `figure` and `figureLg`. `WorkstationFrame` is a header over a main and a side column exactly the window's height, only their contents scrolling over pinned feet, one column below `md`. `Table maxHeight="fill"` takes the height its column has left; `TableRow current` is the tinted row a person is on, kept in view; `TableCell labelVisuallyHidden` keeps a column heading without drawing it. `PickList` is a field over an always-open list, ↑ ↓ Enter from the field, for a Dialog with a footer. CommandPalette's key cap is a `kbd` with the added class `sw-key-cap`; it looks and behaves as before, and a held Enter no longer chooses a row. Additive otherwise. Requests: `docs/requests/teisoro-key-cap.md`, `teisoro-figure-type.md`, `teisoro-workstation-frame.md`, `teisoro-table-fill.md`, `teisoro-pick-list.md`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @scalewing/tokens@1.10.0
+
 ## 2.5.1
 
 ### Patch Changes

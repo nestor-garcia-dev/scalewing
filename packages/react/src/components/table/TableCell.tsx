@@ -9,6 +9,7 @@ import {
   assertTableCellTone,
   type TableCellTone,
 } from '../../css/css-table-ledger.js';
+import { tableHiddenHeadingClass } from '../../css/css-table-hidden-heading.js';
 import {
   assertTableColumnWidth,
   tableColumnWidthClass,
@@ -38,6 +39,13 @@ type TableHeaderSort = {
   sort?: TableSort;
   /** Called when the header's sort button is pressed; the consumer sorts. */
   onSort?: () => void;
+  /**
+   * Keeps a column heading (`as="th"` in `TableHeader`) for assistive
+   * technology without drawing its words, such as an actions column's or,
+   * on every heading, a list whose columns need no names to read. The
+   * column keeps its `width`. Not with `sort`.
+   */
+  labelVisuallyHidden?: boolean;
 };
 
 export type TableCellProps = (
@@ -45,6 +53,7 @@ export type TableCellProps = (
       as?: 'td';
       sort?: never;
       onSort?: never;
+      labelVisuallyHidden?: never;
     })
   | (Omit<ThHTMLAttributes<HTMLTableCellElement>, 'width'> & {
       as: 'th';
@@ -94,6 +103,22 @@ function assertPress(
     throw new TypeError('TableCell onPress is not for a sortable header');
 }
 
+/** A hidden heading is a header cell with words and no control. */
+function assertHiddenLabel(
+  as: 'td' | 'th',
+  hidden: boolean,
+  sort: TableSort | undefined,
+  onPress: (() => void) | undefined,
+) {
+  if (!hidden) return;
+  if (as !== 'th')
+    throw new TypeError(
+      'TableCell labelVisuallyHidden is for a header cell (as="th")',
+    );
+  if (sort !== undefined || onPress !== undefined)
+    throw new TypeError('A visually hidden heading cannot be pressed');
+}
+
 /** `sort` and `onSort` come together, on a header cell, with a known value. */
 function assertSort(
   as: 'td' | 'th',
@@ -116,6 +141,7 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
       as = 'td',
       children,
       className,
+      labelVisuallyHidden = false,
       numeric = false,
       onPress,
       onSort,
@@ -129,6 +155,7 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
   ) {
     assertSort(as, sort, onSort);
     assertPress(onPress, sort);
+    assertHiddenLabel(as, labelVisuallyHidden, sort, onPress);
     assertTableColumnWidth(width);
     assertTableCellTone(tone);
     const Component = as;
@@ -144,6 +171,7 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
         aria-sort={sort === undefined || sort === 'none' ? undefined : sort}
         className={cx(
           alignmentClass,
+          labelVisuallyHidden && tableHiddenHeadingClass,
           truncate && 'sw-table-clip',
           tone && `sw-table-tone-${tone}`,
           width && tableColumnWidthClass(width),
@@ -173,6 +201,8 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
           >
             {children}
           </button>
+        ) : labelVisuallyHidden ? (
+          <span className="sw-sr-only">{children}</span>
         ) : (
           children
         )}

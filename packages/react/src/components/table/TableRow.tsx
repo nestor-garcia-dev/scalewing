@@ -2,6 +2,7 @@ import {
   forwardRef,
   type HTMLAttributes,
   type MouseEvent,
+  useImperativeHandle,
   useRef,
 } from 'react';
 
@@ -13,11 +14,21 @@ import {
   type TableRowVariant,
 } from '../../css/css-table-ledger.js';
 import { rowPressAction } from './row-press.js';
+import { useCurrentInView } from './use-current-in-view.js';
 
 export type { TableRowRule, TableRowVariant };
 
 export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
   selected?: boolean;
+  /**
+   * The one row a person is on, such as the last line scanned: a quiet
+   * accent tint across the whole row and `aria-current`. In a bounded
+   * table (`Table maxHeight`) it is scrolled into view when it becomes the
+   * current one, clear of the pinned header and footer; the page is never
+   * scrolled. Mark one row at a time. Unlike `selected`, it is a place,
+   * not a choice.
+   */
+  current?: boolean;
   /**
    * `sub` sets the row under the one above it, as an item of a batch: its
    * row header (`TableCell as="th" scope="row"`) is indented with a guide
@@ -65,6 +76,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
   function TableRow(
     {
       className,
+      current = false,
       onClick,
       pressable = false,
       rule,
@@ -77,6 +89,9 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
   ) {
     assertTableRowVariant(variant);
     assertTableRowRule(rule);
+    const rowRef = useRef<HTMLTableRowElement>(null);
+    useImperativeHandle(ref, () => rowRef.current!, []);
+    useCurrentInView(rowRef, current);
     // The click the row hands its action bubbles back to the row; it is
     // the action's, so neither the row nor a consumer onClick takes it.
     const forwarding = useRef(false);
@@ -95,10 +110,12 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
     };
     return (
       <tr
-        ref={ref}
+        ref={rowRef}
+        aria-current={current || undefined}
         aria-selected={selected || undefined}
         className={cx(
           selected && 'sw-table-row-selected',
+          current && 'sw-table-row-current',
           variant === 'sub' && 'sw-table-row-sub',
           variant === 'total' && 'sw-table-row-total',
           struck && 'sw-table-row-struck',

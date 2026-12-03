@@ -474,6 +474,16 @@ export {
   DateToggleCalendar,
   type DateToggleCalendarProps,
 } from './components/DateToggleCalendar.js';
+export { KeyCap, type KeyCapProps } from './components/KeyCap.js';
+export {
+  PickList,
+  type PickListItem,
+  type PickListProps,
+} from './components/PickList.js';
+export {
+  WorkstationFrame,
+  type WorkstationFrameProps,
+} from './components/WorkstationFrame.js';
 export {
   CommandPalette,
   commandPaletteShortcuts,

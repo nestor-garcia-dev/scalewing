@@ -1,0 +1,95 @@
+'use client';
+
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+
+import { domIdPart } from '../dom-id-part.js';
+
+/** The row `step` away from `index` in a list of `count`, wrapping at its ends. */
+export function wrappedIndex(
+  index: number,
+  step: 1 | -1,
+  count: number,
+): number {
+  return (index + step + count) % count;
+}
+
+/**
+ * The active row of an always-open listbox under a field that keeps the
+ * focus (CommandPalette, PickList): the first row until the keys or the
+ * pointer move it, held by its id so it stays the same row when the rows
+ * change under it, and the first again when it leaves them. ↑ and ↓ wrap,
+ * Enter chooses, and the active row is kept in view.
+ */
+export function useActiveRow<Row extends { id: string }>({
+  listId,
+  onChoose,
+  rows,
+}: {
+  listId: string;
+  onChoose: (row: Row) => void;
+  rows: readonly Row[];
+}) {
+  const [activeId, setActiveId] = useState<string>();
+  const pointerAt = useRef<{ x: number; y: number } | null>(null);
+  const active = rows.find((row) => row.id === activeId) ?? rows[0];
+  const rowId = (row: Row) => `${listId}-${domIdPart(row.id)}`;
+
+  const forgetPointer = useCallback(() => {
+    pointerAt.current = null;
+  }, []);
+
+  const activeRowId = active ? rowId(active) : undefined;
+  const firstActive = active !== undefined && active === rows[0];
+  useEffect(() => {
+    if (!activeRowId) return;
+    // The first row brings a caption above it back into view too.
+    const list = document.getElementById(listId);
+    if (firstActive && list) list.scrollTop = 0;
+    else
+      document
+        .getElementById(activeRowId)
+        ?.scrollIntoView?.({ block: 'nearest' });
+  }, [activeRowId, firstActive, listId]);
+
+  function move(step: 1 | -1) {
+    if (rows.length === 0) return;
+    const index = active ? rows.indexOf(active) : -1;
+    setActiveId(rows[wrappedIndex(index, step, rows.length)]?.id);
+  }
+
+  return {
+    active,
+    activeRowId,
+    rowId,
+    /** The first row is active again, as when the field's words change. */
+    reset: () => setActiveId(undefined),
+    /** Forgets where the pointer was, as when the list is shown anew. */
+    forgetPointer,
+    onFieldKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+      // A key typed into an input method (Safari reports it as keyCode 229).
+      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        move(event.key === 'ArrowDown' ? 1 : -1);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        // A held Enter, such as the one that opened the list, never picks.
+        if (active && !event.repeat) onChoose(active);
+      }
+    },
+    onRowPointerMove(row: Row, event: PointerEvent) {
+      // A list scrolled under a still pointer reports a move with no movement.
+      const last = pointerAt.current;
+      pointerAt.current = { x: event.clientX, y: event.clientY };
+      if (last && last.x === event.clientX && last.y === event.clientY) return;
+      setActiveId(row.id);
+    },
+  };
+}

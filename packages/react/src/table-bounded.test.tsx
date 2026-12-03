@@ -150,7 +150,9 @@ describe('Table maxHeight', () => {
     expect(() =>
       render(<Census maxHeight={12 as unknown as TableMaxHeight} />),
     ).toThrow(
-      new RangeError('Table maxHeight must be a row count, { rows }: 12'),
+      new RangeError(
+        "Table maxHeight must be a row count, { rows }, or 'fill': 12",
+      ),
     );
   });
 

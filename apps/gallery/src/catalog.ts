@@ -1,4 +1,6 @@
 import { ActionMenuSection } from './sections/action-menu.js';
+import { PickListSection } from './sections/pick-list.js';
+import { WorkstationFrameSection } from './sections/workstation-frame.js';
 import { CommandPaletteSection } from './sections/command-palette.js';
 import { BandSection } from './sections/band.js';
 import { HeroSection } from './sections/hero.js';
@@ -270,6 +272,12 @@ export const catalog = [
     label: 'ContextSwitcher',
     group: 'controls',
     Section: ContextSwitcherSection,
+  },
+  {
+    id: 'pick-list',
+    label: 'PickList',
+    group: 'controls',
+    Section: PickListSection,
   },
   {
     id: 'command-palette',
@@ -667,6 +675,12 @@ export const catalog = [
     label: 'AppShell',
     group: 'chrome',
     Section: AppShellSection,
+  },
+  {
+    id: 'workstation-frame',
+    label: 'WorkstationFrame',
+    group: 'chrome',
+    Section: WorkstationFrameSection,
   },
   { id: 'link', label: 'Link', group: 'chrome', Section: LinkSection },
 ] as const satisfies ReadonlyArray<CatalogItem>;

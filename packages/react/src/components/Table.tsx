@@ -95,11 +95,16 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
    * out past it draws a shade (cast from the pinned header's last row or
    * the total when there is one). Printed, every row shows. It keeps its
    * header pinned to the region, so `stickyHeader` `'page'` or `false`
-   * throw with it, as do a value that is not `{ rows }` and a row count
-   * that is not a whole number from 1. Without it (the default) the table
+   * throw with it, as do a value that is neither and a row count that is
+   * not a whole number from 1. `'fill'` is bounded the same way by the
+   * room there is: the region takes all the height its flex column has
+   * left (a `WorkstationFrame`'s main content, or a Stack of a set
+   * height), with one row or forty. Directly inside a Card it fills
+   * through it: the Card takes that height and clips the rows to its
+   * corners, so give it `padding={0}`. Without it (the default) the table
    * is as tall as its rows.
    */
-  maxHeight?: TableMaxHeight;
+  maxHeight?: TableMaxHeight | 'fill';
   /**
    * Sets the table flush with a Card's padding: every row's first cell
    * loses its inline-start padding and its last cell its inline-end
@@ -140,7 +145,11 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
     <ScrollRegion
       aria-label={rest['aria-label']}
       aria-labelledby={rest['aria-labelledby']}
-      className={cx('sw-table-wrap', bounded && 'sw-table-bounded')}
+      className={cx(
+        'sw-table-wrap',
+        bounded && 'sw-table-bounded',
+        maxHeight === 'fill' && 'sw-table-fill',
+      )}
       markFits={!bounded}
       style={tableMaxHeightStyle(maxHeight)}
     >

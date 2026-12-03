@@ -15,6 +15,14 @@ import {
   tableLedgerClassCatalog,
 } from './css-table-ledger.js';
 import {
+  cssTableCurrentClasses,
+  tableCurrentClassCatalog,
+} from './css-table-current.js';
+import {
+  cssTableHiddenHeadingClasses,
+  tableHiddenHeadingClassCatalog,
+} from './css-table-hidden-heading.js';
+import {
   cssTableFooterClasses,
   tableFooterClassCatalog,
 } from './css-table-footer.js';
@@ -159,6 +167,10 @@ ${cssTableBoundedClasses()}
 
 ${cssTablePressClasses()}
 
+${cssTableCurrentClasses()}
+
+${cssTableHiddenHeadingClasses()}
+
 ${cssTableSelectClasses()}
 
 ${selectedRowRules()}`;
@@ -186,5 +198,7 @@ export function tableClassCatalog(): string[] {
     ...tableBoundedClassCatalog(),
     ...tablePressClassCatalog(),
     ...tableSelectClassCatalog(),
+    ...tableCurrentClassCatalog(),
+    ...tableHiddenHeadingClassCatalog(),
   ];
 }

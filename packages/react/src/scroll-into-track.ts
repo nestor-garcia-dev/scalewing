@@ -15,10 +15,25 @@ export function inlineShiftIntoView(
   item: InlineSpan,
   view: InlineSpan,
 ): number {
-  const before = item.left - view.left;
-  const after = item.right - view.right;
+  return shiftIntoView([item.left, item.right], [view.left, view.right]);
+}
+
+/** A block span on the screen: its top and bottom edges in pixels. */
+export type BlockSpan = { top: number; bottom: number };
+
+/** `inlineShiftIntoView` for a box that scrolls its rows: a shift of `scrollTop`. */
+export function blockShiftIntoView(item: BlockSpan, view: BlockSpan): number {
+  return shiftIntoView([item.top, item.bottom], [view.top, view.bottom]);
+}
+
+/** One axis' shift from the item's and the view's leading and trailing edges. */
+function shiftIntoView(
+  [itemStart, itemEnd]: [number, number],
+  [viewStart, viewEnd]: [number, number],
+): number {
+  const before = itemStart - viewStart;
+  const after = itemEnd - viewEnd;
   if (before >= 0 && after <= 0) return 0;
-  if (item.right - item.left > view.right - view.left || before < 0)
-    return before;
+  if (itemEnd - itemStart > viewEnd - viewStart || before < 0) return before;
   return after;
 }

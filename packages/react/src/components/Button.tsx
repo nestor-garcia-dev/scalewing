@@ -13,6 +13,8 @@ import {
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 import { cx } from '../class-names.js';
+import { isBlankText } from '../blank-text.js';
+import { KeyCap } from './KeyCap.js';
 import { tabStop } from '../tab-stop.js';
 
 /** The web variants: the shared tiers plus `neutral`. */
@@ -46,6 +48,15 @@ export type ButtonProps = Omit<
    * an Edit beside a ••• menu.
    */
   width?: ButtonWidth;
+  /**
+   * The key that presses the button, as it is printed on the keyboard
+   * ("F2", "Enter"): a small cap after the words, hidden from assistive
+   * technology, so the button keeps its name. It also sets
+   * `aria-keyshortcuts`, which announces the key; give that too where the
+   * key's `KeyboardEvent.key` is not the printed word ("Esc" is `Escape`,
+   * "Supr" is `Delete`). The consumer listens for the key.
+   */
+  keyHint?: string;
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -55,6 +66,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       disabled = false,
       disabledAppearance = 'faded',
+      keyHint,
       onPress,
       size = 'md',
       tabIndex,
@@ -75,9 +87,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       );
     if (!(buttonWidths as readonly unknown[]).includes(width))
       throw new RangeError(`Unknown Button width: ${String(width)}`);
+    if (keyHint !== undefined && isBlankText(keyHint))
+      throw new RangeError('Button keyHint is nonempty when given');
     return (
       <button
         ref={ref}
+        aria-keyshortcuts={keyHint}
         className={cx(
           ...buttonClassNames({ size, variant, disabledAppearance }),
           buttonWidthClass(width),
@@ -90,6 +105,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={onPress}
       >
         {children}
+        {keyHint ? <KeyCap aria-hidden="true">{keyHint}</KeyCap> : null}
       </button>
     );
   },

@@ -30,6 +30,8 @@ import {
   Toast,
   Field,
   FileField,
+  KeyCap,
+  PickList,
   PinField,
   Article,
   MarkdownView,
@@ -46,6 +48,7 @@ import {
   Table,
   Text,
   ThemeProvider,
+  WorkstationFrame,
 } from '@scalewing/react';
 ```
 

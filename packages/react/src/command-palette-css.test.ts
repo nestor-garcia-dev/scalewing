@@ -53,7 +53,7 @@ describe('CommandPalette CSS', () => {
     expect(css).toContain(
       '@media (pointer: coarse) {\n  .sw-command-palette-trigger { min-height: var(--sw-control-md-min-height); }\n  .sw-command-palette-trigger.sw-command-palette-trigger-compact { min-width: var(--sw-control-md-min-height); }',
     );
-    expect(rule('.sw-command-palette-key')).toContain(
+    expect(rule('.sw-key-cap')).toContain(
       'border: 1px solid var(--sw-color-border);',
     );
   });

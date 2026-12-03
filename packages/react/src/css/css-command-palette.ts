@@ -1,18 +1,16 @@
 import { typographyVariants } from '@scalewing/tokens';
 
 import { breakpointQuery } from './breakpoints.js';
-import { cssCommandPaletteKeyClasses } from './css-command-palette-key.js';
 import {
   commandPaletteTriggerClassCatalog,
   cssCommandPaletteTriggerClasses,
 } from './css-command-palette-trigger.js';
-import { quietFill } from './quiet-fill.js';
-import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { optionRowRules } from './option-row.js';
+import { touchTarget } from './touch-target.js';
 import { scrimFill } from './scrim.js';
 
 const body = typographyVariants.body;
 const caption = typographyVariants.caption;
-const label = typographyVariants.label;
 
 /* The palette's width, a named geometry of this control. */
 const paletteWidth = '40rem';
@@ -121,68 +119,20 @@ function frameRules(): string {
 }
 
 /*
- * A result: its mark, its label over its muted detail, and on the active
- * row (`aria-selected`, the arrow keys' or the pointer's) the quiet fill
- * and the Enter key cap at the end. The sm control height, 44 px on a
- * coarse pointer. On the fill the detail moves toward the text colour to
- * keep 4.5:1. Forced colours draw the active row in Highlight.
+ * A result: an option row (`option-row.ts`) at the sm control height with
+ * its mark before its words and, on the active row, the Enter key cap at
+ * the end.
  */
 function itemRules(): string {
-  return `.sw-command-palette-item {
-  align-items: center;
-  border-radius: var(--sw-radius-sm);
-  box-sizing: border-box;
-  cursor: pointer;
-  display: flex;
-  font-family: var(--sw-font-sans);
-  font-size: ${label.fontSize}px;
-  gap: var(--sw-space-3);
-  letter-spacing: ${label.letterSpacing}px;
-  line-height: ${label.lineHeight}px;
-  min-height: var(--sw-control-sm-min-height);
-  overflow-wrap: anywhere;
-  padding: var(--sw-space-1) var(--sw-space-2);
-}
-
-.sw-command-palette-item[aria-selected='true'] {
-  background: ${quietFill};
-}
+  return `${optionRowRules('.sw-command-palette', { minHeight: 'var(--sw-control-sm-min-height)' })}
 
 .sw-command-palette-icon {
   display: inline-flex;
   flex: none;
 }
 
-.sw-command-palette-words {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.sw-command-palette-label {
-  font-weight: 500;
-}
-
-.sw-command-palette-detail {
-  color: var(--sw-color-muted);
-  font-size: ${caption.fontSize}px;
-  letter-spacing: ${caption.letterSpacing}px;
-  line-height: ${caption.lineHeight}px;
-}
-
-.sw-command-palette-item[aria-selected='true'] .sw-command-palette-detail {
-  color: color-mix(in srgb, var(--sw-color-muted) 70%, var(--sw-color-text));
-}
-
-@media ${coarsePointerQuery} {
-  .sw-command-palette-item { min-height: ${touchTarget}; }
-}
-
 @media (forced-colors: active) {
   .sw-command-palette { border-color: CanvasText; }
-  .sw-command-palette-item[aria-selected='true'] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-  .sw-command-palette-item[aria-selected='true'] .sw-command-palette-detail,
   .sw-command-palette-item[aria-selected='true'] .sw-command-palette-key { border-color: HighlightText; color: HighlightText; }
   [data-theme] input.sw-command-palette-field:focus-visible { border-bottom-color: Highlight; box-shadow: inset 0 -1px 0 Highlight; }
 }`;
@@ -190,13 +140,11 @@ function itemRules(): string {
 
 /*
  * CommandPalette and CommandPaletteTrigger (see components/CommandPalette.tsx):
- * the trigger is `css-command-palette-trigger.ts`, the shared key cap
- * `css-command-palette-key.ts`.
+ * the trigger is `css-command-palette-trigger.ts`, the key cap
+ * `css-key-cap.ts`, the rows `option-row.ts` (PickList's too).
  */
 export function cssCommandPaletteClasses(): string {
-  return `${cssCommandPaletteKeyClasses()}
-
-${cssCommandPaletteTriggerClasses()}
+  return `${cssCommandPaletteTriggerClasses()}
 
 ${frameRules()}
 
