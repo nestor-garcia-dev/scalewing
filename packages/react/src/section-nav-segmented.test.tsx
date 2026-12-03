@@ -90,10 +90,16 @@ describe('SectionNav segmented', () => {
       '  flex-wrap: nowrap;\n  gap: 0;\n  max-width: 100%;\n  overflow-x: auto;',
     );
     expect(css).toContain(
-      `[data-theme] ${nav} .sw-section-nav-link[aria-current] {\n  background: var(--sw-color-surface);\n  box-shadow: var(--sw-elevation-sm);`,
+      `[data-theme] ${nav} .sw-section-nav-link[aria-current]::before {\n  background: var(--sw-color-surface);`,
+    );
+    // A hovered view is tinted as a pill, and the current one's pill wins.
+    const hover = `[data-theme] ${nav} .sw-section-nav-link:hover::before {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);`;
+    expect(css).toContain(hover);
+    expect(css.indexOf(hover)).toBeLessThan(
+      css.indexOf(`[data-theme] ${nav} .sw-section-nav-link[aria-current]`),
     );
     expect(css).toContain(
-      `[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current] {\n  box-shadow: inset 0 0 0 1px var(--sw-color-muted);\n}`,
+      `[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current]::before {\n  box-shadow: inset 0 0 0 1px var(--sw-color-muted);\n}`,
     );
     expect(css).toContain(
       `@media (forced-colors: active) {\n  ${nav} .sw-section-nav-list { border: 1px solid CanvasText; }\n  [data-theme] ${nav} .sw-section-nav-link[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }\n  [data-theme] ${nav} .sw-section-nav-link[aria-current]:focus-visible { outline: 3px solid CanvasText; outline-offset: -3px; }\n}`,

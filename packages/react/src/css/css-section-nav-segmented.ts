@@ -1,12 +1,12 @@
-import { trackInset } from '@scalewing/tokens';
-
 import {
+  pillShapeDeclarations,
   raisedItemDeclarations,
-  raisedSelectedDarkDeclarations,
+  raisedPillDarkDeclarations,
+  raisedPillDeclarations,
   raisedSelectedDeclarations,
   raisedTrackDeclarations,
 } from './raised-track.js';
-import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { quietFill } from './quiet-fill.js';
 
 export const sectionNavSegmentedClass = 'sw-section-nav-segmented';
 
@@ -16,9 +16,9 @@ export const sectionNavSegmentedClass = 'sw-section-nav-segmented';
  * address. The track is as wide as its links and never wider than its
  * column; the links stay on one row and, when they do not fit (a phone),
  * the track scrolls sideways inside itself, never the page (SectionNav
- * scrolls the current link into the track's view). Each link takes the
- * 44 px target on a coarse pointer, in label type on one line; the current
- * one's shadow is clipped at the track's edge, which scrolls. A link's
+ * scrolls the current link into the track's view). Each link is
+ * the track's height (over the 44 px target on a coarse pointer, where
+ * the density is never compact), in label type on one line. A link's
  * focus ring is drawn inside it, so the track's scrolling never clips it.
  * Four classes deep with the canvas, so these win over the underline and
  * the side list. Forced colours outline the track and the current link in
@@ -34,7 +34,6 @@ export function cssSectionNavSegmentedClasses(): string {
 
 ${nav} .sw-section-nav-list {
 ${raisedTrackDeclarations()}
-  border-bottom: 0;
   box-sizing: border-box;
   display: inline-flex;
   flex-wrap: nowrap;
@@ -42,7 +41,6 @@ ${raisedTrackDeclarations()}
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: ${trackInset}px;
   scrollbar-width: thin;
   vertical-align: top;
 }
@@ -56,16 +54,25 @@ ${raisedItemDeclarations()}
   white-space: nowrap;
 }
 
+[data-theme] ${nav} .sw-section-nav-link:hover {
+  background: transparent;
+}
+
+[data-theme] ${nav} .sw-section-nav-link:hover::before {
+  background: ${quietFill};
+${pillShapeDeclarations()}
+}
+
 [data-theme] ${nav} .sw-section-nav-link[aria-current] {
 ${raisedSelectedDeclarations()}
 }
 
-[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current] {
-${raisedSelectedDarkDeclarations()}
+[data-theme] ${nav} .sw-section-nav-link[aria-current]::before {
+${raisedPillDeclarations()}
 }
 
-@media ${coarsePointerQuery} {
-  [data-theme] ${nav} .sw-section-nav-link { min-height: ${touchTarget}; }
+[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current]::before {
+${raisedPillDarkDeclarations()}
 }
 
 @media (forced-colors: active) {

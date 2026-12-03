@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { axeViolations } from './axe-scan.js';
 import { textContrast } from './contrast.js';
+import { pillGeometry, pillStyle } from './raised-pill.js';
 
 test('SectionNav marks the current section, a row on a phone and a side list from md', async ({
   page,
@@ -203,7 +204,6 @@ test('SectionNav segmented switches a page’s views by link on a raised track t
   if (phone) {
     // Five views do not fit 390 px: the track scrolls, never the page.
     expect(overflow).toBeGreaterThan(0);
-    await expect(trends).toHaveCSS('min-height', '44px');
   } else expect(overflow).toBe(0);
   expect(
     await page.evaluate(
@@ -211,20 +211,33 @@ test('SectionNav segmented switches a page’s views by link on a raised track t
     ),
   ).toBe(0);
 
+  // The whole track's height is the link's target, the pill 4 px inside it.
+  expect(await pillGeometry(trends)).toEqual({
+    bottom: 4,
+    height: 40,
+    target: 48,
+    top: 4,
+  });
+
   if (forced) {
     await expect(trends).toHaveCSS('outline-style', 'solid');
     await expect(list).toHaveCSS('border-top-width', '1px');
   } else {
     // The current view is raised on the grey track.
-    await expect(trends).not.toHaveCSS('box-shadow', 'none');
+    expect(await pillStyle(trends, 'boxShadow')).not.toBe('none');
+    await overview.hover();
+    expect(await pillGeometry(overview)).toMatchObject({ bottom: 4, top: 4 });
+    await expect(overview).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     const fill = (node: Element) => getComputedStyle(node).backgroundColor;
-    expect(await trends.evaluate(fill)).not.toBe(await list.evaluate(fill));
+    expect(await pillStyle(trends, 'backgroundColor')).not.toBe(
+      await list.evaluate(fill),
+    );
     for (const scheme of ['Light', 'Dark']) {
       await page.getByRole('radio', { name: scheme, exact: true }).check();
       for (const link of [trends, overview])
         expect(await textContrast(link)).toBeGreaterThanOrEqual(4.5);
     }
-    await expect(trends).toHaveCSS('box-shadow', /inset/);
+    expect(await pillStyle(trends, 'boxShadow')).toMatch(/inset/);
   }
   expect(
     await axeViolations(page, '[data-testid="section-nav-segmented"]'),
@@ -377,4 +390,18 @@ test('SectionNav item tag follows the label in a row, sits at the end of a side 
   await nav
     .locator('..')
     .screenshot({ path: testInfo.outputPath('section-nav-tag.png') });
+});
+
+test('SectionNav segmented in the compact density: a 40 px track with a 32 px pill', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-en');
+  await page.goto('/#section-nav');
+  const box = page.getByTestId('section-nav-segmented');
+  await box.evaluate((node) =>
+    node.closest('[data-theme]')!.setAttribute('data-density', 'compact'),
+  );
+  expect(
+    await pillGeometry(box.getByRole('link', { name: 'Overview' })),
+  ).toEqual({ bottom: 4, height: 32, target: 40, top: 4 });
 });

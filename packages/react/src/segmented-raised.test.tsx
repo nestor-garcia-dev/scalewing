@@ -68,8 +68,9 @@ describe('SegmentedControl variant raised', () => {
     expect(utilityClassCatalog()).toContain('sw-segmented-raised');
     expect(css).toContain(`.sw-segmented.sw-segmented-raised {
   background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);
-  border-radius: calc(var(--sw-radius-sm) + 2px);
-  border-color: transparent;
+  border: 0;
+  border-radius: calc(var(--sw-radius-sm) + 4px);
+  padding: 0 4px;
 }`);
     expect(css)
       .toContain(`.sw-segmented.sw-segmented-raised .sw-segmented-item {
@@ -77,12 +78,18 @@ describe('SegmentedControl variant raised', () => {
   color: var(--sw-color-text);`);
     expect(css)
       .toContain(`.sw-segmented.sw-segmented-raised .sw-segmented-item-selected {
-  background: var(--sw-color-surface);
-  box-shadow: var(--sw-elevation-sm);
+  background: transparent;
   font-weight: 600;
 }`);
+    expect(css)
+      .toContain(`.sw-segmented.sw-segmented-raised .sw-segmented-item-selected::before {
+  background: var(--sw-color-surface);`);
+    // A small raised segment does not clip its pill's shadow.
+    const visible =
+      '.sw-segmented.sw-segmented-raised.sw-segmented-sm .sw-segmented-item {\n  overflow: visible;\n}';
+    expect(css).toContain(visible);
     expect(css).toContain(
-      '.sw-segmented.sw-segmented-raised .sw-segmented-item-selected { outline: 2px solid Highlight; }',
+      '.sw-segmented.sw-segmented-raised .sw-segmented-item-selected { outline: 2px solid Highlight; outline-offset: -2px; }',
     );
     expect(css).toContain(
       '.sw-segmented-field > .sw-segmented.sw-segmented-raised {\n  align-self: flex-start;\n}',
@@ -98,7 +105,7 @@ describe('SegmentedControl raised in the dark scheme and with an error', () => {
   it('rings the selected segment in the muted color, 3:1 or more on the track in every dark palette', () => {
     const css = generateStylesheet();
     expect(css).toContain(
-      "[data-theme='dark'] .sw-segmented.sw-segmented-raised .sw-segmented-item-selected {\n  box-shadow: inset 0 0 0 1px var(--sw-color-muted);\n}",
+      "[data-theme='dark'] .sw-segmented.sw-segmented-raised .sw-segmented-item-selected::before {\n  box-shadow: inset 0 0 0 1px var(--sw-color-muted);\n}",
     );
     forEveryTheme((colors, label) => {
       if (!label.endsWith('dark')) return;
@@ -118,13 +125,13 @@ describe('SegmentedControl raised in the dark scheme and with an error', () => {
   it('restates the danger outline after the raised track, and Mark in forced colors', () => {
     const css = generateStylesheet();
     const invalid =
-      ".sw-segmented.sw-segmented-raised[aria-invalid='true'] {\n  border-color: var(--sw-color-danger);\n}";
+      ".sw-segmented.sw-segmented-raised[aria-invalid='true'] {\n  outline: 1px solid var(--sw-color-danger);\n  outline-offset: -1px;\n}";
     expect(css).toContain(invalid);
     expect(css.indexOf(invalid)).toBeGreaterThan(
       css.indexOf('.sw-segmented.sw-segmented-raised {'),
     );
     expect(css).toContain(
-      ".sw-segmented.sw-segmented-raised[aria-invalid='true'] { border-color: Mark; }",
+      ".sw-segmented.sw-segmented-raised[aria-invalid='true'] { outline-color: Mark; }",
     );
   });
 

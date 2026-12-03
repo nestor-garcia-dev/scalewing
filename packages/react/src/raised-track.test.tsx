@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   raisedItemDeclarations,
-  raisedSelectedDarkDeclarations,
+  raisedPillDarkDeclarations,
+  raisedPillDeclarations,
   raisedSelectedDeclarations,
   raisedTrackDeclarations,
 } from './css/raised-track.js';
@@ -35,12 +36,20 @@ describe('the raised track, defined once', () => {
         raisedSelectedDeclarations(),
       ],
       [
-        `[data-theme='dark'] ${segmented} .sw-segmented-item-selected`,
-        raisedSelectedDarkDeclarations(),
+        `${segmented} .sw-segmented-item-selected::before`,
+        raisedPillDeclarations(),
       ],
       [
-        `[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current]`,
-        raisedSelectedDarkDeclarations(),
+        `[data-theme] ${nav} .sw-section-nav-link[aria-current]::before`,
+        raisedPillDeclarations(),
+      ],
+      [
+        `[data-theme='dark'] ${segmented} .sw-segmented-item-selected::before`,
+        raisedPillDarkDeclarations(),
+      ],
+      [
+        `[data-theme='dark'] ${nav} .sw-section-nav-link[aria-current]::before`,
+        raisedPillDarkDeclarations(),
       ],
     ] as const)
       expect(rule(css, selector)).toContain(part);
@@ -48,13 +57,18 @@ describe('the raised track, defined once', () => {
 
   it('holds the track, the item, the selected item and its dark ring', () => {
     expect(raisedTrackDeclarations()).toBe(
-      '  background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);\n  border-radius: calc(var(--sw-radius-sm) + 2px);',
+      '  background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);\n  border: 0;\n  border-radius: calc(var(--sw-radius-sm) + 4px);\n  padding: 0 4px;',
     );
     expect(raisedItemDeclarations()).toContain(
-      'min-height: var(--sw-control-md-min-height);',
+      'min-height: calc(var(--sw-control-md-min-height) + 4px);',
     );
     expect(raisedSelectedDeclarations()).toContain('font-weight: 600;');
-    expect(raisedSelectedDarkDeclarations()).toBe(
+    const pill = raisedPillDeclarations();
+    expect(pill).toContain('inset: 4px 0;');
+    expect(pill).toContain(
+      'box-shadow: 0 1px 2px color-mix(in srgb, var(--sw-color-text) 12%, transparent);',
+    );
+    expect(raisedPillDarkDeclarations()).toBe(
       '  box-shadow: inset 0 0 0 1px var(--sw-color-muted);',
     );
   });
