@@ -19,7 +19,7 @@ export function navMenuNewsClass(tone: (typeof tones)[number]): string {
 /*
  * A narrow header's navigation. The button is a title (where the person
  * is), the dot when something waits elsewhere and the shared chevron, the
- * touch target tall; its side padding sits outside the header's gutter, so
+ * touch target tall; its side padding and border sit outside the header's gutter, so
  * the word lines up with the page. The open panel is on the top layer from
  * the header's bottom edge (its `top` is set as it opens) to the window's:
  * the destinations on the surface, rounded at the bottom, each the touch
@@ -52,7 +52,7 @@ export function cssNavMenuClasses(): string {
   gap: var(--sw-space-2);
   letter-spacing: ${title.letterSpacing}px;
   line-height: ${title.lineHeight}px;
-  margin-inline-start: calc(-1 * var(--sw-space-2));
+  margin-inline-start: calc(-1 * var(--sw-space-2) - 1px);
   min-height: ${touchTarget};
   padding: 0 var(--sw-space-2);
 }

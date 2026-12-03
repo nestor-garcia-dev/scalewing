@@ -250,6 +250,10 @@ describe('NavMenu styles', () => {
     expect(css).toContain(
       '.sw-nav-menu-dot.sw-nav-menu-dot-accent { border-color: var(--sw-color-accent); }',
     );
+    // The word lines up with the page: padding and border outside the gutter.
+    expect(css).toContain(
+      'margin-inline-start: calc(-1 * var(--sw-space-2) - 1px);',
+    );
     expect(css).toContain(
       '.sw-nav-menu-scrim {\n  background: color-mix(in srgb, var(--sw-color-text) 28%, transparent);',
     );
