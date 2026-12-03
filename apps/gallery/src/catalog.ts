@@ -80,6 +80,7 @@ import { GridSection } from './sections/grid.js';
 import { LayoutSection } from './sections/layout.js';
 import { LinkSection } from './sections/link.js';
 import { NavSection } from './sections/nav.js';
+import { NavMenuSection } from './sections/nav-menu.js';
 import { SectionNavSection } from './sections/section-nav.js';
 import { PalettesSection } from './sections/palettes.js';
 import { SegmentedControlSection } from './sections/segmented-control.js';
@@ -625,6 +626,12 @@ export const catalog = [
     Section: AppHeaderControlRowSection,
   },
   { id: 'nav', label: 'Nav', group: 'chrome', Section: NavSection },
+  {
+    id: 'nav-menu',
+    label: 'NavMenu',
+    group: 'chrome',
+    Section: NavMenuSection,
+  },
   {
     id: 'section-nav',
     label: 'SectionNav',

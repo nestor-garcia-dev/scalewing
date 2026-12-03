@@ -6,6 +6,7 @@ import {
   breakpoints,
 } from './breakpoints.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import { scrimFill } from './scrim.js';
 
 const title = typographyVariants.title;
 
@@ -169,7 +170,7 @@ ${sheetRules()}
 ${sheetMotionRules()}
 
 .sw-dialog::backdrop {
-  background: color-mix(in srgb, var(--sw-color-text) 28%, transparent);
+  background: ${scrimFill};
 }
 
 .sw-dialog:focus-visible {

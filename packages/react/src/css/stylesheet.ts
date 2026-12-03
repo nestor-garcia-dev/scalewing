@@ -77,6 +77,7 @@ import { dataClassCatalog } from './css-data.js';
 import { segmentedClassCatalog } from './css-segmented.js';
 import { tableClassCatalog } from './css-table.js';
 import { chromeClassCatalog } from './css-chrome.js';
+import { navMenuClassCatalog } from './css-nav-menu.js';
 import { sectionNavClassCatalog } from './css-section-nav.js';
 import { appShellClassCatalog } from './css-app-shell.js';
 import { dialogClassCatalog } from './css-dialog.js';
@@ -132,6 +133,7 @@ export function utilityClassCatalog(): string[] {
     ...paginationClassCatalog(),
     ...chromeClassCatalog(),
     ...sectionNavClassCatalog(),
+    ...navMenuClassCatalog(),
     ...appShellClassCatalog(),
     ...dialogClassCatalog(),
     ...dialogFrameClassCatalog(),

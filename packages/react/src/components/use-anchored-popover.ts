@@ -2,6 +2,7 @@ import { spacingScale } from '@scalewing/tokens';
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 
 import { anchoredPosition, type InlineAlign } from '../anchored-position.js';
+import { showManualPopover } from './show-manual-popover.js';
 
 export type AnchoredPopoverPlacement = {
   /** The anchor edge the popover prefers to line up with (default start). */
@@ -69,13 +70,7 @@ export function useAnchoredPopover(
     const node = popoverRef.current;
     const anchor = anchorRef.current;
     if (!node || !anchor) return;
-    const supportsPopover = typeof node.showPopover === 'function';
-    // Set only where supported: an unsupported runtime would hide a
-    // `[popover]` element that it can never show.
-    if (supportsPopover) {
-      node.setAttribute('popover', 'manual');
-      if (!node.matches(':popover-open')) node.showPopover();
-    }
+    const hide = showManualPopover(node);
     placePopover(node, anchor, { align, flipInline });
 
     function onPointerDown(event: PointerEvent) {
@@ -102,7 +97,7 @@ export function useAnchoredPopover(
       document.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('resize', onMove);
       window.removeEventListener('scroll', onMove, true);
-      if (supportsPopover && node.matches(':popover-open')) node.hidePopover();
+      hide();
     };
   }, [align, anchorRef, flipInline, ignoreRef, popoverRef]);
 }
