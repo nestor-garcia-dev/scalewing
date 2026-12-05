@@ -1,15 +1,11 @@
+import { currentRowAccentShare, currentTint } from './current-tint.js';
 import { tableCellTones } from './css-table-ledger.js';
 import { mutedReadsAsText, quietFill } from './quiet-fill.js';
 
 const row = '.sw-table-row-current';
 const press = `${row}.sw-table-row-press`;
 
-/**
- * How much of the accent the current row's tint mixes into the surface.
- * Not the accent tint (`accentSubtle`), which some palettes thin to nothing
- * to keep accent words readable on it; the row's words are not accent.
- */
-export const currentRowAccentShare = 0.08;
+export { currentRowAccentShare };
 
 /**
  * How much of the muted colour a muted word keeps on the tint, toward the
@@ -25,7 +21,6 @@ export const currentRowTones = tableCellTones.filter(
 /** How much of its colour a toned cell keeps on the tint, toward the text colour. */
 export const currentRowToneShare = 0.65;
 
-const tint = `color-mix(in srgb, var(--sw-color-accent) ${currentRowAccentShare * 100}%, var(--sw-color-surface))`;
 const muted = `color-mix(in srgb, var(--sw-color-muted) ${currentRowMutedShare * 100}%, var(--sw-color-text))`;
 
 function filledRules(filled: string): string {
@@ -64,7 +59,7 @@ export function cssTableCurrentClasses(): string {
 }
 
 .sw-table ${row} > :is(td, th) {
-  background: ${tint};
+  background: ${currentTint};
 }
 
 .sw-table ${row} > :is(td, th) * {

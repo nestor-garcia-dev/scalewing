@@ -489,6 +489,12 @@ export {
   type WorkstationMainAlign,
 } from './components/WorkstationFrame.js';
 export {
+  PageFrame,
+  PageFrameFoot,
+  type PageFrameContentMaxWidth,
+  type PageFrameProps,
+} from './components/PageFrame.js';
+export {
   CommandPalette,
   commandPaletteShortcuts,
   type CommandPaletteGroup,
@@ -710,12 +716,18 @@ export type {
   DescriptionListTermWidth,
 } from './components/DescriptionList.js';
 
-export { Grid, gridFits, gridRails } from './components/Grid.js';
+export {
+  Grid,
+  gridFits,
+  gridRails,
+  gridRailWidths,
+} from './components/Grid.js';
 export type {
   GridColumns,
   GridFit,
   GridProps,
   GridRail,
+  GridRailWidth,
 } from './components/Grid.js';
 export type { GridColumnSpan } from './css/css-grid-span.js';
 export type { ColumnSpanProps } from './column-span-classes.js';

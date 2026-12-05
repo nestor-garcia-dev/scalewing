@@ -40,15 +40,48 @@ export const gridRails = visibilityBreakpoints;
 /* The side rail's width, a named geometry of this layout. */
 const gridRailWidth = '20rem';
 
-export function gridRailClass(rail: GridRail): string {
-  return `sw-grid-rail-${rail}`;
+/**
+ * How wide the rail is beside the main column: `fixed` (the default), the
+ * 20rem rail; `wide`, two fifths of the grid, a 3:2 split, for a rail that
+ * holds a form or a table of its own.
+ */
+export const gridRailWidths = ['fixed', 'wide'] as const;
+
+export type GridRailWidth = (typeof gridRailWidths)[number];
+
+/* The two columns a rail grid lays out from its breakpoint. */
+const railColumns: Record<GridRailWidth, string> = {
+  fixed: `minmax(0, 1fr) ${gridRailWidth}`,
+  wide: 'minmax(0, 3fr) minmax(0, 2fr)',
+};
+
+export function gridRailClass(
+  rail: GridRail,
+  width: GridRailWidth = 'fixed',
+): string {
+  return width === 'fixed'
+    ? `sw-grid-rail-${rail}`
+    : `sw-grid-rail-${width}-${rail}`;
 }
 
-function railRules(rail: GridRail): string {
-  return `.${gridRailClass(rail)} { grid-template-columns: minmax(0, 1fr); }
+function railRules(rail: GridRail, width: GridRailWidth): string {
+  const name = gridRailClass(rail, width);
+  return `.${name} { grid-template-columns: minmax(0, 1fr); }
 @media ${breakpointQuery('from', rail)} {
-  .${gridRailClass(rail)} { grid-template-columns: minmax(0, 1fr) ${gridRailWidth}; }
+  .${name} { grid-template-columns: ${railColumns[width]}; }
 }`;
+}
+
+/** Every rail grid: each width at each breakpoint, the fixed ones first. */
+function railGrids(): [GridRail, GridRailWidth][] {
+  return gridRailWidths.flatMap((width) =>
+    gridRails.map((rail): [GridRail, GridRailWidth] => [rail, width]),
+  );
+}
+
+/** Every rail grid's class, for the catalog and the rules about all of them. */
+export function gridRailClasses(): string[] {
+  return railGrids().map(([rail, width]) => gridRailClass(rail, width));
 }
 
 export function gridColumnsClass(columns: GridColumns): string {
@@ -95,7 +128,7 @@ ${gridColumnCounts
     ...columns,
     ...below,
     ...fitted,
-    ...gridRails.map(railRules),
+    ...railGrids().map(([rail, width]) => railRules(rail, width)),
   ].join('\n');
 }
 
@@ -107,6 +140,6 @@ export function gridClassCatalog(): string[] {
       gridColumnCounts.map((count) => gridColumnsBelowClass(breakpoint, count)),
     ),
     ...gridFits.map(gridFitClass),
-    ...gridRails.map(gridRailClass),
+    ...gridRailClasses(),
   ];
 }

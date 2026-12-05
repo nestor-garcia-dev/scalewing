@@ -26,6 +26,8 @@ import { TableSelectionSection } from './sections/table-selection.js';
 import { DialogEndSection } from './sections/dialog-end.js';
 import { RadioGroupSection } from './sections/radio-group.js';
 import { ChoiceDensitySection } from './sections/choice-density.js';
+import { CurrentRowMarksSection } from './sections/current-row-marks.js';
+import { PageFrameSection } from './sections/page-frame.js';
 import { FieldNumericSection } from './sections/field-numeric.js';
 import { DialogTopSection } from './sections/dialog-top.js';
 import { SpinnerSection } from './sections/spinner.js';
@@ -436,6 +438,12 @@ export const catalog = [
     Section: ChoiceDensitySection,
   },
   {
+    id: 'current-row-marks',
+    label: 'Current rows: one tint',
+    group: 'controls',
+    Section: CurrentRowMarksSection,
+  },
+  {
     id: 'field-numeric',
     label: 'Field: numeric and lg',
     group: 'controls',
@@ -702,6 +710,12 @@ export const catalog = [
     label: 'WorkstationFrame',
     group: 'chrome',
     Section: WorkstationFrameSection,
+  },
+  {
+    id: 'page-frame',
+    label: 'PageFrame',
+    group: 'chrome',
+    Section: PageFrameSection,
   },
   { id: 'link', label: 'Link', group: 'chrome', Section: LinkSection },
 ] as const satisfies ReadonlyArray<CatalogItem>;

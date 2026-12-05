@@ -25,7 +25,18 @@ const outlineOf = (target: Locator) =>
 const coarsePointer = (page: Page) =>
   page.evaluate(() => matchMedia('(pointer: coarse)').matches);
 
-test('keyboard focus rings a choice row, never its mark, and compact rows are 36 px on a fine pointer', async ({
+/** A focused choice row's mark: its `::before`'s fill and start bar. */
+const focusMarkOf = (row: Locator) =>
+  row.evaluate((node) => {
+    const mark = getComputedStyle(node, '::before');
+    return {
+      content: mark.content,
+      fill: mark.backgroundColor,
+      bar: `${mark.borderInlineStartStyle} ${mark.borderInlineStartWidth}`,
+    };
+  });
+
+test('keyboard focus tints a choice row with a start bar, rings nothing, and compact rows are 36 px on a fine pointer', async ({
   page,
 }, testInfo) => {
   await page.goto('/#choice-rows');
@@ -41,8 +52,13 @@ test('keyboard focus rings a choice row, never its mark, and compact rows are 36
   await page.keyboard.press('Tab');
   await expect(chosen).toBeFocused();
   const row = chosen.locator('xpath=ancestor::label[1]');
-  expect(await outlineOf(row)).toBe('solid 2px');
+  expect(await outlineOf(row)).toMatch(/^none/);
   expect(await outlineOf(row.locator('.sw-radio-group-mark'))).toMatch(/^none/);
+  expect((await focusMarkOf(row)).bar).toBe('solid 2px');
+  // A row without the focus draws no mark at all.
+  expect((await focusMarkOf(compact.locator('label').first())).content).toBe(
+    'none',
+  );
   await section.screenshot({ path: testInfo.outputPath('choice-rows.png') });
 
   // The same for a checkbox: the row, not the box.
@@ -50,8 +66,9 @@ test('keyboard focus rings a choice row, never its mark, and compact rows are 36
   const ringed = section.getByRole('checkbox', { name: 'Ringed' });
   await expect(ringed).toBeFocused();
   const boxRow = ringed.locator('xpath=ancestor::label[1]');
-  expect(await outlineOf(boxRow)).toBe('solid 2px');
+  expect(await outlineOf(boxRow)).toMatch(/^none/);
   expect(await outlineOf(boxRow.locator('.sw-checkbox-mark'))).toMatch(/^none/);
+  expect((await focusMarkOf(boxRow)).bar).toBe('solid 2px');
 
   const height = async (target: Locator) =>
     (await target.boundingBox())!.height;

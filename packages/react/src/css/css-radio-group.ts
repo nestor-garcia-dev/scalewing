@@ -22,6 +22,12 @@ export function cssRadioGroupClasses(): string {
   padding: 0;
 }
 
+/* A drawn legend stands a step above its options, so the first option's
+   focus tint never touches it (a fieldset's gap does not reach a legend). */
+.sw-radio-group-legend:not(.sw-sr-only) {
+  margin-block-end: var(--sw-space-2);
+}
+
 .sw-radio-group-legend {
   color: var(--sw-color-text);
   font-family: var(--sw-font-sans);

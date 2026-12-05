@@ -10,6 +10,8 @@ import { cssCalendarButtonClasses } from './css-calendar-button.js';
 import { cssDateRangeClasses } from './css-date-range.js';
 import { cssFileFieldClasses } from './css-file-field.js';
 import { cssPinFieldClasses } from './css-pin-field.js';
+import { cssPinStepClasses } from './css-pin-step.js';
+import { cssPageFrameClasses } from './css-page-frame.js';
 import { cssArticleClasses } from './css-article.js';
 import { cssDocumentViewerClasses } from './css-document-viewer.js';
 import { cssFixtureClasses } from './css-fixture.js';
@@ -249,6 +251,8 @@ ${cssAppShellClasses()}
 
 ${cssWorkstationFrameClasses()}
 
+${cssPageFrameClasses()}
+
 ${cssDialogClasses()}
 
 ${cssDialogFrameClasses()}
@@ -324,6 +328,8 @@ ${cssFieldClasses()}
 ${cssStepperClasses()}
 
 ${cssPinFieldClasses()}
+
+${cssPinStepClasses()}
 
 ${cssStepsClasses()}
 

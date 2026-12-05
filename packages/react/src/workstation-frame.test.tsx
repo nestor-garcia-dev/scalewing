@@ -101,7 +101,11 @@ describe('WorkstationFrame', () => {
     expect(screen.getByRole('main').className).toBe(
       'sw-workstation-main sw-workstation-main-center',
     );
-    expect(workstationMainAligns).toEqual(['fill', 'center']);
+    rerender(frame({ mainAlign: 'top' }));
+    expect(screen.getByRole('main').className).toBe(
+      'sw-workstation-main sw-workstation-main-top',
+    );
+    expect(workstationMainAligns).toEqual(['fill', 'center', 'top']);
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(() => render(frame({ mainAlign: 'end' as never }))).toThrow(
       new RangeError('Unknown WorkstationFrame mainAlign: end'),
@@ -112,7 +116,7 @@ describe('WorkstationFrame', () => {
     const css = cssWorkstationFrameClasses();
     const body = '.sw-workstation-main-center > .sw-workstation-main-body';
     expect(css).toContain(
-      `${body} > * {\n  align-self: center;\n  box-sizing: border-box;\n  flex: none;\n  max-width: 35rem;\n  width: 100%;\n}`,
+      `${body} > *,\n.sw-workstation-main-top > .sw-workstation-main-body > * {\n  align-self: center;\n  box-sizing: border-box;\n  flex: none;\n  max-width: 35rem;\n  width: 100%;\n}`,
     );
     expect(css).toContain(
       `${body} > :first-child {\n  margin-block-start: auto;\n}`,
@@ -122,6 +126,20 @@ describe('WorkstationFrame', () => {
     );
     expect(css).not.toContain('justify-content: center');
     expect(utilityClassCatalog()).toContain('sw-workstation-main-center');
+  });
+
+  it("anchors a top column at the body's top, level with the side's first line", () => {
+    const css = cssWorkstationFrameClasses();
+    // The same padding the side's body starts with.
+    expect(css).toContain(
+      '.sw-workstation-main-top > .sw-workstation-main-body {\n  padding-block-start: var(--sw-space-5);\n}',
+    );
+    expect(css).toMatch(
+      /\.sw-workstation-side-body \{\n {2}padding: var\(--sw-space-5\);/,
+    );
+    // No auto margins: it starts at the top, never centred down the column.
+    expect(css).not.toMatch(/sw-workstation-main-top[^{]*\{[^}]*margin-block/);
+    expect(utilityClassCatalog()).toContain('sw-workstation-main-top');
   });
 
   it('renders on the server', () => {

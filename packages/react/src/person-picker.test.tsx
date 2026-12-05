@@ -62,6 +62,7 @@ function renderPicker(
     searchFrom?: number;
     autoFocus?: boolean;
     scrollRows?: number | 'fit';
+    tileColumns?: 2 | 3 | 4;
   } = {},
 ) {
   const onChoose = vi.fn();
@@ -109,6 +110,21 @@ describe('PersonPicker', () => {
     );
     expect(group!.querySelector('.sw-list-row-chevron')).toBeNull();
     expect(screen.queryByRole('group', { name: labels.list })).toBeNull();
+  });
+
+  it('draws the tiles two across on request, and fails closed on a count it does not have', () => {
+    renderPicker(rangers(4), { tileColumns: 2 });
+    const group = screen
+      .getByRole('list', { name: labels.list })
+      .closest('.sw-list-group')!;
+    expect([...group.classList]).toContain('sw-list-group-tiles-2');
+    expect([...group.classList]).not.toContain('sw-list-group-tiles-3');
+    cleanup();
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() => renderPicker(rangers(4), { tileColumns: 5 as never })).toThrow(
+      new RangeError('Unknown PersonPicker tileColumns: 5'),
+    );
+    vi.restoreAllMocks();
   });
 
   it('from searchFrom people, the tiles scroll inside their own named region', () => {

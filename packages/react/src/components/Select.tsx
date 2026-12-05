@@ -63,6 +63,16 @@ export type SelectProps = SelectNaming & {
   /** A validation message under the control, wired as Field's error is. */
   error?: string;
   /**
+   * Marks the control invalid (`aria-invalid` and the danger border) with
+   * no message of its own, so its row does not grow, as Field's `invalid`:
+   * for a control whose error is said elsewhere, such as one message under
+   * a group or a table row. Name that message with `aria-describedby`.
+   * `error` implies it.
+   */
+  invalid?: boolean;
+  /** Ids of elements that describe the control, read before its own error. */
+  'aria-describedby'?: string;
+  /**
    * Turns the control off, as `Button`'s `disabled`: the trigger is a
    * native disabled button (out of the Tab order, read as dimmed, faded),
    * its list cannot open (an open one closes) and `onChange` is never
@@ -91,6 +101,8 @@ export function Select({
   required = false,
   requiredMark,
   error,
+  invalid = false,
+  'aria-describedby': describedBy,
   width = 'content',
 }: SelectProps) {
   assertSelectNaming({ label, labelVisuallyHidden, labelledBy, requiredMark });
@@ -103,6 +115,10 @@ export function Select({
   const listId = useId();
   const optionIdPrefix = useId();
   const errorId = useId();
+  const marksInvalid = Boolean(error) || invalid;
+  const description = [describedBy?.trim() || null, error ? errorId : null]
+    .filter((part) => part !== null)
+    .join(' ');
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const selected = options[selectedSelectIndex(options, value)];
@@ -128,7 +144,7 @@ export function Select({
         'sw-select',
         size === 'xs' && 'sw-select-xs',
         width === 'full' && 'sw-select-full',
-        error && 'sw-select-invalid',
+        marksInvalid && 'sw-select-invalid',
       )}
     >
       <Stack gap={label === undefined || labelVisuallyHidden ? 0 : 1}>
@@ -153,10 +169,10 @@ export function Select({
               open ? `${optionIdPrefix}-${highlight}` : undefined
             }
             aria-controls={open ? listId : undefined}
-            aria-describedby={error ? errorId : undefined}
+            aria-describedby={description || undefined}
             aria-expanded={open}
             aria-haspopup="listbox"
-            aria-invalid={error ? true : undefined}
+            aria-invalid={marksInvalid ? true : undefined}
             aria-labelledby={labelId}
             aria-required={required || undefined}
             className="sw-select-trigger"

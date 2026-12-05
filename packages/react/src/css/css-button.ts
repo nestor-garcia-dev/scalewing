@@ -16,6 +16,7 @@ import {
   cssButtonWidthClasses,
 } from './css-button-width.js';
 import { quietFill } from './quiet-fill.js';
+import { toneTintFill, toneTintInk } from './tone-tint.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 
 const label = typographyVariants.label;
@@ -23,10 +24,17 @@ const label = typographyVariants.label;
 /**
  * The web Button's variants: the shared tiers from `@scalewing/tokens`, plus
  * `neutral`, a quiet grey fill in the text color for an action beside the
- * primary that should not draw the eye (a Cancel on a sheet). Native has no
- * `neutral` yet.
+ * primary that should not draw the eye (a Cancel on a sheet), and
+ * `warning`, a state that needs the person and opens what settles it
+ * (work waiting to be sent, say): the warning tint with its words in the
+ * warning ink, a soft warning Badge's colours on a button. Native has
+ * neither yet.
  */
-export const webButtonVariants = [...buttonVariants, 'neutral'] as const;
+export const webButtonVariants = [
+  ...buttonVariants,
+  'neutral',
+  'warning',
+] as const;
 
 export type WebButtonVariant = (typeof webButtonVariants)[number];
 
@@ -64,6 +72,7 @@ function variantRules(): string {
     `.sw-button-ghost { background: transparent; border-color: transparent; color: var(--sw-color-accent); }`,
     `.sw-button-danger { background: var(--sw-color-danger); border-color: transparent; color: var(--sw-color-onDanger); }`,
     `.sw-button-neutral { background: ${quietFill}; border-color: transparent; color: var(--sw-color-text); }`,
+    `.sw-button-warning { background: ${toneTintFill('warning')}; border-color: transparent; color: ${toneTintInk('warning')}; }`,
   ].join('\n');
 }
 

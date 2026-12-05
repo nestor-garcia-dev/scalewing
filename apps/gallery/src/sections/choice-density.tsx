@@ -30,7 +30,7 @@ export function ChoiceDensitySection() {
   return (
     <Section
       id="choice-rows"
-      purpose="A chosen radio or checkbox is its filled mark alone. Keyboard focus is one ring round the whole row, the control and its words together, never a ring round the dot or the box, so a sheet that opens with focus on the chosen option shows two things (chosen, and where the keyboard is), not a third state. Tab into each list to see it. density compact draws RadioGroup and Checkbox rows 36 px tall on a fine pointer for a list of options in a sheet; a touch screen keeps the 44 px target."
+      purpose="A chosen radio or checkbox is its filled mark alone. Keyboard focus is a quiet accent tint behind the whole row, the control and its words together (a Table's current row's tint), with a bar in the accent down its start edge: no ring round the row, the dot or the box, so a sheet that opens with focus on the chosen option does not draw a box on itself. The bar is the mark that keeps 3:1; the tint says which words it belongs to. A drawn legend stands a step above the first option, clear of its tint. Tab into each list to see it. density compact draws RadioGroup and Checkbox rows 36 px tall on a fine pointer for a list of options in a sheet; a touch screen keeps the 44 px target."
       title="Choice rows: focus and density"
       usage={`<RadioGroup
   density="compact"

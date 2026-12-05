@@ -1021,3 +1021,17 @@ choice row's focus ring and `RadioGroup` / `Checkbox` `density`
 exists is in `teisoro-pos-design-pass-existing.md`. Staged as
 `@scalewing/react` 2.7.0 (no tokens release); next: review, merge, tag
 `react-v2.7.0`, run Release packages, then Teisoro pins react 2.7.0.
+
+Teisoro CAP-02, the POS design pass, second round (task 4328): a choice
+row's focus as the current tint with an accent bar, and room under a drawn
+`RadioGroup` legend (`teisoro-choice-row-focus-tint.md`); `PickList`'s active
+row in that tint and `DataTable currentRowKey`
+(`teisoro-current-row-tint.md`); `WorkstationFrame mainAlign="top"`
+(`teisoro-workstation-main-top.md`); `PinField`'s centred dots and `PinStep`'s
+column (`teisoro-pin-step-column.md`); `PersonPicker tileColumns`
+(`teisoro-person-picker-tile-columns.md`); `Button variant="warning"`
+(`teisoro-button-warning.md`); `PageFrame` with `PageFrameFoot`
+(`teisoro-page-frame.md`); `Grid railWidth` (`teisoro-grid-rail-wide.md`);
+and `Select invalid` (`teisoro-select-invalid.md`). Staged as
+`@scalewing/react` 2.8.0 (no tokens release); next: review, merge, tag
+`react-v2.8.0`, run Release packages, then Teisoro pins react 2.8.0.

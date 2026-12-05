@@ -104,7 +104,7 @@ export function PinStepSection() {
   return (
     <Section
       id="pin-step"
-      purpose="PinStep is the step where someone enters a PIN on a shared screen: an optional ghost Back at the top, a short eyebrow (a name) over the heading (h1, or h2 with headingAs), PinField with its pad and the focus, a decorative spinner and a status line while busy, and an optional ghost action under it. It takes PinField's props and forwards its ref to the input, to put the focus back after a refusal. Every word is yours."
+      purpose="PinStep is the step where someone enters a PIN on a shared screen: an optional ghost Back at the top, a short eyebrow (a name) over the heading (h1, or h2 with headingAs), PinField with its pad and the focus, a decorative spinner and a status line while busy, and an optional ghost action under it. The step is one column the pad's width, centred in a wider one (the card here, a gate), so Back, the eyebrow and the heading start on the pad's edge, not the card's. It takes PinField's props and forwards its ref to the input, to put the focus back after a refusal. Every word is yours."
       title="PinStep"
       usage={`<PinStep
   ref={field}

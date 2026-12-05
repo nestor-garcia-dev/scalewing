@@ -1,5 +1,8 @@
 import { compactControlScale } from '@scalewing/tokens';
 
+import { currentTint } from './current-tint.js';
+import { mutedReadsAsText } from './quiet-fill.js';
+
 /**
  * How tall a RadioGroup's or a Checkbox's row is: `comfortable` (the
  * default) is the md control height; `compact` (opt-in, on a fine pointer
@@ -26,15 +29,59 @@ export const choiceRowMinHeight =
   'var(--sw-choice-row-min-height, var(--sw-control-md-min-height))';
 
 /*
- * Keyboard focus on a choice is one ring round its whole row, the control
- * and its words together, never a ring round the dot or the box: a ring
- * there doubles the mark's own edge and reads as a third state beside
- * chosen and not chosen (a sheet that opens with focus on the chosen
- * option, say). The chosen state stays the filled mark alone. The row
- * states its own corner radius, which the ring follows.
+ * Keyboard focus on a choice row is the current tint behind the control
+ * and its words, with a bar in the accent, the focus ring's width, down
+ * its start edge. No ring: a ring round a row reads as a box drawn on the
+ * sheet every time one opens with the focus on its chosen option. The
+ * tint alone would not be a focus mark (1.24:1 against the surface at
+ * most, and WCAG 1.4.11 asks 3:1 of a focus indicator); the bar is the
+ * mark that passes (the accent is 4.24:1 or more against the surface and
+ * 3.76:1 or more against the tint, in every palette), and the tint says
+ * which words it belongs to. The chosen state stays the filled mark alone.
+ *
+ * Both are one `::before` behind the row's content, a step past the row's
+ * sides, so nothing moves and the words keep clear of the tint's edge.
+ * Muted words in the row (an option's description) fall under 4.5:1 on
+ * the tint in some palettes, so while it shows they read as text.
+ * The bar is a border, which forced colours keep (in Highlight). The step
+ * past the sides needs that much room at the row's start, which a Card's,
+ * a Dialog's or a cell's padding gives (the ring before it stood outside
+ * the row by its offset in the same way).
  */
 export function choiceRowFocusRules(row: string, input: string): string {
-  return `${row}:has(${input}:focus-visible) {
+  const focused = `${row}:has(${input}:focus-visible)`;
+  return `${row} {
+  isolation: isolate;
+  position: relative;
+}
+
+${focused}::before {
+  background: ${currentTint};
+  border-inline-start: var(--sw-focus-ring-width) solid var(--sw-color-accent);
+  border-radius: var(--sw-radius-sm);
+  box-sizing: border-box;
+  content: '';
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--sw-space-2));
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+${mutedReadsAsText([`${focused} *`])}
+
+@media (forced-colors: active) {
+  ${focused}::before { border-inline-start-color: Highlight; }
+}`;
+}
+
+/*
+ * A choice that is its own bordered box (a tile Checkbox, a box whose
+ * label is hidden) has no row to tint: it takes the ring every other
+ * control takes.
+ */
+export function choiceRingFocusRules(focused: string): string {
+  return `${focused} {
   outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);
   outline-offset: var(--sw-focus-ring-offset);
 }`;

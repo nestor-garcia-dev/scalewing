@@ -15,7 +15,7 @@ export function GridSection() {
   return (
     <Section
       id="grid"
-      purpose="Grid lays children out in equal-width columns. Choose one to four columns, or six for a wide count row, a gap step, and optionally fewer columns below the md breakpoint so tiles and cards stay readable on a phone. A direct child can take columnSpan to cover several columns, so three columns with a two-column form give a two-to-one page; a span never exceeds the columns the grid has at the current width, so the same page stacks on a phone. align sets where each child sits in its row: end keeps two inputs level when one label wraps. fit (narrow, medium or wide) fits as many columns as the grid's width holds at that minimum instead of a fixed count, one on a phone. rail is a main column beside a fixed 20rem side rail, stacking below the breakpoint it names."
+      purpose="Grid lays children out in equal-width columns. Choose one to four columns, or six for a wide count row, a gap step, and optionally fewer columns below the md breakpoint so tiles and cards stay readable on a phone. A direct child can take columnSpan to cover several columns, so three columns with a two-column form give a two-to-one page; a span never exceeds the columns the grid has at the current width, so the same page stacks on a phone. align sets where each child sits in its row: end keeps two inputs level when one label wraps. fit (narrow, medium or wide) fits as many columns as the grid's width holds at that minimum instead of a fixed count, one on a phone. rail is a main column beside a fixed 20rem side rail, stacking below the breakpoint it names; railWidth wide makes the rail two fifths of the grid, a 3:2 split."
       title="Grid"
       usage={`<Grid columns={3} columnsBelow={{ md: 2 }} gap={2}>
   <Button variant="secondary" onPress={logSighting}>Log a sighting</Button>
@@ -153,6 +153,22 @@ export function GridSection() {
             </Card>
             <Card padding={4} variant="outlined">
               <Text>The station's summary, 20rem.</Text>
+            </Card>
+          </Grid>
+        </Stack>
+        <Stack gap={2}>
+          <Text color="muted" variant="caption">
+            railWidth wide with rail lg: three fifths beside two from lg, for a
+            rail that holds a form or a table of its own; between md and lg two
+            fifths is too narrow for one, so there they stack, the main column
+            first.
+          </Text>
+          <Grid data-testid="grid-rail-wide" gap={4} rail="lg" railWidth="wide">
+            <Card padding={4} variant="outlined">
+              <Text>The sighting log, three fifths.</Text>
+            </Card>
+            <Card padding={4} variant="outlined">
+              <Text>The count being entered, two fifths.</Text>
             </Card>
           </Grid>
         </Stack>

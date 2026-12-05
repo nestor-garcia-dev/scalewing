@@ -54,6 +54,10 @@ const wholeFrame = `(min-width: ${breakpointScale.md}rem) and (min-height: 30rem
  * the first and after the last centre them down it. Auto margins, not
  * `justify-content`, so content taller than the body starts at its top
  * and scrolls, none of it out of reach above.
+ *
+ * A top main (`mainAlign="top"`) is the same column without those margins:
+ * it starts at the body's top, which takes the side body's padding there,
+ * so its first line is level with the side's.
  */
 export function cssWorkstationFrameClasses(): string {
   return `.sw-workstation,
@@ -105,7 +109,8 @@ export function cssWorkstationFrameClasses(): string {
   flex: 1 0 auto;
 }
 
-.sw-workstation-main-center > .sw-workstation-main-body > * {
+.sw-workstation-main-center > .sw-workstation-main-body > *,
+.sw-workstation-main-top > .sw-workstation-main-body > * {
   align-self: center;
   box-sizing: border-box;
   flex: none;
@@ -119,6 +124,10 @@ export function cssWorkstationFrameClasses(): string {
 
 .sw-workstation-main-center > .sw-workstation-main-body > :last-child {
   margin-block-end: auto;
+}
+
+.sw-workstation-main-top > .sw-workstation-main-body {
+  padding-block-start: var(--sw-space-5);
 }
 
 .sw-workstation-main-foot {
@@ -203,6 +212,7 @@ export function workstationFrameClassCatalog(): string[] {
     'sw-workstation-columns',
     'sw-workstation-main',
     'sw-workstation-main-center',
+    'sw-workstation-main-top',
     'sw-workstation-main-body',
     'sw-workstation-main-foot',
     'sw-workstation-side',

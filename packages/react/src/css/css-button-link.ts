@@ -3,6 +3,7 @@ import {
   pressedRingWidth,
   webButtonVariants,
 } from './css-button.js';
+import { toneTintInk } from './tone-tint.js';
 
 /*
  * A link drawn as a Button (`ButtonLink`) wears the Button's own classes.
@@ -22,6 +23,7 @@ const variantWords: Record<(typeof webButtonVariants)[number], string> = {
   ghost: 'var(--sw-color-accent)',
   danger: 'var(--sw-color-onDanger)',
   neutral: 'var(--sw-color-text)',
+  warning: toneTintInk('warning'),
 };
 
 export const buttonLinkClass = 'sw-button-link';
