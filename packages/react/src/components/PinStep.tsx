@@ -76,8 +76,10 @@ function assertPinStep({
  * The step where someone enters a PIN on a shared screen: an optional
  * ghost Back, a short line over the heading, `PinField` with its pad
  * (focused on mount), a spinner and a status line while the code is
- * checked, and an optional ghost action under it. The ref reaches the
- * field's input, to put the focus back after a refusal.
+ * checked, and an optional ghost action under it, all in one column the
+ * pad's width, centred in a wider one, so Back and the heading start on
+ * the pad's edge. The ref reaches the field's input, to put the focus
+ * back after a refusal.
  */
 export const PinStep = forwardRef<HTMLInputElement, PinStepProps>(
   function PinStep(props, ref) {
@@ -93,7 +95,7 @@ export const PinStep = forwardRef<HTMLInputElement, PinStepProps>(
       ...field
     } = props;
     return (
-      <Stack gap={4}>
+      <Stack className="sw-pin-step" gap={4}>
         {back ? (
           <Inline>
             <Button onPress={back.onPress} variant="ghost">

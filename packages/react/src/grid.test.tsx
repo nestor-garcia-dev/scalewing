@@ -191,6 +191,8 @@ describe('Grid', () => {
       'sw-grid-fit-wide',
       'sw-grid-rail-md',
       'sw-grid-rail-lg',
+      'sw-grid-rail-wide-md',
+      'sw-grid-rail-wide-lg',
     ]);
   });
 });

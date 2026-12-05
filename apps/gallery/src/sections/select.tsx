@@ -50,6 +50,8 @@ export function SelectSection() {
   const [reason, setReason] = useState('nest');
   const [visit, setVisit] = useState('');
   const [visitError, setVisitError] = useState<string | undefined>();
+  const [hide, setHide] = useState('');
+  const [watch, setWatch] = useState('nest');
   const [plot, setPlot] = useState('savanna');
   const [shown, setShown] = useState('all');
   const [cellHabitat, setCellHabitat] = useState('forest');
@@ -288,6 +290,40 @@ export function SelectSection() {
           placeholder shows, muted, until a value is chosen and is not an
           option. required marks the label as Field does; error sits under the
           control and describes it, as Field's does.
+        </Text>
+        <Card data-testid="select-invalid" padding={4}>
+          <Stack gap={2}>
+            <Inline align="end" gap={3} wrap>
+              <Select
+                aria-describedby="select-invalid-message"
+                invalid={!hide}
+                label="Hide"
+                onChange={setHide}
+                options={surveyReasons}
+                placeholder="Choose"
+                value={hide}
+              />
+              <Select
+                label="Watch"
+                onChange={setWatch}
+                options={surveyReasons}
+                value={watch}
+              />
+            </Inline>
+            <Text
+              color={hide ? 'muted' : 'danger'}
+              id="select-invalid-message"
+              role="status"
+              variant="caption"
+            >
+              {hide ? 'Both chosen.' : 'Choose a hide for this row.'}
+            </Text>
+          </Stack>
+        </Card>
+        <Text color="muted" variant="caption">
+          invalid marks the control (the danger edge and aria-invalid) with no
+          message line of its own, so a row of controls keeps one height; the
+          one message under the row describes it through aria-describedby.
         </Text>
       </Stack>
     </Section>

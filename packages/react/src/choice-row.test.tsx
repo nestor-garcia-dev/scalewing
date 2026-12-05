@@ -1,3 +1,4 @@
+import { contrastRatio } from '@scalewing/tokens';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +8,9 @@ import { choiceDensities } from './css/choice-row.js';
 import { cssCheckboxClasses } from './css/css-checkbox.js';
 import { cssDensityClasses } from './css/css-density.js';
 import { cssRadioGroupClasses } from './css/css-radio-group.js';
+import { cssTableCurrentClasses } from './css/css-table-current.js';
+import { currentRowAccentShare, currentTint } from './css/current-tint.js';
+import { forEveryTheme, tintOver } from './every-theme.test-support.js';
 import { generateStylesheet, utilityClassCatalog } from './css/stylesheet.js';
 
 afterEach(() => {
@@ -22,23 +26,32 @@ const options = [
 const ring =
   'outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);\n  outline-offset: var(--sw-focus-ring-offset);';
 
+/** The focus mark of a choice row: the current tint and the accent bar. */
+const tintAndBar = (row: string) =>
+  `${row}::before {\n  background: color-mix(in srgb, var(--sw-color-accent) 8%, var(--sw-color-surface));\n  border-inline-start: var(--sw-focus-ring-width) solid var(--sw-color-accent);\n  border-radius: var(--sw-radius-sm);\n  box-sizing: border-box;\n  content: '';\n  inset-block: 0;\n  inset-inline: calc(-1 * var(--sw-space-2));\n  pointer-events: none;\n  position: absolute;\n  z-index: -1;\n}`;
+
 describe('a choice row keyboard focus', () => {
-  it('rings a RadioGroup option row, never its dot', () => {
+  it('tints a RadioGroup option row behind its dot and words, with no ring', () => {
     const css = cssRadioGroupClasses();
     expect(css).toContain(
-      `.sw-radio-group-option:has(.sw-radio-group-input:focus-visible) {\n  ${ring}\n}`,
+      tintAndBar(
+        '.sw-radio-group-option:has(.sw-radio-group-input:focus-visible)',
+      ),
     );
+    // The mark is behind the row's content and inside its own stacking.
+    expect(css).toContain(
+      '.sw-radio-group-option {\n  isolation: isolate;\n  position: relative;\n}',
+    );
+    expect(css).not.toContain('outline:');
     expect(css).not.toContain('focus-visible + .sw-radio-group-mark');
-    // The ring follows the row's own corners.
-    expect(css).toMatch(
-      /\.sw-radio-group-option \{[^}]*border-radius: var\(--sw-radius-sm\);/,
-    );
   });
 
-  it('rings a Checkbox row, the tile of a tile, and the box only where it stands alone', () => {
+  it('tints a Checkbox row, and rings only a tile and a box that stands alone', () => {
     const css = cssCheckboxClasses();
     expect(css).toContain(
-      `.sw-checkbox:not(.sw-checkbox-tile) > .sw-checkbox-label:not(.sw-checkbox-label-hidden):has(.sw-checkbox-input:focus-visible) {\n  ${ring}\n}`,
+      tintAndBar(
+        '.sw-checkbox:not(.sw-checkbox-tile) > .sw-checkbox-label:not(.sw-checkbox-label-hidden):has(.sw-checkbox-input:focus-visible)',
+      ),
     );
     expect(css).toContain(
       `.sw-checkbox-tile:has(.sw-checkbox-input:focus-visible) {\n  ${ring}\n}`,
@@ -46,9 +59,71 @@ describe('a choice row keyboard focus', () => {
     expect(css).toContain(
       `.sw-checkbox-label-hidden .sw-checkbox-input:focus-visible + .sw-checkbox-mark {\n  ${ring}\n}`,
     );
-    // No ring round the box of a checkbox whose words are drawn.
-    expect(css).not.toContain(
-      '\n.sw-checkbox-input:focus-visible + .sw-checkbox-mark',
+    // Those two are the only rings.
+    expect(css.split('outline:')).toHaveLength(3);
+  });
+
+  it('is the tint a Table marks its current row with', () => {
+    expect(currentTint).toBe(
+      `color-mix(in srgb, var(--sw-color-accent) ${currentRowAccentShare * 100}%, var(--sw-color-surface))`,
+    );
+    expect(cssTableCurrentClasses()).toContain(
+      `.sw-table .sw-table-row-current > :is(td, th) {\n  background: ${currentTint};\n}`,
+    );
+    expect(cssRadioGroupClasses()).toContain(`background: ${currentTint};`);
+  });
+
+  it('keeps its bar at 3:1 against the surface, the page and the tint, and its words at 4.5:1, in every theme', () => {
+    let faintest = 0;
+    forEveryTheme((colors, label) => {
+      const tint = tintOver(
+        colors.accent,
+        currentRowAccentShare,
+        colors.surface,
+      );
+      // The tint alone is no focus mark (WCAG 1.4.11): the bar is.
+      faintest = Math.max(faintest, contrastRatio(tint, colors.surface));
+      expect(
+        contrastRatio(colors.accent, colors.surface),
+        label,
+      ).toBeGreaterThan(3);
+      expect(
+        contrastRatio(colors.accent, colors.background),
+        label,
+      ).toBeGreaterThan(3);
+      expect(contrastRatio(colors.accent, tint), label).toBeGreaterThan(3);
+      expect(contrastRatio(colors.text, tint), label).toBeGreaterThan(4.5);
+    });
+    expect(faintest).toBeLessThan(3);
+  });
+
+  it('reads muted words in the focused row as text, which muted itself does not keep on the tint', () => {
+    for (const css of [cssRadioGroupClasses(), cssCheckboxClasses()])
+      expect(css).toMatch(
+        /:has\(\.sw-(radio-group|checkbox)-input:focus-visible\) \* \{\n {2}--sw-color-muted: var\(--sw-color-text\);\n\}/,
+      );
+    const below: string[] = [];
+    forEveryTheme((colors, label) => {
+      const tint = tintOver(
+        colors.accent,
+        currentRowAccentShare,
+        colors.surface,
+      );
+      if (contrastRatio(colors.muted, tint) < 4.5) below.push(label);
+    });
+    // Why the rule exists: muted on the tint is short somewhere.
+    expect(below).toContain('harvest dark');
+  });
+
+  it('keeps the bar in forced colours, in Highlight', () => {
+    expect(cssRadioGroupClasses()).toContain(
+      '  .sw-radio-group-option:has(.sw-radio-group-input:focus-visible)::before { border-inline-start-color: Highlight; }',
+    );
+  });
+
+  it('stands a drawn legend a step above the first option, a hidden one not', () => {
+    expect(cssRadioGroupClasses()).toContain(
+      '.sw-radio-group-legend:not(.sw-sr-only) {\n  margin-block-end: var(--sw-space-2);\n}',
     );
   });
 

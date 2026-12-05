@@ -177,6 +177,14 @@ export type DataTableBaseProps<Row> = AccessibleName & {
    * without one.
    */
   rowNote?: (row: Row) => ReactNode;
+  /**
+   * The key (`rowKey`) of the one row the page is on, such as the row a
+   * field under the table edits: on a wide screen it is drawn as `TableRow
+   * current` (the quiet accent tint across the row, `aria-current`, and
+   * scrolled into view in a bounded table). A key no shown row has marks
+   * none. A phone's list draws no current row.
+   */
+  currentRowKey?: string;
   /** Hairlines between the columns, as `Table columnRules`. */
   columnRules?: boolean;
   /**

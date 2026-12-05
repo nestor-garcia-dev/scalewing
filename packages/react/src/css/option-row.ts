@@ -10,14 +10,22 @@ const label = typographyVariants.label;
  * A row of an always-open listbox whose field keeps the focus, as
  * CommandPalette and PickList draw it (`<block>-item`): its label over its
  * muted detail (`-words`, `-label`, `-detail`) and, on the active row
- * (`aria-selected`, the arrow keys' or the pointer's), the quiet fill. The
+ * (`aria-selected`, the arrow keys' or the pointer's), a fill: the quiet
+ * grey, or the list's own (`activeFill`, PickList's current tint). The
  * touch target's height on a coarse pointer. On the fill the detail
  * reads as text, which keeps 4.5:1 in every palette. Forced colours draw the active row
  * in Highlight.
  */
 export function optionRowRules(
   block: string,
-  { minHeight }: { minHeight: string },
+  {
+    minHeight,
+    activeFill = quietFill,
+  }: {
+    minHeight: string;
+    /** The active row's fill: the quiet grey unless the list names another. */
+    activeFill?: string;
+  },
 ): string {
   const item = `${block}-item`;
   const active = `${item}[aria-selected='true']`;
@@ -38,7 +46,7 @@ export function optionRowRules(
 }
 
 ${active} {
-  background: ${quietFill};
+  background: ${activeFill};
 }
 
 ${block}-words {

@@ -1,4 +1,4 @@
-import { choiceRowFocusRules } from './choice-row.js';
+import { choiceRingFocusRules } from './choice-row.js';
 
 /** Where a tile's description and error start: under the label's words. */
 const besideBox = 'calc(var(--sw-space-5) + var(--sw-space-2))';
@@ -20,7 +20,7 @@ function edge(color: string): string {
  * mixed tile takes the accent edge, an invalid one the danger edge (which
  * wins), twice the hairline through an inset shadow. The description and
  * the error start under the label's words. Keyboard focus is one ring
- * round the whole tile, which is the row. Forced colours keep the edges
+ * round the whole tile, a bordered box as a button is. Forced colours keep the edges
  * as CanvasText, Highlight and Mark.
  */
 export function cssCheckboxTileClasses(): string {
@@ -63,7 +63,7 @@ export function cssCheckboxTileClasses(): string {
 
 .sw-checkbox-tile:has(.sw-checkbox-input:disabled) { cursor: not-allowed; }
 
-${choiceRowFocusRules('.sw-checkbox-tile', '.sw-checkbox-input')}
+${choiceRingFocusRules('.sw-checkbox-tile:has(.sw-checkbox-input:focus-visible)')}
 
 @media (forced-colors: active) {
   .sw-checkbox-tile { border-color: CanvasText; }

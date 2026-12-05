@@ -86,7 +86,7 @@ export function PersonPickerSection() {
   return (
     <Section
       id="person-picker"
-      purpose="PersonPicker is people to choose from as large tiles (a ListGroup of lg tiles, three across from md and one a row on a phone), each a button named by the person, with an optional status tag and a fuller name. From searchFrom people (13 by default) a search field narrows them to names starting with what was typed, ignoring capitals and accents, and the tiles scroll inside a named region, four rows at a time or (scrollRows fit) as many whole rows as the window has room for, so the page fits the window and the tiles scroll only when they do not all fit; at an edge with more past it the tiles fade into the page. Nobody left is a muted status line. The first tile takes the focus when it mounts (autoFocus, on by default). Every word is yours."
+      purpose="PersonPicker is people to choose from as large tiles (a ListGroup of lg tiles, three across from md, or tileColumns 2 or 4, and one a row on a phone), each a button named by the person, with an optional status tag and a fuller name. From searchFrom people (13 by default) a search field narrows them to names starting with what was typed, ignoring capitals and accents, and the tiles scroll inside a named region, four rows at a time or (scrollRows fit) as many whole rows as the window has room for, so the page fits the window and the tiles scroll only when they do not all fit; at an edge with more past it the tiles fade into the page. Nobody left is a muted status line. The first tile takes the focus when it mounts (autoFocus, on by default). Every word is yours."
       title="PersonPicker"
       usage={`<PersonPicker
   people={[
@@ -110,6 +110,20 @@ export function PersonPickerSection() {
       <Stack gap={5}>
         <Card data-testid="person-picker-short">
           <ShortCrew />
+        </Card>
+        <Card data-testid="person-picker-two">
+          <Stack gap={2}>
+            <PersonPicker
+              autoFocus={false}
+              labels={{ ...labels, list: 'Counters on the evening watch' }}
+              onChoose={() => {}}
+              people={crew.slice(0, 4)}
+              tileColumns={2}
+            />
+            <Text color="muted" variant="caption">
+              tileColumns 2: a handful of names as a block, two across.
+            </Text>
+          </Stack>
         </Card>
         <Card data-testid="person-picker-search">
           <PersonPicker

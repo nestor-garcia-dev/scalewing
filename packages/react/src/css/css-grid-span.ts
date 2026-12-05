@@ -6,8 +6,7 @@ import {
   gridColumnsClass,
   gridFitClass,
   gridFits,
-  gridRailClass,
-  gridRails,
+  gridRailClasses,
 } from './css-grid.js';
 
 /** A child spans one of the same bounded counts a `Grid` can have. */
@@ -55,10 +54,7 @@ export function cssGridSpanClasses(): string {
   // A fitted grid's column count follows its width, so a span there would
   // add implicit columns: its children each take one column. A rail grid's
   // two columns are not interchangeable, so the same holds there.
-  const oneColumnEach = [
-    ...gridFits.map(gridFitClass),
-    ...gridRails.map(gridRailClass),
-  ];
+  const oneColumnEach = [...gridFits.map(gridFitClass), ...gridRailClasses()];
   const fitted = oneColumnEach.flatMap((gridClass) =>
     widerSpans(1).map(
       (span) =>

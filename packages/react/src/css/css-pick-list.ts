@@ -1,5 +1,6 @@
 import { typographyVariants } from '@scalewing/tokens';
 
+import { currentTint } from './current-tint.js';
 import { optionRowRules } from './option-row.js';
 import { touchTarget } from './touch-target.js';
 
@@ -14,7 +15,9 @@ export const pickListRowsVariable = '--sw-pick-list-rows';
  * leave in it, so a dialog around it does not move as a person types; the
  * rows past it scroll. The rows reach a step past the list's sides, so
  * their words line up with the field's edge and the active row's fill
- * stands outside it.
+ * stands outside it. The active row is the current tint, a Table's
+ * current row's, so the row a key will pick reads as the row a table is
+ * on; its detail and end read as text, which keeps 4.5:1 on the tint.
  */
 export function cssPickListClasses(): string {
   return `.sw-pick-list {
@@ -39,7 +42,10 @@ export function cssPickListClasses(): string {
   position: relative;
 }
 
-${optionRowRules('.sw-pick-list', { minHeight: touchTarget })}
+${optionRowRules('.sw-pick-list', {
+  activeFill: currentTint,
+  minHeight: touchTarget,
+})}
 
 /* A label over its detail is the one-line row's height too. */
 .sw-pick-list-item {

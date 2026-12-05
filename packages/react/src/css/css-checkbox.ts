@@ -2,6 +2,7 @@ import { typographyVariants } from '@scalewing/tokens';
 import { checkStrokeIn } from './chevron.js';
 import {
   checkboxCompactClass,
+  choiceRingFocusRules,
   choiceRowFocusRules,
   choiceRowMinHeight,
 } from './choice-row.js';
@@ -113,12 +114,11 @@ export function cssCheckboxClasses(): string {
   }
 }
 
-/* A box that stands alone (its label hidden) is its own row: the ring is
-   round the box. */
-.sw-checkbox-label-hidden .sw-checkbox-input:focus-visible + .sw-checkbox-mark {
-  outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);
-  outline-offset: var(--sw-focus-ring-offset);
-}
+/* A box that stands alone (its label hidden) has no row to tint: the ring
+   is round the box. */
+${choiceRingFocusRules(
+  '.sw-checkbox-label-hidden .sw-checkbox-input:focus-visible + .sw-checkbox-mark',
+)}
 
 ${choiceRowFocusRules(
   '.sw-checkbox:not(.sw-checkbox-tile) > .sw-checkbox-label:not(.sw-checkbox-label-hidden)',

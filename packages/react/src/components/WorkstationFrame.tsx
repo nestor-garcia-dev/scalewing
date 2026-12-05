@@ -5,12 +5,13 @@ import { cx } from '../class-names.js';
 import { hasSlot } from './slot.js';
 import { FrameBody } from './workstation/FrameBody.js';
 
-export const workstationMainAligns = ['fill', 'center'] as const;
+export const workstationMainAligns = ['fill', 'center', 'top'] as const;
 
 /**
  * How the main column holds its content: `fill` (the default), one child
  * filling the column; `center`, the content at the gate width (35rem),
- * centred on both axes.
+ * centred on both axes; `top`, the same centred column anchored at the
+ * column's top.
  */
 export type WorkstationMainAlign = (typeof workstationMainAligns)[number];
 
@@ -29,7 +30,11 @@ export type WorkstationFrameProps = {
    * where the window is too short for it. Compose the gate itself from a
    * centred `Stack`: a title, one hint line, the choices (a `PersonPicker`
    * or `ListGroup` tiles) and a control under them. `fill` (the default)
-   * is unchanged. An unknown value throws a `RangeError`.
+   * is unchanged. `top` is the same 35rem column centred across the main
+   * column and anchored at its top, level with the side's first line (its
+   * heading), for a step worked beside the side, such as taking a
+   * payment: the eye stays on one line across both columns. An unknown
+   * value throws a `RangeError`.
    */
   mainAlign?: WorkstationMainAlign;
   /** Pinned under the main content, such as a row of keys. */
@@ -75,6 +80,7 @@ export function WorkstationFrame({
           className={cx(
             'sw-workstation-main',
             mainAlign === 'center' && 'sw-workstation-main-center',
+            mainAlign === 'top' && 'sw-workstation-main-top',
           )}
         >
           <FrameBody className="sw-workstation-main-body">{children}</FrameBody>

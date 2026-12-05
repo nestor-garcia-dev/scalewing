@@ -94,6 +94,7 @@ function TotalTable<Row>({
     ) : (
       <DataTableWide
         {...shared}
+        currentRowKey={props.currentRowKey}
         columnRules={props.columnRules}
         columns={props.columns}
         flush={wideFlush(props)}
@@ -155,6 +156,7 @@ function PagedTable<Row>({
     <Stack gap={3}>
       <DataTableWide
         {...shared}
+        currentRowKey={props.currentRowKey}
         columnRules={props.columnRules}
         columns={props.columns}
         flush={wideFlush(props)}
@@ -187,12 +189,12 @@ function PagedTable<Row>({
  * subtitle, figure, a labelled fact, or hidden), `phoneLayout="grid"`
  * makes the row's columns cells under a pinned header, and without roles
  * `listRow` is the whole row; `rowNote` adds a line under a row on both
- * widths. `inCard` sets the wide table flush with a card's padding and a
- * phone's rows with no panel; `flush`, when given, decides the wide table's
- * flush on its own. Roles a phone cannot draw, a blank group label and a
- * total row's title given twice or not at all throw a `RangeError` on
- * every render; a row's values that break its roles throw when a phone
- * draws the row.
+ * widths; `currentRowKey` marks one row current on a wide screen. `inCard`
+ * sets the wide table flush with a card's padding and a phone's rows with no
+ * panel; `flush`, when given, decides the wide table's flush on its own.
+ * Roles a phone cannot draw, a blank group label and a total row's title
+ * given twice or not at all throw a `RangeError` on every render; a row's
+ * values that break its roles throw when a phone draws the row.
  */
 export function DataTable<Row>(props: DataTableProps<Row>) {
   assertColumnGroups(props.columns);

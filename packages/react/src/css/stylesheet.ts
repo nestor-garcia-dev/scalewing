@@ -20,6 +20,8 @@ import { calendarButtonClassCatalog } from './css-calendar-button.js';
 import { dateRangeClassCatalog } from './css-date-range.js';
 import { fileFieldClassCatalog } from './css-file-field.js';
 import { pinFieldClassCatalog } from './css-pin-field.js';
+import { pinStepClassCatalog } from './css-pin-step.js';
+import { pageFrameClassCatalog } from './css-page-frame.js';
 import { articleClassCatalog } from './css-article.js';
 import { documentViewerClassCatalog } from './css-document-viewer.js';
 import { fixtureClassCatalog } from './css-fixture.js';
@@ -156,6 +158,7 @@ export function utilityClassCatalog(): string[] {
     ...keyCapClassCatalog(),
     ...pickListClassCatalog(),
     ...workstationFrameClassCatalog(),
+    ...pageFrameClassCatalog(),
     ...actionBarClassCatalog(),
     ...switchClassCatalog(),
     ...dateFieldClassCatalog(),
@@ -203,6 +206,7 @@ export function utilityClassCatalog(): string[] {
     ...fieldClassCatalog(),
     ...stepperClassCatalog(),
     ...pinFieldClassCatalog(),
+    ...pinStepClassCatalog(),
     ...stepsClassCatalog(),
     ...taskListClassCatalog(),
     ...splitClassCatalog(),

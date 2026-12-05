@@ -11,9 +11,12 @@ const heading = typographyVariants.heading;
 /** A pad key's least size both ways: two space-6, 64 px. */
 const keySize = 'calc(2 * var(--sw-space-6))';
 
+/** The widest a field with its pad is, ten space-6: PinStep's column too. */
+export const pinPadColumnWidth = 'calc(10 * var(--sw-space-6))';
+
 /*
  * The entry is the field's frame: it draws the canvas control surface, the
- * dots and, while its input has the focus, the accent ring. The input fills
+ * dots (centred in it) and, while its input has the focus, the accent ring. The input fills
  * it at opacity 0, so the mask characters it holds and its caret are never
  * painted (in forced colours either, where a transparent text colour would
  * be drawn), yet it takes every press and the focus. Its type stays the
@@ -34,6 +37,8 @@ function entryRules(): string {
   box-sizing: border-box;
   cursor: text;
   display: flex;
+  /* The dots stand in the middle of the frame, with the pad or without. */
+  justify-content: center;
   min-height: var(--sw-control-md-min-height);
   position: relative;
 }
@@ -108,7 +113,7 @@ function padRules(): string {
   return `.sw-pin-field-with-pad {
   /* Centred in a column wider than it, whatever the column's alignment. */
   margin-inline: auto;
-  max-inline-size: calc(10 * var(--sw-space-6));
+  max-inline-size: ${pinPadColumnWidth};
   text-align: center;
   width: 100%;
 }
@@ -117,7 +122,6 @@ function padRules(): string {
 .sw-pin-field-with-pad .sw-pin-field-entry:has(> input:disabled) {
   background-color: transparent;
   border-width: 0;
-  justify-content: center;
 }
 
 .sw-pin-field-with-pad .sw-pin-field-entry:has(> input:disabled) .sw-pin-field-dots {

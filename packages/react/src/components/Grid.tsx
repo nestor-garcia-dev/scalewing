@@ -12,6 +12,8 @@ import {
   type GridRail,
   gridRailClass,
   gridRails,
+  type GridRailWidth,
+  gridRailWidths,
 } from '../css/css-grid.js';
 import { spacingClass } from '../css/spacing-classes.js';
 import { assertGridCount } from '../grid-counts.js';
@@ -19,7 +21,15 @@ import { isOneOf } from '../is-one-of.js';
 import { Box, type BoxProps } from './Box.js';
 import { type Align } from './Stack.js';
 
-export { gridFits, gridRails, type GridColumns, type GridFit, type GridRail };
+export {
+  gridFits,
+  gridRails,
+  gridRailWidths,
+  type GridColumns,
+  type GridFit,
+  type GridRail,
+  type GridRailWidth,
+};
 
 export type GridProps = BoxProps & {
   /** Where each child sits in the height of its row; unset, children stretch. */
@@ -43,6 +53,15 @@ export type GridProps = BoxProps & {
    * `columns`, `columnsBelow` or `fit`; a child's `columnSpan` is ignored.
    */
   rail?: GridRail;
+  /**
+   * How wide the rail is: `fixed` (the default) is the 20rem rail; `wide`
+   * is two fifths of the grid, the main column three (a 3:2 split), for a
+   * rail that holds a form or a table of its own. Two fifths of a tablet
+   * is too narrow for that, so pair `wide` with `rail="lg"`: between 48rem
+   * and 64rem the two then stack, the main column first. Needs `rail`; an
+   * unknown width throws a `RangeError`.
+   */
+  railWidth?: GridRailWidth;
 };
 
 /** Fails closed on a layout that asks for two ways to set the columns. */
@@ -51,7 +70,16 @@ function assertGridRail({
   columnsBelow,
   fit,
   rail,
-}: Pick<GridProps, 'columns' | 'columnsBelow' | 'fit' | 'rail'>): void {
+  railWidth,
+}: Pick<
+  GridProps,
+  'columns' | 'columnsBelow' | 'fit' | 'rail' | 'railWidth'
+>): void {
+  if (railWidth !== undefined) {
+    if (!isOneOf(gridRailWidths, railWidth))
+      throw new RangeError(`Unknown Grid railWidth: ${String(railWidth)}`);
+    if (rail === undefined) throw new RangeError('Grid railWidth needs rail');
+  }
   if (rail === undefined) return;
   if (!isOneOf(gridRails, rail))
     throw new RangeError(`Unknown Grid rail: ${String(rail)}`);
@@ -66,8 +94,9 @@ function columnClasses({
   columns,
   fit,
   rail,
-}: Pick<GridProps, 'columns' | 'fit' | 'rail'>): string {
-  if (rail) return gridRailClass(rail);
+  railWidth,
+}: Pick<GridProps, 'columns' | 'fit' | 'rail' | 'railWidth'>): string {
+  if (rail) return gridRailClass(rail, railWidth);
   if (fit) return gridFitClass(fit);
   const fixedColumns = columns ?? 1;
   assertGridCount('columns', fixedColumns);
@@ -82,9 +111,10 @@ export function Grid({
   fit,
   gap = 0,
   rail,
+  railWidth,
   ...rest
 }: GridProps) {
-  assertGridRail({ columns, columnsBelow, fit, rail });
+  assertGridRail({ columns, columnsBelow, fit, rail, railWidth });
   if (fit !== undefined) {
     if (!isOneOf(gridFits, fit))
       throw new RangeError(`Unknown Grid fit: ${String(fit)}`);
@@ -104,7 +134,7 @@ export function Grid({
     <Box
       className={cx(
         'sw-grid',
-        columnClasses({ columns, fit, rail }),
+        columnClasses({ columns, fit, rail, railWidth }),
         ...belowClasses,
         spacingClass('gap', 'all', gap),
         align && `sw-align-${align}`,

@@ -13,6 +13,6 @@ Workaround I almost used: app CSS on `.sw-radio-group-mark`.
 - `RadioGroup density` and `Checkbox density` (`'comfortable'` default, `'compact'`; `choiceDensities`, `ChoiceDensity`): compact rows are 36 px (the compact scale's md height) on a fine pointer only, inside the density block's one `(pointer: fine)` query, so a touch screen keeps 44 px. A row's height is the private `--sw-choice-row-min-height`. An unknown density, and a compact tile Checkbox (a tile keeps its own height), throw a `RangeError`.
 - New classes: `sw-radio-group-compact`, `sw-checkbox-compact`. No new tokens or dependencies.
 
-Not built: a tinted row for focus (the quiet fill alone is too faint a focus mark on the surface in some palettes; the ring is the mark every other control uses).
+Not built in 2.7.0: a tinted row for focus (the quiet fill alone is too faint a focus mark on the surface in some palettes). 2.8.0 builds it with an accent bar that carries the contrast, and drops the row ring: see `teisoro-choice-row-focus-tint.md`.
 
 Evidence: `choice-row.test.tsx`; gallery "Choice rows: focus and density" and `apps/gallery/e2e/sheet-design-pass.spec.ts` (the ring on the row and not the mark, 36 px rows on a fine pointer and 44 px on a coarse one, forced colours).

@@ -20,7 +20,8 @@ test('Select disabled is out of the Tab order, opens nothing and comes back on',
   );
   // A press does nothing: no list, the value kept.
   await trigger.click({ force: true });
-  await expect(page.getByRole('listbox')).toHaveCount(0);
+  // (The catalog's own always-open PickList is another section's listbox.)
+  await expect(section.getByRole('listbox')).toHaveCount(0);
   await expect(trigger).toHaveText('Forest');
   // Out of the Tab order: from the control before it, Tab skips it.
   await toggle.focus();
