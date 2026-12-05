@@ -174,11 +174,40 @@ function NumberedChecklist() {
   );
 }
 
+/**
+ * A dusk close as a plain list of steps: only the next one has an action,
+ * and every row is the same height as it.
+ */
+function CloseSteps() {
+  const steps = [
+    'Walk the transect',
+    'Count the roost',
+    'Lock the hide',
+    'Send the log',
+  ];
+  const [done, setDone] = useState(1);
+  const items: TaskListItem[] = steps.map((title, index) => {
+    const item: TaskListItem = {
+      id: title,
+      title,
+      status: index < done ? 'done' : index === done ? 'next' : 'todo',
+    };
+    if (index === done)
+      item.action = (
+        <Button onPress={() => setDone((done + 1) % (steps.length + 1))}>
+          Start
+        </Button>
+      );
+    return item;
+  });
+  return <TaskList equalRows items={items} label="Close the hide" numbered />;
+}
+
 export function TaskListSection() {
   return (
     <Section
       id="task-list"
-      purpose="TaskList is a setup checklist: an ordered list of tasks, each with a status marker (done: a check on the success fill; next: an accent ring round a dot; todo: a grey ring; waiting: a muted lock), its title, a muted detail line and an optional action at the row's end that wraps under the words on a narrow column. Each title is read with its status word (English by default, labels takes yours). Scalewing holds no order rules: you set every status and action. Press the next task's action, or Change on a done one. numbered draws each open task’s place in its ring; actionBelow md puts each action on a full-width line under its words on a phone."
+      purpose="TaskList is a setup checklist: an ordered list of tasks, each with a status marker (done: a check on the success fill; next: an accent ring round a dot; todo: a grey ring; waiting: a muted lock), its title, a muted detail line and an optional action at the row's end that wraps under the words on a narrow column. Each title is read with its status word (English by default, labels takes yours). Scalewing holds no order rules: you set every status and action. Press the next task's action, or Change on a done one. numbered draws each open task’s place in its ring; actionBelow md puts each action on a full-width line under its words on a phone. equalRows gives every row the height a row with an md Button has, so a plain list of steps keeps even rows as its one action moves down it (the last list, outside a card)."
       title="TaskList"
       usage={`<TaskList
   label="Get the spring survey ready"
@@ -203,6 +232,9 @@ export function TaskListSection() {
         </div>
         <div data-testid="task-list-numbered">
           <NumberedChecklist />
+        </div>
+        <div data-testid="task-list-equal-rows">
+          <CloseSteps />
         </div>
       </Stack>
     </Section>

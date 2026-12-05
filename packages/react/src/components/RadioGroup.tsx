@@ -3,6 +3,11 @@
 import { useId } from 'react';
 
 import { cx } from '../class-names.js';
+import {
+  assertChoiceDensity,
+  type ChoiceDensity,
+  radioGroupCompactClass,
+} from '../css/choice-row.js';
 import { FieldErrorRegion } from './FieldErrorRegion.js';
 import {
   RadioGroupOptionLabel,
@@ -44,6 +49,13 @@ export type RadioGroupProps = {
    * layout throws a `RangeError`.
    */
   descriptionLayout?: RadioGroupDescriptionLayout;
+  /**
+   * `compact` (opt-in) draws each option's row 36 px tall on a fine
+   * pointer, for a list of options in a sheet; a touch screen keeps the
+   * 44 px target. `comfortable` (default) is the md control height. An
+   * unknown density throws a `RangeError`.
+   */
+  density?: ChoiceDensity;
 };
 
 export function RadioGroup({
@@ -57,8 +69,10 @@ export function RadioGroup({
   description,
   error,
   descriptionLayout = 'auto',
+  density = 'comfortable',
 }: RadioGroupProps) {
   assertRadioGroupDescriptionLayout(descriptionLayout);
+  assertChoiceDensity('RadioGroup', density);
   const name = useId();
   const descriptionId = useId();
   const errorId = useId();
@@ -85,6 +99,7 @@ export function RadioGroup({
       className={cx(
         'sw-radio-group',
         descriptionLayout === 'stacked' && 'sw-radio-group-stacked',
+        density === 'compact' && radioGroupCompactClass,
       )}
       disabled={disabled}
     >

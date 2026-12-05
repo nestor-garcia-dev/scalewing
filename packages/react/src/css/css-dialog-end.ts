@@ -1,14 +1,5 @@
 import { breakpointQuery, type Breakpoint } from './breakpoints.js';
 
-/**
- * Where a Dialog sits from the layout breakpoint up: `center` (the
- * default) in the middle of the window, `end` as a side panel docked to
- * the inline end (the right, the left in right-to-left).
- */
-export const dialogPlacements = ['center', 'end'] as const;
-
-export type DialogPlacement = (typeof dialogPlacements)[number];
-
 export const dialogEndClass = 'sw-dialog-end';
 
 /** The side panel takes its place from this breakpoint up. */

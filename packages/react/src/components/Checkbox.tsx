@@ -3,6 +3,7 @@
 import { useId, useLayoutEffect, useRef } from 'react';
 
 import { cx } from '../class-names.js';
+import { checkboxCompactClass, type ChoiceDensity } from '../css/choice-row.js';
 import {
   assertCheckboxAppearance,
   type CheckboxAppearance,
@@ -50,6 +51,14 @@ export type CheckboxProps = {
    * unknown appearance, it throws a `RangeError`.
    */
   appearance?: CheckboxAppearance;
+  /**
+   * `compact` (opt-in) draws the row 36 px tall on a fine pointer, for a
+   * list of checkboxes in a sheet; a touch screen keeps the 44 px target.
+   * `comfortable` (default) is the md control height. A tile keeps its
+   * own height: with `appearance="tile"`, or with an unknown density, it
+   * throws a `RangeError`.
+   */
+  density?: ChoiceDensity;
 };
 
 export function Checkbox({
@@ -63,8 +72,9 @@ export function Checkbox({
   labelVisuallyHidden = false,
   indeterminate = false,
   appearance = 'plain',
+  density = 'comfortable',
 }: CheckboxProps) {
-  assertCheckboxAppearance(appearance, labelVisuallyHidden);
+  assertCheckboxAppearance(appearance, labelVisuallyHidden, density);
   const tile = appearance === 'tile';
   const descriptionId = useId();
   const errorId = useId();
@@ -85,6 +95,7 @@ export function Checkbox({
     <div
       className={cx(
         'sw-checkbox',
+        density === 'compact' && checkboxCompactClass,
         tile && 'sw-checkbox-tile',
         tile && (checked || indeterminate) && 'sw-checkbox-tile-checked',
         tile && Boolean(error) && 'sw-checkbox-tile-invalid',

@@ -12,6 +12,10 @@ import {
   WorkstationFrameExample,
   workstationFrameQuery,
 } from './frames/workstation-frame.js';
+import {
+  WorkstationGateExample,
+  workstationGateQuery,
+} from './frames/workstation-gate.js';
 import './gallery.css';
 
 const root = document.getElementById('root');
@@ -30,6 +34,7 @@ function Page() {
   if (query.includes(appShellFrameQuery)) return <AppShellFrame />;
   if (query.includes(personPickerFrameQuery)) return <PersonPickerFrame />;
   if (query.includes(workstationFrameQuery)) return <WorkstationFrameExample />;
+  if (query.includes(workstationGateQuery)) return <WorkstationGateExample />;
   return <App />;
 }
 

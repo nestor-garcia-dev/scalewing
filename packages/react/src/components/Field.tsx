@@ -9,6 +9,8 @@ import {
 } from './FieldAdornment.js';
 import { FieldErrorRegion } from './FieldErrorRegion.js';
 import { assertRequiredMark, FieldLabelText } from './FieldLabelText.js';
+import { fieldLgClass } from '../css/css-field-lg.js';
+import { fieldNumericClass } from '../css/css-field-numeric.js';
 import { fieldWidthClass } from '../css/css-field-width.js';
 import { FieldDescription } from './field/FieldDescription.js';
 import { type FieldProps } from './field/field-props.js';
@@ -16,13 +18,14 @@ import { SearchFrame } from './field/SearchFrame.js';
 import {
   assertFieldProps,
   type FieldControlProps,
+  fieldSizes,
   fieldVariants,
   type FieldVariant,
   passesInvalid,
 } from './field/field-checks.js';
 import { Stack } from './Stack.js';
 
-export { fieldVariants, type FieldVariant };
+export { fieldSizes, fieldVariants, type FieldVariant };
 export type { FieldProps, FieldSize } from './field/field-props.js';
 export {
   fieldDescriptionTones,
@@ -50,6 +53,7 @@ export function Field(props: FieldProps) {
     clearLabel = '',
     onClear,
     width,
+    numeric = false,
   } = props;
   assertFieldProps(props, children);
   const search = variant === 'search';
@@ -74,6 +78,8 @@ export function Field(props: FieldProps) {
   const className = [
     'sw-field',
     size === 'xs' && 'sw-field-xs',
+    size === 'lg' && fieldLgClass,
+    numeric && fieldNumericClass,
     marksInvalid && 'sw-field-invalid',
     search && 'sw-field-search-field',
     variant === 'read-only' && 'sw-field-read-only',
@@ -90,7 +96,7 @@ export function Field(props: FieldProps) {
       label={label}
       required={required}
       requiredMark={requiredMark}
-      size={size}
+      size={size === 'xs' ? 'xs' : 'md'}
       visuallyHidden={labelHidden}
     />
   );

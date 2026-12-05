@@ -259,6 +259,7 @@ export function WorkstationFrameExample() {
         }
         onClose={() => setFinding(false)}
         open={finding}
+        placement="top"
         title={words.find}
       >
         {finding ? (

@@ -53,6 +53,14 @@ export type TaskListProps = Omit<
    * words). An unknown breakpoint throws a `RangeError`.
    */
   actionBelow?: Breakpoint;
+  /**
+   * Every row at least as tall as a row holding an md `Button`, so a task
+   * with an action and a task without one are the same height and a list
+   * of steps (a day's close: report, count, drop, report) keeps even rows
+   * as its actions come and go. Default `false`: a row is as tall as its
+   * content.
+   */
+  equalRows?: boolean;
 };
 
 function TaskRow({
@@ -104,7 +112,8 @@ function TaskRow({
  * todo: a grey ring; waiting: a muted lock), its title, a muted detail
  * line and an optional action at the row's end (or, with `actionBelow`,
  * under the words on a narrow screen), the open tasks optionally numbered
- * (`numbered`). Each title is followed by
+ * (`numbered`), the rows optionally one height (`equalRows`). Each title is
+ * followed by
  * its status word for assistive technology. Scalewing holds no order
  * rules: the consumer sets every task's status and action.
  */
@@ -114,6 +123,7 @@ export function TaskList({
   labels,
   numbered = false,
   actionBelow,
+  equalRows = false,
   className,
   ...rest
 }: TaskListProps) {
@@ -128,6 +138,7 @@ export function TaskList({
       className={cx(
         'sw-task-list',
         numbered && 'sw-task-list-numbered',
+        equalRows && 'sw-task-list-equal-rows',
         actionBelow && taskListActionBelowClass(actionBelow),
         className,
       )}

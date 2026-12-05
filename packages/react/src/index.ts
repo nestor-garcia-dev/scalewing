@@ -378,6 +378,7 @@ export type { ToastProps, ToastTone } from './components/Toast.js';
 export {
   Field,
   fieldDescriptionTones,
+  fieldSizes,
   fieldVariants,
   type FieldDescriptionTone,
   type FieldProps,
@@ -385,6 +386,7 @@ export {
   type FieldVariant,
 } from './components/Field.js';
 export { fieldWidths, type FieldWidth } from './css/css-field-width.js';
+export { choiceDensities, type ChoiceDensity } from './css/choice-row.js';
 export {
   requiredMarks,
   type RequiredMark,
@@ -482,7 +484,9 @@ export {
 } from './components/PickList.js';
 export {
   WorkstationFrame,
+  workstationMainAligns,
   type WorkstationFrameProps,
+  type WorkstationMainAlign,
 } from './components/WorkstationFrame.js';
 export {
   CommandPalette,

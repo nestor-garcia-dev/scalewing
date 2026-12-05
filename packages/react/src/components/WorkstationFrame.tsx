@@ -1,8 +1,18 @@
 import { type ReactNode } from 'react';
 
 import { isBlankText } from '../blank-text.js';
+import { cx } from '../class-names.js';
 import { hasSlot } from './slot.js';
 import { FrameBody } from './workstation/FrameBody.js';
+
+export const workstationMainAligns = ['fill', 'center'] as const;
+
+/**
+ * How the main column holds its content: `fill` (the default), one child
+ * filling the column; `center`, the content at the gate width (35rem),
+ * centred on both axes.
+ */
+export type WorkstationMainAlign = (typeof workstationMainAligns)[number];
 
 export type WorkstationFrameProps = {
   /** The bar across the top, such as an `AppHeader appearance="bar"` (not sticky). */
@@ -12,6 +22,16 @@ export type WorkstationFrameProps = {
    * Stack or a Card holding a `Table maxHeight="fill"` takes all of it.
    */
   children: ReactNode;
+  /**
+   * `center` draws the main content as a gate: a screen that asks one
+   * thing before work goes on (who is at the counter, say), at most 35rem
+   * wide and centred in the column on both axes, scrolling from its top
+   * where the window is too short for it. Compose the gate itself from a
+   * centred `Stack`: a title, one hint line, the choices (a `PersonPicker`
+   * or `ListGroup` tiles) and a control under them. `fill` (the default)
+   * is unchanged. An unknown value throws a `RangeError`.
+   */
+  mainAlign?: WorkstationMainAlign;
   /** Pinned under the main content, such as a row of keys. */
   mainFoot?: ReactNode;
   /** The side column's content, which scrolls on its own. */
@@ -34,6 +54,7 @@ export type WorkstationFrameProps = {
 export function WorkstationFrame({
   children,
   header,
+  mainAlign = 'fill',
   mainFoot,
   side,
   sideFoot,
@@ -42,11 +63,20 @@ export function WorkstationFrame({
   const hasSide = hasSlot(side) || hasSlot(sideFoot);
   if (hasSide && isBlankText(sideLabel))
     throw new RangeError('WorkstationFrame side needs a nonempty sideLabel');
+  if (!(workstationMainAligns as readonly unknown[]).includes(mainAlign))
+    throw new RangeError(
+      `Unknown WorkstationFrame mainAlign: ${String(mainAlign)}`,
+    );
   return (
     <div className="sw-workstation">
       <div className="sw-workstation-header">{header}</div>
       <div className="sw-workstation-columns">
-        <main className="sw-workstation-main">
+        <main
+          className={cx(
+            'sw-workstation-main',
+            mainAlign === 'center' && 'sw-workstation-main-center',
+          )}
+        >
           <FrameBody className="sw-workstation-main-body">{children}</FrameBody>
           {hasSlot(mainFoot) ? (
             <div className="sw-workstation-main-foot">{mainFoot}</div>

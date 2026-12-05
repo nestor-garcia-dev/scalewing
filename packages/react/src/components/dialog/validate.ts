@@ -6,7 +6,7 @@ import {
 import {
   type DialogPlacement,
   dialogPlacements,
-} from '../../css/css-dialog-end.js';
+} from '../../css/dialog-placement.js';
 import {
   type ThemeCanvas,
   themeCanvases,

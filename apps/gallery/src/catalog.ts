@@ -25,6 +25,9 @@ import { PasteRowsSection } from './sections/paste-rows.js';
 import { TableSelectionSection } from './sections/table-selection.js';
 import { DialogEndSection } from './sections/dialog-end.js';
 import { RadioGroupSection } from './sections/radio-group.js';
+import { ChoiceDensitySection } from './sections/choice-density.js';
+import { FieldNumericSection } from './sections/field-numeric.js';
+import { DialogTopSection } from './sections/dialog-top.js';
 import { SpinnerSection } from './sections/spinner.js';
 import { SkeletonSection } from './sections/skeleton.js';
 import { LiveRegionSection } from './sections/live-region.js';
@@ -425,6 +428,24 @@ export const catalog = [
     label: 'RadioGroup',
     group: 'controls',
     Section: RadioGroupSection,
+  },
+  {
+    id: 'choice-rows',
+    label: 'Choice rows: focus and density',
+    group: 'controls',
+    Section: ChoiceDensitySection,
+  },
+  {
+    id: 'field-numeric',
+    label: 'Field: numeric and lg',
+    group: 'controls',
+    Section: FieldNumericSection,
+  },
+  {
+    id: 'dialog-top',
+    label: 'Dialog: top placement and footer start',
+    group: 'controls',
+    Section: DialogTopSection,
   },
   {
     id: 'checkbox',

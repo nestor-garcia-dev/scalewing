@@ -1,6 +1,11 @@
 import { typographyVariants } from '@scalewing/tokens';
 
 import { breakpointQuery } from './breakpoints.js';
+import {
+  choiceRowFocusRules,
+  choiceRowMinHeight,
+  radioGroupCompactClass,
+} from './choice-row.js';
 
 const label = typographyVariants.label;
 const caption = typographyVariants.caption;
@@ -35,11 +40,12 @@ export function cssRadioGroupClasses(): string {
 
 .sw-radio-group-option {
   align-items: center;
+  border-radius: var(--sw-radius-sm);
   cursor: pointer;
   display: inline-flex;
   gap: var(--sw-space-2);
   max-width: 100%;
-  min-height: var(--sw-control-md-min-height);
+  min-height: ${choiceRowMinHeight};
   width: max-content;
 }
 
@@ -91,10 +97,7 @@ export function cssRadioGroupClasses(): string {
 
 .sw-radio-group-input:checked + .sw-radio-group-mark::after { display: block; }
 
-.sw-radio-group-input:focus-visible + .sw-radio-group-mark {
-  outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);
-  outline-offset: var(--sw-focus-ring-offset);
-}
+${choiceRowFocusRules('.sw-radio-group-option', '.sw-radio-group-input')}
 
 .sw-radio-group[aria-invalid='true'] .sw-radio-group-mark {
   border-color: var(--sw-color-danger);
@@ -164,7 +167,7 @@ function optionDescriptionRules(): string {
   return `.sw-radio-group-option:has(> .sw-radio-group-body) {
   align-items: flex-start;
   box-sizing: border-box;
-  padding-block-start: calc((var(--sw-control-md-min-height) - var(--sw-space-5)) / 2);
+  padding-block-start: calc((${choiceRowMinHeight} - var(--sw-space-5)) / 2);
   width: 100%;
 }
 
@@ -207,6 +210,7 @@ export function radioGroupClassCatalog(): string[] {
   return [
     'sw-radio-group',
     'sw-radio-group-stacked',
+    radioGroupCompactClass,
     'sw-radio-group-legend',
     'sw-radio-group-options',
     'sw-radio-group-option',

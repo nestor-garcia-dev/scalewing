@@ -24,7 +24,7 @@ export function assertFieldWidth(width: unknown): void {
  * round an adorned or search input. A checkbox, radio, range, colour or
  * file input keeps its own size.
  */
-const control = `:is(${typedInputs}, select, .sw-field-adorned, .sw-field-search)`;
+export const sizedFieldControl = `:is(${typedInputs}, select, .sw-field-adorned, .sw-field-search)`;
 
 /** The frame round an adorned or search input: a box, not a native control. */
 const frame = ':is(.sw-field-adorned, .sw-field-search)';
@@ -51,7 +51,7 @@ export function cssFieldWidthClasses(): string {
     .join('\n');
   return `${widths}
 
-.sw-field-sized > ${control} {
+.sw-field-sized > ${sizedFieldControl} {
   align-self: flex-start;
   box-sizing: border-box;
   inline-size: min(100%, var(--sw-field-width));

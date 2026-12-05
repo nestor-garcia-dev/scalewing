@@ -6,7 +6,14 @@ import { type RequiredMark } from '../FieldLabelText.js';
 import { type FieldDescriptionTone } from './FieldDescription.js';
 import { type FieldVariant } from './field-checks.js';
 
-export type FieldSize = 'xs' | 'md';
+/**
+ * `md` (default) is the form field. `xs` is toolbar chrome. `lg` is the one
+ * value a screen is entered for, such as an amount tendered: the input a
+ * step taller (56 px) with its value in title type, the label and messages
+ * unchanged. `lg` needs one native `input` child and is not a search field
+ * (a `TypeError` otherwise).
+ */
+export type FieldSize = 'xs' | 'md' | 'lg';
 
 export type FieldProps = {
   children: ReactNode;
@@ -90,4 +97,14 @@ export type FieldProps = {
    * unknown width throws a `RangeError`.
    */
   width?: FieldWidth;
+  /**
+   * The value is a figure, such as an amount or a count: tabular figures
+   * ending at the control's inline end, as a numeric table cell draws its
+   * own. In a `TableCell numeric` a field with a `width` also sits at the
+   * column's end, so its edge lines up with the column's header and the
+   * totals under it. It changes the drawing only: the input keeps its own
+   * `inputMode` and value. It needs one native `input` child (a `TypeError`
+   * otherwise). Default `false`.
+   */
+  numeric?: boolean;
 };
