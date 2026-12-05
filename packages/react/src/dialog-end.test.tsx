@@ -54,7 +54,7 @@ describe('Dialog placement', () => {
     expect(
       screen.getByRole('dialog', { name: 'Confirm' }).className,
     ).not.toContain('sw-dialog-end');
-    expect(dialogPlacements).toEqual(['center', 'end']);
+    expect(dialogPlacements).toEqual(['center', 'end', 'top']);
   });
 
   it('asks onClose on Escape and from its close button, as Dialog does', () => {

@@ -146,6 +146,8 @@ Import the CSS once at the application entry. Do not copy it into your source tr
 
 `TaskList` `numbered` (opt-in) draws each open task's place in the list (1, 2, …) inside its marker, so a step can be pointed at: a `todo` task's number in the muted colour on its grey ring, the `next` task's in the accent on the accent ring with its dot dropped (`CanvasText` in forced colours); `done` and `waiting` keep the check and the lock. The numbers are drawn only, as the list's own order says them. `actionBelow` (a layout breakpoint, `md`) moves each action, below that width, to a line of its own under the task's words, from where they start to the row's end, its control stretched to fill it: one full-width button per task on a phone. An unknown breakpoint throws a `RangeError`. New classes `sw-task-list-numbered`, `sw-task-list-action-below-md`.
 
+`TaskList` `equalRows` (opt-in) gives every row at least the height a row with an md `Button` has, so a task with an action and a task without one are the same height: a plain list of steps, such as a day's close, keeps even rows as its one action moves down it. A row whose words wrap further still grows.
+
 ```tsx
 <TaskList
   label="Get the spring survey ready"
@@ -239,6 +241,20 @@ A disabled native text control (`<input>`, `<select>` or `<textarea>` on the can
 `Field` `prefix` and `suffix` put short text such as `$` or `%` inside the frame of one native `<input>` child, before or after the value. The text is not part of the value; the input is named by its label plus the adornment (`"Drop amount $"`), unless it names itself with its own `aria-label` or `aria-labelledby`, in which case the adornment joins its description. A press anywhere on the frame focuses the input. Formatting the value stays with the consumer. Any other child throws a `TypeError`.
 
 `Field` `width` (opt-in; `fieldWidths`) caps the control at a Table column size, `xs` 4rem, `sm` 6rem, `md` 8rem, `lg` 12rem or `xl` 16rem, so a short value such as a rate, a count or a code sits in a box its own size instead of stretching across the form's column. The cap is on the control alone (an adorned or search field's frame), placed at the column's start and never wider than the column on a narrow screen (in a column that sizes to its content, such as a table's, an adorned or search frame asks for its cap, not its native input's width); the label, description and error keep the column's width. It caps a text input (the canvas's typed inputs: text, email, number, search, url, password or no type), a select or a textarea (a checkbox, a range or another input type keeps its own size), and a sized select keeps its control height. It needs one native control child, as `prefix` does (a `TypeError` otherwise); an unknown width throws a `RangeError`.
+
+`Field` `numeric` (opt-in) draws the value as a figure: tabular figures ending at the control's inline end, in an adorned frame too, as a `TableCell numeric` draws its own words. In a `TableCell numeric`, a field with a `width` also sits at the column's end, so the box's edge is the line the column's header and the totals under it end on (`width="sm"` is 96 px). It changes the drawing only: set `inputMode` yourself, and format and parse the value yourself. `Field` `size="lg"` (`fieldSizes`: `xs`, `md`, `lg`) is the one value a screen is entered for, such as an amount tendered: the input, or its adorned frame, a step taller than md (56 px) with its value in the `title` type, the label and messages unchanged. Both need one native `input` child (a `TypeError` otherwise); a search field takes no `lg`, and `Select` keeps its two sizes.
+
+```tsx
+<TableCell numeric>
+  <Field label={`Counted at ${hide}`} labelVisuallyHidden numeric width="sm">
+    <input inputMode="numeric" value={count} onChange={change} />
+  </Field>
+</TableCell>
+
+<Field label="Tendered" numeric prefix="$" size="lg" width="xl">
+  <input inputMode="decimal" value={amount} onChange={change} />
+</Field>
+```
 
 ```tsx
 <Field label="Body length" suffix="cm" width="sm">
@@ -602,6 +618,42 @@ A badge never wraps its words (`white-space: nowrap`). `size="sm"` has no least 
 
 `Dialog` `placement="end"` (opt-in; `center` is the default) is a side panel from md up: the window's full height at the inline end (the right, the left in right-to-left), its `size`'s width (md 32rem, lg 56rem, xl 65rem, always leaving a space-8 strip of backdrop), square corners and one hairline on its inner edge, sliding in from its edge unless reduced motion is asked for. Its title row, `closeLabel` button, `description`, scrolling content and `footer` (pinned to the bottom edge even when the content is short) are Dialog's, as are its focus trap (the native modal), Escape and backdrop requests to `onClose`, and focus returning to the opener. Below md it is the centred dialog, or the bottom sheet with `sheetBelow="md"` (the usual pairing). `appearance="banded"` gives it the solid surface. An unknown placement throws a `RangeError`.
 
+`Dialog` `placement="top"` (opt-in) anchors the dialog, from md up, a space-8 step (48 px) under the window's top edge at its `size`'s one width, so a line that comes and goes (an error, a status) grows it downward and never moves its title or fields. While a `WorkstationFrame` with a side column is on the page (alone on it at the window's full width, as it is meant to be, and two columns), the dialog is centred over the main column and never wider than it, so the side, such as a total, stays in view under the backdrop; with no such frame it is centred on the window. Below md it changes nothing: centred, or the bottom sheet with `sheetBelow`.
+
+`Dialog` `footerStart` (opt-in) is one more action at the footer's start, apart from Cancel and the primary at its end: a way out that is neither, such as skipping a step. Keep it to one quiet `Button`. It is first in the footer's Tab order, as drawn. The footer's parts stand on one baseline: a `summary`'s label and large value, the `status` words and the buttons' words. Use `status` for a line such as "Too many tries" (a `Text` in the danger colour, or a `Badge` and words in one `span`) rather than a second dialog, and `appearance="banded"` for a title row that stays while the content scrolls.
+
+```tsx
+<Dialog
+  appearance="banded"
+  placement="top"
+  title="Stop the count"
+  footerStart={
+    <Button variant="ghost" onPress={skip}>
+      Skip the reason
+    </Button>
+  }
+  status={
+    tooMany ? (
+      <Text color="danger" variant="caption">
+        Too many tries.
+      </Text>
+    ) : undefined
+  }
+  footer={
+    <>
+      <Button variant="secondary" onPress={close}>
+        Cancel
+      </Button>
+      <Button onPress={record}>Record</Button>
+    </>
+  }
+  open={open}
+  onClose={close}
+>
+  {reasons}
+</Dialog>
+```
+
 A sheet over a page takes a fuller frame. `icon` is a consumer glyph or tile before the title (hidden from assistive technology) and `description` a muted line under the title that also describes the dialog (unless you pass `aria-describedby`). `footer` holds the actions, pinned to the dialog's bottom edge under a hairline while the content scrolls, and `summary` (ActionBar's `{ label, value, detail?, tone? }`) puts a labelled figure at the footer's start in a polite live region. `size="xl"` (65rem) holds a six-column count grid with its labels and total. `role="alertdialog"` is for a warning that interrupts, such as an idle sign-out: give its safe action `autoFocus` (the browser otherwise focuses the first footer button), and point `aria-describedby` at the warning in its body when that is not the `description`. `appearance="banded"` (default `"glass"`) draws the dialog on the solid surface with the medium elevation instead of the frosted panel: its title row is a full-width band over a hairline (a lone title too), the footer the band it already is, and the close button a circle on the quiet muted fill in the text color, keeping its touch target; forced colors outline the dialog and keep the hairlines. `status` is one short line in the footer after the summary and before the actions, in the same polite live region: muted caption words, or a `Badge` and a short line in one `span` (a status alone makes a footer; blank words or `false` leave it out). `canvas="grouped"` (default `"default"`) fills the dialog with the grouped canvas grey that `ThemeProvider canvas="grouped"` paints, solid with no blur, so `Card`s inside stand apart; a banded title row and the footer keep the surface. `sheetGrabber` (with `sheetBelow`, which it needs) draws a grabber, a short rounded bar centered at the top of the bottom sheet, hidden from assistive technology; it stays at the top while the content scrolls, does not drag, and is not drawn from the breakpoint up. An unknown `size`, `role`, `appearance` or `canvas`, a blank `description`, an invalid `summary`, or `sheetGrabber` without `sheetBelow` throws a `RangeError`.
 
 ```tsx
@@ -692,6 +744,20 @@ A toast can also be a corner card that confirms a save: `placement="top-end"` pu
 
 `RadioGroup` `descriptionLayout="stacked"` (default `"auto"`; `radioGroupDescriptionLayouts`, `RadioGroupDescriptionLayout`) puts every option's description on a second line under its label at every width, starting under the label's words, for long descriptions (what a role may do) that would otherwise sit far from their radio at the row's end on a wide screen. An unknown layout throws a `RangeError`. New class `sw-radio-group-stacked`.
 
+Keyboard focus on a `RadioGroup` option or a `Checkbox` is one ring round its whole row, the control and its words together, never a ring round the dot or the box: a ring there doubles the mark's own edge and reads as a third state beside chosen and not chosen, as when a sheet opens with the keyboard on the chosen option. The chosen state is the filled mark alone. A `Checkbox` with `labelVisuallyHidden` keeps the ring round its box (the box is the row) and a `tile` takes it round the tile.
+
+`RadioGroup` `density` and `Checkbox` `density` (`'comfortable'`, the default, or `'compact'`; `choiceDensities`, `ChoiceDensity`) set the row's height: compact rows are 36 px on a fine pointer, for a list of options in a sheet, and stay 44 px on a touch screen, as `ThemeProvider density="compact"` does for a whole page. An unknown density, and a compact `tile` Checkbox, throw a `RangeError`.
+
+```tsx
+<RadioGroup
+  density="compact"
+  legend="Why the count stopped"
+  value={reason}
+  onChange={setReason}
+  options={reasons}
+/>
+```
+
 ```tsx
 <RadioGroup
   legend="Check type"
@@ -771,6 +837,8 @@ An option's optional `description` (a `ReactNode`) is secondary text for that op
 `appearance="words"` (opt-in; default `"default"`, `navAppearances`) draws every destination, a link or a `Button` of any variant, as plain words: no fill, border or underline, label type, the others in the muted color at medium weight and the current one (`aria-current`, not `"false"`) in the text color at label weight. A Button keeps its size, padding, touch target and focus ring; hover lifts a destination to the text color where the pointer can hover, never a disabled one. The current mark is color and weight, so each destination's words must be visible: a glyph-only destination has no weight to change (keep `default` for a glyph rail). Forced colors draw the current one's border in Highlight and underline its words. An unknown value throws a `RangeError`.
 
 `WorkstationFrame` is a screen worked at all day, such as a counter or a dispatch desk: a `header`, a main column (`main`, the children over `mainFoot`) and a side column (an `aside` named by `sideLabel`, `side` over `sideFoot`) on the surface, 25rem wide, flush to the window's edge with a hairline on its inner side. From `md`, in a window at least 30rem tall, it is exactly the window's height and the page never scrolls: only the main content and the side's content do, each over its pinned foot, and each is a keyboard stop only while it has more to show. In a narrower or shorter window, and printed, it is one column that scrolls with the page. One child fills the main column: a centred `Stack`, or a `Card` holding a `Table maxHeight="fill"`. Put it alone on the page, with an `AppHeader` that is not sticky, on `ThemeProvider canvas="grouped"` so the side stands apart. A row of keys that may wrap is an `Inline wrap` of `Button width="full"`. A side without a name throws a `RangeError`.
+
+`WorkstationFrame` `mainAlign="center"` (opt-in; `fill` is the default; `workstationMainAligns`) draws the main content as a gate, a screen that asks one thing before work goes on, such as who is at the counter: each child of the main column at most 35rem (560 px) wide, centred across it, and the content centred down it, starting at the top and scrolling where the window is too short. Compose the gate from a centred `Stack`: a title, one hint line, the choices (`PersonPicker`, or `ListGroup` tiles) and a control under them.
 
 ```tsx
 <WorkstationFrame

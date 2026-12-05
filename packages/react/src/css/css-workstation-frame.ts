@@ -5,7 +5,21 @@ import { blockEdgeShadeRules } from './css-scroll-region.js';
  * The side column's width, a named geometry of this frame; on a tablet held
  * upright it gives way to the main column.
  */
-const sideWidth = 'min(25rem, 44%)';
+const sideWidthOf = (whole: '%' | 'vw') => `min(25rem, 44${whole})`;
+
+const sideWidth = sideWidthOf('%');
+
+/**
+ * The side column's width as a custom property on the document while a
+ * frame with a side is on the page and is two columns: what a top layer
+ * box (a `Dialog placement="top"`) steps past to sit over the main column,
+ * wherever in the page it is rendered. The frame is the window's width, so
+ * the side's share of it is in `vw`.
+ */
+export const workstationSideInsetVariable = '--sw-workstation-side-inset';
+
+/* The gate's width: a title, a hint and a grid of name tiles, 560 px. */
+const gateWidth = '35rem';
 
 /* The least a body keeps before the columns scroll instead. */
 const bodyMinHeight = '6rem';
@@ -34,6 +48,12 @@ const wholeFrame = `(min-width: ${breakpointScale.md}rem) and (min-height: 30rem
  * The main body is a flex column whose only child fills it (`:where`, so
  * any rule of the child's own wins), and the child may be taller, when the
  * body scrolls. A Table with `maxHeight="fill"` scrolls its rows instead.
+ *
+ * A centred main (`mainAlign="center"`) is a gate: each child of the body
+ * is at most the gate width and centred across it, and auto margins before
+ * the first and after the last centre them down it. Auto margins, not
+ * `justify-content`, so content taller than the body starts at its top
+ * and scrolls, none of it out of reach above.
  */
 export function cssWorkstationFrameClasses(): string {
   return `.sw-workstation,
@@ -85,6 +105,22 @@ export function cssWorkstationFrameClasses(): string {
   flex: 1 0 auto;
 }
 
+.sw-workstation-main-center > .sw-workstation-main-body > * {
+  align-self: center;
+  box-sizing: border-box;
+  flex: none;
+  max-width: ${gateWidth};
+  width: 100%;
+}
+
+.sw-workstation-main-center > .sw-workstation-main-body > :first-child {
+  margin-block-start: auto;
+}
+
+.sw-workstation-main-center > .sw-workstation-main-body > :last-child {
+  margin-block-end: auto;
+}
+
 .sw-workstation-main-foot {
   padding: 0 var(--sw-space-4) var(--sw-space-4);
 }
@@ -118,6 +154,10 @@ export function cssWorkstationFrameClasses(): string {
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
+  }
+
+  :root:has(.sw-workstation-side) {
+    ${workstationSideInsetVariable}: ${sideWidthOf('vw')};
   }
 
   .sw-workstation-columns {
@@ -162,6 +202,7 @@ export function workstationFrameClassCatalog(): string[] {
     'sw-workstation-header',
     'sw-workstation-columns',
     'sw-workstation-main',
+    'sw-workstation-main-center',
     'sw-workstation-main-body',
     'sw-workstation-main-foot',
     'sw-workstation-side',

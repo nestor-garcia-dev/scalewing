@@ -23,6 +23,24 @@ export type FieldControlProps = {
   onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
 };
 
+export const fieldSizes = ['xs', 'md', 'lg'] as const;
+
+function assertFieldSize(size: unknown): void {
+  if (size !== undefined && !(fieldSizes as readonly unknown[]).includes(size))
+    throw new RangeError(`Unknown Field size: ${String(size)}`);
+}
+
+/** A numeric or an lg field draws one native input, and an lg one is no search box. */
+function assertInputOnly(props: FieldProps, child: unknown): void {
+  if (!props.numeric && props.size !== 'lg') return;
+  if (!isValidElement<FieldControlProps>(child) || child.type !== 'input')
+    throw new TypeError(
+      'Field numeric and size="lg" require one native input child',
+    );
+  if (props.size === 'lg' && props.variant === 'search')
+    throw new TypeError('A search Field takes no size="lg"');
+}
+
 /** A read-only field draws one native input or textarea that is `readOnly`. */
 function assertReadOnlyChild(child: unknown): void {
   if (
@@ -42,6 +60,8 @@ function assertReadOnlyChild(child: unknown): void {
  */
 export function assertFieldProps(props: FieldProps, child: unknown): void {
   const { variant = 'outlined', descriptionTone = 'muted' } = props;
+  assertFieldSize(props.size);
+  assertInputOnly(props, child);
   assertFieldWidth(props.width);
   assertFieldDescriptionTone(descriptionTone);
   if (!fieldVariants.includes(variant))

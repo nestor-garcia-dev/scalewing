@@ -1,6 +1,11 @@
 import { typographyVariants } from '@scalewing/tokens';
 import { checkStrokeIn } from './chevron.js';
 import {
+  checkboxCompactClass,
+  choiceRowFocusRules,
+  choiceRowMinHeight,
+} from './choice-row.js';
+import {
   checkboxTileClassCatalog,
   cssCheckboxTileClasses,
 } from './css-checkbox-tile.js';
@@ -19,11 +24,12 @@ export function cssCheckboxClasses(): string {
 
 .sw-checkbox-label {
   align-items: center;
+  border-radius: var(--sw-radius-sm);
   cursor: pointer;
   display: inline-flex;
   gap: var(--sw-space-2);
   max-width: 100%;
-  min-height: var(--sw-control-md-min-height);
+  min-height: ${choiceRowMinHeight};
   width: max-content;
 }
 
@@ -107,10 +113,17 @@ export function cssCheckboxClasses(): string {
   }
 }
 
-.sw-checkbox-input:focus-visible + .sw-checkbox-mark {
+/* A box that stands alone (its label hidden) is its own row: the ring is
+   round the box. */
+.sw-checkbox-label-hidden .sw-checkbox-input:focus-visible + .sw-checkbox-mark {
   outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);
   outline-offset: var(--sw-focus-ring-offset);
 }
+
+${choiceRowFocusRules(
+  '.sw-checkbox:not(.sw-checkbox-tile) > .sw-checkbox-label:not(.sw-checkbox-label-hidden)',
+  '.sw-checkbox-input',
+)}
 
 .sw-checkbox-input[aria-invalid='true'] + .sw-checkbox-mark {
   border-color: var(--sw-color-danger);
@@ -159,6 +172,7 @@ ${cssCheckboxTileClasses()}
 export function checkboxClassCatalog(): string[] {
   return [
     'sw-checkbox',
+    checkboxCompactClass,
     'sw-checkbox-label',
     'sw-checkbox-label-hidden',
     'sw-checkbox-control',

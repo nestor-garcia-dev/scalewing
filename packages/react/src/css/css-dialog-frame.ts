@@ -10,8 +10,11 @@ const caption = typographyVariants.caption;
  * icon, the title over the description, the close button). The footer is
  * sticky to the bottom of the dialog's own scrollport, bleeds to its
  * edges under a hairline, and sits on the solid surface so content
- * scrolling under it never shows through: the summary figure first, the
- * actions at the end, wrapping under one another on a narrow sheet. In a
+ * scrolling under it never shows through: an optional action at the start,
+ * the summary figure, the status line, and the actions at the end, wrapping
+ * under one another on a narrow sheet. Its parts share one baseline, so
+ * the figure's label, its large value, the status words and the buttons'
+ * words stand on one line whatever their sizes. In a
  * bottom sheet its surface reaches the sheet's bottom edge and its own
  * padding clears the home indicator (see the sheet rules in css-dialog.ts).
  */
@@ -29,7 +32,7 @@ export function cssDialogFrameClasses(): string {
 .sw-dialog-description { margin: 0; }
 
 .sw-dialog-footer {
-  align-items: center;
+  align-items: baseline;
   background: var(--sw-color-surface);
   border-top: 1px solid var(--sw-color-border);
   /* Sticky insets count from the scrollport's padding edge: step past the
@@ -44,8 +47,15 @@ export function cssDialogFrameClasses(): string {
   position: sticky;
 }
 
+.sw-dialog-footer-start {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: var(--sw-space-2);
+}
+
 .sw-dialog-footer-status {
-  align-items: center;
+  align-items: baseline;
   column-gap: var(--sw-space-2);
   display: flex;
   flex: 1 1 auto;
@@ -96,6 +106,7 @@ export function dialogFrameClassCatalog(): string[] {
     'sw-dialog-titles',
     'sw-dialog-description',
     'sw-dialog-footer',
+    'sw-dialog-footer-start',
     'sw-dialog-footer-status',
     'sw-dialog-footer-note',
     'sw-dialog-footer-actions',

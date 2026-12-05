@@ -1010,3 +1010,14 @@ and a visually hidden column heading (`teisoro-table-fill.md`), and `PickList`
 (`teisoro-pick-list.md`). Staged as `@scalewing/tokens` 1.10.0 and
 `@scalewing/react` 2.6.0; next: review and release tokens, then react, then
 Teisoro pins both.
+
+Teisoro CAP-02, the POS design pass (the lane's sheets, tables and close): a
+choice row's focus ring and `RadioGroup` / `Checkbox` `density`
+(`teisoro-choice-row-focus-density.md`), `Field numeric` and `size="lg"`
+(`teisoro-field-numeric.md`), `Dialog placement="top"` and `footerStart`
+(`teisoro-dialog-top-footer-start.md`), `WorkstationFrame mainAlign`
+(`teisoro-workstation-main-align.md`) and `TaskList equalRows`
+(`teisoro-task-list-equal-rows.md`); what the pass asked for that already
+exists is in `teisoro-pos-design-pass-existing.md`. Staged as
+`@scalewing/react` 2.7.0 (no tokens release); next: review, merge, tag
+`react-v2.7.0`, run Release packages, then Teisoro pins react 2.7.0.

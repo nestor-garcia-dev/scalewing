@@ -8,7 +8,7 @@ import {
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { WorkstationFrame } from './index.js';
+import { WorkstationFrame, workstationMainAligns } from './index.js';
 import { cssWorkstationFrameClasses } from './css/css-workstation-frame.js';
 import { utilityClassCatalog } from './css/stylesheet.js';
 
@@ -92,6 +92,36 @@ describe('WorkstationFrame', () => {
     rerender(frame({ side: <p>Short</p> }));
     await waitFor(() => expect(body.hasAttribute('tabindex')).toBe(false));
     expect(body.hasAttribute('role')).toBe(false);
+  });
+
+  it('fills the main column by default and centres a gate on request', () => {
+    const { rerender } = render(frame());
+    expect(screen.getByRole('main').className).toBe('sw-workstation-main');
+    rerender(frame({ mainAlign: 'center' }));
+    expect(screen.getByRole('main').className).toBe(
+      'sw-workstation-main sw-workstation-main-center',
+    );
+    expect(workstationMainAligns).toEqual(['fill', 'center']);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() => render(frame({ mainAlign: 'end' as never }))).toThrow(
+      new RangeError('Unknown WorkstationFrame mainAlign: end'),
+    );
+  });
+
+  it('centres a gate at 35rem on both axes with auto margins, so tall content scrolls from its top', () => {
+    const css = cssWorkstationFrameClasses();
+    const body = '.sw-workstation-main-center > .sw-workstation-main-body';
+    expect(css).toContain(
+      `${body} > * {\n  align-self: center;\n  box-sizing: border-box;\n  flex: none;\n  max-width: 35rem;\n  width: 100%;\n}`,
+    );
+    expect(css).toContain(
+      `${body} > :first-child {\n  margin-block-start: auto;\n}`,
+    );
+    expect(css).toContain(
+      `${body} > :last-child {\n  margin-block-end: auto;\n}`,
+    );
+    expect(css).not.toContain('justify-content: center');
+    expect(utilityClassCatalog()).toContain('sw-workstation-main-center');
   });
 
   it('renders on the server', () => {

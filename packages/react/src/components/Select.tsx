@@ -41,7 +41,7 @@ export type SelectProps = SelectNaming & {
   action?: SelectAction;
   onChange: (value: string) => void;
   options: readonly SelectOption[];
-  size?: FieldSize;
+  size?: Exclude<FieldSize, 'lg'>;
   value: string;
   /**
    * Shown in the closed trigger, muted, while `value` matches no option

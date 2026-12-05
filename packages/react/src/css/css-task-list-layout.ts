@@ -68,14 +68,32 @@ function actionBelowRules(breakpoint: Breakpoint): string {
 }`;
 }
 
-/** A TaskList's optional layouts: numbered open tasks, actions under the words. */
+/*
+ * Equal rows: every row's content box is at least an md control tall, the
+ * height an action's Button gives it, so a row with an action and a row
+ * without one are the same height (a title over one detail line fits
+ * inside it). A row whose words wrap further still grows.
+ */
+function equalRowsRules(): string {
+  return `.sw-task-list-equal-rows .sw-task-list-item {
+  box-sizing: content-box;
+  min-height: var(--sw-control-md-min-height);
+}`;
+}
+
+/** A TaskList's optional layouts: numbered open tasks, equal rows, actions under the words. */
 export function cssTaskListLayoutClasses(): string {
-  return [numberedRules(), ...breakpoints.map(actionBelowRules)].join('\n\n');
+  return [
+    numberedRules(),
+    equalRowsRules(),
+    ...breakpoints.map(actionBelowRules),
+  ].join('\n\n');
 }
 
 export function taskListLayoutClassCatalog(): string[] {
   return [
     'sw-task-list-numbered',
+    'sw-task-list-equal-rows',
     ...breakpoints.map(taskListActionBelowClass),
   ];
 }

@@ -4,6 +4,7 @@ import {
   typographyVariants,
 } from '@scalewing/tokens';
 
+import { compactChoiceRowRule } from './choice-row.js';
 import { listRowNoteTextRule } from './css-list-line.js';
 import { tableRowLineVariable } from './css-table-metrics.js';
 import { finePointerQuery } from './touch-target.js';
@@ -82,6 +83,10 @@ function bodySmDeclarations(indent: string): string {
  * rail's smaller link would bury its glyph under the count pill, so the
  * pill moves out into the gutter (the full sidebar's is in flow, where
  * this has no effect).
+ *
+ * A RadioGroup's or a Checkbox's own `density="compact"` is in the same
+ * query, for the same reason: its rows are 36 px on a fine pointer only,
+ * under any theme density.
  */
 export function cssDensityClasses(): string {
   return `@media ${finePointerQuery} {
@@ -113,5 +118,7 @@ ${bodySmDeclarations('    ')}
     inset-block-start: calc(-1 * var(--sw-space-1));
     inset-inline-end: calc(-1 * var(--sw-space-2));
   }
+
+  ${compactChoiceRowRule()}
 }`;
 }

@@ -89,6 +89,7 @@ import { dialogFrameClassCatalog } from './css-dialog-frame.js';
 import { dialogCanvasClassCatalog } from './css-dialog-canvas.js';
 import { dialogGrabberClassCatalog } from './css-dialog-grabber.js';
 import { dialogEndClassCatalog } from './css-dialog-end.js';
+import { dialogTopClassCatalog } from './css-dialog-top.js';
 import { selectClassCatalog } from './css-select.js';
 import { multiSelectClassCatalog } from './css-multi-select.js';
 import { comboboxClassCatalog } from './css-combobox.js';
@@ -144,6 +145,7 @@ export function utilityClassCatalog(): string[] {
     ...dialogCanvasClassCatalog(),
     ...dialogGrabberClassCatalog(),
     ...dialogEndClassCatalog(),
+    ...dialogTopClassCatalog(),
     ...accordionClassCatalog(),
     ...selectClassCatalog(),
     ...actionMenuClassCatalog(),
