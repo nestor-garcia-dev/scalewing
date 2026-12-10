@@ -8,12 +8,14 @@ import {
   TableCell,
   TableFooter,
   TableRow,
+  TableSelectCell,
 } from '../Table.js';
 import { DataTableHeader } from './DataTableHeader.js';
 import {
   type DataTableBaseProps,
   type DataTableColumn,
 } from './data-table-types.js';
+import { type DataTableSelectionParts, rowBox } from './selection.js';
 
 type DataTableWideProps<Row> = Pick<
   DataTableBaseProps<Row>,
@@ -37,6 +39,8 @@ type DataTableWideProps<Row> = Pick<
    * first column gives no `total`, so both widths name the total alike.
    */
   totalTitle?: string;
+  /** The check column's boxes (`selectionParts`); none draws no column. */
+  selection?: DataTableSelectionParts<Row>;
 };
 
 /** `min` keeps a column's text on one line, so it goes on every cell; a size is the header's alone. */
@@ -55,7 +59,9 @@ function noTotal(total: ReactNode): boolean {
  * pressing with `onOpen`), a row's note on a row of its own under it, and
  * the row whose key is `currentRowKey` drawn current, and the total
  * pinned under the rows. A table with a total is bounded to
- * `maxRows`; a page pins its header to the page.
+ * `maxRows`; a page pins its header to the page. A selection adds the
+ * check column before the first, a chosen row drawn selected (in a flush
+ * table its checked box alone, as the bar needs the padding flush drops).
  */
 export function DataTableWide<Row>({
   columns,
@@ -69,10 +75,12 @@ export function DataTableWide<Row>({
   maxRows,
   totalRow,
   totalTitle,
+  selection,
   'aria-label': label,
   'aria-labelledby': labelledBy,
 }: DataTableWideProps<Row>) {
   const noteId = useId();
+  const span = columns.length + (selection ? 1 : 0);
   const body = rows.map((row, place) => {
     const key = rowKey(row, place);
     const note: ReactNode = rowNote?.(row);
@@ -85,7 +93,13 @@ export function DataTableWide<Row>({
           className={noted ? 'sw-table-row-noted' : undefined}
           current={key === currentRowKey}
           pressable={Boolean(onOpen)}
+          // A flush table's first cell (the check cell) has no start
+          // padding for the selected bar, so there the box alone shows it.
+          selected={flush ? undefined : selection?.isSelected(key)}
         >
+          {selection ? (
+            <TableSelectCell {...rowBox(selection, row, key)} />
+          ) : null}
           {columns.map((column, index) => (
             <TableCell
               key={column.id}
@@ -106,7 +120,7 @@ export function DataTableWide<Row>({
         </TableRow>
         {noted ? (
           <TableRow className="sw-table-note">
-            <TableCell colSpan={columns.length} id={id}>
+            <TableCell colSpan={span} id={id}>
               {note}
             </TableCell>
           </TableRow>
@@ -124,11 +138,12 @@ export function DataTableWide<Row>({
         ? { stickyHeader: 'page' as const }
         : { maxHeight: { rows: maxRows } })}
     >
-      <DataTableHeader columns={columns} />
+      <DataTableHeader all={selection?.all} columns={columns} />
       <TableBody>{body}</TableBody>
       {totalRow ? (
         <TableFooter sticky>
           <TableRow>
+            {selection ? <TableCell /> : null}
             {columns.map((column, index) => (
               <TableCell
                 key={column.id}

@@ -20,6 +20,9 @@ import { DateFieldSection } from './sections/date-field.js';
 import { DateTimeFieldSection } from './sections/date-time-field.js';
 import { FigureChangeSection } from './sections/figure-change.js';
 import { TableRowNotesSection } from './sections/table-row-notes.js';
+import { DataTableSelectionSection } from './sections/data-table-selection.js';
+import { ShelfLabelSection } from './sections/shelf-label.js';
+import { LabelSheetSection } from './sections/label-sheet.js';
 import { ButtonLinkSection } from './sections/button-link.js';
 import { CalendarButtonSection } from './sections/calendar-button.js';
 import { DateRangeButtonSection } from './sections/date-range-button.js';
@@ -616,6 +619,24 @@ export const catalog = [
     label: 'Table: row notes and nested rows',
     group: 'data',
     Section: TableRowNotesSection,
+  },
+  {
+    id: 'data-table-selection',
+    label: 'DataTable selection',
+    group: 'data',
+    Section: DataTableSelectionSection,
+  },
+  {
+    id: 'shelf-label',
+    label: 'ShelfLabel',
+    group: 'data',
+    Section: ShelfLabelSection,
+  },
+  {
+    id: 'label-sheet',
+    label: 'LabelSheet',
+    group: 'data',
+    Section: LabelSheetSection,
   },
   {
     id: 'pagination',

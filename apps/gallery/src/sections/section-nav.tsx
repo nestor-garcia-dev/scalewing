@@ -66,7 +66,7 @@ export function SectionNavSection() {
   return (
     <Section
       id="section-nav"
-      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; appearance segmented is a page's views as a segmented control (a grey track, the current view raised) that switches them by link, so the address keeps the view, on one row whose track scrolls sideways inside itself when it does not fit; an item's count is a filled pill after its label, part of the link's name; an item's tag is a short status (a Badge) after the label and any count, also part of the link's name, at the item's end in a side list (not in segmented); overflow scroll keeps a filled row on one line that scrolls inside itself. Use Tabs for panels on one page and Nav for a workspace's destinations."
+      purpose="SectionNav is the navigation between the sections of one area, such as a portal's pages: a labelled nav of links, quieter than the workspace's own navigation. The current item carries aria-current (page, or location on a page inside it) and is marked by an accent underline in a row, or, from verticalFrom up, by a bar at its start in a side list beside the content. onNavigate takes a plain press for a client router and leaves a press with a modifier key to the browser. An item's optional icon is a decorative glyph before its label. A coarse pointer gets 44 px targets. appearance filled is a quiet row of page buttons, the current one on a soft fill, for an area's sub-navigation beside its name; appearance segmented is a page's views as a segmented control (a grey track, the current view raised) that switches them by link, so the address keeps the view, on one row whose track scrolls sideways inside itself when it does not fit; an item's count is a filled pill after its label, part of the link's name; an item's tag is a short status (a Badge) after the label and any count, also part of the link's name, at the item's end in a side list (not in segmented); overflow scroll keeps a filled row on one line that scrolls inside itself; fullWidthBelow md has a segmented row fill its column on a phone, its views sharing the width, instead of scrolling. Use Tabs for panels on one page and Nav for a workspace's destinations."
       title="SectionNav"
       usage={`<SectionNav
   aria-label="Reserve office"
@@ -86,7 +86,9 @@ export function SectionNavSection() {
     { id: 'overview', label: 'Overview', href: '?view=overview', current: 'page' },
     { id: 'species', label: 'Species', href: '?view=species' },
   ]}
-/>`}
+/>
+
+<SectionNav appearance="segmented" aria-label="Log views" fullWidthBelow="md" items={logViews} />`}
     >
       <Stack gap={4}>
         <Grid columns={4} columnsBelow={{ md: 1 }} gap={4}>

@@ -107,3 +107,59 @@ describe('SectionNav segmented', () => {
     expect(utilityClassCatalog()).toContain('sw-section-nav-segmented');
   });
 });
+
+describe('SectionNav segmented fullWidthBelow', () => {
+  it('shares the width below md instead of scrolling, each label cut on its own box', () => {
+    render(
+      <SectionNav
+        appearance="segmented"
+        aria-label="Views"
+        fullWidthBelow="md"
+        items={views}
+      />,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Views' });
+    expect(nav.className).toBe(
+      'sw-section-nav sw-section-nav-segmented sw-section-nav-full-below-md',
+    );
+    const label = screen.getByText('Trends');
+    expect(label.className).toBe('sw-section-nav-label');
+    expect(screen.getByRole('link', { name: 'Trends' })).toBeTruthy();
+    const css = generateStylesheet();
+    expect(css).toContain(
+      '@media not all and (min-width: 48rem) {\n  .sw-section-nav.sw-section-nav-segmented.sw-section-nav-full-below-md { width: 100%; }',
+    );
+    expect(css).toContain(
+      'grid-auto-columns: minmax(0, 1fr);\n    grid-auto-flow: column;\n    overflow-x: visible;',
+    );
+    expect(css).toContain(
+      '.sw-section-nav.sw-section-nav-segmented.sw-section-nav-full-below-md .sw-section-nav-label {\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;',
+    );
+    expect(utilityClassCatalog()).toEqual(
+      expect.arrayContaining([
+        'sw-section-nav-full-below-md',
+        'sw-section-nav-label',
+      ]),
+    );
+  });
+
+  it('is for a segmented row and a known breakpoint', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() =>
+      render(
+        <SectionNav aria-label="Views" fullWidthBelow="md" items={views} />,
+      ),
+    ).toThrow('SectionNav fullWidthBelow is for a segmented row');
+    expect(() =>
+      render(
+        <SectionNav
+          appearance="segmented"
+          aria-label="Views"
+          // @ts-expect-error an unknown breakpoint
+          fullWidthBelow="xl"
+          items={views}
+        />,
+      ),
+    ).toThrow('Unknown SectionNav fullWidthBelow: xl');
+  });
+});

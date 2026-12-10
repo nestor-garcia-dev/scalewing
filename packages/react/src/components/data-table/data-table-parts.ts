@@ -3,6 +3,11 @@ import {
   type DataTablePagedProps,
   type DataTableProps,
 } from './data-table-types.js';
+import {
+  type DataTableSelectionParts,
+  pagedSelectionKeys,
+  selectionParts,
+} from './selection.js';
 
 /** The table's name, given one way, as `Pagination` and the list take it. */
 export function nameOf<Row>(props: DataTableProps<Row>): AccessibleName {
@@ -32,4 +37,18 @@ export function isPaged<Row>(
   props: DataTableProps<Row>,
 ): props is DataTablePagedProps<Row> {
   return props.pages !== undefined;
+}
+
+/** The selection's parts over every key the list holds, or none. */
+export function selectionOf<Row>(
+  props: DataTableProps<Row>,
+): DataTableSelectionParts<Row> | undefined {
+  const { selection } = props;
+  if (selection === undefined) return undefined;
+  if (isPaged(props))
+    return selectionParts(selection, pagedSelectionKeys(selection));
+  return selectionParts(
+    selection,
+    selection.keys ?? props.rows.map(props.rowKey),
+  );
 }
