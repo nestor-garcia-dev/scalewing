@@ -37,6 +37,7 @@ import { cssDataClasses } from './css-data.js';
 import { cssSegmentedClasses } from './css-segmented.js';
 import { cssTableClasses } from './css-table.js';
 import { cssDateFieldClasses } from './css-date-field.js';
+import { cssDateTimeFieldClasses } from './css-date-time-field.js';
 import { cssDialogClasses } from './css-dialog.js';
 import { cssDialogBandedClasses } from './css-dialog-banded.js';
 import { cssDialogFrameClasses } from './css-dialog-frame.js';
@@ -73,6 +74,7 @@ import { cssDocsLayoutClasses } from './css-docs-layout.js';
 import { cssStatTileClasses } from './css-stat-tile.js';
 import { cssFigureStripClasses } from './css-figure-strip.js';
 import { cssStatTileChangeClasses } from './css-stat-tile-change.js';
+import { cssFigureChangeClasses } from './css-figure-change.js';
 import { cssDescriptionListClasses } from './css-description-list.js';
 import { cssTabsClasses } from './css-tabs.js';
 import { cssResponsiveClasses } from './css-responsive.js';
@@ -188,6 +190,8 @@ ${cssSegmentedClasses()}
 ${cssTableClasses()}
 
 ${cssDateFieldClasses()}
+
+${cssDateTimeFieldClasses()}
 
 ${cssCalendarButtonClasses()}
 
@@ -306,6 +310,8 @@ ${cssSeparatorClasses()}
 
 ${cssStatTileClasses()}
 ${cssStatTileChangeClasses()}
+
+${cssFigureChangeClasses()}
 
 ${cssFigureStripClasses()}
 

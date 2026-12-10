@@ -31,6 +31,13 @@ export {
   type WeekStart,
 } from './components/DateField.js';
 export {
+  DateTimeField,
+  dateTimeFieldTimeSteps,
+  type DateTimeFieldLabels,
+  type DateTimeFieldProps,
+  type DateTimeFieldTimeStep,
+} from './components/DateTimeField.js';
+export {
   CalendarButton,
   type CalendarButtonLabels,
   type CalendarButtonProps,
@@ -478,6 +485,14 @@ export {
 } from './components/DateToggleCalendar.js';
 export { KeyCap, type KeyCapProps } from './components/KeyCap.js';
 export {
+  FigureChange,
+  figureChangeDirections,
+  figureChangeVariants,
+  type FigureChangeDirection,
+  type FigureChangeProps,
+  type FigureChangeVariant,
+} from './components/FigureChange.js';
+export {
   PickList,
   type PickListItem,
   type PickListProps,
@@ -586,6 +601,7 @@ export {
   TableRow,
   TableSelectCell,
   tableCellTones,
+  tableRowNoteTones,
   tableRowRules,
   tableRowVariants,
   type TableBodyProps,
@@ -598,6 +614,7 @@ export {
   type TableLayout,
   type TableMaxHeight,
   type TableProps,
+  type TableRowNoteTone,
   type TableRowProps,
   type TableRowRule,
   type TableRowVariant,

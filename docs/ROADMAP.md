@@ -1035,3 +1035,12 @@ column (`teisoro-pin-step-column.md`); `PersonPicker tileColumns`
 and `Select invalid` (`teisoro-select-invalid.md`). Staged as
 `@scalewing/react` 2.8.0 (no tokens release); next: review, merge, tag
 `react-v2.8.0`, run Release packages, then Teisoro pins react 2.8.0.
+
+Teisoro CAP-02, order to shelf, wave 1 (F-012 to F-016, the design canvas
+approved 2026-12-09): `DateTimeField` (`teisoro-date-time-field.md`),
+`TableRow` `note`, `noteTone` and `nested` (`teisoro-table-row-note.md`),
+`FigureChange` (`teisoro-figure-change.md`), and `PickList onActiveChange`
+never a commit late (`teisoro-pick-list-active-change.md`). Staged as
+`@scalewing/react` 2.9.0 (no tokens release); next: review, merge, tag
+`react-v2.9.0`, run Release packages, then Teisoro pins react 2.9.0. Later,
+with F-016: `DataTable` `selection`, `ShelfLabel` and `LabelSheet`.

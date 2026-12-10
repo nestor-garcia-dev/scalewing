@@ -17,6 +17,9 @@ import { DocumentViewerSection } from './sections/document-viewer.js';
 import { SwitchSection } from './sections/switch.js';
 import { ActionBarSection } from './sections/action-bar.js';
 import { DateFieldSection } from './sections/date-field.js';
+import { DateTimeFieldSection } from './sections/date-time-field.js';
+import { FigureChangeSection } from './sections/figure-change.js';
+import { TableRowNotesSection } from './sections/table-row-notes.js';
 import { ButtonLinkSection } from './sections/button-link.js';
 import { CalendarButtonSection } from './sections/calendar-button.js';
 import { DateRangeButtonSection } from './sections/date-range-button.js';
@@ -468,6 +471,12 @@ export const catalog = [
     Section: DateFieldSection,
   },
   {
+    id: 'date-time-field',
+    label: 'DateTimeField',
+    group: 'controls',
+    Section: DateTimeFieldSection,
+  },
+  {
     id: 'calendar-button',
     label: 'CalendarButton',
     group: 'controls',
@@ -516,6 +525,12 @@ export const catalog = [
     label: 'FigureStrip',
     group: 'data',
     Section: FigureStripSection,
+  },
+  {
+    id: 'figure-change',
+    label: 'FigureChange',
+    group: 'data',
+    Section: FigureChangeSection,
   },
   {
     id: 'list-row-facts',
@@ -595,6 +610,12 @@ export const catalog = [
     label: 'Table selection',
     group: 'data',
     Section: TableSelectionSection,
+  },
+  {
+    id: 'table-row-notes',
+    label: 'Table: row notes and nested rows',
+    group: 'data',
+    Section: TableRowNotesSection,
   },
   {
     id: 'pagination',

@@ -11,11 +11,23 @@ import {
 } from '../../css/css-table-ledger.js';
 import { tableHiddenHeadingClass } from '../../css/css-table-hidden-heading.js';
 import {
+  tableCellNestedClass,
+  tableRowNoteClass,
+  tableRowNoteToneClass,
+} from '../../css/css-table-row-note.js';
+import { hasSlot } from '../slot.js';
+import { FirstCellBoundary, useFirstCellParts } from './first-cell.js';
+import {
+  assertHiddenLabel,
+  assertPress,
+  assertSort,
+  CellContent,
+} from './TableCellContent.js';
+import {
   assertTableColumnWidth,
   tableColumnWidthClass,
   type TableColumnWidth,
 } from './table-layout.js';
-import { tabStop } from '../../tab-stop.js';
 
 export type { TableColumnWidth };
 
@@ -89,51 +101,6 @@ export type TableCellProps = (
   onPress?: () => void;
 };
 
-const tableSorts: readonly TableSort[] = ['ascending', 'descending', 'none'];
-
-/** A cell's press is a function, and never on a sortable header. */
-function assertPress(
-  onPress: (() => void) | undefined,
-  sort: TableSort | undefined,
-) {
-  if (onPress === undefined) return;
-  if (typeof onPress !== 'function')
-    throw new TypeError('TableCell onPress is a function');
-  if (sort !== undefined)
-    throw new TypeError('TableCell onPress is not for a sortable header');
-}
-
-/** A hidden heading is a header cell with words and no control. */
-function assertHiddenLabel(
-  as: 'td' | 'th',
-  hidden: boolean,
-  sort: TableSort | undefined,
-  onPress: (() => void) | undefined,
-) {
-  if (!hidden) return;
-  if (as !== 'th')
-    throw new TypeError(
-      'TableCell labelVisuallyHidden is for a header cell (as="th")',
-    );
-  if (sort !== undefined || onPress !== undefined)
-    throw new TypeError('A visually hidden heading cannot be pressed');
-}
-
-/** `sort` and `onSort` come together, on a header cell, with a known value. */
-function assertSort(
-  as: 'td' | 'th',
-  sort: TableSort | undefined,
-  onSort: (() => void) | undefined,
-) {
-  if (sort === undefined && onSort === undefined) return;
-  if (as !== 'th')
-    throw new TypeError('TableCell sort is for a header cell (as="th")');
-  if (sort === undefined || typeof onSort !== 'function')
-    throw new TypeError('TableCell sort and onSort are passed together');
-  if (!tableSorts.includes(sort))
-    throw new RangeError(`Unknown TableCell sort: ${String(sort)}`);
-}
-
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
   function TableCell(
     {
@@ -158,6 +125,9 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
     assertHiddenLabel(as, labelVisuallyHidden, sort, onPress);
     assertTableColumnWidth(width);
     assertTableCellTone(tone);
+    // Set only on a row's first cell by its TableRow (`note`, `nested`).
+    const { parts: first, drawsNote } = useFirstCellParts();
+    const noted = drawsNote && first !== null && hasSlot(first.note);
     const Component = as;
     const alignmentClass = numeric
       ? 'sw-table-numeric'
@@ -175,37 +145,31 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
           truncate && 'sw-table-clip',
           tone && `sw-table-tone-${tone}`,
           width && tableColumnWidthClass(width),
+          first?.nested && tableCellNestedClass,
           className,
         )}
         {...rest}
       >
-        {sort !== undefined && onSort ? (
-          <button
-            className="sw-table-sort"
-            onClick={onSort}
-            tabIndex={tabStop}
-            type="button"
+        <FirstCellBoundary>
+          <CellContent
+            labelVisuallyHidden={labelVisuallyHidden}
+            onPress={onPress}
+            onSort={onSort}
+            sort={sort}
           >
             {children}
+          </CellContent>
+          {noted ? (
             <span
-              aria-hidden="true"
-              className={cx('sw-table-sort-glyph', `sw-table-sort-${sort}`)}
-            />
-          </button>
-        ) : onPress ? (
-          <button
-            className="sw-table-action"
-            onClick={onPress}
-            tabIndex={tabStop}
-            type="button"
-          >
-            {children}
-          </button>
-        ) : labelVisuallyHidden ? (
-          <span className="sw-sr-only">{children}</span>
-        ) : (
-          children
-        )}
+              className={cx(
+                tableRowNoteClass,
+                tableRowNoteToneClass(first.noteTone),
+              )}
+            >
+              {first.note}
+            </span>
+          ) : null}
+        </FirstCellBoundary>
       </Component>
     );
   },

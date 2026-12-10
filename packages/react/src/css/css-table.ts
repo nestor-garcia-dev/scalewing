@@ -60,6 +60,10 @@ import {
   tableNoteClassCatalog,
 } from './css-table-note.js';
 import {
+  cssTableRowNoteClasses,
+  tableRowNoteClassCatalog,
+} from './css-table-row-note.js';
+import {
   cssTableSortClasses,
   tableSortClassCatalog,
 } from './css-table-sort.js';
@@ -159,6 +163,8 @@ ${cssTableRowRuleClasses()}
 
 ${cssTableNoteClasses()}
 
+${cssTableRowNoteClasses()}
+
 ${cssTableFooterClasses()}
 
 ${cssTablePagePinClasses()}
@@ -193,6 +199,7 @@ export function tableClassCatalog(): string[] {
     ...tableTotalRowClassCatalog(),
     ...tableRowRuleClassCatalog(),
     ...tableNoteClassCatalog(),
+    ...tableRowNoteClassCatalog(),
     ...tableFooterClassCatalog(),
     ...tablePagePinClassCatalog(),
     ...tableBoundedClassCatalog(),
