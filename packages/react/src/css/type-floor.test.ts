@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { cssFieldClasses } from './css-field.js';
 import { cssKeyCapClasses } from './css-key-cap.js';
+import { cssLabelSheetClasses } from './css-label-sheet.js';
+import { cssShelfLabelClasses } from './css-shelf-label.js';
 import { generateStylesheet } from './stylesheet.js';
 
 /** The smallest words Scalewing draws: a caption's 13 px. */
@@ -30,5 +32,17 @@ describe('the type floor', () => {
     expect(cssKeyCapClasses()).toMatch(
       new RegExp(`\\.sw-key-cap \\{[^}]*font-size: ${floor}px;`),
     );
+  });
+
+  it('states print type in points only on paper: a shelf label and its sheet', () => {
+    const paper = cssShelfLabelClasses() + cssLabelSheetClasses();
+    const rest = generateStylesheet()
+      .replace(cssShelfLabelClasses(), '')
+      .replace(cssLabelSheetClasses(), '');
+    expect(paper).toMatch(
+      /font-size: \d+(\.\d+)?pt;|--sw-shelf-label-name: \d+(\.\d+)?pt;/,
+    );
+    expect(rest).not.toMatch(/font-size: [\d.]+pt/);
+    expect(rest).not.toMatch(/: [\d.]+pt;/);
   });
 });

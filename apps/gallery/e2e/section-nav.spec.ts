@@ -297,10 +297,8 @@ test('SectionNav item tag follows the label in a row, sits at the end of a side 
   const parts = () =>
     hides.evaluate((link) => {
       const range = document.createRange();
-      // The label's words: the link's first text node (after its glyph).
-      const label = [...link.childNodes].find(
-        (node) => node.nodeType === Node.TEXT_NODE,
-      )!;
+      // The label's words, in their own span after the glyph.
+      const label = link.querySelector('.sw-section-nav-label')!;
       range.selectNodeContents(label);
       const words = range.getBoundingClientRect();
       const box = link.getBoundingClientRect();

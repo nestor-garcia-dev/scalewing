@@ -32,6 +32,8 @@ import {
   Field,
   FigureChange,
   FileField,
+  LabelSheet,
+  ShelfLabel,
   KeyCap,
   PickList,
   PinField,

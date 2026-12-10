@@ -20,6 +20,11 @@ export type TableSelectCellProps = {
    * the header row, so put one in the header too.
    */
   as?: 'td' | 'th';
+  /**
+   * Rows the cell spans, such as both rows of a header whose columns sit
+   * under group headers.
+   */
+  rowSpan?: number;
 };
 
 /**
@@ -40,6 +45,7 @@ export const TableSelectCell = forwardRef<
     indeterminate = false,
     label,
     onCheckedChange,
+    rowSpan,
   },
   ref,
 ) {
@@ -52,6 +58,7 @@ export const TableSelectCell = forwardRef<
     <Component
       ref={ref}
       className={tableSelectCellClass}
+      rowSpan={rowSpan}
       scope={as === 'th' ? 'col' : undefined}
     >
       <Checkbox

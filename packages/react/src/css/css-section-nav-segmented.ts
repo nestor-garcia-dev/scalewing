@@ -1,3 +1,4 @@
+import { breakpointQuery, type Breakpoint } from './breakpoints.js';
 import {
   pillShapeDeclarations,
   raisedItemDeclarations,
@@ -9,6 +10,49 @@ import {
 import { quietFill } from './quiet-fill.js';
 
 export const sectionNavSegmentedClass = 'sw-section-nav-segmented';
+
+/** A link's own words, apart from its glyph, count and tag. */
+export const sectionNavLabelClass = 'sw-section-nav-label';
+
+/** The class that has a segmented row fill its column below a breakpoint. */
+export function sectionNavFullWidthClass(breakpoint: Breakpoint): string {
+  return `sw-section-nav-full-below-${breakpoint}`;
+}
+
+/*
+ * `fullWidthBelow`: below the breakpoint the track fills its column and
+ * shares it equally among its links (SegmentedControl's full-width grid),
+ * so the row never scrolls; a link's label ends in an ellipsis past its
+ * share, on the label's own box (an anonymous flex item cannot clip), and
+ * the link's name keeps the whole label. A share pads its link a space-2
+ * step, as SegmentedControl's small track does. Five
+ * classes deep, after the segmented rules that size it to its links.
+ */
+function fullWidthRules(): string {
+  const nav = `.sw-section-nav.${sectionNavSegmentedClass}.${sectionNavFullWidthClass('md')}`;
+  return `@media ${breakpointQuery('below', 'md')} {
+  ${nav} { width: 100%; }
+  ${nav} .sw-section-nav-list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    overflow-x: visible;
+    width: 100%;
+  }
+  ${nav} .sw-section-nav-list > li { min-width: 0; }
+  [data-theme] ${nav} .sw-section-nav-link {
+    justify-content: center;
+    min-width: 0;
+    padding-inline: var(--sw-space-2);
+    width: 100%;
+  }
+  ${nav} .${sectionNavLabelClass} {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}`;
+}
 
 /*
  * `segmented`: a page's views on SegmentedControl's raised track
@@ -79,9 +123,15 @@ ${raisedPillDarkDeclarations()}
   ${nav} .sw-section-nav-list { border: 1px solid CanvasText; }
   [data-theme] ${nav} .sw-section-nav-link[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
   [data-theme] ${nav} .sw-section-nav-link[aria-current]:focus-visible { outline: 3px solid CanvasText; outline-offset: -3px; }
-}`;
+}
+
+${fullWidthRules()}`;
 }
 
 export function sectionNavSegmentedClassCatalog(): string[] {
-  return [sectionNavSegmentedClass];
+  return [
+    sectionNavSegmentedClass,
+    sectionNavFullWidthClass('md'),
+    sectionNavLabelClass,
+  ];
 }

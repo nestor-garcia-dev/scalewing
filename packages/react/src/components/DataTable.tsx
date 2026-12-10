@@ -17,11 +17,13 @@ import {
   isPaged,
   nameOf,
   rowParts,
+  selectionOf,
   wideFlush,
 } from './data-table/data-table-parts.js';
 import { assertColumnGroups } from './data-table/header-runs.js';
 import { totalItem } from './data-table/phone-line.js';
 import { type DataTablePhonePlan, phonePlan } from './data-table/phone-plan.js';
+import { type DataTableSelectionParts } from './data-table/selection.js';
 import { Pagination } from './Pagination.js';
 import { Stack } from './Stack.js';
 import { Text } from './Text.js';
@@ -40,6 +42,7 @@ export type {
   DataTableScrollNote,
   DataTableTotalProps,
 } from './data-table/data-table-types.js';
+export type { DataTableSelection } from './data-table/selection.js';
 
 /** How many rows a table with a total shows before the rest scroll in it. */
 export const dataTableMaxRows = 12;
@@ -67,9 +70,11 @@ function TotalTable<Row>({
   plan,
   total,
   props,
+  selection,
 }: {
   phone: boolean;
   plan: DataTablePhonePlan<Row>;
+  selection: DataTableSelectionParts<Row> | undefined;
   /** The total's slots and title (`totalItem`); none draws no total. */
   total: DataTableListRow | undefined;
   props: DataTableTotalProps<Row>;
@@ -81,7 +86,7 @@ function TotalTable<Row>({
         {(phone ? scrollNote.list : scrollNote.table)(rows.length)}
       </Text>
     ) : null;
-  const shared = { ...rowParts(props), rows, maxRows };
+  const shared = { ...rowParts(props), rows, maxRows, selection };
   return withLine(
     phone ? (
       <DataTablePhone
@@ -110,10 +115,12 @@ function PagedTable<Row>({
   phone,
   plan,
   props,
+  selection,
 }: {
   phone: boolean;
   plan: DataTablePhonePlan<Row>;
   props: DataTablePagedProps<Row>;
+  selection: DataTableSelectionParts<Row> | undefined;
 }) {
   const { pages, labels, rangeLabel, listedLabel } = props;
   const failed =
@@ -122,7 +129,7 @@ function PagedTable<Row>({
         {labels.moreFailed}
       </Text>
     ) : null;
-  const shared = rowParts(props);
+  const shared = { ...rowParts(props), selection };
   if (phone)
     return (
       <Stack gap={3}>
@@ -192,6 +199,10 @@ function PagedTable<Row>({
  * widths; `currentRowKey` marks one row current on a wide screen. `inCard`
  * sets the wide table flush with a card's padding and a phone's rows with no
  * panel; `flush`, when given, decides the wide table's flush on its own.
+ * `selection` adds a check column on a wide screen (the header's box
+ * chooses every key the list holds, across its pages, and is mixed while
+ * only some are) and a box at each row's end on a phone, under the
+ * header's box; the consumer holds the chosen keys and their count.
  * Roles a phone cannot draw, a blank group label and a total row's title
  * given twice or not at all throw a `RangeError` on every render; a row's
  * values that break its roles throw when a phone draws the row.
@@ -199,6 +210,7 @@ function PagedTable<Row>({
 export function DataTable<Row>(props: DataTableProps<Row>) {
   assertColumnGroups(props.columns);
   const plan = phonePlan(props);
+  const selection = selectionOf(props);
   const phone = useMediaQuery(belowMd, false);
   if (!isPaged(props)) {
     const total =
@@ -206,12 +218,22 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
         ? undefined
         : totalItem(props.columns, plan, props.total);
     if (props.rows.length === 0) return <Empty words={props.empty} />;
-    return <TotalTable phone={phone} plan={plan} props={props} total={total} />;
+    return (
+      <TotalTable
+        phone={phone}
+        plan={plan}
+        props={props}
+        selection={selection}
+        total={total}
+      />
+    );
   }
   const { pages } = props;
   if (pages.status === 'loading') return <>{props.loading}</>;
   if (pages.status === 'error') return <>{props.error}</>;
   if ((phone ? pages.listed : pages.rows).length === 0)
     return <Empty words={props.empty} />;
-  return <PagedTable phone={phone} plan={plan} props={props} />;
+  return (
+    <PagedTable phone={phone} plan={plan} props={props} selection={selection} />
+  );
 }

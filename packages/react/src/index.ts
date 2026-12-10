@@ -283,6 +283,23 @@ export {
   lineChartCurves,
 } from './components/LineChart.js';
 export {
+  LabelSheet,
+  labelSheetLayouts,
+  type LabelSheetLayout,
+  type LabelSheetProps,
+} from './components/LabelSheet.js';
+export { isShelfBarcode } from './barcode.js';
+export { tagsPerSheet } from './css/label-geometry.js';
+export {
+  ShelfLabel,
+  shelfLabelMaxLines,
+  shelfLabelSizes,
+  type ShelfLabelPrice,
+  type ShelfLabelProps,
+  type ShelfLabelSize,
+  type ShelfLabelUnitPrice,
+} from './components/ShelfLabel.js';
+export {
   DataBar,
   type DataBarProps,
   type DataBarTone,
@@ -301,6 +318,7 @@ export {
   type DataTablePhoneRole,
   type DataTableProps,
   type DataTableScrollNote,
+  type DataTableSelection,
   type DataTableTotalProps,
 } from './components/DataTable.js';
 export {

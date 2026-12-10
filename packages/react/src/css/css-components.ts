@@ -75,6 +75,8 @@ import { cssStatTileClasses } from './css-stat-tile.js';
 import { cssFigureStripClasses } from './css-figure-strip.js';
 import { cssStatTileChangeClasses } from './css-stat-tile-change.js';
 import { cssFigureChangeClasses } from './css-figure-change.js';
+import { cssShelfLabelClasses } from './css-shelf-label.js';
+import { cssLabelSheetClasses } from './css-label-sheet.js';
 import { cssDescriptionListClasses } from './css-description-list.js';
 import { cssTabsClasses } from './css-tabs.js';
 import { cssResponsiveClasses } from './css-responsive.js';
@@ -312,6 +314,10 @@ ${cssStatTileClasses()}
 ${cssStatTileChangeClasses()}
 
 ${cssFigureChangeClasses()}
+
+${cssShelfLabelClasses()}
+
+${cssLabelSheetClasses()}
 
 ${cssFigureStripClasses()}
 

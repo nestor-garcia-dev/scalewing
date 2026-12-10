@@ -4,6 +4,7 @@ import { type AccessibleName } from '../../accessible-name.js';
 import { type TableCellTone } from '../../css/css-table-ledger.js';
 import { type ListRowProps } from '../ListRow.js';
 import { type TableColumnWidth, type TableSort } from '../table/TableCell.js';
+import { type DataTableSelection } from './selection.js';
 
 /**
  * One column: its heading, each row's cell and the total under it. On a
@@ -199,6 +200,14 @@ export type DataTableBaseProps<Row> = AccessibleName & {
    * flush). Left out, `inCard` decides. A phone's rows never read it.
    */
   flush?: boolean;
+  /**
+   * Row selection: a check column before the first on a wide screen (each
+   * row's box, a chosen row drawn `TableRow selected`, and the header's
+   * box, mixed while only some rows are chosen), and on a phone a box at
+   * each row's end (its `action`) under the header's box, drawn with its
+   * name. Each box is a native checkbox, so Space toggles it.
+   */
+  selection?: DataTableSelection<Row>;
 };
 
 /**
@@ -235,6 +244,8 @@ export type DataTablePagedProps<Row> = DataTableBaseProps<Row> & {
   loading: ReactNode;
   /** Shown when the first page failed, such as the words and a retry. */
   error: ReactNode;
+  /** A page holds only its rows, so the selection names every key the list holds. */
+  selection?: DataTableSelection<Row> & { keys: readonly string[] };
   rows?: never;
   total?: never;
 };

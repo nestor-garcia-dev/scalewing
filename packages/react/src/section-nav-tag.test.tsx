@@ -50,6 +50,7 @@ describe('SectionNav item tag', () => {
     });
     const parts = [...hides.children].map((node) => node.className);
     expect(parts).toEqual([
+      'sw-section-nav-label',
       'sw-sr-only',
       'sw-section-nav-count',
       'sw-section-nav-tag',

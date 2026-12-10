@@ -16,7 +16,11 @@ import {
   sectionNavScrollClass,
   type SectionNavOverflow,
 } from '../css/css-section-nav-scroll.js';
-import { sectionNavSegmentedClass } from '../css/css-section-nav-segmented.js';
+import {
+  sectionNavFullWidthClass,
+  sectionNavLabelClass,
+  sectionNavSegmentedClass,
+} from '../css/css-section-nav-segmented.js';
 import { tabStop } from '../tab-stop.js';
 import { plainPress } from './link-press.js';
 import { CurrentInTrack } from './CurrentInTrack.js';
@@ -99,6 +103,14 @@ export type SectionNavProps = AccessibleName & {
    * `scroll` is for `filled` rows only.
    */
   overflow?: SectionNavOverflow;
+  /**
+   * Below this breakpoint a `segmented` row fills its column and its links
+   * share the width equally, as `SegmentedControl fullWidthBelow`, instead
+   * of scrolling sideways; a label longer than its share ends in "…" (the
+   * link's name keeps the whole label). Keep the labels short enough to
+   * fit a phone. Only with `appearance="segmented"`.
+   */
+  fullWidthBelow?: Breakpoint;
 };
 
 function assertBreakpoint(verticalFrom: Breakpoint | undefined) {
@@ -124,6 +136,7 @@ export function SectionNav({
   onNavigate,
   overflow = 'wrap',
   verticalFrom,
+  fullWidthBelow,
   ...label
 }: SectionNavProps) {
   const segmented = appearance === 'segmented';
@@ -140,6 +153,12 @@ export function SectionNav({
     throw new RangeError(
       'SectionNav segmented is one row; it takes no verticalFrom',
     );
+  if (fullWidthBelow !== undefined && !breakpoints.includes(fullWidthBelow))
+    throw new RangeError(
+      `Unknown SectionNav fullWidthBelow: ${String(fullWidthBelow)}`,
+    );
+  if (fullWidthBelow !== undefined && !segmented)
+    throw new RangeError('SectionNav fullWidthBelow is for a segmented row');
   if (segmented && items.some((item) => hasSlot(item.tag)))
     throw new RangeError(
       'SectionNav segmented is a row of views; its items take no tag',
@@ -152,6 +171,7 @@ export function SectionNav({
         verticalFrom && sectionNavVerticalClass(verticalFrom),
         appearance === 'filled' && 'sw-section-nav-filled',
         segmented && sectionNavSegmentedClass,
+        fullWidthBelow && sectionNavFullWidthClass(fullWidthBelow),
         scroll && sectionNavScrollClass,
       )}
       {...label}
@@ -188,7 +208,7 @@ export function SectionNav({
                   {item.icon}
                 </span>
               ) : null}
-              {item.label}
+              <span className={sectionNavLabelClass}>{item.label}</span>
               {item.count ? (
                 <>
                   {item.countLabel ? (

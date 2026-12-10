@@ -1044,3 +1044,17 @@ never a commit late (`teisoro-pick-list-active-change.md`). Staged as
 `@scalewing/react` 2.9.0 (no tokens release); next: review, merge, tag
 `react-v2.9.0`, run Release packages, then Teisoro pins react 2.9.0. Later,
 with F-016: `DataTable` `selection`, `ShelfLabel` and `LabelSheet`.
+
+Teisoro CAP-02, order to shelf, wave 1 part 2 (F-016 and F-018, the same
+canvas): `DataTable` `selection` (`teisoro-data-table-selection.md`),
+`ShelfLabel` (`teisoro-shelf-label.md`), `LabelSheet`
+(`teisoro-label-sheet.md`), and `SectionNav` segmented `fullWidthBelow`
+(`teisoro-section-nav-full-width.md`). Staged for the next `@scalewing/react`
+minor by `.changeset/order-to-shelf-wave1-2.md` (no tokens release); next:
+Bar Raiser review, merge, `pnpm changeset version`, tag, Release packages,
+then Teisoro pins that version. Still to prove on the owner's printers and
+an iPad (Teisoro's call 8): a Letter sheet at Actual size meets its cut
+lines; the tags' bars scan on the store's printers and scanners; the
+labels' fit, measured under screen layout, holds in print (a name a printer
+wraps differently is checked on the store's printers); the roll prints
+through the lane service, not the browser.
