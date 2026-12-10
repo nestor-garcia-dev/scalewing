@@ -6,7 +6,10 @@ import { Select } from '../Select.js';
 import { MonthStep } from '../calendar/MonthStep.js';
 
 export type CalendarHeaderProps = {
-  labels: DateFieldLabels;
+  labels: Pick<
+    DateFieldLabels,
+    'previousMonth' | 'nextMonth' | 'month' | 'year'
+  >;
   locale: string;
   max?: string;
   min?: string;

@@ -60,9 +60,11 @@ import {
   LiveRegion,
   MarkdownView,
   DenominationGrid,
+  FigureChange,
   FilterChips,
   Grid,
   DateField,
+  DateTimeField,
   Field,
   FileField,
   PinField,
@@ -1082,6 +1084,19 @@ A ledger read across as well as down takes `Table` `columnRules` (a hairline at 
 
 `TableRow` `current` (opt-in) is the one row a person is on, such as the last line scanned: a quiet accent tint edge to edge (its muted words darkened to keep 4.5:1; a Highlight outline in forced colours) and `aria-current="true"`. In a bounded table it is scrolled into view when it becomes the current row, and kept there when the region changes height unless the person had scrolled it away, clear of the pinned header and footer; the page never scrolls. A row that stays current does not scroll again, such as the same line scanned twice. It works with `pressable`. Unlike `selected`, it is a place, not a choice: mark one row at a time.
 
+`TableRow` `note` (opt-in, a ReactNode) is one quiet line under the row's first cell, the first after a `TableSelectCell` (fragments are looked into), such as a deal and its saving or "Waiting for its item": inside that cell, after its content and outside its `onPress` button, so the row stays one row (a press, a choice or a removal takes it with its line), the action's name stays the row's name and the line is read with the cell. It is in the data type (13 px, weight 500, tabular figures) in `noteTone`: `muted` (the default), `success` or `warning` (`TableRowNoteTone`, `tableRowNoteTones`). The words carry the meaning, never the colour alone. On the current row's tint a toned note moves toward the text colour, on a pressable row's quiet fill it reads as text, and a struck row mutes it. The success and muted notes keep 4.5:1 on the surface in every palette; the warning note is the palette's warning, under 4.5:1 in harvest light, as any warning text there. A table inside the first cell gets no note. Should the first child be a component that draws several cells, only the first of them draws the note (its words reach the page once), and only the first is indented when nested. Adding or removing `note` or `nested` never remounts the row's cells, so the focus in a cell stays. `TableRow` `nested` (opt-in) is a row that belongs to the row above, such as a coupon under its line: its first cell (the same cell) sits a space-5 step further in, in every density and in a flush table (`sw-table-cell-nested`), and nothing else changes, so it is chosen, pressed, made current and removed as any row; its words say what it is. It is for a `variant="default"` row (a batch's items under a row header are `variant="sub"`); with another variant it throws a `TypeError`, and an unknown `noteTone` a `RangeError`. Classes `sw-table-row-note`, `sw-table-row-note-<tone>`.
+
+```tsx
+<TableRow note="2 for $5.00 · You save $0.38" noteTone="success" pressable current={id === currentId}>
+  <TableCell onPress={() => choose(id)}>Tortillas 30 ct</TableCell>
+  <TableCell numeric>5.00</TableCell>
+</TableRow>
+<TableRow nested note="Waiting for its item" pressable>
+  <TableCell onPress={() => choose(couponId)}>Manufacturer coupon</TableCell>
+  <TableCell numeric>−0.50</TableCell>
+</TableRow>
+```
+
 `TableCell` `labelVisuallyHidden` (opt-in, `as="th"` in a `TableHeader`, not with `sort` or `onPress`) keeps a column heading for assistive technology without drawing its words; the column keeps its `width`. A header row whose headings are all hidden takes no room.
 
 ```tsx
@@ -1417,7 +1432,7 @@ Use `LiveRegion` rather than your own `role="status"` or `aria-live` whenever wo
 </Inline>
 ```
 
-`PickList` is a field over an always-open list to pick one row from, such as an item by its name in a `Dialog` whose footer adds it. `label` names the field and the list (drawn unless `labelVisuallyHidden`), `query` and `onQueryChange` are its words, and `items` (`PickListItem`: `id`, `label`, optional `description` and `end` value) are the rows the consumer filters from them, best match first. Focus stays in the field: the first row is active (drawn in the quiet accent tint of a `Table`'s current row, its description and end value in the text colour), ↑ and ↓ move it (wrapping), Enter or a press calls `onPick(id)`, and typing starts over at the first row. `onActiveChange(id | undefined)` follows the active row for a footer's own button; pass a stable function, such as a state setter. `emptyText` shows, and is announced, with no rows; `countText` is announced otherwise. The list keeps the height of `rows` one-line rows (1 to 12, 6 by default, at most 40 % of the window) whatever it holds, so the dialog does not move. `autoFocus` takes the focus on mount. Filter `items` in the same render as `query`; results that arrive late need no `items` until they match, so Enter never picks a row from older words. Words the consumer sets, such as a cleared query, start at the first row too. Blank words, repeated ids or a bad row count throw a `RangeError`.
+`PickList` is a field over an always-open list to pick one row from, such as an item by its name in a `Dialog` whose footer adds it. `label` names the field and the list (drawn unless `labelVisuallyHidden`), `query` and `onQueryChange` are its words, and `items` (`PickListItem`: `id`, `label`, optional `description` and `end` value) are the rows the consumer filters from them, best match first. Focus stays in the field: the first row is active (drawn in the quiet accent tint of a `Table`'s current row, its description and end value in the text colour), ↑ and ↓ move it (wrapping), Enter or a press calls `onPick(id)`, and typing starts over at the first row. `onActiveChange(id | undefined)` follows the active row for a footer's own button, such as a state setter, and is never a commit late: a key or pointer move calls it from its own handler, so the consumer's state changes in the same commit as the rows, and new rows or new words (which the consumer's render starts) call it from a layout effect, before the browser paints and before any press or key, so a footer never shows or picks the row before. Any function will do; the latest one passed is called. `emptyText` shows, and is announced, with no rows; `countText` is announced otherwise. The list keeps the height of `rows` one-line rows (1 to 12, 6 by default, at most 40 % of the window) whatever it holds, so the dialog does not move. `autoFocus` takes the focus on mount. Filter `items` in the same render as `query`; results that arrive late need no `items` until they match, so Enter never picks a row from older words. Words the consumer sets, such as a cleared query, start at the first row too. Blank words, repeated ids or a bad row count throw a `RangeError`.
 
 ```tsx
 <Dialog
@@ -1752,6 +1767,21 @@ The frame is centred at `SiteHeader`'s bar width with its gutters, so the naviga
 `StatTile` is one prominent figure with its label: a `label`, a consumer-formatted `value` (tabular figures; `tone` `accent`, `success`, `danger` or `warning` colours it), an optional `caption` under it and an optional `glyph` in a tinted circle. `emphasis="primary"` fills the one figure a page leads with in the accent. `appearance="plain"` (default `"card"`, `statTileAppearances`) drops the tile's surface, edge, radius and padding, top-aligned, for figures inside a card that already has them, such as four answers in a row divided by hairlines: compose a `Grid` and a vertical `Separator` before every tile but the first, hiding the one that would start a row below `md` (`Inline hideBelow="md"` around it). A plain tile cannot be `primary` (there is no surface to fill), and an unknown appearance throws a `RangeError`.
 
 `FigureStrip` is a period's figures as one card (the surface, a hairline, the large radius): `columns` (one to four, `FigureStripColumn`: `label`, `span` muted after it, `value` at the heading size in tabular numerals, `change`, StatTile's change line, and `secondary`, `FigureStripSecondary`: a `label`, up to two `values` and a `change`) and an optional `footer` (muted caption words under a hairline, such as what the figures are compared with). From `md` the columns are equal and divided by hairlines, each spanning four grid rows by subgrid (label, figure, change, secondary), so a column without a change keeps its secondary level with its neighbours'; the secondary sits under a hairline, its label taking the free width and its figures after it. One column fills the width, its secondary at the end beside the figure. Below `md` each column is a row: the label over the secondary at the start, the figure (at the title size) over its change at the end, hairlines between rows. Each column is a group named by its label and span. No columns or more than four, a blank label or value, a blank secondary label, more than two secondary figures and a change StatTile refuses throw a `RangeError`. Use StatTile for a figure on its own.
+
+`FigureChange` is one before-and-after figure, inline and on one line, for a table cell (a `TableCell numeric`, or a product's figure cell wrapping one) or the line under a field. `variant` is `arrow` (the default): the old figure muted, an arrow and the new one at weight 600 ("14.40 → 13.20"); `was`: one caption line under the field that holds the new figure, its arrow, the drawn `wasLabel` and the old figure ("↑ was 18.00"); or `struck`: the old figure muted and struck through (an `s` element), then the new one at weight 600, such as a regular price before the price paid. `from` is the old figure and `to` the new one (arrow and struck only), both in the consumer's format. `direction` (`up` or `down`; `figureChangeDirections`) colours up amber (warning) and down green (success): the new figure, or the whole was line, and gives a was line its ↑ or ↓; leave it out for a change that is neither (a margin), drawn without a tone. `directionLabel` (needed with `direction`) is a word said first and not drawn, such as "Up", so the direction is never the colour alone; `fromLabel` and `toLabel` are words said before each figure and not drawn ("from" and "to", "Regular" and "now"), needed on `arrow` and `struck` (the types and a `RangeError` say so), so assistive technology hears the old figure and the new one by name, not two numbers in a row. The arrows are decorative (`→` mirrored right to left), and the parts are apart by spaces, so the two figures are not run together when read or copied. `id` lets a field's `aria-describedby` name a was line. In a table's current row the tones move toward the text colour; on a pressable row's quiet fill they read as text; a struck row mutes them. Classes `sw-figure-change*`. A blank figure or word, a missing or stray part, or an unknown variant or direction throw a `RangeError`.
+
+```tsx
+<TableCell numeric>
+  <FigureChange from="14.40" to="13.20" direction="down" directionLabel="Down" fromLabel="from" toLabel="to" />
+</TableCell>
+
+<Field label="Case cost" numeric width="sm">
+  <input aria-describedby="cost-was" inputMode="decimal" value={cost} onChange={onCost} />
+</Field>
+<FigureChange id="cost-was" variant="was" from="24.00" wasLabel="was" direction="up" directionLabel="Up" />
+
+<FigureChange variant="struck" from="5.49" to="4.49" fromLabel="Regular" toLabel="now" />
+```
 
 `change` is how the value moved, on a line under it: `{ value, direction?, tone?, detail? }` (`StatTileChange`). `value` is the consumer's words with their sign ("+12.4%", "−0.6 pts", "4 → 66 units"); `direction` (`up`, `down` or `flat`, `statTileChangeDirections`) draws a decorative arrow before them; `tone` (`default`, `muted`, `success`, `danger` or `warning`, `statTileChangeTones`) colours the words and the arrow, and the consumer decides which move is good, since up is not always; `muted` is a change with nothing to compare. `detail` is muted words after them ("vs $12,340 last year"). The sign is in the words, so a move never rests on colour or the arrow alone. `secondary` is a second figure under a hairline after the caption, such as a margin under a total: `{ label?, value, change?, caption? }` (`StatTileSecondary`). A tile with either aligns to its top so a row of tiles lines up. `compactBelow="md"` is a phone form: below `md` a tighter tile, the value at the title size, and the caption and every change's `detail` left out (`display: none`, so assistive technology does not read them there either), so put nothing there the tile needs. Blank words, or an unknown direction, tone or breakpoint, throw a `RangeError`.
 
@@ -2360,6 +2390,43 @@ People type the date into a text entry in the locale's numeric order (`MM/DD/YYY
   labels={{ chooseDate: 'Elegir fecha', today: 'Hoy', clear: 'Borrar' }}
   value={fecha}
   onChange={setFecha}
+/>
+```
+
+`DateTimeField` is a day and a time in a time zone the consumer names, such as a store's, never the device's: `DateField`'s calendar beside the chosen day's times, and a typed entry. `timeZone` (required, an IANA name such as `America/New_York`) is the zone its today, its list of times and its words are in. `value` is '' (none), an ISO 8601 instant (any offset in; `onChange` gives UTC to the second, `2026-12-10T11:00:00Z`) or, only with `firstTimeLabel`, a day alone `YYYY-MM-DD`. `firstTimeLabel` names a first time above the rest, such as "Store opens" for a start or "Store closes" for an end: choosing it, or typing a day with no time, gives the day alone, so a date alone covers the whole day, and the consumer decides what time that is. `timeStep` (5, 10, 15, 20, 30, the default, or 60; `dateTimeFieldTimeSteps`) spaces the listed times. `min` and `max` are the first and last days (`YYYY-MM-DD`, in the zone) that may be chosen. `label`, `disabled`, `required`, `requiredMark`, `description`, `error`, `locale` and `weekStartsOn` are DateField's; `placeholder` is what the empty entry shows; `labels` (`DateTimeFieldLabels`) are DateField's words less its placeholder letters, plus `time`, the list's heading ("Time"), with `chooseDate` "Choose date and time" and `invalidEntry` "Enter a date and a time." by default.
+
+The entry shows the value in the locale's words on the zone's clock ("Thu, Dec 10, 2026 · 6:00 AM", "Wed, Dec 16, 2026 · Store closes"), always on the Gregorian calendar in Latin digits (so th-TH writes 2026, not the Buddhist year, and ar-EG writes 6:00), about 30 characters wide; text equal to those words is the value itself, unread. Typing changes nothing until Enter or leaving the field; then the words are read. The typed shapes it reads:
+
+- a day and a time: "dec 10 6am", "10 dic 18:00", "12/10 6:30 pm", "2026-12-10 06:00", "2026-12-10T06:00";
+- the field's own words, in any locale;
+- a whole ISO instant, as `value` is written ("2026-12-10T11:00:00Z");
+- a day alone: the first time with `firstTimeLabel`, otherwise the time the value had, on the new day; with no `firstTimeLabel` and no time in the field yet (an empty field), a day alone is refused, since it names no time;
+- the first time's words, with a day or alone (the value's day, or today);
+- a time alone: on the value's day, or the zone's today;
+- a weekday alone ("sat 6pm", "lunes 9:00"): the next such day, or today if it is that day.
+
+In a locale whose own time words it cannot read back once edited (fr-CA "18 h 30"; fi-FI, da-DK and id-ID "18.30"; ja, ko, zh-CN, zh-TW, he-IL and vi-VN; and the repeated hour in fa-IR and bn-BD, whose zone names hold spaces), an edited entry is refused with the invalid-entry words, never read as a wrong value; text left as shown is still the value, and "2026-12-10 18:30" reads in every locale.
+
+Month and weekday names are the locale's or English, whatever the case and accents ("mar" in Spanish is March beside a day and Tuesday alone); numbers follow the locale's order; a joining word of three letters or fewer ("de", "at", "las") says nothing. A day with no year is the coming one, since a start or an end looks forward, unless that day was in the last 30 days, which a correction may mean: on Dec 9, "jan 5" is next January, "dec 1" this Dec 1, "nov 1" next November, and "feb 29" the next leap day. A zone name after a time must be the one in force then ("1:30 AM EST" picks the second 1:30 of a fall-back night); one that is not ("6am EST" in July, any name in a skipped hour) makes the words no value. Words that form no value stay, marked invalid with `labels.invalidEntry`, and block a form's submission (as a day outside `min` and `max` does, with `labels.outOfRange`).
+
+The calendar button opens a dialog on the top layer: the calendar (month steps, month and year, the grid, Clear on an optional field and Today) beside the chosen day's times, a listbox that is one Tab stop (↑ ↓, Page Up, Page Down, Home and End move its active row; Enter, Space or a press chooses). It opens on the value's day with its time in the middle of the list (an empty field opens on today with no day selected). Choosing the value's own day again changes nothing; a day chosen keeps the value's time on that day (or gives the day alone with a first time; with neither it waits for a time) and moves the focus to the times; a time chosen sets the value, closes the dialog and returns the focus to the button; Escape closes it. The list follows the zone's clock on that day: a time the clocks skip (spring forward) is not listed, and typed it moves forward by the gap (2:30 is 3:30); a time they repeat (fall back) is listed twice, each with the zone's short name ("1:30 AM EDT", "1:30 AM EST"), and typed it is the first unless a zone name follows it. Below `md` the times sit under the calendar, four rows tall. A chosen time is the accent fill; rows are 44 px on a coarse pointer. Classes `sw-date-time-field*` (it reuses DateField's `sw-date-field-*`). An unknown zone or step, a value that is none of the three shapes (or a day alone without `firstTimeLabel`), a blank `firstTimeLabel` or label word, or inverted bounds throw a `RangeError`.
+
+```tsx
+<DateTimeField
+  label="Starts"
+  timeZone={store.timeZone}
+  firstTimeLabel="Store opens"
+  value={starts}
+  onChange={setStarts}
+/>
+<DateTimeField
+  label="Termina"
+  locale="es"
+  timeZone={store.timeZone}
+  firstTimeLabel="Cierra la tienda"
+  labels={{ chooseDate: 'Elegir fecha y hora', time: 'Hora', today: 'Hoy', clear: 'Borrar' }}
+  value={ends}
+  onChange={setEnds}
 />
 ```
 

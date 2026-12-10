@@ -10,8 +10,8 @@ export type TypedEntryProps = {
   /** The field's label element, which describes the calendar button. */
   labelId: string;
   describedBy: string | undefined;
-  entry: DateEntry;
-  placeholder: string;
+  entry: Pick<DateEntry, 'text' | 'change' | 'check'>;
+  placeholder: string | undefined;
   /** The calendar button's name, `labels.chooseDate`. */
   toggleName: string;
   disabled: boolean;

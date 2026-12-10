@@ -2,6 +2,7 @@ import {
   forwardRef,
   type HTMLAttributes,
   type MouseEvent,
+  type ReactNode,
   useImperativeHandle,
   useRef,
 } from 'react';
@@ -13,10 +14,16 @@ import {
   type TableRowRule,
   type TableRowVariant,
 } from '../../css/css-table-ledger.js';
+import {
+  assertTableRowNoteTone,
+  type TableRowNoteTone,
+} from '../../css/css-table-row-note.js';
+import { hasSlot } from '../slot.js';
+import { withFirstCellParts } from './first-cell.js';
 import { rowPressAction } from './row-press.js';
 import { useCurrentInView } from './use-current-in-view.js';
 
-export type { TableRowRule, TableRowVariant };
+export type { TableRowNoteTone, TableRowRule, TableRowVariant };
 
 export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
   selected?: boolean;
@@ -70,13 +77,39 @@ export type TableRowProps = HTMLAttributes<HTMLTableRowElement> & {
    * as a native button's would, so keep the action safe to repeat.
    */
   pressable?: boolean;
+  /**
+   * One quiet line under the row's first cell (the first after a
+   * `TableSelectCell`), inside that cell: a deal and its saving, "Waiting
+   * for its item", "Sale price ended Dec 1". It is part of the row, so a
+   * press, a choice or a removal takes the row with it, and it is read
+   * with the first cell. Short words; nothing for a row without one.
+   */
+  note?: ReactNode;
+  /**
+   * The note's colour: `muted` (the default) for a quiet fact, `success`
+   * for good news such as a saving, `warning` for something to look at.
+   * The words carry the meaning, never the colour alone.
+   */
+  noteTone?: TableRowNoteTone;
+  /**
+   * A row that belongs to the row above, such as a coupon under its line:
+   * its first cell (the first after a `TableSelectCell`) is indented a
+   * space-5 step. It is chosen, pressed, made current and removed as any
+   * row is; its words say what it is. Only with `variant="default"`; a
+   * batch's items under a row header are `variant="sub"`.
+   */
+  nested?: boolean;
 };
 
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
   function TableRow(
     {
+      children,
       className,
       current = false,
+      nested = false,
+      note,
+      noteTone = 'muted',
       onClick,
       pressable = false,
       rule,
@@ -89,6 +122,10 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
   ) {
     assertTableRowVariant(variant);
     assertTableRowRule(rule);
+    assertTableRowNoteTone(noteTone);
+    if (nested && variant !== 'default')
+      throw new TypeError('TableRow nested is for a default row');
+    const noted = hasSlot(note);
     const rowRef = useRef<HTMLTableRowElement>(null);
     useImperativeHandle(ref, () => rowRef.current!, []);
     useCurrentInView(rowRef, current);
@@ -125,7 +162,15 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
         )}
         onClick={pressable || onClick ? press : undefined}
         {...rest}
-      />
+      >
+        {/* Always through the same wrapper, so a note or nesting coming or
+            going never remounts the row's cells (and loses their focus). */}
+        {withFirstCellParts(children, {
+          note: noted ? note : null,
+          noteTone,
+          nested,
+        })}
+      </tr>
     );
   },
 );

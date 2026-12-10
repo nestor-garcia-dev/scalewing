@@ -16,6 +16,7 @@ import { contextSwitcherClassCatalog } from './css-context-switcher.js';
 import { accordionClassCatalog } from './css-accordion.js';
 import { switchClassCatalog } from './css-switch.js';
 import { dateFieldClassCatalog } from './css-date-field.js';
+import { dateTimeFieldClassCatalog } from './css-date-time-field.js';
 import { calendarButtonClassCatalog } from './css-calendar-button.js';
 import { dateRangeClassCatalog } from './css-date-range.js';
 import { fileFieldClassCatalog } from './css-file-field.js';
@@ -51,6 +52,7 @@ import { docsLayoutClassCatalog } from './css-docs-layout.js';
 import { statTileClassCatalog } from './css-stat-tile.js';
 import { figureStripClassCatalog } from './css-figure-strip.js';
 import { statTileChangeClassCatalog } from './css-stat-tile-change.js';
+import { figureChangeClassCatalog } from './css-figure-change.js';
 import { descriptionListClassCatalog } from './css-description-list.js';
 import { tabsClassCatalog } from './css-tabs.js';
 import { responsiveClassCatalog } from './css-responsive.js';
@@ -162,6 +164,7 @@ export function utilityClassCatalog(): string[] {
     ...actionBarClassCatalog(),
     ...switchClassCatalog(),
     ...dateFieldClassCatalog(),
+    ...dateTimeFieldClassCatalog(),
     ...calendarButtonClassCatalog(),
     ...dateRangeClassCatalog(),
     ...listClassCatalog(),
@@ -194,6 +197,7 @@ export function utilityClassCatalog(): string[] {
     ...statTileClassCatalog(),
     ...figureStripClassCatalog(),
     ...statTileChangeClassCatalog(),
+    ...figureChangeClassCatalog(),
     ...descriptionListClassCatalog(),
     ...tabsClassCatalog(),
     ...filterChipsClassCatalog(),

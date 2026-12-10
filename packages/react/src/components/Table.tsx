@@ -24,10 +24,12 @@ export {
 } from './table/TableCell.js';
 export {
   TableRow,
+  type TableRowNoteTone,
   type TableRowProps,
   type TableRowRule,
   type TableRowVariant,
 } from './table/TableRow.js';
+export { tableRowNoteTones } from '../css/css-table-row-note.js';
 export {
   TableSelectCell,
   type TableSelectCellProps,

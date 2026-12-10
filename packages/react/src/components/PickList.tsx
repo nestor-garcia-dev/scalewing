@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useEffect, useId, useState } from 'react';
+import { type CSSProperties, useId, useState } from 'react';
 
 import { pickListRowsVariable } from '../css/css-pick-list.js';
 import { Field } from './Field.js';
@@ -45,7 +45,7 @@ export function PickList(props: PickListProps) {
     onRowPointerMove,
     reset,
     rowId,
-  } = useActiveRow({ listId, onChoose: pick, rows: items });
+  } = useActiveRow({ listId, onActiveChange, onChoose: pick, rows: items });
 
   // New words, typed or set by the consumer, start at the first row.
   const [shownQuery, setShownQuery] = useState(query);
@@ -55,10 +55,6 @@ export function PickList(props: PickListProps) {
   }
 
   const activeId = active?.id;
-  useEffect(() => {
-    onActiveChange?.(activeId);
-  }, [activeId, onActiveChange]);
-
   const status =
     items.length === 0 ? emptyText : (countText?.(items.length) ?? '');
 

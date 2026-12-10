@@ -28,7 +28,12 @@ export type PickListProps = {
   onPick: (id: string) => void;
   /**
    * The active row, as it changes and once at the start (`undefined` with
-   * no rows), for a footer button that picks it. Pass a stable function.
+   * no rows), for a footer button that picks it. Never a commit late: a
+   * key or pointer move calls it from its handler, so a state setter
+   * changes in the same commit as the rows; new rows or new words call it
+   * before the browser paints and before any press, so a footer never
+   * shows or picks the row before. Any function will do; the latest one
+   * passed is the one called.
    */
   onActiveChange?: (id: string | undefined) => void;
   /** Shown in the list's place, and announced, when there are no rows. */
