@@ -1,0 +1,16 @@
+Scalewing request from Teisoro.
+
+Status: accepted 2026-12-11 (Teisoro CAP-02, F-016's roll tags: the lane draws Scalewing's roll `ShelfLabel` on the label printer's whole dots); staged for the next `@scalewing/react` minor.
+Renderer: react
+Missing surface: `shelfBarcodeBars`, a shelf barcode's bars as data, and `--sw-shelf-label-foot-end`, the foot's room from the paper's end edge.
+Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: a thermal printer prints whole dots, so the lane redraws the label's bars on 4-dot modules. To know them it parsed the label's SVG path (`M{start} 0h{width}`) and view box, found the foot with `article > :last-child`, and pulled the foot into the padding with a hard-coded `-7pt` margin: all of them Scalewing's internals, any of which a patch could change.
+Existing surface this might already be: `isShelfBarcode` (a yes or no, not the bars); `--sw-shelf-label-bars-width` (the symbol's width, not the foot's end); the part class `sw-shelf-label-foot` (already public, so no new attribute is needed for the foot).
+Workaround I almost used: the internals above, or a second EAN/UPC encoder in the product (two encodings of one symbol).
+
+## Accepted API (2026-12-11)
+
+- `shelfBarcodeBars(digits): ShelfBarcodeBars | null`: `kind` (`upc-a`, `ean-13`), `modules` (the whole symbol with its light margins, 113), `quietStart` and `quietEnd` (9 and 9, or 11 and 7), and `bars` (`readonly ShelfBarcodeBar[]`, each one bar: its start and its width in modules, the start from the symbol's start edge, its light margin included; every field read-only). A 13-digit code starting with 0 reports `upc-a` with 9 and 9 margins. `kind` is derived from `barcodeQuietZones`' keys, so a new symbology is named once. `null` where `ShelfLabel` draws no bars: a case's ITF-14, or anything `isShelfBarcode` refuses (an EAN-8 or a UPC-E, another length, a wrong check digit). `ShelfLabel`'s own SVG is drawn from the same data (`shelf-barcode-bars.ts`), so the encoding is defined once.
+- `--sw-shelf-label-foot-end`: the foot's end from the paper's edge, set by each size to the label's inline padding (7pt on a tag and a roll tag, 48pt on a sign), so nothing moves by default. A consumer sets it on the label (more specific than the size's class) to move only the foot, always with a unit (`0pt`; a bare `0` makes the foot's `calc` invalid and it is silently dropped). The size rule also sets `--sw-shelf-label-padding-inline`, the padding the foot measures from; the size owns it and consumers do not set it. `--sw-shelf-label-bars-width` is now documented as consumer-settable.
+- No new classes, attributes, tokens or dependencies. The foot stays `sw-shelf-label-foot` and the symbol `sw-shelf-label-bars` (Scalewing's part classes are its hooks; it has no `data-part` convention).
+
+Evidence: `shelf-barcode-bars.test.ts` (UPC-A 074100012126 and EAN-13 7501031311309 against runs worked out apart from `barcode.ts`, the GTIN-13 of a UPC-A, nulls for an ITF-14, an EAN-8, a UPC-E and bad codes); `shelf-label.test.tsx` (the drawn path equals `shelfBarcodeBars`, the property's default per size and the foot's rule); `apps/gallery/e2e/order-to-shelf-wave2.spec.ts` (the roll tag's foot ends 7pt from the edge by default and at the edge with `0pt`); the gallery's ShelfLabel and LabelSheet screenshots unchanged pixel for pixel.

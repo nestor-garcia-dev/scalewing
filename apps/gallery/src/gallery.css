@@ -212,3 +212,12 @@
 .gallery-switcher-column {
   width: 15rem;
 }
+
+/*
+ * ShelfLabel's documented consumer property, set the way a consumer sets
+ * it (on the label, past the size's class): a roll tag whose foot reaches
+ * the paper's end edge, as a thermal printer's lane draws it.
+ */
+.gallery-foot-end > .sw-shelf-label {
+  --sw-shelf-label-foot-end: 0pt;
+}

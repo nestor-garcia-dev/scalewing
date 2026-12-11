@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import { axeViolations } from './axe-scan.js';
 
@@ -137,7 +137,7 @@ for (const colorScheme of schemes) {
     const section = await open(page, 'shelf-label', colorScheme);
     const box = section.getByTestId('shelf-label');
     const tags = box.getByRole('article');
-    await expect(tags).toHaveCount(12);
+    await expect(tags).toHaveCount(13);
     const seed = tags.first();
     await expect(seed).toHaveAccessibleName('Meadow Wild Bird Seed Mix');
     const seedBox = (await seed.boundingBox())!;
@@ -158,7 +158,7 @@ for (const colorScheme of schemes) {
       '1 00 12345 67891 9',
     );
     // Every part keeps inside its tag.
-    for (let index = 0; index < 12; index += 1) {
+    for (let index = 0; index < 13; index += 1) {
       const overflow = await tags
         .nth(index)
         .evaluate(
@@ -277,6 +277,44 @@ for (const colorScheme of schemes) {
     });
   });
 }
+
+test('ShelfLabel ends its foot --sw-shelf-label-foot-end from the paper’s edge', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-en');
+  /** The room between a label's end edge and its foot's end, in px. */
+  const footEnd = async (label: Locator) => {
+    const tag = (await label.boundingBox())!;
+    const foot = (await label
+      .locator(':scope > .sw-shelf-label-foot')
+      .boundingBox())!;
+    return tag.x + tag.width - (foot.x + foot.width);
+  };
+  const section = await open(page, 'shelf-label', 'light');
+  // By default a roll tag's own inline padding, 7pt.
+  const roll = section
+    .getByTestId('shelf-label')
+    .locator('.sw-shelf-label-roll')
+    .first();
+  expect(await footEnd(roll)).toBeCloseTo((7 * inch) / 72, 1);
+  // Set by a consumer to 0pt, the foot meets the edge.
+  const reaching = section
+    .getByTestId('shelf-label-foot-end')
+    .locator('.sw-shelf-label-roll');
+  expect(await footEnd(reaching)).toBeCloseTo(0, 1);
+  await reaching.screenshot({
+    path: testInfo.outputPath('shelf-label-foot-end.png'),
+  });
+  // A sign's default is its own padding, 48pt.
+  const sheet = await open(page, 'label-sheet', 'light');
+  await sheet
+    .getByTestId('label-sheet')
+    .getByRole('radio', { name: 'Signs' })
+    .click();
+  const sign = sheet.locator('.sw-shelf-label-sign').first();
+  await expect(sign).toBeVisible();
+  expect(await footEnd(sign)).toBeCloseTo((48 * inch) / 72, 1);
+});
 
 test('LabelSheet prints alone on Letter pages with no margin', async ({
   page,

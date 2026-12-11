@@ -75,11 +75,12 @@ export const shelfLabelBoxes: Record<ShelfLabelSize, LabelBox> = {
  * after it, a deal's step in the price's place, the small lines, the unit
  * price's figure and words, the department and day, the barcode's digits,
  * the flag's word and the flag's edge (a sign's banner is its line
- * height), the box's tag, and the label's padding. `nameLines` is how many
- * lines a name takes before it is cut.
+ * height), the box's tag, and the label's padding (its top, its sides
+ * and its bottom). `nameLines` is how many lines a name takes before it
+ * is cut.
  */
 export type ShelfLabelType = {
-  padding: string;
+  padding: { blockStart: number; inline: number; blockEnd: number };
   name: number;
   nameLine: number;
   nameLines: number;
@@ -103,7 +104,7 @@ export type ShelfLabelType = {
 
 export const shelfLabelType: Record<ShelfLabelSize, ShelfLabelType> = {
   letter: {
-    padding: '5pt 7pt 4.5pt',
+    padding: { blockStart: 5, inline: 7, blockEnd: 4.5 },
     name: 9.5,
     nameLine: 10.5,
     nameLines: 3,
@@ -125,7 +126,7 @@ export const shelfLabelType: Record<ShelfLabelSize, ShelfLabelType> = {
     box: 7.5,
   },
   roll: {
-    padding: '5pt 7pt 4.5pt',
+    padding: { blockStart: 5, inline: 7, blockEnd: 4.5 },
     name: 9,
     nameLine: 10,
     nameLines: 3,
@@ -147,7 +148,7 @@ export const shelfLabelType: Record<ShelfLabelSize, ShelfLabelType> = {
     box: 7.5,
   },
   sign: {
-    padding: '40pt 48pt',
+    padding: { blockStart: 40, inline: 48, blockEnd: 40 },
     name: 36,
     nameLine: 40.5,
     nameLines: 3,

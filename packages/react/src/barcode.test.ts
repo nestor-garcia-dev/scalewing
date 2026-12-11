@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  barRuns,
-  ean13Modules,
-  gs1CheckDigit,
-  readShelfBarcode,
-} from './barcode.js';
+import { ean13Modules, gs1CheckDigit, readShelfBarcode } from './barcode.js';
 
 /*
  * The GS1 tables typed here on their own, not read from barcode.ts, so a
@@ -155,16 +150,5 @@ describe('readShelfBarcode', () => {
     expect(() => readShelfBarcode('12345670')).toThrow(RangeError);
     expect(() => readShelfBarcode('03600029145X')).toThrow(/digits only/);
     expect(() => readShelfBarcode('')).toThrow(RangeError);
-  });
-});
-
-describe('barRuns', () => {
-  it('joins adjacent bars into one run each', () => {
-    expect(barRuns('1011001110')).toEqual([
-      { start: 0, width: 1 },
-      { start: 2, width: 2 },
-      { start: 6, width: 3 },
-    ]);
-    expect(barRuns('000')).toEqual([]);
   });
 });
