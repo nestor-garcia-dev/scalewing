@@ -1,0 +1,5 @@
+---
+'@scalewing/react': minor
+---
+
+`shelfBarcodeBars(digits)` gives the bars `ShelfLabel` draws for a code as data, in modules (`ShelfBarcodeBars`: `kind`, `modules`, `quietStart`, `quietEnd` and `bars`, each `ShelfBarcodeBar` one bar: its start and its width in modules; every field read-only), or `null` where it draws none (a case's 14 digits, or a code `isShelfBarcode` refuses). ShelfLabel's own SVG is drawn from the same data. `--sw-shelf-label-foot-end` is the room between the label's foot and the paper's end edge, each size's inline padding by default (7pt on a tag and a roll tag, 48pt on a sign), so a consumer moves the foot without a negative margin; it needs a unit (`0pt`, never a bare `0`). `--sw-shelf-label-bars-width`, already in the stylesheet, is now documented as one a consumer sets; `--sw-shelf-label-padding-inline` is the size's own, not for consumers. Additive: every label draws as before. No new classes, tokens or dependencies. Request: `docs/requests/teisoro-shelf-barcode-bars.md`.

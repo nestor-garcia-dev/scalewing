@@ -47,6 +47,9 @@ export const barcodeQuietZones = {
   'ean-13': { start: 11, end: 7 },
 } as const;
 
+/** The symbols drawn as bars, each named once here by its light margins. */
+export type BarredSymbolKind = keyof typeof barcodeQuietZones;
+
 /** Every symbol's width with its light margins: 113 modules for both kinds. */
 export const barcodeWidthInModules = 113;
 
@@ -92,7 +95,7 @@ export function ean13Modules(digits: string): string {
 /** A barcode as a shelf label draws it: bars with their digits, or the digits alone. */
 export type ShelfBarcode =
   | {
-      kind: 'upc-a' | 'ean-13';
+      kind: BarredSymbolKind;
       /** The 95 modules, '1' a bar. */
       modules: string;
       /** The digits as printed under the bars: "0 74100 01212 6", "7 501031 311309". */
@@ -166,22 +169,4 @@ export function isShelfBarcode(digits: string): boolean {
   } catch {
     return false;
   }
-}
-
-/** A run of adjacent bars: where it starts and how many modules wide. */
-export type BarRun = { start: number; width: number };
-
-/** The modules' bars as runs, each run one rectangle to draw. */
-export function barRuns(modules: string): BarRun[] {
-  const runs: BarRun[] = [];
-  let start = -1;
-  for (let index = 0; index <= modules.length; index += 1) {
-    const bar = modules[index] === '1';
-    if (bar && start < 0) start = index;
-    if (!bar && start >= 0) {
-      runs.push({ start, width: index - start });
-      start = -1;
-    }
-  }
-  return runs;
 }

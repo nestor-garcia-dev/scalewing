@@ -28,7 +28,8 @@ export {
  * name block with the price (or a deal's step) at its end, up to two
  * small lines with the department and the day at their end, and the foot
  * of the unit price's box and the code (the bars at their full width, so
- * the words beside them never squeeze them). The small lines come first:
+ * the words beside them never squeeze them), its end
+ * `--sw-shelf-label-foot-end` from the paper's edge. The small lines come first:
  * the department and the day take the room they leave, a line each.
  *
  * No part shrinks: a tag given more than it holds overflows, and
@@ -185,6 +186,7 @@ ${part('foot')} {
   flex: none;
   gap: ${points(m.partGap)};
   justify-content: space-between;
+  margin-inline-end: calc(var(--sw-shelf-label-foot-end) - var(--sw-shelf-label-padding-inline));
 }
 
 ${part('unit')} {

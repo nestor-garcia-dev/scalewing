@@ -7,6 +7,7 @@ import {
   isShelfBarcode,
   LabelSheet,
   ShelfLabel,
+  shelfBarcodeBars,
   type ShelfLabelProps,
 } from './index.js';
 import { generateStylesheet, utilityClassCatalog } from './css/stylesheet.js';
@@ -72,6 +73,27 @@ describe('ShelfLabel', () => {
     expect(d.endsWith('M103 0h1v40h-1z')).toBe(true);
     // A UPC-A has 30 bars; adjacent modules join, so fewer rectangles.
     expect(d.match(/M/g)!.length).toBe(30);
+  });
+
+  it('draws its bars from shelfBarcodeBars, the one encoding a consumer reads', () => {
+    for (const barcode of ['074100012126', '7501031311309']) {
+      cleanup();
+      render(<ShelfLabel {...water} barcode={barcode} />);
+      const svg = document.querySelector('svg.sw-shelf-label-bars')!;
+      const symbol = shelfBarcodeBars(barcode)!;
+      expect(svg.getAttribute('data-symbol')).toBe(symbol.kind);
+      expect(svg.getAttribute('viewBox')).toBe(`0 0 ${symbol.modules} 40`);
+      const drawn = [
+        ...svg
+          .querySelector('path')!
+          .getAttribute('d')!
+          .matchAll(/M(\d+) 0h(\d+)v40h-\2z/g),
+      ].map(([, start, width]) => ({
+        start: Number(start),
+        width: Number(width),
+      }));
+      expect(drawn).toEqual(symbol.bars);
+    }
   });
 
   it('draws a deal in the price’s place, a sale’s flag, a box’s tag and its lines', () => {
@@ -211,6 +233,20 @@ describe('ShelfLabel CSS', () => {
     );
     expect(css).toContain('--sw-shelf-label-price: 30pt;');
     expect(css).toContain('--sw-shelf-label-bars-width: 1.2in;');
+  });
+
+  it('sets the foot’s end from the paper’s edge, the label’s padding by default', () => {
+    expect(css).toContain('--sw-shelf-label-padding: 5pt 7pt 4.5pt;');
+    expect(css).toContain('--sw-shelf-label-padding: 40pt 48pt 40pt;');
+    expect(css).toMatch(
+      /\.sw-shelf-label-roll \{[^}]*--sw-shelf-label-padding-inline: 7pt;[^}]*--sw-shelf-label-foot-end: 7pt;/,
+    );
+    expect(css).toMatch(
+      /\.sw-shelf-label-sign \{[^}]*--sw-shelf-label-foot-end: 48pt;/,
+    );
+    expect(css).toMatch(
+      /\.sw-shelf-label-foot \{[^}]*margin-inline-end: calc\(var\(--sw-shelf-label-foot-end\) - var\(--sw-shelf-label-padding-inline\)\);/,
+    );
   });
 
   it('keeps a flag’s fill in print and draws the bars in the text colour', () => {

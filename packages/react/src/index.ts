@@ -289,6 +289,11 @@ export {
   type LabelSheetProps,
 } from './components/LabelSheet.js';
 export { isShelfBarcode } from './barcode.js';
+export {
+  shelfBarcodeBars,
+  type ShelfBarcodeBar,
+  type ShelfBarcodeBars,
+} from './shelf-barcode-bars.js';
 export { tagsPerSheet } from './css/label-geometry.js';
 export {
   ShelfLabel,

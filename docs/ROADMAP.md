@@ -1058,3 +1058,12 @@ lines; the tags' bars scan on the store's printers and scanners; the
 labels' fit, measured under screen layout, holds in print (a name a printer
 wraps differently is checked on the store's printers); the roll prints
 through the lane service, not the browser.
+
+Teisoro CAP-02, F-016's roll tags (the lane draws the roll `ShelfLabel` on
+the label printer's whole dots): `shelfBarcodeBars` and
+`--sw-shelf-label-foot-end` (`teisoro-shelf-barcode-bars.md`), so the lane
+reads the bars and moves the foot through public names, not the label's
+markup. Staged for the next `@scalewing/react` minor (2.11.0) by
+`.changeset/shelf-barcode-bars.md` (no tokens release); next: Bar Raiser
+review, merge, `pnpm changeset version`, tag `react-v2.11.0`, Release
+packages, then Teisoro pins react 2.11.0 and drops its path parsing.
