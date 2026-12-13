@@ -1,0 +1,18 @@
+Scalewing request from Teisoro.
+
+Status: accepted 2026-12-13 (Teisoro CAP-02, F-012 S09 the back office's UX pass, task 4894, the approved item-sheet design: "A plain value sits on an input's text line" and "Under the target is always amber"); staged as `@scalewing/react` 2.13.0.
+Renderer: react
+Missing surface: a read-only `Field` value drawn as plain text (`plain`) and a tone for that value (`valueTone`). An extension of `Field variant="read-only"`, not a new component.
+Why Box/Stack/Inline/Card/Text/Button/Field cannot do this: the item sheet's Price tab puts figures nobody types (the cost of one, the margin) in the same grid as the price and target-margin inputs. The design draws them as plain bold values on the inputs' text line, with no box, and the margin amber when it is under target. `Field variant="read-only"` puts the value on that line but draws the subtle filled box, and its rule `[data-theme] .sw-field-read-only > input { color: var(--sw-color-text) }` outranks any class a consumer could add, so the value can be neither plain nor amber. `descriptionTone="warning"` tones only the line under it. A `Text` beside the inputs would not sit on their text line or keep the label, description and focusable value a Field gives.
+Existing surface this might already be: `Field variant="read-only"` (filled; its other consumers want the fill: an invitation's email, a store's fixed time zone, a scale label's locked price, each a value given in a form among fields); `ListRow valueTone="warning"` (the same ink, in a list row, not beside inputs); `DescriptionList` (a term column, not a form grid).
+Workaround I almost used: app CSS overriding the read-only fill and colour.
+
+## Accepted API (2026-12-13)
+
+- `Field` `plain?: boolean` (default `false`): with `variant="read-only"`, the value has no fill, no edge, no inline padding and no inline border (so it starts exactly under its label), in the label's weight, the control keeping its height so it sits on the inputs' text line. Forced colours draw the edge in `Canvas`. Generated class `sw-field-plain`.
+- `Field` `valueTone?: FieldValueTone` (`fieldValueTones`: `'text'` default, `'warning'`): the read-only value, plain or filled, in the warning ink, 4.5:1 or more on the surface, canvas, grouped canvas, glass and subtle fill in every palette.
+- One amber (the board draws the value and the line under it in one colour): the warning ink is defined once, `css/warning-ink.ts`, as the `color-mix` of the warning colour and the text colour at 50 % (a chart's warning ink, already `ListRow`'s warning value), and `descriptionTone="warning"` now takes it too instead of the raw `--sw-color-warning`. Chosen over the raw colour because the raw warning colour falls under 4.5:1 on the surface in some palettes, while the mix keeps 4.5:1 on every backdrop above in every palette (`field-read-only-tone.test.tsx`). A warning description therefore draws a little darker (light) or lighter (dark) than before. A toned value needs a non-empty `description` (colour is never the only cue); forced colours draw it as text. Generated class `sw-field-value-warning`.
+- Both need `variant="read-only"` (`TypeError` otherwise); an unknown tone is a `RangeError`. The read-only variant itself keeps its fill, so no current consumer changes.
+- No new tokens or dependencies.
+
+Evidence: `field-read-only-tone.test.tsx` (classes, fail-closed checks, the generated rules, their order and the plain rule's specificity over a size's, a plain textarea, the shared ink, contrast in every palette on every backdrop); `field-read-only.test.tsx` unchanged and passing; gallery "Field: plain read-only value and tone" and its e2e in `ux-pass.spec.ts` (desktop, phone, forced colours, WebKit).

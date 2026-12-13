@@ -44,7 +44,9 @@ test('Field descriptionTone="warning" draws an amber hint that never marks the f
   const [glyphStroke, colour, warn] = await warning.first().evaluate((node) => {
     const probe = document.createElement('span');
     node.append(probe);
-    probe.style.color = 'var(--sw-color-warning)';
+    // The warning ink a toned read-only value shares.
+    probe.style.color =
+      'color-mix(in srgb, var(--sw-color-warning) 50%, var(--sw-color-text))';
     const tone = getComputedStyle(probe).color;
     probe.remove();
     return [

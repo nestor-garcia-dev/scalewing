@@ -1079,3 +1079,15 @@ no change here: `Dialog placement="top"` already anchors a sheet. Staged as
 `@scalewing/react` 2.12.0 by `.changeset/teisoro-ux-pass.md` (no tokens
 release); next: Bar Raiser review, merge, tag `react-v2.12.0`, Release
 packages, then Teisoro pins react 2.12.0 (its task 4894).
+
+Teisoro CAP-02, F-012 S09 the back office's UX pass (task 4894, the approved
+item-sheet design): `Field plain` and `Field valueTone`
+(`teisoro-field-read-only-plain.md`), a read-only figure drawn as plain text
+on the inputs' text line and toned warning when it needs a look, and one
+warning ink (`css/warning-ink.ts`) for that value, a warning description and
+a ListRow's warning value. `variant="read-only"` keeps its fill for the values
+given in a form. Staged as `@scalewing/react` 2.13.0 by
+`.changeset/field-read-only-plain.md` (no tokens release); next: merge, tag
+`react-v2.13.0`, Release packages. Teisoro's one target pin is react 2.13.0
+(its task 4894 skips a 2.12.0 pin): it takes 2.12.0's pieces and these, and
+its `Fact` passes `plain` and `valueTone`.

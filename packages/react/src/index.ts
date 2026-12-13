@@ -409,10 +409,12 @@ export {
   Field,
   fieldDescriptionTones,
   fieldSizes,
+  fieldValueTones,
   fieldVariants,
   type FieldDescriptionTone,
   type FieldProps,
   type FieldSize,
+  type FieldValueTone,
   type FieldVariant,
 } from './components/Field.js';
 export { fieldWidths, type FieldWidth } from './css/css-field-width.js';

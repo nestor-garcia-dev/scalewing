@@ -1,8 +1,8 @@
 import { typographyVariants } from '@scalewing/tokens';
 
 import { checkStrokeIn, chevronStrokeIn } from './chevron.js';
-import { chartColorMix, chartInkMixes } from './chart-tones.js';
 import { tableCellTones } from './css-table-ledger.js';
+import { warningInk } from './warning-ink.js';
 import { mutedReadsAsText, quietFill } from './quiet-fill.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 
@@ -106,7 +106,7 @@ export type ListRowValueTone = (typeof listRowValueTones)[number];
  * text, as every tone.
  */
 function warningValueRule(): string {
-  return `.sw-list-row-value-warning { color: ${chartColorMix(chartInkMixes.warning)}; }`;
+  return `.sw-list-row-value-warning { color: ${warningInk}; }`;
 }
 
 function partRules(): string {

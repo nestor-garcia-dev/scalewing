@@ -1,5 +1,6 @@
 import { isValidElement, type KeyboardEvent } from 'react';
 
+import { fieldValueTones } from '../../css/css-field-read-only.js';
 import { assertFieldWidth } from '../../css/css-field-width.js';
 import { assertFieldDescriptionTone } from './FieldDescription.js';
 import type { FieldProps } from './field-props.js';
@@ -54,8 +55,34 @@ function assertReadOnlyChild(child: unknown): void {
 }
 
 /**
+ * A read-only field shows a value the person cannot change: one readOnly
+ * native input or textarea, no adornment, never invalid or changed, and a
+ * toned value says why in its description.
+ */
+function assertReadOnlyProps(props: FieldProps, child: unknown): void {
+  assertReadOnlyChild(child);
+  if (props.prefix || props.suffix)
+    throw new TypeError('A read-only Field takes no prefix or suffix');
+  // A value the person cannot change cannot be invalid or changed here.
+  if (
+    props.error !== undefined ||
+    props.invalid !== undefined ||
+    props.changed !== undefined
+  )
+    throw new TypeError('A read-only Field takes no error, invalid or changed');
+  const { valueTone = 'text' } = props;
+  if (!(fieldValueTones as readonly unknown[]).includes(valueTone))
+    throw new RangeError(`Unknown Field valueTone: ${String(valueTone)}`);
+  if (valueTone !== 'text' && !props.description?.trim())
+    throw new TypeError(
+      'A toned read-only Field needs a description that says why',
+    );
+}
+
+/**
  * Fails closed on a Field it cannot draw: an unknown variant, width or
- * description tone, search props on an outlined field, and a search field
+ * description tone, read-only props on another variant, search props on an
+ * outlined field, and a search field
  * without its clear button, its handler or one controlled native input.
  */
 export function assertFieldProps(props: FieldProps, child: unknown): void {
@@ -66,20 +93,16 @@ export function assertFieldProps(props: FieldProps, child: unknown): void {
   assertFieldDescriptionTone(descriptionTone);
   if (!fieldVariants.includes(variant))
     throw new RangeError(`Unknown Field variant: ${String(variant)}`);
-  if (variant === 'read-only') {
-    assertReadOnlyChild(child);
-    if (props.prefix || props.suffix)
-      throw new TypeError('A read-only Field takes no prefix or suffix');
-    // A value the person cannot change cannot be invalid or changed here.
-    if (
-      props.error !== undefined ||
-      props.invalid !== undefined ||
-      props.changed !== undefined
-    )
-      throw new TypeError(
-        'A read-only Field takes no error, invalid or changed',
-      );
-  }
+  if (variant === 'read-only') assertReadOnlyProps(props, child);
+  // plain={false} and valueTone="text" are the defaults, so a flag passed
+  // to any Field is fine; only the read-only looks need the variant.
+  else if (
+    props.plain === true ||
+    (props.valueTone !== undefined && props.valueTone !== 'text')
+  )
+    throw new TypeError(
+      'Field plain and valueTone are for variant="read-only"',
+    );
   if (variant !== 'search') {
     if (
       props.leading !== undefined ||

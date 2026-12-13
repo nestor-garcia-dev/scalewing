@@ -11,6 +11,10 @@ import { FieldErrorRegion } from './FieldErrorRegion.js';
 import { assertRequiredMark, FieldLabelText } from './FieldLabelText.js';
 import { fieldLgClass } from '../css/css-field-lg.js';
 import { fieldNumericClass } from '../css/css-field-numeric.js';
+import {
+  fieldPlainClass,
+  fieldValueToneClass,
+} from '../css/css-field-read-only.js';
 import { fieldWidthClass } from '../css/css-field-width.js';
 import { FieldDescription } from './field/FieldDescription.js';
 import { type FieldProps } from './field/field-props.js';
@@ -31,6 +35,10 @@ export {
   fieldDescriptionTones,
   type FieldDescriptionTone,
 } from './field/FieldDescription.js';
+export {
+  fieldValueTones,
+  type FieldValueTone,
+} from '../css/css-field-read-only.js';
 
 export function Field(props: FieldProps) {
   const {
@@ -54,6 +62,8 @@ export function Field(props: FieldProps) {
     onClear,
     width,
     numeric = false,
+    plain = false,
+    valueTone = 'text',
   } = props;
   assertFieldProps(props, children);
   const search = variant === 'search';
@@ -83,6 +93,8 @@ export function Field(props: FieldProps) {
     marksInvalid && 'sw-field-invalid',
     search && 'sw-field-search-field',
     variant === 'read-only' && 'sw-field-read-only',
+    plain && fieldPlainClass,
+    fieldValueToneClass(valueTone),
     changed && !marksInvalid && 'sw-field-changed',
     width && 'sw-field-sized',
     width && fieldWidthClass(width),
