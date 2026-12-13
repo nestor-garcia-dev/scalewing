@@ -14,6 +14,30 @@ const title = typographyVariants.title;
 /** The marker's size: the xs control height. */
 const marker = 'var(--sw-control-xs-min-height)';
 
+/*
+ * A finished list's current step's own marker, in a stepped list and in an
+ * open one (inside its region), never a marker of a list nested in its body.
+ */
+export const completeMarker = `.sw-steps-complete > .sw-steps-item-current > .sw-steps-header > .sw-steps-marker,
+.sw-steps-complete > .sw-steps-item-current > .sw-steps-region > .sw-steps-header > .sw-steps-marker`;
+
+function withPart(selectors: string, part: string): string {
+  return selectors
+    .split(',\n')
+    .map((selector) => `${selector}${part}`)
+    .join(',\n');
+}
+
+/*
+ * The markers that show the done check: a done step's, and a finished
+ * list's (`Steps complete`) current step, which stays open on its outcome.
+ * Its selector outranks the current step's own rule, so its fill wins.
+ */
+function checkedMarker(part = ''): string {
+  return `.sw-steps-item-done .sw-steps-marker${part},
+${withPart(completeMarker, part)}`;
+}
+
 /** The marker's look per status: its fill, ring and number color. */
 function markerRules(): string {
   return `.sw-steps-item-upcoming .sw-steps-marker,
@@ -32,12 +56,12 @@ function markerRules(): string {
   color: var(--sw-color-onDanger);
 }
 
-.sw-steps-item-done .sw-steps-marker {
+${checkedMarker()} {
   background: var(--sw-color-success);
 }
 
 /* Private chrome: a check drawn with two borders, as Checkbox's. */
-.sw-steps-item-done .sw-steps-marker::after {
+${checkedMarker('::after')} {
   ${checkStrokeIn('var(--sw-color-surface)')}
   content: '';
   height: var(--sw-space-3);
@@ -71,7 +95,8 @@ function forcedColorRules(): string {
   return `@media (forced-colors: active) {
   .sw-steps-marker { border: 2px solid CanvasText; box-shadow: none; }
   .sw-steps-item-current .sw-steps-marker { border-color: Highlight; }
-  .sw-steps-item-done .sw-steps-marker::after { border-color: CanvasText; }
+  ${checkedMarker('::after')} { border-color: CanvasText; }
+  ${completeMarker} { border-color: CanvasText; }
   .sw-steps-item:not(:last-child)::after { background: CanvasText; }
   .sw-steps-item-upcoming .sw-steps-title,
   .sw-steps-item-skipped .sw-steps-title { color: GrayText; }
@@ -245,6 +270,7 @@ export function stepsClassCatalog(): string[] {
   return [
     'sw-steps',
     'sw-steps-open',
+    'sw-steps-complete',
     'sw-steps-item',
     'sw-steps-item-upcoming',
     'sw-steps-item-current',

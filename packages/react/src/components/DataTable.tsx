@@ -130,6 +130,8 @@ function PagedTable<Row>({
       </Text>
     ) : null;
   const shared = { ...rowParts(props), selection };
+  // A list that fits one page shows no paging: it ends at its last row.
+  const onePage = pages.pageCount <= 1;
   if (phone)
     return (
       <Stack gap={3}>
@@ -152,7 +154,7 @@ function PagedTable<Row>({
           </ButtonGroup>
         ) : null}
         {failed}
-        {listedLabel ? (
+        {listedLabel && !onePage ? (
           <Text align="center" color="muted" variant="caption">
             {listedLabel(pages.listed.length, pages.total)}
           </Text>
@@ -170,14 +172,16 @@ function PagedTable<Row>({
         rows={pages.rows}
         totalRow={false}
       />
-      <Pagination
-        {...nameOf(props)}
-        labels={{ previous: labels.previous, next: labels.next }}
-        onPageChange={pages.goTo}
-        page={pages.page}
-        pageCount={pages.pageCount}
-        rangeLabel={rangeLabel(pages.first, pages.last, pages.total)}
-      />
+      {onePage ? null : (
+        <Pagination
+          {...nameOf(props)}
+          labels={{ previous: labels.previous, next: labels.next }}
+          onPageChange={pages.goTo}
+          page={pages.page}
+          pageCount={pages.pageCount}
+          rangeLabel={rangeLabel(pages.first, pages.last, pages.total)}
+        />
+      )}
       {failed}
     </Stack>
   );
@@ -190,7 +194,9 @@ function PagedTable<Row>({
  * with its header and total pinned, and a quiet line says so once it
  * scrolls. With `pages` it shows a page at a time: `Pagination` steps on a
  * wide screen, a button that lists the next page under the others on a
- * phone, and the consumer's `loading` and `error` for the first page.
+ * phone, and the consumer's `loading` and `error` for the first page; a
+ * list that fits one page (`pageCount` 1) shows neither the steps nor the
+ * phone's listed line, so it ends at its last row.
  * A column's `group` draws a group header over it and its neighbours on a
  * wide screen. A column's `phone` role places it in a phone's row (title,
  * subtitle, figure, a labelled fact, or hidden), `phoneLayout="grid"`

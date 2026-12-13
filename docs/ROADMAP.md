@@ -1067,3 +1067,15 @@ markup. Staged for the next `@scalewing/react` minor (2.11.0) by
 `.changeset/shelf-barcode-bars.md` (no tokens release); next: Bar Raiser
 review, merge, `pnpm changeset version`, tag `react-v2.11.0`, Release
 packages, then Teisoro pins react 2.11.0 and drops its path parsing.
+
+Teisoro CAP-02, F-012 S09 the first wave's UX pass (task 4891, owner-approved
+review items UX-3, UX-6, UX-14, UX-15, UX-23, UX-26 and UX-35):
+`Button variant="outline"` (`teisoro-button-outline.md`), `Dialog tabs` and
+`fillHeight` (`teisoro-dialog-tabs.md`), `Steps complete`
+(`teisoro-steps-complete.md`), and three fixes to existing pieces: a Button
+inside a Notice keeps the page's grey, a Badge is never stretched by its
+parent, and a paged DataTable that fits one page draws no pager. UX-26 needs
+no change here: `Dialog placement="top"` already anchors a sheet. Staged as
+`@scalewing/react` 2.12.0 by `.changeset/teisoro-ux-pass.md` (no tokens
+release); next: Bar Raiser review, merge, tag `react-v2.12.0`, Release
+packages, then Teisoro pins react 2.12.0 (its task 4894).

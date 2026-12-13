@@ -17,7 +17,7 @@ import { isBlankText } from '../blank-text.js';
 import { KeyCap } from './KeyCap.js';
 import { tabStop } from '../tab-stop.js';
 
-/** The web variants: the shared tiers plus `neutral`. */
+/** The web variants: the shared tiers plus `neutral`, `warning` and `outline`. */
 export type ButtonVariant = WebButtonVariant;
 
 export type { ButtonDisabledAppearance, ButtonSize, ButtonWidth };
@@ -31,15 +31,19 @@ export type ButtonProps = Omit<
   size?: ButtonSize;
   type?: 'button' | 'submit' | 'reset';
   /**
-   * `primary` (default), `secondary`, `tertiary`, `ghost`, `danger`, or
+   * `primary` (default), `secondary`, `tertiary`, `ghost`, `danger`,
    * `neutral`: a quiet grey fill in the text color, for an action beside the
-   * primary that should not draw the eye.
+   * primary that should not draw the eye, `warning`, or `outline`: a
+   * hairline pill with no fill in the text color, the same in every
+   * palette, for an action inside a table row or a list row (Remove, Edit,
+   * Correct) with `size="sm"`.
    */
   variant?: ButtonVariant;
   /**
    * How the button looks while `disabled`: `faded` (default) fades its
    * variant; `neutral` draws it on the quiet grey fill with muted words,
-   * whatever its variant (a ghost button still fades).
+   * whatever its variant (a ghost or outline button, which has no fill,
+   * still fades).
    */
   disabledAppearance?: ButtonDisabledAppearance;
   /**

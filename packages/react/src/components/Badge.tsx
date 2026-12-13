@@ -32,6 +32,12 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   appearance?: BadgeAppearance;
 };
 
+/**
+ * A short status or count as a pill. It keeps its own shape wherever it
+ * sits: one height per `size` and as wide as its words, never stretched by
+ * a parent that stretches its children (a Stack's column, a grid's cell, a
+ * row), so in a table cell or a list it stays a compact pill at the start.
+ */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   {
     appearance = 'outline',

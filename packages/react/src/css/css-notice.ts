@@ -1,5 +1,7 @@
 import { typographyVariants } from '@scalewing/tokens';
 
+import { buttonDisabledNeutralSelector } from './css-button.js';
+import { quietFillOver } from './quiet-fill.js';
 import {
   type TintColor,
   toneInkTextShare,
@@ -49,7 +51,8 @@ const caption = typographyVariants.caption;
  * they do not; a message of elements (a field, a checkbox) is stacked under
  * the title. An action ends the row (a small Button
  * overhangs the padding rather than growing it) and drops under the text on
- * a narrow column. Controls inside keep their own colors. Forced
+ * a narrow column. Controls inside keep their own colors (a Button keeps
+ * the page's muted colour, which its grey fill is drawn from). Forced
  * colors draw a border instead of the fill.
  */
 export function cssNoticeClasses(): string {
@@ -71,9 +74,24 @@ export function cssNoticeClasses(): string {
   min-width: 0;
   padding: var(--sw-space-2) var(--sw-space-3);
   row-gap: var(--sw-space-2);
-  /* Muted words of a control inside (a field's or a checkbox's
-     description) take the ink, which keeps 4.5:1 on the fill. */
-  --sw-color-muted: var(--sw-notice-ink);
+  /* The page's muted colour, kept here before the parts re-point it. */
+  --sw-notice-page-muted: var(--sw-color-muted);
+}
+
+/* Muted words of a control inside (a field's or a checkbox's
+   description) take the ink, which keeps 4.5:1 on the fill. The notice's
+   parts re-point the muted colour, not the notice, so the notice can still
+   hand the page's own to a Button: a neutral Button's grey fill (and a
+   disabled one's words) is drawn from the muted colour. The grey is
+   translucent, so on the tint it is mixed into the surface instead: the
+   opaque grey it draws on a card, and a Button inside a notice looks as it
+   does outside one. */
+.sw-notice > * { --sw-color-muted: var(--sw-notice-ink); }
+
+.sw-notice .sw-button { --sw-color-muted: var(--sw-notice-page-muted); }
+
+.sw-notice :is(.sw-button-neutral, ${buttonDisabledNeutralSelector}) {
+  background: ${quietFillOver('var(--sw-color-surface)')};
 }
 
 .sw-notice-icon {

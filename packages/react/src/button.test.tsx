@@ -265,7 +265,7 @@ describe('Button neutral variant and disabledAppearance', () => {
       '.sw-button-neutral { background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent); border-color: transparent; color: var(--sw-color-text); }',
     );
     expect(css)
-      .toContain(`.sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost) {
+      .toContain(`.sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost, .sw-button-outline) {
   background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);
   border-color: transparent;
   color: color-mix(in srgb, var(--sw-color-muted) 48%, transparent);
@@ -309,7 +309,7 @@ describe('Button aria-disabled', () => {
   opacity: var(--sw-disabled-opacity);
 }`);
     expect(css).toMatch(
-      /@media \(forced-colors: active\) \{\n {2}\.sw-button\[aria-disabled='true'\],\n {2}\.sw-button-disabled-neutral\[aria-disabled='true'\]:not\(\.sw-button-ghost\) \{ border-color: GrayText; color: GrayText; \}/,
+      /@media \(forced-colors: active\) \{\n {2}\.sw-button\[aria-disabled='true'\],\n {2}\.sw-button-disabled-neutral\[aria-disabled='true'\]:not\(\.sw-button-ghost, \.sw-button-outline\) \{ border-color: GrayText; color: GrayText; \}/,
     );
   });
 });

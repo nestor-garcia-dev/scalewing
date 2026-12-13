@@ -1,5 +1,5 @@
 import { breakpointQuery, breakpoints } from './breakpoints.js';
-import { dialogSheetClass } from './css-dialog.js';
+import { dialogSheetClass, sheetSidePadding } from './css-dialog.js';
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
 
@@ -20,10 +20,6 @@ const banded = `.${dialogBandedClass}`;
 /* The dialog's own padding, which a band steps past to reach its edges. */
 const bleed = 'calc(-1 * var(--sw-space-5))';
 
-/* A bottom sheet's side padding, which clears a wide safe area. */
-const sheetSide = (side: 'left' | 'right') =>
-  `max(var(--sw-space-5), env(safe-area-inset-${side}, 0px))`;
-
 /*
  * In a bottom sheet the dialog's side padding clears the safe areas, so
  * the band steps past that padding instead of space-5, and pads itself
@@ -34,10 +30,10 @@ function sheetBandRules(): string {
     .map(
       (breakpoint) => `@media ${breakpointQuery('below', breakpoint)} {
   .${dialogSheetClass(breakpoint)}${banded} .sw-dialog-header {
-    margin-left: calc(-1 * ${sheetSide('left')});
-    margin-right: calc(-1 * ${sheetSide('right')});
-    padding-left: ${sheetSide('left')};
-    padding-right: ${sheetSide('right')};
+    margin-left: calc(-1 * ${sheetSidePadding('left')});
+    margin-right: calc(-1 * ${sheetSidePadding('right')});
+    padding-left: ${sheetSidePadding('left')};
+    padding-right: ${sheetSidePadding('right')};
   }
 }`,
     )

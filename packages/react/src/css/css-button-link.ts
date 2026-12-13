@@ -24,6 +24,7 @@ const variantWords: Record<(typeof webButtonVariants)[number], string> = {
   danger: 'var(--sw-color-onDanger)',
   neutral: 'var(--sw-color-text)',
   warning: toneTintInk('warning'),
+  outline: 'var(--sw-color-text)',
 };
 
 export const buttonLinkClass = 'sw-button-link';

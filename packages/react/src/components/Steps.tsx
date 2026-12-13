@@ -40,6 +40,13 @@ export type StepsProps = Omit<HTMLAttributes<HTMLOListElement>, 'children'> & {
    * own `headingLevel` still overrides the list's.
    */
   open?: boolean;
+  /**
+   * The form is finished: the step left `current` (its last, showing what
+   * came of it) keeps its fields open but takes a done step's check in
+   * place of its number, and its status word ("Done") is read after its
+   * title, so a finished flow reads as finished.
+   */
+  complete?: boolean;
 };
 
 function assertSteps(labels: StepsLabels, level: StepHeadingLevel): void {
@@ -57,11 +64,14 @@ function assertSteps(labels: StepsLabels, level: StepHeadingLevel): void {
  * A one-page vertical stepper: a form's steps in order, the current one
  * open, the done ones folded to a line with their summary and Edit, the
  * ones ahead greyed, a line joining each marker to the next. With `open`,
- * every step stays open and only its marker follows its status.
+ * every step stays open and only its marker follows its status. With
+ * `complete`, the current step (the last one, open on its outcome) shows
+ * the done check.
  */
 export function Steps({
   children,
   className,
+  complete = false,
   headingLevel = 2,
   labels,
   open = false,
@@ -77,7 +87,12 @@ export function Steps({
   const focusClaimRef = useRef(false);
   return (
     <ol
-      className={cx('sw-steps', open && 'sw-steps-open', className)}
+      className={cx(
+        'sw-steps',
+        open && 'sw-steps-open',
+        complete && 'sw-steps-complete',
+        className,
+      )}
       {...rest}
     >
       {steps.map((step, index) => (
@@ -89,6 +104,7 @@ export function Steps({
             labels: words,
             focusClaimRef,
             open,
+            complete,
           }}
         >
           {step}

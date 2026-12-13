@@ -36,6 +36,17 @@ export default defineConfig({
       },
     },
     {
+      // WebKit's layout of the first wave's UX pass (a Badge in a grid row).
+      name: 'safari-ux',
+      testMatch: /ux-pass\.spec\.ts/,
+      use: {
+        browserName: 'webkit',
+        locale: 'en-US',
+        timezoneId: 'America/New_York',
+        viewport: { width: 1280, height: 900 },
+      },
+    },
+    {
       // Safari's default Tab order (buttons and links only with a tabindex).
       name: 'safari',
       testMatch: /tab-order\.spec\.ts/,
