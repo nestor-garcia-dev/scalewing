@@ -99,7 +99,7 @@ describe('Field descriptionTone', () => {
   it('generates the warning colour, a space-4 glyph and CanvasText in forced colours', () => {
     const css = generateStylesheet();
     expect(css).toContain(
-      '.sw-field-description-warning {\n  align-items: flex-start;\n  color: var(--sw-color-warning);',
+      '.sw-field-description-warning {\n  align-items: flex-start;\n  color: color-mix(in srgb, var(--sw-color-warning) 50%, var(--sw-color-text));',
     );
     expect(css).toContain('height: var(--sw-space-4);\n  margin-block: 1px;');
     expect(css).toContain(

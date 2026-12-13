@@ -1,6 +1,7 @@
 import { type SpacingStep } from '@scalewing/tokens';
 import { type ReactNode } from 'react';
 
+import { type FieldValueTone } from '../../css/css-field-read-only.js';
 import { type FieldWidth } from '../../css/css-field-width.js';
 import { type RequiredMark } from '../FieldLabelText.js';
 import { type FieldDescriptionTone } from './FieldDescription.js';
@@ -81,6 +82,26 @@ export type FieldProps = {
    * suffix, `error`, `invalid` or `changed` (a `TypeError` otherwise).
    */
   variant?: FieldVariant;
+  /**
+   * A read-only value drawn as plain text: no fill and no edge, starting
+   * under its label in the label's weight, on the text line of the inputs
+   * beside it (the control keeps its height). For a figure worked out from
+   * others, such as a cost or a margin, beside the fields it comes from,
+   * where a box would read as one more field. Needs `variant="read-only"`
+   * (a `TypeError` otherwise). Default `false`.
+   */
+  plain?: boolean;
+  /**
+   * The colour of a read-only value: `text` (default) or `warning`, the
+   * warning ink (4.5:1 or more on the surface, the canvas and the subtle
+   * fill in every palette), for a figure that needs a look but is not
+   * wrong, such as a margin under its target. Colour is never the only
+   * cue: a toned value needs a `description` that says why (usually with
+   * `descriptionTone="warning"`), and forced colours draw it as text. It
+   * sets no invalid state. Needs `variant="read-only"` (a `TypeError`
+   * otherwise); an unknown tone throws a `RangeError`.
+   */
+  valueTone?: FieldValueTone;
   /** A search field's glyph at its start, such as a magnifier; hidden from assistive technology. */
   leading?: ReactNode;
   /** A search field's clear button name, such as "Clear search". */

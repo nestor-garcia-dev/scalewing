@@ -215,7 +215,7 @@ Import the CSS once at the application entry. Do not copy it into your source tr
 </Field>
 ```
 
-`Field` `descriptionTone="warning"` (default `"muted"`; `fieldDescriptionTones`, `FieldDescriptionTone`) draws the `description` in the warning colour (`--sw-color-warning`, 4.5:1 on the canvas in both schemes) after a small alert glyph a space-4 square (private chrome, `aria-hidden`, centred on its first line), for a hint that needs the person but is not an error, such as a number another row already has. It stays the control's description (`aria-describedby`, after any ids the control already lists) and sets no invalid state: no `aria-invalid`, no danger border, nothing announced. `error` still replaces it on screen, and is the only way to mark the field invalid. In forced colors the words and glyph take `CanvasText` (an error takes `Mark`), so the glyph is the cue. It works at every `size`, including `xs` in a table cell. An unknown tone throws a `RangeError`. New classes `sw-field-description-warning`, `sw-field-description-glyph`.
+`Field` `descriptionTone="warning"` (default `"muted"`; `fieldDescriptionTones`, `FieldDescriptionTone`) draws the `description` in the warning ink (the warning colour moved halfway to the text colour, 4.5:1 or more on every backdrop in every palette; the ink a toned read-only value and a `ListRow` warning value take) after a small alert glyph a space-4 square (private chrome, `aria-hidden`, centred on its first line), for a hint that needs the person but is not an error, such as a number another row already has. It stays the control's description (`aria-describedby`, after any ids the control already lists) and sets no invalid state: no `aria-invalid`, no danger border, nothing announced. `error` still replaces it on screen, and is the only way to mark the field invalid. In forced colors the words and glyph take `CanvasText` (an error takes `Mark`), so the glyph is the cue. It works at every `size`, including `xs` in a table cell. An unknown tone throws a `RangeError`. New classes `sw-field-description-warning`, `sw-field-description-glyph`.
 
 ```tsx
 <Field
@@ -271,6 +271,21 @@ A disabled native text control (`<input>`, `<select>` or `<textarea>` on the can
 `Field` `variant="search"` (default `"outlined"`; `fieldVariants`) is a search box over one native `<input>` child with a `value`: the `label` is not drawn but still names the input, which becomes `type="search"` (a `searchbox`); `leading` is your glyph at the frame's start, such as a magnifier, hidden from assistive technology; and while the input holds text and is enabled and not read-only, a clear button named `clearLabel` ("Clear search") ends the frame, puts focus back in the input and calls `onClear` (set the value to `''`); Escape with text calls `onClear` too. The browser's own clear button is hidden, so there is one. The input gets `enterKeyHint="search"` unless you pass one. The frame is the adorned field's, so focus, `error`, `description`, `invalid` and the disabled look work as on any field; a press on the glyph focuses the input; the clear button is the 44 px target on a coarse pointer. A search field without a nonempty `clearLabel` or `onClear`, with `prefix` or `suffix`, or with a child that is not an `<input>` with a `value` throws; `leading`, `clearLabel` and `onClear` on an outlined field, or an unknown `variant`, throw too.
 
 `Field` `variant="read-only"` is a value shown in a form that the person cannot change there, such as the email an invitation went to: the label stays above, and the control keeps its size but drops its edge for the subtle fill, in the text colour with a plain cursor, so it reads as given rather than as a field to type in, and apart from a disabled field's dashed edge. The native control stays focusable, selectable and sent with the form; `description` works as on any field. Forced colours keep a dotted `CanvasText` edge. It needs one native `<input>` or `<textarea>` child with `readOnly`, and takes no `prefix`, `suffix`, `error`, `invalid` or `changed` (a `TypeError` otherwise): a value the person cannot change is never marked invalid or changed. New class `sw-field-read-only`.
+
+`Field` `plain` draws a read-only value as plain text: no fill and no edge, the value starting exactly under its label (no inline padding or inline border) in the label's weight, on the text line of the inputs beside it, since the control keeps its height and its transparent block hairlines. It is for a figure worked out from the fields around it, such as a cost or a margin beside the price it comes from, where a box would read as one more field; a value given in a form, such as an invitation's email, keeps the filled look. Forced colours draw its edge in `Canvas`. `Field` `valueTone` (`fieldValueTones`: `text`, the default, or `warning`) draws a read-only value, plain or filled, in the warning ink a warning description takes (the warning colour moved halfway to the text colour), 4.5:1 or more on the surface, the canvas (grouped too), the glass and the subtle fill in every palette, for a figure that needs a look but is not wrong, such as a margin under its target. Colour is never the only cue: a toned value needs a `description` that says why (usually with `descriptionTone="warning"`, whose glyph marks it without colour), and forced colours draw the value as text. Neither sets an invalid state. Both need `variant="read-only"` (a `TypeError` otherwise, as a toned value with no description is); an unknown tone throws a `RangeError`. New classes `sw-field-plain` and `sw-field-value-warning`.
+
+```tsx
+<Field
+  description="Under the 60% goal"
+  descriptionTone="warning"
+  label="Fledged share"
+  plain
+  valueTone="warning"
+  variant="read-only"
+>
+  <input readOnly value="48%" />
+</Field>
+```
 
 ```tsx
 <Field label="Drop amount" prefix="$">

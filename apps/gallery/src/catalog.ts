@@ -35,6 +35,7 @@ import { ChoiceDensitySection } from './sections/choice-density.js';
 import { CurrentRowMarksSection } from './sections/current-row-marks.js';
 import { PageFrameSection } from './sections/page-frame.js';
 import { FieldNumericSection } from './sections/field-numeric.js';
+import { FieldReadOnlyPlainSection } from './sections/field-read-only-plain.js';
 import { DialogTopSection } from './sections/dialog-top.js';
 import { DialogTabsSection } from './sections/dialog-tabs.js';
 import { RowActionsSection } from './sections/row-actions.js';
@@ -463,6 +464,12 @@ export const catalog = [
     label: 'Field: numeric and lg',
     group: 'controls',
     Section: FieldNumericSection,
+  },
+  {
+    id: 'field-read-only-plain',
+    label: 'Field: plain read-only value and tone',
+    group: 'controls',
+    Section: FieldReadOnlyPlainSection,
   },
   {
     id: 'dialog-top',
