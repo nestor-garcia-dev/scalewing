@@ -1,7 +1,6 @@
 import {
   type ButtonSize,
   buttonSizes,
-  buttonVariants,
   typographyVariants,
 } from '@scalewing/tokens';
 
@@ -15,28 +14,18 @@ import {
   buttonWidthClassCatalog,
   cssButtonWidthClasses,
 } from './css-button-width.js';
+import {
+  buttonVariantRules,
+  unfilledButtonClasses,
+  type WebButtonVariant,
+  webButtonVariants,
+} from './button-variants.js';
 import { quietFill } from './quiet-fill.js';
-import { toneTintFill, toneTintInk } from './tone-tint.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 
 const label = typographyVariants.label;
 
-/**
- * The web Button's variants: the shared tiers from `@scalewing/tokens`, plus
- * `neutral`, a quiet grey fill in the text color for an action beside the
- * primary that should not draw the eye (a Cancel on a sheet), and
- * `warning`, a state that needs the person and opens what settles it
- * (work waiting to be sent, say): the warning tint with its words in the
- * warning ink, a soft warning Badge's colours on a button. Native has
- * neither yet.
- */
-export const webButtonVariants = [
-  ...buttonVariants,
-  'neutral',
-  'warning',
-] as const;
-
-export type WebButtonVariant = (typeof webButtonVariants)[number];
+export { webButtonVariants, type WebButtonVariant };
 
 export const buttonDisabledAppearances = ['faded', 'neutral'] as const;
 
@@ -64,27 +53,18 @@ export function buttonClassNames(options: {
   ];
 }
 
-function variantRules(): string {
-  return [
-    `.sw-button-primary { background: var(--sw-color-accent); border-color: transparent; color: var(--sw-color-onAccent); }`,
-    `.sw-button-secondary { background: var(--sw-color-secondary); border-color: var(--sw-button-secondary-border); color: var(--sw-color-onSecondary); }`,
-    `.sw-button-tertiary { background: var(--sw-color-tertiary); border-color: transparent; color: var(--sw-color-onTertiary); }`,
-    `.sw-button-ghost { background: transparent; border-color: transparent; color: var(--sw-color-accent); }`,
-    `.sw-button-danger { background: var(--sw-color-danger); border-color: transparent; color: var(--sw-color-onDanger); }`,
-    `.sw-button-neutral { background: ${quietFill}; border-color: transparent; color: var(--sw-color-text); }`,
-    `.sw-button-warning { background: ${toneTintFill('warning')}; border-color: transparent; color: ${toneTintInk('warning')}; }`,
-  ].join('\n');
-}
-
 /*
  * A neutral disabled button: the quiet fill with its words in the muted
  * color at 48 %, about #AEAEAE on the grey (a disabled control needs no
  * contrast, and the faded words say it cannot be pressed), at full
  * opacity so no accent shows through. The same for one that is only
- * \`aria-disabled\`. Forced colors draw it as any disabled button.
+ * \`aria-disabled\`. Forced colors draw it as any disabled button. A
+ * variant with no fill (ghost, outline) fades instead.
  */
+export const buttonDisabledNeutralSelector = `.sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(${unfilledButtonClasses})`;
+
 function disabledNeutralRules(): string {
-  return `.sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost) {
+  return `${buttonDisabledNeutralSelector} {
   background: ${quietFill};
   border-color: transparent;
   color: color-mix(in srgb, var(--sw-color-muted) 48%, transparent);
@@ -126,7 +106,7 @@ function pressedRules(): string {
 function ariaDisabledForcedRules(): string {
   return `@media (forced-colors: active) {
   .sw-button[aria-disabled='true'],
-  .sw-button-disabled-neutral[aria-disabled='true']:not(.sw-button-ghost) { border-color: GrayText; color: GrayText; }
+  .sw-button-disabled-neutral[aria-disabled='true']:not(${unfilledButtonClasses}) { border-color: GrayText; color: GrayText; }
 }`;
 }
 
@@ -194,7 +174,7 @@ export function cssButtonClasses(): string {
   cursor: not-allowed;
   opacity: var(--sw-disabled-opacity);
 }
-${variantRules()}
+${buttonVariantRules()}
 ${disabledNeutralRules()}
 ${pressedRules()}
 ${ariaDisabledForcedRules()}

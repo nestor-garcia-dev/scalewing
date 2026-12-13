@@ -36,6 +36,9 @@ import { CurrentRowMarksSection } from './sections/current-row-marks.js';
 import { PageFrameSection } from './sections/page-frame.js';
 import { FieldNumericSection } from './sections/field-numeric.js';
 import { DialogTopSection } from './sections/dialog-top.js';
+import { DialogTabsSection } from './sections/dialog-tabs.js';
+import { RowActionsSection } from './sections/row-actions.js';
+import { StepsCompleteSection } from './sections/steps-complete.js';
 import { SpinnerSection } from './sections/spinner.js';
 import { SkeletonSection } from './sections/skeleton.js';
 import { LiveRegionSection } from './sections/live-region.js';
@@ -253,6 +256,12 @@ export const catalog = [
     Section: PinStepSection,
   },
   { id: 'steps', label: 'Steps', group: 'controls', Section: StepsSection },
+  {
+    id: 'steps-complete',
+    label: 'Steps: complete',
+    group: 'controls',
+    Section: StepsCompleteSection,
+  },
   { id: 'select', label: 'Select', group: 'controls', Section: SelectSection },
   {
     id: 'select-disabled',
@@ -462,6 +471,12 @@ export const catalog = [
     Section: DialogTopSection,
   },
   {
+    id: 'dialog-tabs',
+    label: 'Dialog: tabs and fill height',
+    group: 'controls',
+    Section: DialogTabsSection,
+  },
+  {
     id: 'checkbox',
     label: 'Checkbox',
     group: 'controls',
@@ -607,6 +622,12 @@ export const catalog = [
     label: 'DataTable',
     group: 'data',
     Section: DataTableSection,
+  },
+  {
+    id: 'row-actions',
+    label: 'Row actions and status',
+    group: 'data',
+    Section: RowActionsSection,
   },
   {
     id: 'table-selection',

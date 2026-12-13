@@ -230,6 +230,19 @@ describe('DataTable a page at a time on a wide screen', () => {
     expect(screen.getByRole('navigation', { name: 'Sightings' })).toBeTruthy();
   });
 
+  it('shows no steps when the list fits one page', () => {
+    render(
+      <DataTable
+        {...paged}
+        pages={pages({ pageCount: 1, hasMore: false, total: 2 })}
+      />,
+    );
+    expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+    expect(screen.queryByText('1–2 of 2 sightings')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+  });
+
   it('shows the consumer loading and error for the first page', () => {
     const { rerender } = render(
       <DataTable {...paged} pages={pages({ status: 'loading' })} />,

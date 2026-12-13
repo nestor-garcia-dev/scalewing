@@ -57,10 +57,28 @@ export function NoticeSection() {
           title="Three surveys are due this week."
           tone="info"
         />
-        <Notice title="Survey saved." tone="success">
+        <Notice
+          action={
+            <Button onPress={() => undefined} size="sm" variant="neutral">
+              Print the log
+            </Button>
+          }
+          data-testid="notice-neutral-success"
+          title="Survey saved."
+          tone="success"
+        >
           The wetland count is in the season's log.
         </Notice>
-        <Notice title="Unconfirmed sighting." tone="warning">
+        <Notice
+          action={
+            <Button onPress={() => undefined} size="sm" variant="neutral">
+              Look again
+            </Button>
+          }
+          data-testid="notice-neutral-warning"
+          title="Unconfirmed sighting."
+          tone="warning"
+        >
           Look twice at the photo before you log the heron.
         </Notice>
         <Notice title="The river crossing is closed." tone="danger">
@@ -87,8 +105,9 @@ export function NoticeSection() {
           The words take the tone&apos;s ink on its tint; put the message in
           plain text, not a colored Text. A text message shares the title&apos;s
           row; any element stacks it under the title. A checkbox or field inside
-          keeps its own colors, except muted words, which take the ink. In
-          forced colors a border replaces the fill.
+          keeps its own colors, except muted words, which take the ink; a
+          neutral Button stays the page&apos;s grey. In forced colors a border
+          replaces the fill.
         </Text>
       </Stack>
     </Section>

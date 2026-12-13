@@ -14,6 +14,7 @@ import { cx } from '../../class-names.js';
 import { Button } from '../Button.js';
 import {
   isOpenStep,
+  stepShowsCheck,
   type StepHeadingLevel,
   type StepStatus,
   stepStatusWord,
@@ -117,8 +118,14 @@ export function Step(props: StepProps) {
 
   const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
   const reason = status === 'skipped' ? skippedReason : undefined;
-  const word = stepStatusWord(status, place.labels, reason !== undefined);
+  const word = stepStatusWord(
+    status,
+    place.labels,
+    reason !== undefined,
+    place.complete,
+  );
   const done = status === 'done';
+  const checked = stepShowsCheck(status, place.complete);
   const shownOpen = place.open || isOpenStep(status);
   const detail = shownOpen ? titleDetail : undefined;
   const headingElement = (
@@ -139,7 +146,7 @@ export function Step(props: StepProps) {
   const header = (
     <div className="sw-steps-header">
       <span aria-hidden="true" className="sw-steps-marker">
-        {status === 'error' ? '!' : done ? null : place.number}
+        {status === 'error' ? '!' : checked ? null : place.number}
       </span>
       <StepTitleLine
         detail={detail}

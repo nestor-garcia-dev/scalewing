@@ -311,6 +311,17 @@ describe('DataTable a page at a time on a phone', () => {
     render(<DataTable {...paged} pages={pages({ hasMore: false })} />);
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('draws no listed line when the list fits one page', () => {
+    render(
+      <DataTable
+        {...paged}
+        pages={pages({ pageCount: 1, hasMore: false, total: 2 })}
+      />,
+    );
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByText('2 of 2 shown')).toBeNull();
+  });
 });
 
 describe('phonePlan', () => {

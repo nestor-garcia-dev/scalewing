@@ -11,6 +11,11 @@ import {
 } from '../css/css-dialog-banded.js';
 import { dialogCanvasClass } from '../css/css-dialog-canvas.js';
 import { dialogEndClass } from '../css/css-dialog-end.js';
+import {
+  dialogFillHeightClass,
+  dialogTabbedClass,
+  dialogTabsClass,
+} from '../css/css-dialog-tabbed.js';
 import { dialogTopClass } from '../css/css-dialog-top.js';
 import {
   type DialogPlacement,
@@ -23,6 +28,7 @@ import {
 import { spacingClassNames } from '../spacing-classes.js';
 import { useDialogCloseRequests } from './dialog-close-requests.js';
 import { type DialogProps } from './dialog/dialog-props.js';
+import { DialogBody } from './dialog/DialogBody.js';
 import { DialogFooter } from './dialog/DialogFooter.js';
 import { DialogTitle } from './dialog/DialogTitle.js';
 import {
@@ -47,6 +53,7 @@ export function Dialog({
   className,
   closeLabel,
   description,
+  fillHeight = false,
   footer,
   footerStart,
   icon,
@@ -62,7 +69,9 @@ export function Dialog({
   sheetBelow,
   sheetGrabber = false,
   size = 'md',
+  scrollKey,
   status,
+  tabs,
   title,
   titleLevel = 3,
   ...rest
@@ -88,6 +97,7 @@ export function Dialog({
     !(typeof status === 'string' && !status.trim());
   const hasFooter =
     Boolean(footer) || hasSlot(footerStart) || Boolean(summary) || hasStatus;
+  const hasTabs = hasSlot(tabs);
   const { nodeRef, handlers } = useDialogCloseRequests({
     open,
     onClose,
@@ -114,6 +124,8 @@ export function Dialog({
         sheetGrabber && dialogHasGrabberClass,
         placement === 'end' && dialogEndClass,
         placement === 'top' && dialogTopClass,
+        hasTabs && dialogTabbedClass,
+        fillHeight && dialogFillHeightClass,
         ...spacingClassNames({ padding: 5 }),
         className,
       )}
@@ -135,7 +147,14 @@ export function Dialog({
           onClose={onClose}
           title={title}
         />
-        {children}
+        {hasTabs ? (
+          <>
+            <div className={dialogTabsClass}>{tabs}</div>
+            <DialogBody scrollKey={scrollKey}>{children}</DialogBody>
+          </>
+        ) : (
+          children
+        )}
         {hasFooter ? (
           <DialogFooter
             start={hasSlot(footerStart) ? footerStart : undefined}

@@ -48,13 +48,25 @@ export function stepTakesFocus(
   return previous !== undefined && !isOpenStep(previous) && next === 'current';
 }
 
-/** The status word read after a step's title, or none (current, or a skipped step that shows its reason). */
+/**
+ * Whether a step's marker is the done check: a done step's, and the current
+ * step's once the form is finished (`Steps complete`).
+ */
+export function stepShowsCheck(status: StepStatus, complete: boolean): boolean {
+  return status === 'done' || (complete && status === 'current');
+}
+
+/**
+ * The status word read after a step's title, or none (current, or a skipped
+ * step that shows its reason); a finished form's current step reads as done.
+ */
 export function stepStatusWord(
   status: StepStatus,
   labels: StepsLabels,
   hasReason: boolean,
+  complete = false,
 ): string | null {
-  if (status === 'current') return null;
+  if (status === 'current') return complete ? labels.done : null;
   if (status === 'skipped' && hasReason) return null;
   return labels[status];
 }

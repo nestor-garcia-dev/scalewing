@@ -17,6 +17,14 @@ const maxHeight = 'min(100vh - var(--sw-space-8), 100dvh - var(--sw-space-8))';
 const sheetFooterOffset =
   'calc(-1 * (var(--sw-space-5) + env(safe-area-inset-bottom, 0px)))';
 
+/**
+ * A bottom sheet's side padding, which clears a wide safe area; a part that
+ * bleeds to the sheet's edges steps past it and pads itself the same.
+ */
+export function sheetSidePadding(side: 'left' | 'right'): string {
+  return `max(var(--sw-space-5), env(safe-area-inset-${side}, 0px))`;
+}
+
 export function dialogSheetClass(sheetBelow: Breakpoint): string {
   return `sw-dialog-sheet-below-${sheetBelow}`;
 }
@@ -43,8 +51,8 @@ function sheetRules(): string {
     max-height: ${maxHeight};
     max-width: none;
     padding-bottom: calc(var(--sw-space-5) + env(safe-area-inset-bottom, 0px));
-    padding-left: max(var(--sw-space-5), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--sw-space-5), env(safe-area-inset-right, 0px));
+    padding-left: ${sheetSidePadding('left')};
+    padding-right: ${sheetSidePadding('right')};
     width: 100%;
   }
 

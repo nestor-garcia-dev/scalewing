@@ -57,6 +57,19 @@ describe('Badge appearance', () => {
     expect(sm).not.toContain('min-height');
   });
 
+  it('is never stretched to its cell or its row: one height per size, as wide as its words', () => {
+    const rule = css.slice(css.indexOf('.sw-badge {'));
+    const own = rule.slice(0, rule.indexOf('}'));
+    // A stretching parent is clamped by these caps; a centring one still centres it.
+    expect(own).toContain('block-size: fit-content;');
+    expect(own).toContain('inline-size: fit-content;');
+    expect(own).toContain('max-block-size: max-content;');
+    expect(own).toContain('max-inline-size: max-content;');
+    expect(own).toContain('display: inline-flex;');
+    expect(own).not.toContain('align-self');
+    expect(own).not.toContain('width:');
+  });
+
   it('draws a dot as words with no edge, fill, padding or least height', () => {
     const dot = /\.sw-badge\.sw-badge-dot \{([^}]*)\}/.exec(css)?.[1] ?? '';
     expect(dot).toContain('background: transparent;');

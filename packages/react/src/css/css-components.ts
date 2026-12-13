@@ -45,6 +45,7 @@ import { cssDialogCanvasClasses } from './css-dialog-canvas.js';
 import { cssDialogGrabberClasses } from './css-dialog-grabber.js';
 import { cssDialogEndClasses } from './css-dialog-end.js';
 import { cssDialogTopClasses } from './css-dialog-top.js';
+import { cssDialogTabbedClasses } from './css-dialog-tabbed.js';
 import { cssComboboxClasses } from './css-combobox.js';
 import { cssSelectClasses } from './css-select.js';
 import { cssMultiSelectClasses } from './css-multi-select.js';
@@ -272,6 +273,8 @@ ${cssDialogGrabberClasses()}
 ${cssDialogEndClasses()}
 
 ${cssDialogTopClasses()}
+
+${cssDialogTabbedClasses()}
 
 ${cssAccordionClasses()}
 

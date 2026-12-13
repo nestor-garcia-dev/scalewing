@@ -1,0 +1,240 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import { axeViolations } from './axe-scan.js';
+
+async function open(page: Page, id: string) {
+  const forcedColors =
+    test.info().project.name === 'forced-colors' ? 'active' : 'none';
+  await page.emulateMedia({ colorScheme: 'light', forcedColors });
+  await page.goto(`/#${id}`);
+  const section = page.locator(`#${id}`);
+  await section.scrollIntoViewIfNeeded();
+  return section;
+}
+
+test('a neutral Button inside a Notice keeps the page grey', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'forced-colors', 'system colours');
+  const section = await open(page, 'notice');
+  const inside = section
+    .getByTestId('notice-neutral-warning')
+    .getByRole('button', { name: 'Look again' });
+  const success = section
+    .getByTestId('notice-neutral-success')
+    .getByRole('button', { name: 'Print the log' });
+  // The grey a neutral Button draws on a card (its translucent fill over
+  // the surface) and the grey each one inside a notice draws, as pixels.
+  const pixels = await page.evaluate(
+    ([one, two]) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext('2d')!;
+      const paint = (...fills: string[]) => {
+        context.clearRect(0, 0, 1, 1);
+        for (const fill of fills) {
+          context.fillStyle = fill;
+          context.fillRect(0, 0, 1, 1);
+        }
+        return [...context.getImageData(0, 0, 1, 1).data];
+      };
+      const probe = document.createElement('button');
+      probe.className = 'sw-button sw-button-neutral sw-button-sm';
+      document.querySelector('#notice')?.append(probe);
+      const grey = getComputedStyle(probe).backgroundColor;
+      const surface = getComputedStyle(probe)
+        .getPropertyValue('--sw-color-surface')
+        .trim();
+      probe.remove();
+      const fill = (testId: string) =>
+        getComputedStyle(
+          document.querySelector(`[data-testid="${testId}"] .sw-button`)!,
+        ).backgroundColor;
+      return {
+        card: paint(surface, grey),
+        warning: paint(fill(one!)),
+        success: paint(fill(two!)),
+      };
+    },
+    ['notice-neutral-warning', 'notice-neutral-success'],
+  );
+  // An opaque grey, not white and not the canvas left blank.
+  expect(pixels.card[3]).toBe(255);
+  expect(pixels.card.slice(0, 3).every((value) => value < 245)).toBe(true);
+  const near = (a: number[], b: number[]) =>
+    a.every((value, index) => Math.abs(value - b[index]!) <= 1);
+  expect(near(pixels.warning, pixels.card), JSON.stringify(pixels)).toBe(true);
+  expect(near(pixels.success, pixels.card), JSON.stringify(pixels)).toBe(true);
+  await expect(inside).toBeVisible();
+  await expect(success).toBeVisible();
+  await section.screenshot({ path: testInfo.outputPath('notice.png') });
+});
+
+test('row actions: outline buttons, compact status pills, no pager on one page', async ({
+  page,
+}, testInfo) => {
+  const section = await open(page, 'row-actions');
+  const card = section.getByTestId('row-actions');
+  const phone = testInfo.project.name === 'mobile-es';
+  if (!phone) {
+    const remove = card.getByRole('button', { name: 'Remove Lagoon, box 1' });
+    await expect(remove).toHaveClass(/sw-button-outline/);
+    // The badge under a figure is as wide as its words, not its cell.
+    const pill = card.getByText('Look again');
+    const cell = pill.locator('xpath=ancestor::*[self::td or self::th][1]');
+    const pillBox = await pill.boundingBox();
+    const cellBox = await cell.boundingBox();
+    expect(pillBox && cellBox).toBeTruthy();
+    expect(pillBox!.width).toBeLessThan(cellBox!.width - 20);
+    const pills = await card
+      .locator(':is(td, th) .sw-badge')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().height),
+      );
+    expect(new Set(pills).size).toBe(1);
+  }
+  await expect(card.getByRole('navigation')).toHaveCount(0);
+  await expect(card.getByText(/of 3/)).toHaveCount(0);
+  expect(await axeViolations(page, '[data-testid="row-actions"]')).toEqual([]);
+  await card.screenshot({ path: testInfo.outputPath('row-actions.png') });
+});
+
+test('a finished Steps list checks its last step', async ({
+  page,
+}, testInfo) => {
+  const section = await open(page, 'steps-complete');
+  const list = section.getByTestId('steps-complete');
+  await expect(list).toHaveClass(/sw-steps-complete/);
+  const marks = await list
+    .locator('.sw-steps-marker')
+    .evaluateAll((nodes) => nodes.map((node) => node.textContent));
+  expect(marks).toEqual(['', '', '']);
+  await expect(list.getByText('212 nest boxes imported')).toBeVisible();
+  expect(await axeViolations(page, '[data-testid="steps-complete"]')).toEqual(
+    [],
+  );
+  await list.screenshot({ path: testInfo.outputPath('steps-complete.png') });
+});
+
+test('a tabbed sheet keeps its top, height, tabs and footer across tabs', async ({
+  page,
+}, testInfo) => {
+  const section = await open(page, 'dialog-tabs');
+  await section.getByRole('button', { name: 'Open the nest' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Grey heron nest' });
+  await expect(dialog).toBeVisible();
+  // A bottom sheet slides up: measure it where it rests.
+  const settle = () =>
+    dialog.evaluate((node) =>
+      Promise.all(node.getAnimations().map((each) => each.finished)),
+    );
+  await settle();
+  const tabs = dialog.locator('.sw-dialog-tabs');
+  const footer = dialog.locator('.sw-dialog-footer');
+  const body = dialog.locator('.sw-dialog-body');
+  const place = async () => ({
+    dialog: await dialog.boundingBox(),
+    tabs: await tabs.boundingBox(),
+    footer: await footer.boundingBox(),
+  });
+
+  const nest = await place();
+  await page.screenshot({ path: testInfo.outputPath('dialog-tabs-nest.png') });
+  // The long tab scrolls in the body; the tabs and footer stay.
+  const scrolls = await body.evaluate(
+    (node) => node.scrollHeight > node.clientHeight,
+  );
+  expect(scrolls).toBe(true);
+  await body.evaluate((node) => node.scrollTo(0, node.scrollHeight));
+  expect((await tabs.boundingBox())!.y).toBe(nest.tabs!.y);
+  expect((await footer.boundingBox())!.y).toBe(nest.footer!.y);
+
+  await dialog.getByRole('tab', { name: 'History' }).click();
+  await settle();
+  const history = await place();
+  await page.screenshot({
+    path: testInfo.outputPath('dialog-tabs-history.png'),
+  });
+  expect(history.dialog).toEqual(nest.dialog);
+  expect(history.tabs).toEqual(nest.tabs);
+  expect(history.footer).toEqual(nest.footer);
+  // The new tab opens at its top, not where the long one was left.
+  await dialog.getByRole('tab', { name: 'Nest' }).click();
+  expect(await body.evaluate((node) => node.scrollTop)).toBe(0);
+  expect(await axeViolations(page, '[data-testid="dialog-tabs"]')).toEqual([]);
+});
+
+test('a fill-height dialog with no tabs keeps its footer on its bottom edge', async ({
+  page,
+}, testInfo) => {
+  const section = await open(page, 'dialog-tabs');
+  await section.getByRole('button', { name: 'Note a sighting' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Sighting noted' });
+  await expect(dialog).toBeVisible();
+  await dialog.evaluate((node) =>
+    Promise.all(node.getAnimations().map((each) => each.finished)),
+  );
+  const box = (await dialog.boundingBox())!;
+  const footer = (await dialog.locator('.sw-dialog-footer').boundingBox())!;
+  // Its tallest height: far more than one line and a footer.
+  expect(box.height).toBeGreaterThan(400);
+  // The footer's bottom is the dialog's bottom (its border aside).
+  expect(
+    Math.abs(box.y + box.height - (footer.y + footer.height)),
+  ).toBeLessThan(2);
+  await page.screenshot({ path: testInfo.outputPath('dialog-fill.png') });
+});
+
+test('a Badge is never stretched by its parent, and a centring parent centres it', async ({
+  page,
+}) => {
+  await open(page, 'row-actions');
+  const sizes = await page.evaluate(() => {
+    const host = document.createElement('div');
+    host.innerHTML = `
+      <div data-case="grid" style="display: grid; grid-template-rows: 80px; grid-template-columns: 240px">
+        <span class="sw-badge sw-badge-success sw-badge-sm sw-badge-soft">Checked</span>
+      </div>
+      <div data-case="row" style="display: flex; align-items: stretch; height: 80px; width: 240px">
+        <span class="sw-badge sw-badge-warning sw-badge-md">Waiting</span>
+      </div>
+      <div data-case="column" style="display: flex; flex-direction: column; width: 240px">
+        <span class="sw-badge sw-badge-accent sw-badge-sm sw-badge-soft">On sale</span>
+      </div>
+      <div data-case="centred" style="display: flex; align-items: center; height: 80px; width: 240px">
+        <span class="sw-badge sw-badge-neutral sw-badge-sm">View only</span>
+      </div>`;
+    document.querySelector('#row-actions')?.append(host);
+    const result = Object.fromEntries(
+      [...host.querySelectorAll<HTMLElement>('[data-case]')].map((parent) => {
+        const badge = parent.firstElementChild!.getBoundingClientRect();
+        const box = parent.getBoundingClientRect();
+        return [
+          parent.dataset.case,
+          {
+            height: badge.height,
+            width: badge.width,
+            top: badge.top - box.top,
+            parentHeight: box.height,
+            parentWidth: box.width,
+          },
+        ];
+      }),
+    );
+    host.remove();
+    return result;
+  });
+  for (const [name, size] of Object.entries(sizes)) {
+    expect(size.height, name).toBeLessThan(40);
+    expect(size.width, name).toBeLessThan(size.parentWidth - 100);
+  }
+  // Not stretched, so the grid cell and the stretching row hold it at the top.
+  expect(sizes.grid!.top).toBe(0);
+  expect(sizes.row!.top).toBe(0);
+  // The centring row still centres it.
+  const centred = sizes.centred!;
+  expect(
+    Math.abs(centred.top - (centred.parentHeight - centred.height) / 2),
+  ).toBeLessThan(1);
+});

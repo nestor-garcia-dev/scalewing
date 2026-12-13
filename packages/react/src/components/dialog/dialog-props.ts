@@ -127,5 +127,30 @@ export type DialogProps = Omit<
    * is unchanged.
    */
   placement?: DialogPlacement;
+  /**
+   * A row under the title that switches what the dialog shows, such as
+   * `Tabs` (its `TabPanel`s are the children). With it the title, this row
+   * and the footer stay where they are and only the content between them
+   * scrolls. Nothing (`undefined`, `null`, `false`, `''`) leaves it out and
+   * the dialog scrolls as one, as before.
+   */
+  tabs?: ReactNode;
+  /**
+   * What the scrolling content shows, such as the tab chosen: when it
+   * changes, the content between the `tabs` and the footer scrolls back to
+   * its top, so a new tab opens at its start rather than where the last one
+   * was left. Only with `tabs`; left out, the scroll position stays.
+   */
+  scrollKey?: string;
+  /**
+   * Gives the dialog its tallest height (the window less the backdrop the
+   * placement keeps in view) whatever its content, so it keeps one height
+   * as its content changes, such as from one of its `tabs` to the next.
+   * The open dialog is then a column whose content grows to that height, so
+   * its footer sits on its bottom edge even when the content is short, with
+   * or without `tabs`. Off by default: the dialog is as tall as its
+   * content, up to that height.
+   */
+  fillHeight?: boolean;
   children: ReactNode;
 };

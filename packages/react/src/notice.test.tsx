@@ -238,7 +238,31 @@ describe('Notice CSS', () => {
       'min-height: var(--sw-control-xs-min-height);\n  padding: var(--sw-space-1) var(--sw-space-4);',
     );
     // A control's muted description inside takes the ink, tested below.
-    expect(css).toContain('--sw-color-muted: var(--sw-notice-ink);');
+    expect(css).toContain(
+      '.sw-notice > * { --sw-color-muted: var(--sw-notice-ink); }',
+    );
+  });
+
+  it("keeps a Button inside it on the page's muted colour, so a neutral one stays grey", () => {
+    // The notice keeps the page's muted colour before its parts re-point
+    // it; the notice itself never re-points it, or the kept value would be
+    // the ink.
+    expect(css).toContain('--sw-notice-page-muted: var(--sw-color-muted);\n}');
+    const notice = css.slice(css.indexOf('.sw-notice {'));
+    const ownRule = notice.slice(0, notice.indexOf('}'));
+    expect(ownRule).not.toContain('--sw-color-muted:');
+    expect(css).toContain(
+      '.sw-notice .sw-button { --sw-color-muted: var(--sw-notice-page-muted); }',
+    );
+    // The translucent grey is mixed into the surface on the tint, so it is
+    // the grey a card shows, for a neutral Button and a neutral disabled one.
+    expect(css).toContain(
+      ".sw-notice :is(.sw-button-neutral, .sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost, .sw-button-outline)) {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, var(--sw-color-surface));\n}",
+    );
+    // The Button's rule outranks the parts' (two classes to one).
+    expect(css.indexOf('.sw-notice .sw-button {')).toBeGreaterThan(
+      css.indexOf('.sw-notice > * {'),
+    );
   });
 
   it('keeps its words, and muted words inside it, at 4.5:1 on its fill in every palette and scheme', () => {
