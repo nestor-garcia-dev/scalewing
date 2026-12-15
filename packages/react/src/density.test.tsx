@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import {
+  buttonSizes,
   compactControlScale,
   controlScale,
   typographyVariants,
@@ -138,6 +139,8 @@ describe('the compact density', () => {
       expect(density).toContain(
         `--sw-control-${size}-padding-inline: ${value.paddingInline}px;`,
       );
+    }
+    for (const size of buttonSizes) {
       expect(css).toContain(
         `.sw-button-${size} { min-height: var(--sw-control-${size}-min-height); padding-inline: var(--sw-control-${size}-padding-inline); }`,
       );

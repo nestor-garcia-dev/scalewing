@@ -65,6 +65,15 @@ for radio rows in one radiogroup, with the mark on the chosen row. In either
 list, an item's optional `detail` is a muted line under its label and part of
 its accessible name; chips omit it.
 
+`SingleSelect` also takes `variant="grid"`: equal pills in rows of
+`columns` (2 to 5, default 3) for short answers such as days or counts. The
+chosen pill fills with the primary action's colour (`primary`, its words in
+`onPrimary` at a heavier weight) inside a 1.5-point `accent` edge, so the
+choice reads without colour too. An item's `detail` makes a two-line tile,
+read as its label and then its detail. At an accessibility text size the
+grid halves its columns and its labels wrap without a cap. The pills are
+one radiogroup, and with `testID` each pill is `<testID>-<id>`.
+
 `ListGroup` is one bordered panel of `ListRow`s with a hairline between each
 pair; an optional `accessibilityLabel` names it. `variant="plain"` draws no
 panel and puts a hairline above the first row too, for rows inside a surface
@@ -118,6 +127,35 @@ bottom of the screen and lets the platform's keyboard avoidance lift it, with
 no keyboard toolbar. Only the capsule takes touches. A string child is its
 accessible name; `disabled` dims it and `testID` reaches the capsule. The fade
 uses React Native's `experimental_backgroundImage` (New Architecture).
+
+`size="lg"` makes the capsule 56 points tall (the `lg` control) with
+`actionLg` words, and `trailing` puts content such as a glyph after them.
+
+`Button variant="quiet"` is plain text in the text colour that dims while
+pressed: the one quiet choice under a page's action, never a second solid
+button. It is native only.
+
+`StepPage` is one full-screen page of a stepped task, for a native stack
+that slides pages up. From the top: an optional `progress` row (`{ step,
+steps, label }`, equal segments with the reached ones in the accent, one
+progress bar named by `label`) with a `close` mark at its end (`{ label,
+onPress }`, a 44-point target), an optional `header` line, the `title` (a
+header), and the scrolling `children`. `action` (usually `FloatingAction
+size="lg"`) and `quietAction` (usually `Button variant="quiet"`) stay pinned
+at the bottom and rise with the keyboard; at an accessibility text size the
+quiet choice scrolls with the page instead. `back` (`{ label, onPress }`)
+makes the escape gesture and an accessibility action on the title go back
+one page; without it escape closes. The title grows with Dynamic Type up to
+1.6 times and then wraps, as iOS caps its own large titles, so a long
+title cannot push the questions out of sight; nothing below it is capped.
+The consumer passes its safe-area `insets`, and `onTopBandLayout` reports
+the top band's height so the stack can limit its swipe-down-to-go-back
+gesture to it. `testID` reaches
+`-progress`, `-close` and `-body`.
+
+`Field variant="title"` is a name typed as a page's headline: `heading`
+type at weight 700, with no box, under an `eyebrow` label. It is one line
+(pasted line breaks become spaces), and return blurs and submits. Any `Field` takes a `ref` to its native input.
 
 `ActionRow` holds the actions for what a screen shows as tinted tiles under
 its title, iOS Contacts style: each `actions` item is a consumer `icon` over

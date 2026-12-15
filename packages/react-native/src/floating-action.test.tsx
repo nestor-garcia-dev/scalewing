@@ -1,4 +1,5 @@
 import { lightTheme } from '@scalewing/tokens';
+import { View } from 'react-native';
 import { act, create, type ReactTestInstance } from 'react-test-renderer';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -91,5 +92,53 @@ describe('floating action styles', () => {
         pressed: true,
       }).opacity,
     ).toBeLessThan(1);
+  });
+});
+
+describe('the large floating action', () => {
+  it('sits on the lg control with larger words and a page-margin band', () => {
+    const capsule = mapFloatingActionCapsuleStyle(lightTheme, {
+      disabled: false,
+      pressed: false,
+      size: 'lg',
+    });
+    expect(capsule.minHeight).toBe(lightTheme.control.lg.minHeight);
+    expect(capsule.paddingHorizontal).toBe(lightTheme.control.lg.paddingInline);
+    expect(mapFloatingActionBandStyle(lightTheme, 'lg').paddingHorizontal).toBe(
+      lightTheme.space[5],
+    );
+    expect(mapFloatingActionBandStyle(lightTheme).paddingHorizontal).toBe(
+      lightTheme.space[6],
+    );
+  });
+
+  it('draws its words as a large action and hides the trailing glyph from VoiceOver', () => {
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <FloatingAction
+            onPress={() => undefined}
+            size="lg"
+            trailing={<View testID="arrow" />}
+          >
+            Next
+          </FloatingAction>
+        </ThemeProvider>,
+      );
+    });
+    const words = renderer.root.findAll(
+      (node) =>
+        node.props.children === 'Next' && node.props.variant !== undefined,
+    )[0];
+    expect(words?.props.variant).toBe('actionLg');
+    const glyph = renderer.root.find(
+      (node) =>
+        String(node.type) === 'View' &&
+        node.props.importantForAccessibility === 'no-hide-descendants',
+    );
+    expect(
+      glyph.findAll((node) => node.props.testID === 'arrow'),
+    ).not.toHaveLength(0);
   });
 });

@@ -1,11 +1,20 @@
 import {
   type ButtonSize,
-  type ButtonVariant,
+  type ButtonVariant as SharedButtonVariant,
   type SemanticColorKey,
   type Theme,
   secondaryActionBorder,
 } from '@scalewing/tokens';
 import { type TextStyle, type ViewStyle } from 'react-native';
+
+/**
+ * The native button variants: the shared ones and `quiet`, a native-only
+ * text choice (the web keeps its own superset, `WebButtonVariant`).
+ */
+export type ButtonVariant = SharedButtonVariant | 'quiet';
+
+/** A pressed quiet button dims to this; it has no fill to darken. */
+export const QUIET_PRESSED_OPACITY = 0.6;
 
 export function buttonLabelColor(variant: ButtonVariant): SemanticColorKey {
   switch (variant) {
@@ -17,6 +26,8 @@ export function buttonLabelColor(variant: ButtonVariant): SemanticColorKey {
       return 'onTertiary';
     case 'ghost':
       return 'accent';
+    case 'quiet':
+      return 'text';
     case 'danger':
       return 'onDanger';
   }
@@ -26,11 +37,14 @@ export function mapButtonViewStyle(
   theme: Theme,
   options: {
     disabled: boolean;
+    /** Only a quiet button answers a press itself; others keep their look. */
+    pressed?: boolean;
     size: ButtonSize;
     variant: ButtonVariant;
   },
 ): ViewStyle {
   const control = theme.control[options.size];
+  const quietPressed = options.variant === 'quiet' && options.pressed === true;
   const fill = buttonFill(theme, options.variant);
 
   return {
@@ -41,7 +55,11 @@ export function mapButtonViewStyle(
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: control.minHeight,
-    opacity: options.disabled ? theme.disabledOpacity : 1,
+    opacity: options.disabled
+      ? theme.disabledOpacity
+      : quietPressed
+        ? QUIET_PRESSED_OPACITY
+        : 1,
     paddingHorizontal: control.paddingInline,
   };
 }
@@ -85,6 +103,7 @@ function buttonFill(
         borderColor: 'transparent',
       };
     case 'ghost':
+    case 'quiet':
       return {
         backgroundColor: 'transparent',
         borderColor: 'transparent',

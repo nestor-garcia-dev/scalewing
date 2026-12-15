@@ -73,6 +73,28 @@ export const typographyVariants = {
     fontWeight: 600,
     letterSpacing: -0.2,
   },
+  /**
+   * The words of a large primary action, such as a step page's one action
+   * on a `lg` control.
+   */
+  actionLg: {
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: 700,
+    letterSpacing: -0.3,
+  },
+  /**
+   * A short label over a group of answers or a title, in capitals and
+   * spaced out so it reads as a label, not a sentence. Keep it to a word or
+   * two; navigation group labels stay in sentence case.
+   */
+  eyebrow: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: 700,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
   caption: {
     fontSize: 13,
     lineHeight: 18,

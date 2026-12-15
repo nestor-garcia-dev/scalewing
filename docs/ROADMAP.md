@@ -17,6 +17,14 @@ release workflow completed successfully.
 
 ## Next action
 
+The step page kit for FutMas F-031 (the six `futmas-*` requests marked for
+react-native 1.22.0): typography `actionLg` and `eyebrow`, control size
+`lg`, and native `StepPage`, `SingleSelect variant="grid"`, `Field
+variant="title"`, `Button variant="quiet"` and `FloatingAction size="lg"`.
+Next: tag `tokens-v1.12.0`, then `react-v2.16.0` and `react-native-v1.22.0`,
+on the merged version commit, publish each through Release packages, then
+FutMas pins them.
+
 A lime palette for FutMas (`futmas-lime-palette.md`, owner picked the look
 on 2026-12-15): semantic `primary`/`onPrimary`, the primary action's fill
 apart from the accent (they follow `accent`/`onAccent` unless set), the

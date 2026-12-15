@@ -1,5 +1,22 @@
 # @scalewing/react-native
 
+## 1.22.0
+
+### Minor Changes
+
+- The step page kit (FutMas F-031, "start a league"). Additive: no prop is removed or renamed, and no new dependency.
+  - New `StepPage`: one full-screen page of a stepped task. Optional `progress { step, steps, label }` draws equal segments, reached ones in the accent, as one `progressbar` named by the label; `close { label, onPress }` is a 44-point close mark at the progress row's end; `back { label, onPress }` makes the escape gesture and a named accessibility action on the title go back one page (without it escape closes); `header`, a `title` (a header) and the scrolling body; `action` and `quietAction` pinned in a bottom band that keyboard avoidance lifts, dropping the home indicator's inset while the keyboard is up (the quiet choice scrolls with the body at an accessibility text size); consumer `insets`; `onTopBandLayout` reports the top band's height to bound a dismiss gesture; `testID` with `-progress`, `-close` and `-body`. New types `StepPageProps`, `StepPageProgress`, `StepPageControl`. Request: `docs/requests/futmas-step-page.md`.
+  - `SingleSelect variant="grid"`: equal pills in rows of `columns` (2 to 5; default 3), the chosen one filled with `primary`, its words in `onPrimary` at weight 700, inside a 1.5-point `accent` edge (at least 3:1 against the page in every palette); an item's `detail` makes a two-line tile; at an accessibility text size the columns halve and labels wrap without a cap; one radiogroup; `testID` names the grid and each pill as `<testID>-<id>`. Request: `docs/requests/futmas-single-select-grid.md`.
+  - `Field variant="title"`: a name typed as a page's headline, in `heading` type at weight 700 with no box, under an `eyebrow` label, one line (pasted line breaks become spaces), return blurs and submits. `Field` also takes a `ref` to the native input. Request: `docs/requests/futmas-field-title.md`.
+  - `Button variant="quiet"`: a native-only plain text choice in the text colour that dims while pressed, for the one quiet choice under a page's action; `Button` passes `testID`. Request: `docs/requests/futmas-button-quiet.md`.
+  - `FloatingAction size="lg"`: the 56-point capsule with `actionLg` words, and `trailing` content (a glyph) after them. Request: `docs/requests/futmas-floating-action-lg.md`.
+  - `Text` applies a variant's `textTransform`, so `eyebrow` draws in capitals. The search field's clear disc and the step page's close mark share one private `ClearMark`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @scalewing/tokens@1.12.0
+
 ## 1.21.0
 
 ### Minor Changes

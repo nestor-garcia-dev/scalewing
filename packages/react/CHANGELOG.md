@@ -1,5 +1,16 @@
 # @scalewing/react
 
+## 2.16.0
+
+### Minor Changes
+
+- Additive (tokens 1.12.0). `Text variant="actionLg"` and `variant="eyebrow"` render a `span` by default, with generated classes `sw-text-actionLg` and `sw-text-eyebrow` (the generator now writes a variant's `text-transform` when the token has one), and both join the zero-specificity margin reset. The compact density writes `--sw-control-lg-min-height` and `--sw-control-lg-padding-inline` beside `sm` and `md`; Button sizes are unchanged. No new props, components or dependencies. Request: `docs/requests/futmas-step-page-type.md`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @scalewing/tokens@1.12.0
+
 ## 2.15.0
 
 ### Minor Changes

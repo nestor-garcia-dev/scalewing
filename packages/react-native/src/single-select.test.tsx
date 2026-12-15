@@ -1,14 +1,18 @@
+import { lightTheme } from '@scalewing/tokens';
 import { act, create, type ReactTestInstance } from 'react-test-renderer';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { SingleSelect } from './components/SingleSelect.js';
 import { ThemeProvider } from './theme/ThemeProvider.js';
 
+const screen = vi.hoisted(() => ({ fontScale: 1 }));
+
 vi.mock('react-native', () => ({
   Pressable: 'Pressable',
   Text: 'Text',
   TextInput: 'TextInput',
   useColorScheme: () => 'light',
+  useWindowDimensions: () => ({ fontScale: screen.fontScale }),
   View: 'View',
 }));
 
@@ -168,5 +172,90 @@ describe('SingleSelect list variant', () => {
       variant: 'list',
     });
     expect(radio(disabled.renderer.root, 'Fall')?.props.disabled).toBe(true);
+  });
+
+  it('lays a grid in equal rows under an eyebrow, filling the chosen pill', () => {
+    const days = [
+      { id: 'mon', label: 'Monday' },
+      { id: 'tue', label: 'Tuesday' },
+      { id: 'wed', label: 'Wednesday' },
+      { id: 'sun', label: 'Sunday' },
+    ];
+    const { onChange, renderer } = renderSingleSelect({
+      items: days,
+      label: 'Day',
+      testID: 'day',
+      value: 'sun',
+      variant: 'grid',
+    });
+    const group = renderer.root.find(
+      (node) =>
+        String(node.type) === 'View' &&
+        node.props.accessibilityRole === 'radiogroup',
+    );
+    expect(group.props.accessibilityLabel).toBe('Day');
+    const rows = group.children as ReactTestInstance[];
+    expect(rows).toHaveLength(2);
+    // The short last row keeps three cells: one pill and two spacers.
+    expect(rows[1]?.children).toHaveLength(3);
+    const eyebrow = renderer.root.findAll(
+      (node) =>
+        node.props.children === 'Day' && node.props.variant !== undefined,
+    )[0];
+    expect(eyebrow?.props.variant).toBe('eyebrow');
+    const sunday = radio(renderer.root, 'Sunday');
+    expect(sunday?.props.accessibilityState).toEqual({
+      disabled: false,
+      selected: true,
+    });
+    expect(sunday?.props.testID).toBe('day-sun');
+    expect(sunday?.props.style({ pressed: false }).backgroundColor).toBe(
+      lightTheme.colors.primary,
+    );
+    act(() => sunday?.props.onPress());
+    expect(onChange).not.toHaveBeenCalled();
+    act(() => radio(renderer.root, 'Monday')?.props.onPress());
+    expect(onChange).toHaveBeenLastCalledWith('mon');
+  });
+
+  it('draws two-line tiles named by both lines', () => {
+    const { renderer } = renderSingleSelect({
+      columns: 2,
+      items: [
+        { detail: 'Ends Mar 14', id: 'twice', label: '10 weeks' },
+        { detail: 'Ends Feb 7', id: 'once', label: '5 weeks' },
+      ],
+      value: 'twice',
+      variant: 'grid',
+    });
+    const tile = radio(renderer.root, '10 weeks, Ends Mar 14');
+    expect(tile?.props.style({ pressed: false }).alignItems).toBe('flex-start');
+  });
+
+  it('lets a pill label wrap without a cap at an accessibility text size', () => {
+    const labelOf = (renderer: ReturnType<typeof create>) =>
+      radio(renderer.root, 'Two visits each')?.findAll(
+        (node) =>
+          String(node.type) === 'Text' &&
+          node.props.children === 'Two visits each',
+      )[0];
+    const items = [{ id: 'two', label: 'Two visits each' }];
+    const standard = renderSingleSelect({
+      items,
+      value: 'two',
+      variant: 'grid',
+    });
+    expect(labelOf(standard.renderer)?.props.numberOfLines).toBe(2);
+    screen.fontScale = 2.4;
+    try {
+      const large = renderSingleSelect({
+        items,
+        value: 'two',
+        variant: 'grid',
+      });
+      expect(labelOf(large.renderer)?.props.numberOfLines).toBeUndefined();
+    } finally {
+      screen.fontScale = 1;
+    }
   });
 });

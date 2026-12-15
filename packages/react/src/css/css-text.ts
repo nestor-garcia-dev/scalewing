@@ -38,7 +38,11 @@ function textVariantRules(): string {
         'tabularNums' in variant && variant.tabularNums
           ? ' font-variant-numeric: tabular-nums;'
           : '';
-      return `.sw-text-${name} { font-family: var(--sw-font-sans); font-size: ${variant.fontSize}px; line-height: ${variant.lineHeight}px; font-weight: ${variant.fontWeight}; letter-spacing: ${variant.letterSpacing}px;${tabular} }`;
+      const transform =
+        'textTransform' in variant
+          ? ` text-transform: ${variant.textTransform};`
+          : '';
+      return `.sw-text-${name} { font-family: var(--sw-font-sans); font-size: ${variant.fontSize}px; line-height: ${variant.lineHeight}px; font-weight: ${variant.fontWeight}; letter-spacing: ${variant.letterSpacing}px;${tabular}${transform} }`;
     })
     .join('\n');
 }

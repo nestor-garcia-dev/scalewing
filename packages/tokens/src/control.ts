@@ -25,6 +25,11 @@ export const controlScale = {
     minHeight: 44,
     paddingInline: 16,
   },
+  /** A page's one large action in thumb reach, such as a step page's. */
+  lg: {
+    minHeight: 56,
+    paddingInline: 24,
+  },
 } as const;
 
 export type ControlSize = keyof typeof controlScale;
@@ -48,6 +53,10 @@ export const compactControlScale = {
   md: {
     minHeight: 36,
     paddingInline: 14,
+  },
+  lg: {
+    minHeight: 48,
+    paddingInline: 20,
   },
 } as const satisfies Record<
   ControlSize,

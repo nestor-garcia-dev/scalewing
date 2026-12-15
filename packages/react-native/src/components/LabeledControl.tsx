@@ -10,6 +10,11 @@ export type LabeledControlProps = {
   /** Skips drawing the label; the control still takes it as its name. */
   hideLabel?: boolean;
   label: string;
+  /**
+   * `eyebrow` draws the label as a short spaced capital label over a group
+   * of answers (a step page's); `default` is the form label.
+   */
+  labelTone?: 'default' | 'eyebrow';
 };
 
 /** Label above, control in the middle, hint or error caption below. */
@@ -19,12 +24,19 @@ export function LabeledControl({
   hideLabel = false,
   hint,
   label,
+  labelTone = 'default',
 }: LabeledControlProps) {
   const supportingText = error ?? hint;
 
   return (
-    <Stack gap={1}>
-      {hideLabel ? null : <Text variant="label">{label}</Text>}
+    <Stack gap={labelTone === 'eyebrow' ? 2 : 1}>
+      {hideLabel ? null : labelTone === 'eyebrow' ? (
+        <Text color="muted" variant="eyebrow">
+          {label}
+        </Text>
+      ) : (
+        <Text variant="label">{label}</Text>
+      )}
       {children}
       {supportingText ? (
         <Text

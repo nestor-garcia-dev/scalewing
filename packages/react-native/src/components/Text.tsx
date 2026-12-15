@@ -27,6 +27,8 @@ export function Text({
   const type = theme.typography[variant];
   const fontVariant: TextStyle['fontVariant'] =
     'tabularNums' in type && type.tabularNums ? ['tabular-nums'] : undefined;
+  const textTransform: TextStyle['textTransform'] =
+    'textTransform' in type ? type.textTransform : undefined;
 
   return (
     <NativeText
@@ -40,6 +42,7 @@ export function Text({
             '400' | '500' | '600' | '700' | '800',
           letterSpacing: type.letterSpacing,
           lineHeight: type.lineHeight,
+          textTransform,
         },
         style,
       ]}
