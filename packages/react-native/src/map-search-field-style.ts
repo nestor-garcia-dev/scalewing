@@ -1,4 +1,4 @@
-import { focusRing, type Theme } from '@scalewing/tokens';
+import { type Theme } from '@scalewing/tokens';
 import { type Insets, type TextStyle, type ViewStyle } from 'react-native';
 
 import { type ControlFrameState } from './map-control-frame-style.js';
@@ -71,31 +71,4 @@ export function mapSearchClearStyle(theme: Theme): ViewStyle {
 /** Makes up the frame's border so the clear button answers at 44 points. */
 export function searchClearHitSlop(): Insets {
   return { bottom: frameBorderWidth, top: frameBorderWidth };
-}
-
-/** The muted disc behind the clear cross. */
-export function mapSearchClearDiscStyle(theme: Theme): ViewStyle {
-  return {
-    alignItems: 'center',
-    backgroundColor: theme.colors.muted,
-    borderRadius: theme.radius.pill,
-    height: theme.space[4],
-    justifyContent: 'center',
-    width: theme.space[4],
-  };
-}
-
-/** One stroke of the cross; the other is the same stroke turned the other way. */
-export function mapSearchClearStrokeStyle(
-  theme: Theme,
-  turn: '45deg' | '-45deg',
-): ViewStyle {
-  return {
-    backgroundColor: theme.colors.surface,
-    borderRadius: focusRing.width,
-    height: focusRing.width,
-    position: 'absolute',
-    transform: [{ rotate: turn }],
-    width: theme.space[2],
-  };
 }

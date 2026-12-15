@@ -3,14 +3,13 @@ import { Pressable, View } from 'react-native';
 
 import { type ControlFrameState } from '../map-control-frame-style.js';
 import {
-  mapSearchClearDiscStyle,
-  mapSearchClearStrokeStyle,
   mapSearchClearStyle,
   mapSearchFrameStyle,
   mapSearchLeadingStyle,
   searchClearHitSlop,
 } from '../map-search-field-style.js';
 import { useTheme } from '../theme/ThemeProvider.js';
+import { ClearMark } from './ClearMark.js';
 
 export type SearchFrameProps = {
   /** The text input the frame holds. */
@@ -59,10 +58,7 @@ export function SearchFrame({
           style={mapSearchClearStyle(theme)}
           testID={testID ? `${testID}-clear` : undefined}
         >
-          <View style={mapSearchClearDiscStyle(theme)}>
-            <View style={mapSearchClearStrokeStyle(theme, '45deg')} />
-            <View style={mapSearchClearStrokeStyle(theme, '-45deg')} />
-          </View>
+          <ClearMark tone="search" />
         </Pressable>
       ) : null}
     </View>

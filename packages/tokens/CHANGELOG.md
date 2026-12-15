@@ -1,5 +1,13 @@
 # @scalewing/tokens
 
+## 1.12.0
+
+### Minor Changes
+
+- Additive. Typography `actionLg` (18/24, 700, -0.3), the words of a large primary action, and `eyebrow` (13/18, 700, letter spacing 1, `textTransform: 'uppercase'`), a short label in capitals over a group of answers or a title. `eyebrow` is the first variant with a `textTransform`, an optional key a renderer applies when present. Control size `lg` (56 points high, 24 inline; compact 48 and 20), a page's one large action in thumb reach; `buttonSizes` stays `sm` and `md`, so no web Button size is added. Nothing is renamed, removed or revalued. Requests: `docs/requests/futmas-step-page-type.md`, `futmas-floating-action-lg.md`.
+
+  Renderer sign-off: given in the pull request by Claude for both renderer agents, under the owner's standing approval to change and publish Scalewing (2026-09-29); `@scalewing/react` 2.16.0 emits the two text classes and the `lg` control properties, `@scalewing/react-native` 1.22.0 uses all three, and an older renderer ignores them.
+
 ## 1.11.0
 
 ### Minor Changes

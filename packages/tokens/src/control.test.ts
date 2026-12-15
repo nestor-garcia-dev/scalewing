@@ -14,6 +14,7 @@ describe('the control scales', () => {
       xs: { minHeight: 28, paddingInline: 10 },
       sm: { minHeight: 32, paddingInline: 12 },
       md: { minHeight: 44, paddingInline: 16 },
+      lg: { minHeight: 56, paddingInline: 24 },
     });
   });
 

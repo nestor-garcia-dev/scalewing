@@ -95,3 +95,25 @@ describe('display faces', () => {
     );
   });
 });
+
+describe('step page type', () => {
+  it('sets an eyebrow small, bold, spaced and in capitals', () => {
+    expect(typographyVariants.eyebrow).toEqual({
+      fontSize: 13,
+      lineHeight: 18,
+      fontWeight: 700,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+    });
+    expect(typographyVariants.eyebrow.fontSize).toBe(
+      typographyVariants.caption.fontSize,
+    );
+  });
+
+  it('sets a large action between a label and a card title', () => {
+    const { actionLg, label, title } = typographyVariants;
+    expect(actionLg.fontSize).toBeGreaterThan(label.fontSize);
+    expect(actionLg.fontSize).toBeLessThan(title.fontSize);
+    expect(actionLg.fontWeight).toBe(700);
+  });
+});

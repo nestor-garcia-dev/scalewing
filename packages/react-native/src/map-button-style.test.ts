@@ -5,6 +5,7 @@ import {
   buttonLabelColor,
   mapButtonLabelStyle,
   mapButtonViewStyle,
+  QUIET_PRESSED_OPACITY,
 } from './map-button-style.js';
 
 describe('mapButtonViewStyle', () => {
@@ -81,5 +82,35 @@ describe('mapButtonLabelStyle', () => {
     expect(mapButtonLabelStyle(lightTheme, 'primary').color).toBe(
       lightTheme.colors.onPrimary,
     );
+  });
+});
+
+describe('the quiet button', () => {
+  it('draws text-coloured words with no fill or border, not ghost accent', () => {
+    expect(buttonLabelColor('quiet')).toBe('text');
+    expect(buttonLabelColor('ghost')).toBe('accent');
+    expect(
+      mapButtonViewStyle(lightTheme, {
+        disabled: false,
+        size: 'md',
+        variant: 'quiet',
+      }),
+    ).toMatchObject({
+      backgroundColor: 'transparent',
+      borderColor: 'transparent',
+      minHeight: lightTheme.control.md.minHeight,
+      opacity: 1,
+    });
+  });
+
+  it('dims when pressed; filled buttons keep their look', () => {
+    const pressed = { disabled: false, pressed: true, size: 'md' } as const;
+    expect(
+      mapButtonViewStyle(lightTheme, { ...pressed, variant: 'quiet' }).opacity,
+    ).toBe(QUIET_PRESSED_OPACITY);
+    expect(
+      mapButtonViewStyle(lightTheme, { ...pressed, variant: 'primary' })
+        .opacity,
+    ).toBe(1);
   });
 });

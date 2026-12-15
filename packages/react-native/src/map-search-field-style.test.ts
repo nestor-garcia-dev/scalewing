@@ -1,9 +1,7 @@
-import { darkTheme, focusRing, lightTheme } from '@scalewing/tokens';
+import { darkTheme, lightTheme } from '@scalewing/tokens';
 import { describe, expect, it } from 'vitest';
 
 import {
-  mapSearchClearDiscStyle,
-  mapSearchClearStrokeStyle,
   mapSearchClearStyle,
   mapSearchFrameStyle,
   mapSearchInputStyle,
@@ -72,19 +70,5 @@ describe('search field style', () => {
     expect(inner + (slop.top ?? 0) + (slop.bottom ?? 0)).toBe(
       lightTheme.control.md.minHeight,
     );
-  });
-
-  it('draws the clear cross from tokens on a muted disc', () => {
-    expect(mapSearchClearDiscStyle(lightTheme)).toMatchObject({
-      backgroundColor: lightTheme.colors.muted,
-      height: lightTheme.space[4],
-      width: lightTheme.space[4],
-    });
-    expect(mapSearchClearStrokeStyle(lightTheme, '-45deg')).toMatchObject({
-      backgroundColor: lightTheme.colors.surface,
-      height: focusRing.width,
-      transform: [{ rotate: '-45deg' }],
-      width: lightTheme.space[2],
-    });
   });
 });

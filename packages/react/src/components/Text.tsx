@@ -53,11 +53,13 @@ export type TextProps = HTMLAttributes<HTMLElement> &
   };
 
 const defaultElement: Record<TypographyVariant, TextElement> = {
+  actionLg: 'span',
   body: 'p',
   bodySm: 'p',
   caption: 'span',
   data: 'span',
   display: 'h1',
+  eyebrow: 'span',
   figure: 'p',
   figureLg: 'p',
   heading: 'h2',

@@ -207,4 +207,81 @@ describe('Field', () => {
     expect(input.props.returnKeyType).toBeUndefined();
     expect(renderer.root.findAllByType('Pressable')).toHaveLength(0);
   });
+
+  it('types a name as a title: large wrapping words over a rule, under an eyebrow', () => {
+    const onChangeText = vi.fn();
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            label="Name"
+            onChangeText={onChangeText}
+            value="Premier International Soccer League"
+            variant="title"
+          />
+        </ThemeProvider>,
+      );
+    });
+    const input = renderer.root.findByType('TextInput');
+    expect(input.props.multiline).toBe(true);
+    expect(input.props.submitBehavior).toBe('blurAndSubmit');
+    expect(input.props.style).toMatchObject({
+      borderBottomWidth: 2,
+      borderColor: lightTheme.colors.border,
+      fontSize: lightTheme.typography.heading.fontSize,
+      fontWeight: '700',
+    });
+    expect(input.props.style.lineHeight).toBeUndefined();
+    act(() => input.props.onChangeText('North\nside\r\nFC'));
+    expect(onChangeText).toHaveBeenLastCalledWith('North side FC');
+    const eyebrow = renderer.root.findAll(
+      (node) =>
+        node.props.children === 'Name' && node.props.variant !== undefined,
+    )[0];
+    expect(eyebrow?.props.variant).toBe('eyebrow');
+    act(() => input.props.onFocus?.({}));
+    expect(renderer.root.findByType('TextInput').props.style.borderColor).toBe(
+      lightTheme.colors.accent,
+    );
+  });
+
+  it('draws the title rule in danger with an error, and fades it when disabled', () => {
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            disabled
+            error="Too long"
+            label="Name"
+            onChangeText={() => undefined}
+            value="x"
+            variant="title"
+          />
+        </ThemeProvider>,
+      );
+    });
+    const style = renderer.root.findByType('TextInput').props.style;
+    expect(style.borderColor).toBe(lightTheme.colors.danger);
+    expect(style.opacity).toBe(lightTheme.disabledOpacity);
+  });
+
+  it('hands its native input to a ref, so focus can move to it', () => {
+    const ref = { current: null as unknown };
+    act(() => {
+      create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            label="Where"
+            onChangeText={() => undefined}
+            ref={ref as never}
+            value=""
+          />
+        </ThemeProvider>,
+        { createNodeMock: () => ({ focus: () => undefined }) },
+      );
+    });
+    expect(ref.current).toMatchObject({ focus: expect.any(Function) });
+  });
 });

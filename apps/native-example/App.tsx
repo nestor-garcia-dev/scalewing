@@ -31,13 +31,14 @@ import { useState } from 'react';
 import { SafeAreaView, ScrollView, View } from 'react-native';
 
 import { ActionRowDemo } from './ActionRowDemo';
+import { StepPageDemo } from './StepPageDemo';
 import { BracketDemo } from './BracketDemo';
 import { ListDemo } from './ListDemo';
 import { MatchCardDemo } from './MatchCardDemo';
 import { SummaryCardDemo } from './SummaryCardDemo';
 import { TallyDemo } from './TallyDemo';
 
-const demoPalettes = ['indigo', 'cerulean', 'sunburst'] as const;
+const demoPalettes = ['indigo', 'cerulean', 'sunburst', 'lime'] as const;
 
 function TabMark({ selected }: { selected: boolean }) {
   const theme = useTheme();
@@ -200,6 +201,7 @@ export default function App() {
               </View>
             </Inline>
             <ActionRowDemo />
+            <StepPageDemo />
             <ListDemo />
             <TallyDemo />
             <BracketDemo />

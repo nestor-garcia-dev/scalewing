@@ -21,6 +21,14 @@ export {
   FloatingAction,
   type FloatingActionProps,
 } from './components/FloatingAction.js';
+export { type FloatingActionSize } from './map-floating-action-style.js';
+export {
+  StepPage,
+  type StepPageControl,
+  type StepPageProgress,
+  type StepPageProps,
+} from './components/StepPage.js';
+export { type StepInsets } from './map-step-page-style.js';
 export { Inline, type InlineProps } from './components/Inline.js';
 export { Stack, type StackProps } from './components/Stack.js';
 export { type Align, type Justify } from './alignment.js';
@@ -71,6 +79,7 @@ export {
   type SingleSelectProps,
   type SingleSelectVariant,
 } from './components/SingleSelect.js';
+export { type SelectGridColumns } from './components/SelectGrid.js';
 export { ListGroup, type ListGroupProps } from './components/ListGroup.js';
 export { type ListGroupVariant } from './map-list-style.js';
 export {
