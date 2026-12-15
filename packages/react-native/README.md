@@ -71,8 +71,10 @@ chosen pill fills with the primary action's colour (`primary`, its words in
 `onPrimary` at a heavier weight) inside a 1.5-point `accent` edge, so the
 choice reads without colour too. An item's `detail` makes a two-line tile,
 read as its label and then its detail. At an accessibility text size the
-grid halves its columns and its labels wrap without a cap. The pills are
-one radiogroup, and with `testID` each pill is `<testID>-<id>`.
+grid halves its columns, then drops more until its longest word fits a
+pill, so labels wrap between words without a cap and never inside one.
+The pills are one radiogroup, and with `testID` each pill is
+`<testID>-<id>`.
 
 `ListGroup` is one bordered panel of `ListRow`s with a hairline between each
 pair; an optional `accessibilityLabel` names it. `variant="plain"` draws no
