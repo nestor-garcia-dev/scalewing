@@ -23,6 +23,11 @@ export const GRID_SELECTED_BORDER_WIDTH = 1.5;
  */
 export const GRID_PRESSED_OPACITY = 0.7;
 
+/** A pill's padding on each side: more for a tile, which has two lines. */
+export function gridPillPadding(theme: Theme, tile: boolean): number {
+  return tile ? theme.space[3] : theme.space[2];
+}
+
 /**
  * An answer in a grid of equal cells. Unchosen: outlined in `border`.
  * Chosen: filled with the primary action fill, with an `accent` edge. In a
@@ -47,7 +52,7 @@ export function mapGridPillStyle(
       : state.pressed
         ? GRID_PRESSED_OPACITY
         : 1,
-    paddingHorizontal: state.tile ? theme.space[3] : theme.space[2],
+    paddingHorizontal: gridPillPadding(theme, state.tile),
     paddingVertical: theme.space[1],
     rowGap: 2,
   };
@@ -79,6 +84,58 @@ export function mapGridPillLabelStyle(
  */
 export function gridColumnsAt(columns: number, fontScale: number): number {
   return isAccessibilityTextScale(fontScale) ? Math.ceil(columns / 2) : columns;
+}
+
+/**
+ * A heavy label character's average width, as a share of its size: on the
+ * generous side (SF Pro and Roboto bold run 0.55 to 0.60, "Wednesday"
+ * about 0.60), so a word that is judged to fit does fit.
+ */
+export const GRID_CHAR_WIDTH_EM = 0.65;
+
+/** The longest single word among the labels, in characters. */
+export function longestLabelWord(labels: readonly string[]): number {
+  return labels.reduce(
+    (longest, label) =>
+      label
+        .split(/\s+/u)
+        .reduce((most, word) => Math.max(most, [...word].length), longest),
+    0,
+  );
+}
+
+/**
+ * Columns at an accessibility text size, given the grid's width: the most
+ * up to `gridColumnsAt` in which the longest word fits inside a pill, so
+ * labels and details wrap between words and never inside one
+ * ("Wednesday", "Mujeres").
+ * Short answers ("1" to "5") keep their columns. Below an accessibility
+ * size, or before the grid is measured, it is `gridColumnsAt`.
+ */
+export function gridColumnsToFit(input: {
+  columns: number;
+  fontScale: number;
+  /** The grid's own width, 0 until it is measured. */
+  width: number;
+  /**
+   * The widest word among the pills' lines, as characters times its type
+   * size before the reader's scale (a label word at the label size, a
+   * detail word at the caption size).
+   */
+  longestWordPoints: number;
+  gap: number;
+  /** A pill's padding and border on each side. */
+  inset: number;
+}): number {
+  const most = gridColumnsAt(input.columns, input.fontScale);
+  if (!isAccessibilityTextScale(input.fontScale) || input.width <= 0)
+    return most;
+  const word = input.longestWordPoints * input.fontScale * GRID_CHAR_WIDTH_EM;
+  for (let count = most; count > 1; count -= 1) {
+    const pill = (input.width - input.gap * (count - 1)) / count;
+    if (word <= pill - 2 * input.inset) return count;
+  }
+  return 1;
 }
 
 /**

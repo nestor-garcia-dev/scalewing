@@ -1,7 +1,14 @@
+import { useMemo, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 
 import { gridRows } from '../grid-rows.js';
-import { gridColumnsAt, gridPillLabelLines } from '../map-grid-pill-style.js';
+import {
+  GRID_SELECTED_BORDER_WIDTH,
+  gridColumnsToFit,
+  gridPillPadding,
+  gridPillLabelLines,
+  longestLabelWord,
+} from '../map-grid-pill-style.js';
 import { useTheme } from '../theme/ThemeProvider.js';
 import { GridPill } from './GridPill.js';
 
@@ -11,7 +18,9 @@ export type SelectGridItem = { id: string; label: string; detail?: string };
 
 /**
  * Private: answers in rows of equal cells. Rows are built with spacers so
- * a short last row keeps the same cell width as the rows above it.
+ * a short last row keeps the same cell width as the rows above it. At an
+ * accessibility text size it measures itself and drops columns until its
+ * longest word fits a pill.
  */
 export function SelectGrid({
   accessibilityLabel,
@@ -34,19 +43,43 @@ export function SelectGrid({
 }) {
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
-  const perRow = gridColumnsAt(columns, fontScale);
+  const [width, setWidth] = useState(0);
+  // A tile (a pill with a detail line) has a title label and more padding.
+  const tiles = items.some((item) => item.detail !== undefined);
+  const labelSize = theme.typography[tiles ? 'title' : 'label'].fontSize;
+  const captionSize = theme.typography.caption.fontSize;
+  const longestWordPoints = useMemo(
+    () =>
+      Math.max(
+        longestLabelWord(items.map((item) => item.label)) * labelSize,
+        longestLabelWord(items.flatMap((item) => item.detail ?? [])) *
+          captionSize,
+      ),
+    [captionSize, items, labelSize],
+  );
+  const perRow = gridColumnsToFit({
+    columns,
+    fontScale,
+    gap: theme.space[2],
+    inset: gridPillPadding(theme, tiles) + GRID_SELECTED_BORDER_WIDTH,
+    longestWordPoints,
+    width,
+  });
   const labelLines = gridPillLabelLines(fontScale);
 
   return (
     <View
       accessibilityLabel={accessibilityLabel}
       accessibilityRole={role === 'radio' ? 'radiogroup' : undefined}
+      // The grid's width comes from its parent, never from its pills, so
+      // fewer columns cannot change it and the measure settles at once.
+      onLayout={(event) => setWidth(Math.round(event.nativeEvent.layout.width))}
       style={{ rowGap: theme.space[2] }}
       testID={testID}
     >
-      {gridRows(items, perRow).map((row) => (
+      {gridRows(items, perRow).map((row, rowIndex) => (
         <View
-          key={row.map((item) => item.id).join('|')}
+          key={`row-${rowIndex}`}
           style={{ columnGap: theme.space[2], flexDirection: 'row' }}
         >
           {row.map((item) => (

@@ -1,5 +1,11 @@
 # @scalewing/react-native
 
+## 1.24.0
+
+### Minor Changes
+
+- For FutMas F-031: the `SingleSelect` grid (`variant="grid"`) keeps words whole at the largest text sizes. At an accessibility text size the grid still halves its columns, then measures its own width and drops columns until its longest word, label or detail, fits a pill. Labels and details then wrap between words, never inside one ("Wednesday", "Mujeres"), while short answers ("1" to "5") keep their columns. No prop changes. Request: `docs/requests/futmas-grid-fit.md`.
+
 ## 1.23.0
 
 ### Minor Changes

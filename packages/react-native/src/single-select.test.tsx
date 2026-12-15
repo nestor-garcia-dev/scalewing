@@ -258,4 +258,42 @@ describe('SingleSelect list variant', () => {
       screen.fontScale = 1;
     }
   });
+
+  it('drops to one column at a large text size once a long word would break', () => {
+    const days = [
+      { id: 'mon', label: 'Monday' },
+      { id: 'wed', label: 'Wednesday' },
+      { id: 'sun', label: 'Sunday' },
+    ];
+    const rowsOf = (renderer: ReturnType<typeof create>) => {
+      const group = renderer.root.find(
+        (node) =>
+          String(node.type) === 'View' &&
+          node.props.accessibilityRole === 'radiogroup',
+      );
+      return (group.children as ReactTestInstance[]).length;
+    };
+    screen.fontScale = 3.1;
+    try {
+      const { renderer } = renderSingleSelect({
+        columns: 3,
+        items: days,
+        value: undefined,
+        variant: 'grid',
+      });
+      // Before it is measured: half the columns, two rows.
+      expect(rowsOf(renderer)).toBe(2);
+      const group = renderer.root.find(
+        (node) =>
+          String(node.type) === 'View' &&
+          node.props.accessibilityRole === 'radiogroup',
+      );
+      act(() =>
+        group.props.onLayout({ nativeEvent: { layout: { width: 342 } } }),
+      );
+      expect(rowsOf(renderer)).toBe(3);
+    } finally {
+      screen.fontScale = 1;
+    }
+  });
 });

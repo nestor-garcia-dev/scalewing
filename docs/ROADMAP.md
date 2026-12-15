@@ -17,11 +17,15 @@ release workflow completed successfully.
 
 ## Next action
 
+A `SingleSelect` grid that keeps words whole at the largest text sizes,
+for FutMas F-031 (`futmas-grid-fit.md`, react-native 1.24.0). Next: merge,
+tag `react-native-v1.24.0`, publish it through Release packages, then
+FutMas pins it.
+
 The Teams page kit for FutMas F-031-S07 (`futmas-item-grid.md`,
 `futmas-crest-tone.md`, `futmas-action-sheet.md`): native `ItemGrid`,
-`ActionSheet`, and a toned small crest mark (react-native 1.23.0). Next:
-tag `react-native-v1.23.0` on the merged commit, publish it through
-Release packages, then FutMas pins it.
+`ActionSheet`, and a toned small crest mark, released as react-native
+1.23.0 (#387).
 
 The step page kit for FutMas F-031 (the six `futmas-*` requests marked for
 react-native 1.22.0): typography `actionLg` and `eyebrow`, control size
