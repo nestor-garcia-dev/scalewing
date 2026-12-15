@@ -1,10 +1,7 @@
 import { useWindowDimensions, View } from 'react-native';
 
-import {
-  gridColumnsAt,
-  gridPillLabelLines,
-  gridRows,
-} from '../map-grid-pill-style.js';
+import { gridRows } from '../grid-rows.js';
+import { gridColumnsAt, gridPillLabelLines } from '../map-grid-pill-style.js';
 import { useTheme } from '../theme/ThemeProvider.js';
 import { GridPill } from './GridPill.js';
 

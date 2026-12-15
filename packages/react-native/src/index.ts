@@ -80,6 +80,17 @@ export {
   type SingleSelectVariant,
 } from './components/SingleSelect.js';
 export { type SelectGridColumns } from './components/SelectGrid.js';
+export {
+  ItemGrid,
+  type ItemGridAction,
+  type ItemGridItem,
+  type ItemGridProps,
+} from './components/ItemGrid.js';
+export {
+  ActionSheet,
+  type ActionSheetOption,
+  type ActionSheetProps,
+} from './components/ActionSheet.js';
 export { ListGroup, type ListGroupProps } from './components/ListGroup.js';
 export { type ListGroupVariant } from './map-list-style.js';
 export {

@@ -157,6 +157,26 @@ gesture to it. `testID` reaches
 type at weight 700, with no box, under an `eyebrow` label. It is one line
 (pasted line breaks become spaces), and return blurs and submits. Any `Field` takes a `ref` to its native input.
 
+`ItemGrid` lays out things to open two to a row, one at an accessibility
+text size: each cell is a button with an optional round mark (its
+`initials` on a categorical `tone`, white at 3:1 or more) and a name that
+wraps to two lines, or without a cap at large text. A press calls
+`onPress(id)`, usually to open an action sheet, and `actions(id)` with
+`onAction` give the same choices as named accessibility actions. Cells
+compare what they show, so `items` may be rebuilt on each render; keep the
+callbacks stable, and `actions` pure and cheap, since every cell calls it.
+
+`ActionSheet` is the action sheet Android lacks: a title, an optional
+message, a panel of choices (a `destructive` one in the danger colour)
+and Cancel apart below, rising over a dimmed page (a black veil in dark)
+in a transparent `Modal`. Back and a tap on the dimmed page call
+`onCancel`; a choice calls `onSelect(index)` and the consumer closes it.
+Choices that outgrow the window scroll under the title while Cancel stays;
+pass `topInset` and `bottomInset` from the consumer's safe area. It fades
+instead of sliding under Reduce Motion; keep it mounted with
+`visible={false}` so its first open knows that setting.
+On iOS keep `ActionSheetIOS`.
+
 `ActionRow` holds the actions for what a screen shows as tinted tiles under
 its title, iOS Contacts style: each `actions` item is a consumer `icon` over
 a one-line `label` on the `accentSubtle` tint. The row keeps four equal
