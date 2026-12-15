@@ -23,6 +23,7 @@ import { TableRowNotesSection } from './sections/table-row-notes.js';
 import { DataTableSelectionSection } from './sections/data-table-selection.js';
 import { ShelfLabelSection } from './sections/shelf-label.js';
 import { LabelSheetSection } from './sections/label-sheet.js';
+import { PaperSheetSection } from './sections/paper-sheet.js';
 import { ButtonLinkSection } from './sections/button-link.js';
 import { CalendarButtonSection } from './sections/calendar-button.js';
 import { DateRangeButtonSection } from './sections/date-range-button.js';
@@ -665,6 +666,12 @@ export const catalog = [
     label: 'LabelSheet',
     group: 'data',
     Section: LabelSheetSection,
+  },
+  {
+    id: 'paper-sheet',
+    label: 'PaperSheet',
+    group: 'data',
+    Section: PaperSheetSection,
   },
   {
     id: 'pagination',

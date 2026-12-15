@@ -9,7 +9,7 @@ import {
 import { tagsPerSheet } from '../../css/label-geometry.js';
 
 /**
- * A sheet's labels, one a position: its children with fragments opened
+ * A sheet's labels, one a position (or a `PaperSheet`'s pages): its children with fragments opened
  * (at any depth), so `<>{tags}</>` is each of its tags and not one cell.
  * Empty children (`null`, `false`) are left out, as `Children.toArray`
  * leaves them.

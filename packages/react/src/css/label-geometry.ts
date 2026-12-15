@@ -16,6 +16,9 @@ export type ShelfLabelSize = (typeof shelfLabelSizes)[number];
 /** A US Letter page, 8.5 × 11 in. */
 export const letterPage = { width: 8.5, height: 11 } as const;
 
+/** A document on Letter: half an inch of margin on every side, inside any printer's unprintable edge. */
+export const letterPaper = { margin: 0.5 } as const;
+
 /**
  * The Letter sheet of tags: 3 × 8 tags of 2.75 × 1.25 in. (a 1.25 in.
  * shelf channel), 1/8 in. in from the sides and 1/2 in. from the top and

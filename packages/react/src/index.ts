@@ -288,6 +288,12 @@ export {
   type LabelSheetLayout,
   type LabelSheetProps,
 } from './components/LabelSheet.js';
+export {
+  PaperPage,
+  PaperSheet,
+  type PaperPageProps,
+  type PaperSheetProps,
+} from './components/PaperSheet.js';
 export { isShelfBarcode } from './barcode.js';
 export {
   shelfBarcodeBars,
