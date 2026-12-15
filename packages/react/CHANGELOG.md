@@ -1,5 +1,16 @@
 # @scalewing/react
 
+## 2.14.0
+
+### Minor Changes
+
+- `Button variant="primary"` and a primary `ButtonLink` fill with `--sw-color-primary` and draw `--sw-color-onPrimary` (tokens 1.11.0), which are the accent pair unless a palette or `colors` overlay sets them, so nothing moves in an existing palette. The `lime` palette (`ThemeProvider palette="lime"`, `data-palette="lime"`, `@scalewing/react/palette/lime.css`) sets them: a lime fill with dark words under a dark-green light accent. Palette stylesheets carry the pair wherever they move the accent, and the inverse `Band` remaps it with the accent, so a button on a band is unchanged. Every other accent fill (selected segment, day, chip, step, count pill, checkbox, radio, switch, charts, a primary StatTile) stays on `accent`/`onAccent`. A consumer stylesheet that sets `--sw-color-accent` by hand now sets `--sw-color-primary` too to recolour the primary Button; a `colors` overlay moves both. No new classes or dependencies. Request: `docs/requests/futmas-lime-palette.md`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @scalewing/tokens@1.11.0
+
 ## 2.13.0
 
 ### Minor Changes

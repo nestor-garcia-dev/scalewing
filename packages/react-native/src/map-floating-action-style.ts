@@ -29,7 +29,7 @@ export function mapFloatingActionCapsuleStyle(
 ): ViewStyle {
   return {
     alignItems: 'center',
-    backgroundColor: theme.colors.accent,
+    backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.pill,
     elevation: 4,
     justifyContent: 'center',
@@ -40,7 +40,7 @@ export function mapFloatingActionCapsuleStyle(
         ? 0.85
         : 1,
     paddingHorizontal: theme.control.md.paddingInline,
-    shadowColor: theme.colors.accent,
+    shadowColor: theme.colors.primary,
     shadowOffset: { height: 6, width: 0 },
     shadowOpacity: options.disabled ? 0 : 0.28,
     shadowRadius: 18,

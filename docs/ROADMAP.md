@@ -17,6 +17,15 @@ release workflow completed successfully.
 
 ## Next action
 
+A lime palette for FutMas (`futmas-lime-palette.md`, owner picked the look
+on 2026-12-15): semantic `primary`/`onPrimary`, the primary action's fill
+apart from the accent (they follow `accent`/`onAccent` unless set), the
+`lime` palette, and the primary Button, ButtonLink and native
+FloatingAction on that fill. One PR, three lanes in order (tokens 1.11.0,
+react 2.14.0, react-native 1.21.0). Next: tag `tokens-v1.11.0`, then
+`react-v2.14.0` and `react-native-v1.21.0`, on the merged version commit,
+validate and publish each through Release packages, then FutMas pins them.
+
 Teisoro F-012-S03, release M1 "tables that hold a period"
 (`@scalewing/react` 1.38.0), one PR each: `Table` `maxHeight`, rows that
 scroll inside the table's own region with the header and a sticky total

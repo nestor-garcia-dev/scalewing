@@ -107,6 +107,8 @@ describe('Band CSS', () => {
       '--sw-color-subtle: color-mix(in srgb, var(--sw-color-onInverse) 10%, var(--sw-color-inverse));',
       '--sw-color-accent: var(--sw-color-onInverse);',
       '--sw-color-onAccent: var(--sw-color-inverse);',
+      '--sw-color-primary: var(--sw-color-onInverse);',
+      '--sw-color-onPrimary: var(--sw-color-inverse);',
       'background: var(--sw-color-inverse);',
       'color: var(--sw-color-onInverse);',
     ])

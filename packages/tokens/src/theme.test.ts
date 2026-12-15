@@ -27,7 +27,7 @@ describe('createTheme', () => {
     expect(() =>
       createTheme({
         colorScheme: 'light',
-        colors: { primary: '#000000' } as never,
+        colors: { brand: '#000000' } as never,
       }),
     ).toThrow(/Unknown color token/);
   });

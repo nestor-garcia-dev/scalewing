@@ -124,6 +124,15 @@ export function createTheme(overlay: ThemeOverlay): Theme {
     merged.secondary = merged.surface;
   }
 
+  // An unset primary action fill is the merged accent with its words, so a
+  // palette or overlay that only moves the accent moves the primary Button.
+  if (!colors.primary) {
+    merged.primary = merged.accent;
+  }
+  if (!colors.onPrimary) {
+    merged.onPrimary = merged.onAccent;
+  }
+
   // An unset accent tint follows the merged accent and surface.
   if (!colors.accentSubtle) {
     merged.accentSubtle = accentSubtleFor(merged.accent, merged.surface);

@@ -17,7 +17,7 @@ import { toneTintInk } from './tone-tint.js';
  * Highlight border on an out-of-flow ::after, as a pressed Button's is.
  */
 const variantWords: Record<(typeof webButtonVariants)[number], string> = {
-  primary: 'var(--sw-color-onAccent)',
+  primary: 'var(--sw-color-onPrimary)',
   secondary: 'var(--sw-color-onSecondary)',
   tertiary: 'var(--sw-color-onTertiary)',
   ghost: 'var(--sw-color-accent)',

@@ -12,8 +12,9 @@ import {
 } from '@scalewing/tokens';
 
 /**
- * A palette sets the colours it overlays, plus the accent tint whenever it
- * moves the accent or surface the tint is mixed from.
+ * A palette sets the colours it overlays, plus the two it moves by moving
+ * another: the accent tint with the accent or surface it is mixed from, and
+ * the primary action's fill and words with the accent and its words.
  */
 function overlaidColorKey(
   key: SemanticColorKey,
@@ -21,6 +22,12 @@ function overlaidColorKey(
 ): boolean {
   if (key === 'accentSubtle') {
     return Boolean(overlay.accentSubtle || overlay.accent || overlay.surface);
+  }
+  if (key === 'primary') {
+    return Boolean(overlay.primary || overlay.accent);
+  }
+  if (key === 'onPrimary') {
+    return Boolean(overlay.onPrimary || overlay.onAccent);
   }
   return Boolean(overlay[key]);
 }
