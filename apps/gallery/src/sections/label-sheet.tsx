@@ -11,6 +11,7 @@ import {
 import { useState } from 'react';
 
 import { Section } from '../layout/Section.js';
+import { RingingLogSheet } from './ringing-log-sheet.js';
 import {
   mealworms,
   nyjerDeal,
@@ -31,7 +32,7 @@ const tags = [
   mealworms,
 ];
 
-type Shown = 'tags' | 'many' | 'signs' | 'test';
+type Shown = 'tags' | 'many' | 'signs' | 'test' | 'document';
 
 /** Thirty tags from the first position: a sheet and part of a second. */
 const manyTags = Array.from({ length: 30 }, (_, index) => ({
@@ -62,6 +63,7 @@ export function LabelSheetSection() {
             { id: 'many', label: '30 tags' },
             { id: 'signs', label: 'Signs' },
             { id: 'test', label: 'Test sheet' },
+            { id: 'document', label: 'Paper' },
           ]}
           onChange={(value) => setShown(value as Shown)}
           value={shown}
@@ -109,6 +111,7 @@ export function LabelSheetSection() {
             <ShelfLabel {...sunflowerSign} />
           </LabelSheet>
         ) : null}
+        {shown === 'document' ? <RingingLogSheet printOnly /> : null}
         {shown === 'test' ? (
           <LabelSheet
             aria-label="Test sheet"

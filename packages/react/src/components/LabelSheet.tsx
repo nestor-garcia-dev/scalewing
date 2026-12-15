@@ -1,20 +1,16 @@
 'use client';
 
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode } from 'react';
 
 import { type AccessibleName } from '../accessible-name.js';
 import { isBlankText } from '../blank-text.js';
 import { cx } from '../class-names.js';
-import {
-  labelSheetClass,
-  labelSheetPartClass,
-} from '../css/css-label-sheet.js';
+import { labelSheetPartClass } from '../css/css-label-sheet.js';
 import { type ShelfLabelSize, tagsPerSheet } from '../css/label-geometry.js';
-import { PrintCopy } from './label-sheet/PrintCopy.js';
 import { sheetLabels, tagPages } from './label-sheet/sheet-labels.js';
 import { CutLines, Rulers } from './label-sheet/SheetMarks.js';
+import { SheetStage } from './label-sheet/SheetStage.js';
 import { LabelSheetSizeContext } from './shelf-label/label-sheet-context.js';
-import { useScrollOverflow } from './use-scroll-overflow.js';
 
 /** What a sheet's pages hold: Letter tags in a grid, a sign a page, or the test sheet. */
 export const labelSheetLayouts = ['tags', 'signs', 'test'] as const;
@@ -169,40 +165,21 @@ export function LabelSheet({
   ...name
 }: LabelSheetProps) {
   const labels = sheetLabels(children);
-  const stage = useRef<HTMLDivElement>(null);
-  const overflow = useScrollOverflow(stage);
-  // The stage keeps its tab stop while it holds the focus, so a window
-  // widened under it (the stage no longer scrolling) never drops the focus.
-  const [focused, setFocused] = useState(false);
-  const scrolls = overflow.start || overflow.end;
   assertLabelSheet(layout, start, note, labels.length);
-  const pages = (
-    <Pages labels={labels} layout={layout} note={note} start={start ?? 1} />
-  );
   return (
     <LabelSheetSizeContext.Provider value={sizeOfLayout[layout]}>
-      {/* A tab stop only while it scrolls sideways (so keys can scroll it)
-          or holds the focus. */}
-      <div
+      <SheetStage
         {...name}
-        className={labelSheetClass}
-        ref={stage}
-        role="group"
-        tabIndex={scrolls || focused ? 0 : undefined}
-        onBlur={(event) => {
-          if (event.target === event.currentTarget) setFocused(false);
-        }}
-        onFocus={(event) => {
-          if (event.target === event.currentTarget) setFocused(true);
-        }}
-      >
-        {pages}
-      </div>
-      {printOnly ? (
-        <PrintCopy>
-          <div className={labelSheetClass}>{pages}</div>
-        </PrintCopy>
-      ) : null}
+        pages={
+          <Pages
+            labels={labels}
+            layout={layout}
+            note={note}
+            start={start ?? 1}
+          />
+        }
+        printOnly={printOnly}
+      />
     </LabelSheetSizeContext.Provider>
   );
 }

@@ -427,3 +427,57 @@ test('SectionNav segmented fullWidthBelow shares a phone’s width', async ({
     path: testInfo.outputPath('section-nav-full-width.png'),
   });
 });
+
+test('PaperSheet prints a document alone on Letter pages, each page’s foot at its bottom margin', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-en');
+  await page.goto('/#label-sheet');
+  const box = page.getByTestId('label-sheet');
+  await box.getByRole('radio', { name: 'Paper' }).click();
+  const sheet = box.getByRole('group', { name: 'Ringing log' });
+  await expect(sheet.locator('.sw-paper-page')).toHaveCount(2);
+  await page.emulateMedia({ media: 'print' });
+  const copy = page.locator('body > .sw-label-print');
+  await expect(copy).toBeVisible();
+  await expect(page.locator('#root')).toBeHidden();
+  // The screen's scroll is not the paper's.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const inch = 96;
+  const pages = copy.locator('.sw-paper-page');
+  const first = (await pages.first().boundingBox())!;
+  expect([first.x, first.y, first.width, first.height]).toEqual([
+    0,
+    0,
+    8.5 * inch,
+    11 * inch,
+  ]);
+  // Half an inch of margin: the head starts there, the foot ends there, and
+  // the foot's two parts are at the line's two ends.
+  const head = (await pages
+    .first()
+    .locator('.sw-paper-page-head')
+    .boundingBox())!;
+  expect([head.x, head.y]).toEqual([0.5 * inch, 0.5 * inch]);
+  const foot = (await pages
+    .first()
+    .locator('.sw-paper-page-foot')
+    .boundingBox())!;
+  expect(foot.y + foot.height).toBeCloseTo(10.5 * inch, 0);
+  const number = (await pages.first().getByText('Page 1 of 2').boundingBox())!;
+  expect(number.x + number.width).toBeCloseTo(8 * inch, 0);
+  await expect(pages.nth(1).getByText('Page 2 of 2')).toBeVisible();
+  await expect(pages.first().locator('tr')).toHaveCount(11);
+  await expect(pages.nth(1).locator('tr')).toHaveCount(5);
+  // Nothing of a page is cut: its table ends above its foot.
+  const table = (await pages.first().locator('table').boundingBox())!;
+  expect(table.y + table.height).toBeLessThanOrEqual(foot.y);
+  const pdf = await page.pdf({ preferCSSPageSize: true });
+  const text = pdf.toString('latin1');
+  expect(text.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(2);
+  expect(text.match(/\/MediaBox\s*\[\s*0 0 612 792\s*\]/g)).toHaveLength(2);
+  await page.screenshot({
+    fullPage: true,
+    path: testInfo.outputPath('paper-sheet-print.png'),
+  });
+});

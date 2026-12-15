@@ -55,6 +55,7 @@ import { statTileChangeClassCatalog } from './css-stat-tile-change.js';
 import { figureChangeClassCatalog } from './css-figure-change.js';
 import { shelfLabelClassCatalog } from './css-shelf-label.js';
 import { labelSheetClassCatalog } from './css-label-sheet.js';
+import { paperSheetClassCatalog } from './css-paper-sheet.js';
 import { descriptionListClassCatalog } from './css-description-list.js';
 import { tabsClassCatalog } from './css-tabs.js';
 import { responsiveClassCatalog } from './css-responsive.js';
@@ -204,6 +205,7 @@ export function utilityClassCatalog(): string[] {
     ...figureChangeClassCatalog(),
     ...shelfLabelClassCatalog(),
     ...labelSheetClassCatalog(),
+    ...paperSheetClassCatalog(),
     ...descriptionListClassCatalog(),
     ...tabsClassCatalog(),
     ...filterChipsClassCatalog(),

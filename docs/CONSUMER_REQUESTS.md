@@ -33,6 +33,8 @@ import {
   FigureChange,
   FileField,
   LabelSheet,
+  PaperPage,
+  PaperSheet,
   ShelfLabel,
   KeyCap,
   PickList,

@@ -1129,3 +1129,10 @@ of the flow so its first line is its control's. Staged as `@scalewing/react`
 release); next: merge, tag `react-v2.15.0`, Release packages, then Teisoro
 pins react 2.15.0 (it takes 2.14.0's primary fill with it, which follows
 the accent in its palette).
+
+Teisoro CAP-02, F-018 S02 the order on paper (task 5220): `PaperSheet` and
+`PaperPage` (`teisoro-paper-sheet.md`), a document on Letter pages with a
+head, a foot and a page number the consumer writes, printed alone on
+`LabelSheet`'s print path. Staged as `@scalewing/react` 2.17.0 by
+`.changeset/paper-sheet.md` (no tokens release); next: merge, tag
+`react-v2.17.0`, Release packages, then Teisoro pins react 2.17.0.
