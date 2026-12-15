@@ -1,5 +1,11 @@
 # @scalewing/react
 
+## 2.15.0
+
+### Minor Changes
+
+- e589b5e: Rows on one line of text, and a checkbox on a field's control line (Teisoro CAP-02, F-018 S02 task 5215). Additive: no prop, class or token is removed or renamed, and no new dependency. `Table verticalAlign="baseline"` (`tableVerticalAligns`: `middle`, the default, `top`, `baseline`): every body cell's first line of text on one line, for rows that mix a name with lines under it, figures and a field, some with a line under the field; the header and the footer keep the middle, and so does a `TableSelectCell` (new class `sw-table-baseline`). `DataTable verticalAlign` passes `Table`'s to its wide table, with a total or paged; a phone's rows never read it. `Checkbox besideField`: a checkbox in a row with labelled `Field`s leaves the room a field's label and its gap take over it, so its box and words sit on the fields' controls' line, a compact one centred on it; leave it off where the row stacks, and a tile or a box with hidden words throws a `RangeError` (new class `sw-checkbox-beside-field`). A change to how an existing piece is built: a `Field` with `labelVisuallyHidden` now takes its whole `<label>` out of the flow (`sw-sr-only` on the label, as a search field's is; before, on the words inside it), so the field's first line of text is its control's. Its name, its `for` and its size are unchanged; in a baseline-aligned row (the new table alignment, or a consumer's own baseline-aligned flex row) it now lines up by its typed value, where before it lined up by its top edge. Request: `docs/requests/teisoro-row-baseline-and-checkbox-field-line.md`.
+
 ## 2.14.0
 
 ### Minor Changes
