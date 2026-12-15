@@ -1,5 +1,14 @@
 # @scalewing/react-native
 
+## 1.23.0
+
+### Minor Changes
+
+- For FutMas F-031-S07's Teams page. Additive: no prop is removed or renamed, and no new dependency.
+  - New `ItemGrid`: things to open, two to a row (one at an accessibility text size, where labels lose their two-line cap). Each cell is a button with an optional round `mark` (`initials` and a categorical `tone`), an optional `accessibilityLabel`, and named accessibility actions from `actions(id)` and `onAction`. Cells are memoised by what they show, so a rebuilt `items` array re-renders only the cells that changed. New types `ItemGridItem`, `ItemGridAction`, `ItemGridProps`. Request: `docs/requests/futmas-item-grid.md`.
+  - New `ActionSheet`: choices that rise from the bottom over a dimmed page, Cancel apart below them, for Android, whose alert shows at most three buttons (iOS keeps `ActionSheetIOS`). A transparent `Modal` that covers modal routes, `accessibilityViewIsModal`, Back and a tap on the dimmed page cancel, choices that outgrow the window scroll with Cancel kept in place, the dark scheme dims with black, and it fades under Reduce Motion. New types `ActionSheetOption`, `ActionSheetProps`. Request: `docs/requests/futmas-action-sheet.md`.
+  - The private crest mark takes a categorical `tone` (white initials, 3:1 or more) and a small `size`; match cards keep the grey mark. Request: `docs/requests/futmas-crest-tone.md`.
+
 ## 1.22.0
 
 ### Minor Changes

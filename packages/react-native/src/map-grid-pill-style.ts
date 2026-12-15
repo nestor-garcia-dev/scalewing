@@ -89,12 +89,3 @@ export function gridColumnsAt(columns: number, fontScale: number): number {
 export function gridPillLabelLines(fontScale: number): number | undefined {
   return isAccessibilityTextScale(fontScale) ? undefined : 2;
 }
-
-/** Items in rows of `columns`; the last row may be short. */
-export function gridRows<T>(items: readonly T[], columns: number): T[][] {
-  const rows: T[][] = [];
-  for (let start = 0; start < items.length; start += columns) {
-    rows.push(items.slice(start, start + columns));
-  }
-  return rows;
-}

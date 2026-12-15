@@ -14,10 +14,10 @@ import {
   gridPillDetailColor,
   gridPillLabelLines,
   gridPillLabelColor,
-  gridRows,
   mapGridPillLabelStyle,
   mapGridPillStyle,
 } from './map-grid-pill-style.js';
+import { gridRows } from './grid-rows.js';
 
 const rest = { disabled: false, pressed: false, selected: false, tile: false };
 
