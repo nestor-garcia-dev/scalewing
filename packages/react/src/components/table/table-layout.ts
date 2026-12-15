@@ -9,8 +9,12 @@ export type { TableColumnWidth };
 /** How a table sizes its columns: by content, or from the header row only. */
 export type TableLayout = 'auto' | 'fixed';
 
-/** Where a cell's content sits in a row taller than it. */
-export type TableVerticalAlign = 'middle' | 'top';
+/**
+ * Where a cell's content sits in a row taller than it: its middle, its top,
+ * or with every cell's first line of text on one line (`baseline`).
+ */
+export const tableVerticalAligns = ['middle', 'top', 'baseline'] as const;
+export type TableVerticalAlign = (typeof tableVerticalAligns)[number];
 
 /**
  * Whether the header row pins: `true` to the top of the table's own scroll
@@ -29,7 +33,7 @@ export function assertTableLayout(layout: TableLayout) {
 }
 
 export function assertTableVerticalAlign(align: TableVerticalAlign) {
-  if (align !== 'middle' && align !== 'top')
+  if (!(tableVerticalAligns as readonly unknown[]).includes(align))
     throw new RangeError(`Unknown Table verticalAlign: ${String(align)}`);
 }
 

@@ -9,6 +9,7 @@ import {
 import { useState } from 'react';
 
 import { Section } from '../layout/Section.js';
+import { DawnCountBaseline } from './data-table-baseline.js';
 import { SortedCensusCard } from './data-table-sorted.js';
 
 type Colony = { species: string; nests: number; fledged: number; site: string };
@@ -145,7 +146,7 @@ export function DataTableSection() {
   return (
     <Section
       id="data-table"
-      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. inCard sets the wide table level with its card's padding (its text wraps) and draws a phone's rows with no panel; flush, when given, decides the wide table's flush on its own. A column's sort and onSort make its header a button that sorts; at a flush table's edge its focus ring stays inside the table. A column's group puts a group header over it and its neighbours. A column's phone role places it in a phone's row: the title, the subtitle under it, the one figure at its end, up to three labelled facts, or hidden; the total row follows the same roles. phoneLayout grid makes every column without a role a cell under a pinned header, for a grid of numbers. Without roles, listRow is the whole row. rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows."
+      purpose="DataTable draws a list's rows as a Table on a wide screen and as ListRows below md, every word the consumer's. With rows, every row shows, bounded to 12 that scroll inside with the header and the total pinned, and a quiet line says so once it scrolls. With pages, a page at a time: Pagination steps on a wide screen, a button that lists the next page on a phone. inCard sets the wide table level with its card's padding (its text wraps) and draws a phone's rows with no panel; flush, when given, decides the wide table's flush on its own. A column's sort and onSort make its header a button that sorts; at a flush table's edge its focus ring stays inside the table. A column's group puts a group header over it and its neighbours. A column's phone role places it in a phone's row: the title, the subtitle under it, the one figure at its end, up to three labelled facts, or hidden; the total row follows the same roles. phoneLayout grid makes every column without a role a cell under a pinned header, for a grid of numbers. Without roles, listRow is the whole row. rowNote is a line under a row on both widths, read as its description; its words carry the meaning. Narrow the window to see the phone rows. verticalAlign is Table's, for the wide table alone: middle by default, top, or baseline, which keeps a row's name, its figures and a field's typed value on one line when a cell has lines under it."
       title="DataTable"
       usage={`<DataTable
   aria-label="Colonies"
@@ -231,6 +232,10 @@ export function DataTableSection() {
           </Stack>
         </Card>
         <SortedCensusCard />
+        <Text variant="label">
+          Names, figures and a field on one line (verticalAlign baseline)
+        </Text>
+        <DawnCountBaseline />
         <DataTable {...shared} aria-label="Colonies at dawn" rows={[]} />
       </Stack>
     </Section>

@@ -348,3 +348,76 @@ test('a plain read-only value sits on the inputs’ text line, toned when it nee
     path: testInfo.outputPath('field-read-only-plain.png'),
   });
 });
+
+test('A baseline DataTable keeps a row’s name, figures and typed value on one line, with or without a line under the field', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile-es', 'a phone lists its rows');
+  const section = await open(page, 'data-table');
+  const table = section.getByRole('table', { name: 'Dawn count' });
+  await table.scrollIntoViewIfNeeded();
+  await expect(table.getByText('Expected 2')).toBeVisible();
+  // Each row: where the first line of text sits in the name, in each
+  // figure and in the field (its suffix shares the typed value's line).
+  const lines = await table.locator('tbody tr').evaluateAll((rows) =>
+    rows.map((row) => {
+      const baseline = (holder: Element) => {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;width:0;height:0';
+        holder.prepend(probe);
+        const bottom = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        return bottom;
+      };
+      const [name, lastCount, counted, nests] = [...row.children];
+      return [
+        baseline(name!.querySelector('[class*="sw-text"]')!),
+        baseline(lastCount!),
+        baseline(counted!.querySelector('.sw-field-suffix')!),
+        baseline(nests!),
+      ];
+    }),
+  );
+  expect(lines).toHaveLength(3);
+  for (const row of lines)
+    for (const line of row) expect(Math.abs(line - row[0]!)).toBeLessThan(1.5);
+  // The header keeps its one line: baseline is the body's alone.
+  const header = await table
+    .getByRole('columnheader')
+    .evaluateAll((cells) =>
+      cells.map((cell) => getComputedStyle(cell).verticalAlign),
+    );
+  expect(new Set(header)).toEqual(new Set(['middle']));
+  await table.screenshot({ path: testInfo.outputPath('table-baseline.png') });
+});
+
+test('A Checkbox beside a Field sits on the field’s control line, a compact one too', async ({
+  page,
+}, testInfo) => {
+  const section = await open(page, 'checkbox');
+  const row = section.getByTestId('checkbox-beside-field');
+  await row.scrollIntoViewIfNeeded();
+  if (testInfo.project.name === 'mobile-es') {
+    // The row stacks: no field is beside the boxes, so no room is left.
+    await expect(row.locator('.sw-checkbox-beside-field')).toHaveCount(0);
+    return;
+  }
+  await expect(row.locator('.sw-checkbox-beside-field')).toHaveCount(2);
+  const centre = async (locator: ReturnType<typeof row.locator>) => {
+    const box = (await locator.boundingBox())!;
+    return box.y + box.height / 2;
+  };
+  const control = await centre(row.getByLabel('Sightings to list'));
+  for (const name of ['Ringed', 'Resident all year']) {
+    const mark = row
+      .locator('.sw-checkbox-label', { hasText: name })
+      .locator('.sw-checkbox-mark');
+    expect(Math.abs((await centre(mark)) - control)).toBeLessThan(1);
+  }
+  expect(
+    await axeViolations(page, '[data-testid="checkbox-beside-field"]'),
+  ).toEqual([]);
+  await row.screenshot({
+    path: testInfo.outputPath('checkbox-beside-field.png'),
+  });
+});

@@ -4,6 +4,7 @@ import { useId, useLayoutEffect, useRef } from 'react';
 
 import { cx } from '../class-names.js';
 import { checkboxCompactClass, type ChoiceDensity } from '../css/choice-row.js';
+import { checkboxBesideFieldClass } from '../css/css-checkbox-beside-field.js';
 import {
   assertCheckboxAppearance,
   type CheckboxAppearance,
@@ -59,6 +60,18 @@ export type CheckboxProps = {
    * throws a `RangeError`.
    */
   density?: ChoiceDensity;
+  /**
+   * The checkbox is in a row with labelled `Field`s (a `Grid` or an
+   * `Inline` whose items start at the top): it leaves the room a field's
+   * label takes over it, so its box and words sit on the fields' controls'
+   * line, a compact one centred on it. Leave it off where the row stacks
+   * (a phone's one column), or the room shows as a gap. The room is a
+   * `Field`'s default label and `gap`; a field given another `gap` is off
+   * by the difference. A tile, or a box whose words are hidden, is not a
+   * row on a field's line: with `appearance="tile"` or
+   * `labelVisuallyHidden` it throws a `RangeError`.
+   */
+  besideField?: boolean;
 };
 
 export function Checkbox({
@@ -73,8 +86,14 @@ export function Checkbox({
   indeterminate = false,
   appearance = 'plain',
   density = 'comfortable',
+  besideField = false,
 }: CheckboxProps) {
-  assertCheckboxAppearance(appearance, labelVisuallyHidden, density);
+  assertCheckboxAppearance(
+    appearance,
+    labelVisuallyHidden,
+    density,
+    besideField,
+  );
   const tile = appearance === 'tile';
   const descriptionId = useId();
   const errorId = useId();
@@ -96,6 +115,7 @@ export function Checkbox({
       className={cx(
         'sw-checkbox',
         density === 'compact' && checkboxCompactClass,
+        besideField && checkboxBesideFieldClass,
         tile && 'sw-checkbox-tile',
         tile && (checked || indeterminate) && 'sw-checkbox-tile-checked',
         tile && Boolean(error) && 'sw-checkbox-tile-invalid',

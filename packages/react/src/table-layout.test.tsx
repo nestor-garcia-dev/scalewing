@@ -7,6 +7,7 @@ import {
   TableCell,
   TableHeader,
   TableRow,
+  tableVerticalAligns,
 } from './components/Table.js';
 import { generateStylesheet, utilityClassCatalog } from './css/stylesheet.js';
 
@@ -70,6 +71,17 @@ describe('Table layout, column widths and vertical alignment', () => {
     expect(date?.hasAttribute('width')).toBe(false);
   });
 
+  it('puts every cell on its first line of text with baseline, and not top', () => {
+    render(<Table aria-label="Orders" verticalAlign="baseline" />);
+    expect(screen.getByRole('table', { name: 'Orders' }).className).toBe(
+      'sw-table sw-table-sticky sw-table-baseline',
+    );
+  });
+
+  it('lists its alignments', () => {
+    expect(tableVerticalAligns).toEqual(['middle', 'top', 'baseline']);
+  });
+
   it('refuses an unknown layout, alignment or width', () => {
     const consoleError = vi
       .spyOn(console, 'error')
@@ -127,10 +139,18 @@ describe('Table layout, column widths and vertical alignment', () => {
     expect(css).toContain(
       '.sw-table.sw-table-top th,\n.sw-table.sw-table-top td {\n  vertical-align: top;\n}',
     );
+    expect(css).toContain(
+      '.sw-table.sw-table-baseline tbody th,\n.sw-table.sw-table-baseline tbody td {\n  vertical-align: baseline;\n}',
+    );
+    // A select cell's box has no line of text: it keeps the row's middle.
+    expect(css).toContain(
+      '.sw-table.sw-table-baseline tbody .sw-table-select {\n  vertical-align: middle;\n}',
+    );
     expect(utilityClassCatalog()).toEqual(
       expect.arrayContaining([
         'sw-table-fixed',
         'sw-table-top',
+        'sw-table-baseline',
         'sw-table-col-min',
         'sw-table-col-xs',
         'sw-table-col-xl',

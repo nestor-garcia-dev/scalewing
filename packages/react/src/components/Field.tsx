@@ -182,9 +182,11 @@ export function Field(props: FieldProps) {
   return (
     <Stack as="div" className={className} gap={labelHidden ? 0 : gap}>
       {/* A search field's label is out of the flow, so the gap still sets
-          a description or an error off the frame. */}
+          a description or an error off the frame. A hidden label is out
+          of it too, so the field's first line of text is its control's
+          (what a baseline-aligned row lines up), not an empty label's. */}
       <label
-        className={search ? 'sw-sr-only' : undefined}
+        className={search || labelHidden ? 'sw-sr-only' : undefined}
         htmlFor={children.props.id || controlId}
         id={labelId}
       >

@@ -7,6 +7,10 @@ import {
   choiceRowMinHeight,
 } from './choice-row.js';
 import {
+  checkboxBesideFieldClassCatalog,
+  cssCheckboxBesideFieldClasses,
+} from './css-checkbox-beside-field.js';
+import {
   checkboxTileClassCatalog,
   cssCheckboxTileClasses,
 } from './css-checkbox-tile.js';
@@ -156,6 +160,8 @@ ${choiceRowFocusRules(
 
 ${cssCheckboxTileClasses()}
 
+${cssCheckboxBesideFieldClasses()}
+
 @media (prefers-reduced-transparency: reduce) {
   .sw-checkbox-mark { background: var(--sw-color-surface); }
   .sw-checkbox-input:is(:checked, :indeterminate) + .sw-checkbox-mark { background: var(--sw-color-accent); }
@@ -182,5 +188,6 @@ export function checkboxClassCatalog(): string[] {
     'sw-checkbox-description',
     'sw-checkbox-error',
     ...checkboxTileClassCatalog(),
+    ...checkboxBesideFieldClassCatalog(),
   ];
 }
