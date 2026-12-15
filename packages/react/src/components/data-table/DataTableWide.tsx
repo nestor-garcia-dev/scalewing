@@ -27,6 +27,7 @@ type DataTableWideProps<Row> = Pick<
   | 'rowNote'
   | 'currentRowKey'
   | 'columnRules'
+  | 'verticalAlign'
   | 'flush'
 > & {
   rows: readonly Row[];
@@ -71,6 +72,7 @@ export function DataTableWide<Row>({
   rowNote,
   currentRowKey,
   columnRules,
+  verticalAlign,
   flush,
   maxRows,
   totalRow,
@@ -134,6 +136,7 @@ export function DataTableWide<Row>({
       aria-labelledby={labelledBy}
       columnRules={columnRules}
       flush={flush}
+      verticalAlign={verticalAlign}
       {...(maxRows === undefined
         ? { stickyHeader: 'page' as const }
         : { maxHeight: { rows: maxRows } })}

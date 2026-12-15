@@ -30,6 +30,7 @@ export {
   type TableRowVariant,
 } from './table/TableRow.js';
 export { tableRowNoteTones } from '../css/css-table-row-note.js';
+export { tableVerticalAligns } from './table/table-layout.js';
 export {
   TableSelectCell,
   type TableSelectCellProps,
@@ -73,9 +74,13 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
    */
   layout?: TableLayout;
   /**
-   * Where a cell's content sits in a row taller than it: `middle` (default)
-   * or `top`, for rows where one cell runs to several lines and the others
-   * should start on its first line.
+   * Where a cell's content sits in a row taller than it: `middle` (default);
+   * `top`, for rows where one cell runs to several lines and the others
+   * should start on its first line; or `baseline`, which puts every cell's
+   * first line of text on one line, for rows that mix words, figures and a
+   * control (a `Field`'s value is its first line), some with a line under
+   * them. It is the body's rows alone: the header and the footer keep
+   * the middle, and so does a `TableSelectCell`.
    */
   verticalAlign?: TableVerticalAlign;
   /**
@@ -164,6 +169,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
           stickyHeader !== false && 'sw-table-sticky',
           stickyHeader === 'page' && 'sw-table-sticky-page',
           verticalAlign === 'top' && 'sw-table-top',
+          verticalAlign === 'baseline' && 'sw-table-baseline',
           columnRules && 'sw-table-column-rules',
           flush && 'sw-table-flush',
           className,

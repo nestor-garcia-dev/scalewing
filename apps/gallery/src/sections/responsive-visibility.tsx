@@ -1,17 +1,9 @@
-import {
-  Box,
-  Button,
-  Card,
-  Nav,
-  Stack,
-  Text,
-  Tooltip,
-  breakpointQuery,
-} from '@scalewing/react';
-import { useState, useSyncExternalStore } from 'react';
+import { Box, Button, Card, Nav, Stack, Text, Tooltip } from '@scalewing/react';
+import { useState } from 'react';
 
 import { Glyph } from '../glyph.js';
 import { Section } from '../layout/Section.js';
+import { useBelow } from '../layout/use-below.js';
 
 const habitats = [
   {
@@ -22,31 +14,9 @@ const habitats = [
   { name: 'Coast', path: 'M2 12c3-3 5 0 7-2s3-4 5-4 M2 14h12' },
 ];
 
-const belowLg = breakpointQuery('below', 'lg');
-
-/** The query `hideBelow="lg"` uses, or none where there is no matchMedia. */
-function belowLgList(): MediaQueryList | null {
-  return typeof window.matchMedia === 'function'
-    ? window.matchMedia(belowLg)
-    : null;
-}
-
-/** Whether the screen is below lg, by the query `hideBelow="lg"` uses. */
-function useBelowLg(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const list = belowLgList();
-      list?.addEventListener('change', onChange);
-      return () => list?.removeEventListener('change', onChange);
-    },
-    () => belowLgList()?.matches ?? false,
-    () => false,
-  );
-}
-
 export function ResponsiveVisibilitySection() {
   const [habitat, setHabitat] = useState('none');
-  const glyphsOnly = useBelowLg();
+  const glyphsOnly = useBelow('lg');
   return (
     <Section
       id="responsive-visibility"

@@ -121,6 +121,51 @@ describe('DataTable on a wide screen', () => {
     expect(table()).not.toContain('sw-table-flush');
   });
 
+  it('aligns the wide table as Table verticalAlign, middle left out, on a total and a page', () => {
+    const table = () => screen.getByRole('table').className;
+    const { rerender } = render(<DataTable {...base} rows={sightings} />);
+    expect(table()).not.toMatch(/sw-table-(top|baseline)/);
+    rerender(<DataTable {...base} rows={sightings} verticalAlign="baseline" />);
+    expect(table()).toContain('sw-table-baseline');
+    rerender(
+      <DataTable
+        {...base}
+        rows={sightings}
+        total={total}
+        verticalAlign="top"
+      />,
+    );
+    expect(table()).toContain('sw-table-top');
+    rerender(
+      <DataTable
+        {...base}
+        error={null}
+        labels={labels}
+        loading={null}
+        pages={pages()}
+        rangeLabel={() => 'range'}
+        verticalAlign="baseline"
+      />,
+    );
+    expect(table()).toContain('sw-table-baseline');
+    // A phone lists its rows: no table, and nothing reads the alignment.
+    cleanup();
+    stubWidth(true);
+    const { container } = render(
+      <DataTable {...base} rows={sightings} verticalAlign="baseline" />,
+    );
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(container.innerHTML).not.toContain('sw-table-baseline');
+    cleanup();
+    stubWidth(false);
+    expect(() =>
+      render(
+        // @ts-expect-error not an alignment.
+        <DataTable {...base} rows={sightings} verticalAlign="bottom" />,
+      ),
+    ).toThrow(RangeError);
+  });
+
   it('puts no row prop on the table element', () => {
     // React drops a function prop on a DOM element with an error, so both count.
     const error = vi

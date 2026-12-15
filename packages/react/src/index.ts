@@ -629,6 +629,7 @@ export {
   tableRowNoteTones,
   tableRowRules,
   tableRowVariants,
+  tableVerticalAligns,
   type TableBodyProps,
   type TableCellProps,
   type TableCellTone,

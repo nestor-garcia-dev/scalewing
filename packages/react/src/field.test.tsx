@@ -45,6 +45,25 @@ describe('Field', () => {
     const field = control.closest('.sw-field');
     expect(field?.className).toContain('sw-field-xs');
     expect(screen.getByText('League').className).toContain('sw-sr-only');
+    // The whole label is out of the flow, so the field's first line of
+    // text is its control's (what a baseline-aligned row lines up).
+    const label = field?.querySelector('label');
+    expect(label?.className).toBe('sw-sr-only');
+    expect(label?.htmlFor).toBe(control.id);
+  });
+
+  it('keeps a drawn label in the flow', () => {
+    render(
+      <Field label="League">
+        <input />
+      </Field>,
+    );
+    expect(
+      screen
+        .getByLabelText('League')
+        .closest('.sw-field')
+        ?.querySelector('label')?.className,
+    ).toBe('');
   });
   it('associates a stable hint ID, required input, and existing descriptions', () => {
     const { rerender } = render(

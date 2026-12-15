@@ -1,3 +1,5 @@
+import { tableSelectCellClass } from './css-table-select.js';
+
 /**
  * The sized column widths, in rem so a header in caption type and a cell in
  * body type agree: `xs` holds a count or a short code, `sm` a short date or
@@ -32,7 +34,10 @@ export function tableColumnWidthClass(width: TableColumnWidth): string {
  * table gives the column the least room its content allows, on one line; a
  * fixed table never measures content, so there `min` is no width at all
  * and the column shares what is left. `top` starts every cell of a tall row
- * on its first line.
+ * on its first line; `baseline` puts every body cell's first line of text on
+ * one line, whatever the cell holds over or under it (the header and the
+ * footer keep the middle, and so does a select cell: a box alone has no
+ * line of text).
  */
 export function cssTableLayoutClasses(): string {
   const sizes = Object.entries(tableColumnSizes)
@@ -59,6 +64,15 @@ ${sizes}
 .sw-table.sw-table-top th,
 .sw-table.sw-table-top td {
   vertical-align: top;
+}
+
+.sw-table.sw-table-baseline tbody th,
+.sw-table.sw-table-baseline tbody td {
+  vertical-align: baseline;
+}
+
+.sw-table.sw-table-baseline tbody .${tableSelectCellClass} {
+  vertical-align: middle;
 }`;
 }
 
@@ -66,6 +80,7 @@ export function tableLayoutClassCatalog(): string[] {
   return [
     'sw-table-fixed',
     'sw-table-top',
+    'sw-table-baseline',
     ...tableColumnWidths.map(tableColumnWidthClass),
   ];
 }

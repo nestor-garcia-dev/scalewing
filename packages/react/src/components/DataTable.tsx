@@ -101,6 +101,7 @@ function TotalTable<Row>({
         {...shared}
         currentRowKey={props.currentRowKey}
         columnRules={props.columnRules}
+        verticalAlign={props.verticalAlign}
         columns={props.columns}
         flush={wideFlush(props)}
         totalRow={total !== undefined}
@@ -167,6 +168,7 @@ function PagedTable<Row>({
         {...shared}
         currentRowKey={props.currentRowKey}
         columnRules={props.columnRules}
+        verticalAlign={props.verticalAlign}
         columns={props.columns}
         flush={wideFlush(props)}
         rows={pages.rows}

@@ -3,6 +3,7 @@ import { type ReactNode } from 'react';
 import { type AccessibleName } from '../../accessible-name.js';
 import { type TableCellTone } from '../../css/css-table-ledger.js';
 import { type ListRowProps } from '../ListRow.js';
+import { type TableVerticalAlign } from '../table/table-layout.js';
 import { type TableColumnWidth, type TableSort } from '../table/TableCell.js';
 import { type DataTableSelection } from './selection.js';
 
@@ -188,6 +189,13 @@ export type DataTableBaseProps<Row> = AccessibleName & {
   currentRowKey?: string;
   /** Hairlines between the columns, as `Table columnRules`. */
   columnRules?: boolean;
+  /**
+   * Where a wide table's cell sits in a row taller than it, as `Table
+   * verticalAlign`: `middle` (default), `top`, or `baseline` for rows that
+   * mix words, figures and a field, some with a line under them. A phone's
+   * rows never read it.
+   */
+  verticalAlign?: TableVerticalAlign;
   /**
    * The table sits in a card: flush with the card's padding on a wide
    * screen (`Table flush`, unless `flush` says otherwise), rows with no

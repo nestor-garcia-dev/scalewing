@@ -1100,3 +1100,14 @@ given in a form. Staged as `@scalewing/react` 2.13.0 by
 `react-v2.13.0`, Release packages. Teisoro's one target pin is react 2.13.0
 (its task 4894 skips a 2.12.0 pin): it takes 2.12.0's pieces and these, and
 its `Fact` passes `plain` and `valueTone`.
+
+Teisoro CAP-02, F-018 S02 the proposed order's pages (task 5215):
+`Table verticalAlign="baseline"`, `DataTable verticalAlign` and
+`Checkbox besideField` (`teisoro-row-baseline-and-checkbox-field-line.md`),
+a row's name, figures and typed value on one line and a checkbox on a
+field's control line; a `Field` with a hidden label takes its `<label>` out
+of the flow so its first line is its control's. Staged as `@scalewing/react`
+2.15.0 by `.changeset/row-baseline-checkbox-field-line.md` (no tokens
+release); next: merge, tag `react-v2.15.0`, Release packages, then Teisoro
+pins react 2.15.0 (it takes 2.14.0's primary fill with it, which follows
+the accent in its palette).
