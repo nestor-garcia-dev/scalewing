@@ -46,7 +46,7 @@ export function FloatingAction({
         testID={testID}
       >
         {typeof children === 'string' ? (
-          <Text color="onAccent" variant="label">
+          <Text color="onPrimary" variant="label">
             {children}
           </Text>
         ) : (

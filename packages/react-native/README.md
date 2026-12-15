@@ -110,7 +110,8 @@ plus around the count on the end side, with `Stepper`'s `value`, `min`,
 count (`<testID>-value`); the buttons (`-decrement`, `-increment`) stay
 separate 44-point targets and are disabled at their bounds.
 
-`FloatingAction` is a screen's one action as a lifted accent capsule in
+`FloatingAction` is a screen's one action as a lifted capsule in the
+primary action's fill (`primary` with `onPrimary`, the accent by default) in
 thumb reach, over a fade from clear to the page colour so content scrolling
 under it fades out. It places nothing itself: the consumer puts it at the
 bottom of the screen and lets the platform's keyboard avoidance lift it, with

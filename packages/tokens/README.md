@@ -10,7 +10,7 @@ This package has no CSS. Web apps import the generated stylesheet as `@scalewing
 
 Visual language: quiet canvas (system sans, white light surfaces, hairline borders, no user-agent link chrome). Glass fill and blur live on `theme.glass`, not as a utility class matrix.
 
-Action colours: `accent`/`onAccent` fill the primary action, `secondary`/`onSecondary` the secondary (it follows `surface`, an outlined pill, unless a palette sets it), and `tertiary`/`onTertiary` a third solid action; `subtle` is a quiet neutral fill. The `signal` palette fills all three: cerulean, near-black, and violet.
+Action colours: `primary`/`onPrimary` fill the primary action (they are `accent`/`onAccent` unless a palette or overlay sets them, as `lime` does: a lime fill under a dark-green light accent), `secondary`/`onSecondary` the secondary (it follows `surface`, an outlined pill, unless a palette sets it), and `tertiary`/`onTertiary` a third solid action; `subtle` is a quiet neutral fill. The `signal` palette fills all three: cerulean, near-black, and violet.
 
 `inverse`/`onInverse` are a dark band and the words on it, such as a site footer or one closing section: near black under the light page and a step above the black dark page, so the band stays dark in either scheme. No palette moves them; a brand sets its own band colour with an overlay (`colors: { inverse: '#0B2038' }`), and `onInverse` should keep 4.5:1 on it.
 

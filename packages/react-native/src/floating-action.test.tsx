@@ -80,10 +80,10 @@ describe('floating action styles', () => {
       pressed: false,
     });
     expect(pill).toMatchObject({
-      backgroundColor: lightTheme.colors.accent,
+      backgroundColor: lightTheme.colors.primary,
       borderRadius: lightTheme.radius.pill,
       opacity: 1,
-      shadowColor: lightTheme.colors.accent,
+      shadowColor: lightTheme.colors.primary,
     });
     expect(
       mapFloatingActionCapsuleStyle(lightTheme, {

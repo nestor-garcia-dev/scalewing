@@ -45,4 +45,22 @@ describe('generated palette CSS', () => {
     expect(signal).toContain('--sw-button-secondary-border: #1D1D1F');
     expect(signal).toContain('--sw-color-tertiary: #7C5CD6');
   });
+
+  it('moves the primary fill with a palette accent, or apart from it', () => {
+    const cerulean = generatePaletteStylesheet('cerulean');
+    expect(cerulean).toContain('--sw-color-primary: #0066CC');
+    expect(cerulean).toContain('--sw-color-onPrimary: #FFFFFF');
+    expect(cerulean).toContain('--sw-color-primary: #5AC8FA');
+
+    // Lime fills the primary action in both schemes; only the dark accent
+    // is the lime, since the light one must read on white.
+    const lime = generatePaletteStylesheet('lime');
+    const [light, dark] = lime.split("[data-theme='dark']");
+    expect(light).toContain('--sw-color-accent: #3A7D00');
+    expect(light).toContain('--sw-color-primary: #C8F53C');
+    expect(light).toContain('--sw-color-onPrimary: #10140F');
+    expect(dark).toContain('--sw-color-accent: #C8F53C');
+    expect(dark).toContain('--sw-color-primary: #C8F53C');
+    expect(css).toContain("[data-theme='light'][data-palette='lime']");
+  });
 });

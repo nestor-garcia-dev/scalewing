@@ -8,6 +8,8 @@ export const semanticColorKeys = [
   'accent',
   'onAccent',
   'accentSubtle',
+  'primary',
+  'onPrimary',
   'secondary',
   'onSecondary',
   'tertiary',
@@ -26,7 +28,9 @@ export type SemanticColorKey = (typeof semanticColorKeys)[number];
 
 export type ColorTokens = Record<SemanticColorKey, string>;
 
-const lightBase: Omit<ColorTokens, 'accentSubtle'> = {
+type BaseColors = Omit<ColorTokens, 'accentSubtle' | 'primary' | 'onPrimary'>;
+
+const lightBase: BaseColors = {
   background: '#FFFFFF',
   surface: '#FFFFFF',
   text: '#1D1D1F',
@@ -52,7 +56,7 @@ const lightBase: Omit<ColorTokens, 'accentSubtle'> = {
   onInverse: '#FFFFFF',
 };
 
-const darkBase: Omit<ColorTokens, 'accentSubtle'> = {
+const darkBase: BaseColors = {
   background: '#000000',
   surface: '#1C1C1E',
   text: '#F5F5F7',
@@ -73,17 +77,23 @@ const darkBase: Omit<ColorTokens, 'accentSubtle'> = {
   onInverse: '#F5F5F7',
 };
 
-// A quiet fill tinted with the accent; it follows `accent` and `surface`
-// (see accent-subtle.ts and createTheme) unless an overlay sets it.
-export const lightColors: ColorTokens = {
-  ...lightBase,
-  accentSubtle: accentSubtleFor(lightBase.accent, lightBase.surface),
-};
+// `accentSubtle` is a quiet fill tinted with the accent; it follows `accent`
+// and `surface` (see accent-subtle.ts). `primary` and `onPrimary` are the
+// primary action's fill and its words; they follow `accent` and `onAccent`.
+// createTheme keeps all three following unless a palette or overlay sets
+// them.
+function withDerivedColors(base: BaseColors): ColorTokens {
+  return {
+    ...base,
+    accentSubtle: accentSubtleFor(base.accent, base.surface),
+    primary: base.accent,
+    onPrimary: base.onAccent,
+  };
+}
 
-export const darkColors: ColorTokens = {
-  ...darkBase,
-  accentSubtle: accentSubtleFor(darkBase.accent, darkBase.surface),
-};
+export const lightColors: ColorTokens = withDerivedColors(lightBase);
+
+export const darkColors: ColorTokens = withDerivedColors(darkBase);
 
 export function isSemanticColorKey(value: string): value is SemanticColorKey {
   return (semanticColorKeys as readonly string[]).includes(value);

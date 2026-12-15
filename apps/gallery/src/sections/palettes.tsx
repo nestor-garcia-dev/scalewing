@@ -69,7 +69,7 @@ export function PalettesSection() {
   return (
     <Section
       id="palettes"
-      purpose="Named palettes overlay semantic colors for both light and dark. React apps set ThemeProvider palette and colorScheme (light, dark, or system) so end users can switch. CSS-only apps set data-theme and optional data-palette, or import one generated palette file after styles.css. The default is indigo; it needs no extra file. Retro palettes also retint background. A colors overlay may be flat or a light/dark map."
+      purpose="Named palettes overlay semantic colors for both light and dark. React apps set ThemeProvider palette and colorScheme (light, dark, or system) so end users can switch. CSS-only apps set data-theme and optional data-palette, or import one generated palette file after styles.css. The default is indigo; it needs no extra file. Retro palettes also retint background. Lime fills the primary Button apart from its accent (primary and onPrimary): a lime pill with dark words under a dark-green light accent, so pick it here and compare the Button section's primary with its links and selected controls. A colors overlay may be flat or a light/dark map."
       title="Palettes"
       usage={usageSnippet(palette)}
     >

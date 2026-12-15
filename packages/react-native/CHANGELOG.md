@@ -1,5 +1,16 @@
 # @scalewing/react-native
 
+## 1.21.0
+
+### Minor Changes
+
+- `Button variant="primary"` and `FloatingAction` fill with `theme.colors.primary` and draw `onPrimary` (tokens 1.11.0), which are the accent pair unless a palette or `colors` overlay sets them, so nothing moves in an existing palette. `ThemeProvider palette="lime"` sets them: a lime fill with dark words under a dark-green light accent. SegmentedControl, Calendar and chips stay on `accent`/`onAccent`. No new props or dependencies. Request: `docs/requests/futmas-lime-palette.md`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @scalewing/tokens@1.11.0
+
 ## 1.20.0
 
 ### Minor Changes

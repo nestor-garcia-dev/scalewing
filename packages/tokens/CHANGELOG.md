@@ -1,5 +1,13 @@
 # @scalewing/tokens
 
+## 1.11.0
+
+### Minor Changes
+
+- Additive. Semantic colours `primary` and `onPrimary`, the primary action's fill and its words: `createTheme` keeps them equal to the merged `accent` and `onAccent` unless a palette or overlay sets them, so every existing palette and every `accent` overlay draws as before. New palette `lime` (fun family): a lime primary fill (`#C8F53C`) with dark words in both schemes, a dark-green light accent (`#3A7D00`) on a white page, and the lime itself as the dark accent on a near-black green-tinted page; its secondary stays an outlined pill. `ColorTokens` gains the two keys, so a consumer that builds a whole `ColorTokens` object by hand adds them (an overlay, a `Partial`, does not); ADR 0009 counts a new key as additive, since nothing is renamed, removed or revalued. Lime's light accent and `success` are 1.15:1 apart, so a status needs its glyph or word. Request: `docs/requests/futmas-lime-palette.md`.
+
+  Renderer sign-off: given in the pull request by Claude for both renderer agents, under the owner's standing approval to change and publish Scalewing (2026-09-29) and their pick of the lime look (2026-12-15); the renderers move their primary Button to the new pair in the same pull request (`@scalewing/react` 2.14.0, `@scalewing/react-native` 1.21.0), and an older renderer ignores the keys.
+
 ## 1.10.0
 
 ### Minor Changes

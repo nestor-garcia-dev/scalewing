@@ -8,7 +8,7 @@ import {
 } from './map-button-style.js';
 
 describe('mapButtonViewStyle', () => {
-  it('uses the 44px md control and accent fill for primary', () => {
+  it('uses the 44px md control and the primary fill for primary', () => {
     const style = mapButtonViewStyle(lightTheme, {
       disabled: false,
       size: 'md',
@@ -16,7 +16,7 @@ describe('mapButtonViewStyle', () => {
     });
 
     expect(style.minHeight).toBe(44);
-    expect(style.backgroundColor).toBe(lightTheme.colors.accent);
+    expect(style.backgroundColor).toBe(lightTheme.colors.primary);
     expect(style.borderRadius).toBe(lightTheme.radius.pill);
     expect(style.opacity).toBe(1);
   });
@@ -76,10 +76,10 @@ describe('mapButtonLabelStyle', () => {
     );
   });
 
-  it('uses onAccent for primary labels', () => {
-    expect(buttonLabelColor('primary')).toBe('onAccent');
+  it('uses onPrimary for primary labels', () => {
+    expect(buttonLabelColor('primary')).toBe('onPrimary');
     expect(mapButtonLabelStyle(lightTheme, 'primary').color).toBe(
-      lightTheme.colors.onAccent,
+      lightTheme.colors.onPrimary,
     );
   });
 });

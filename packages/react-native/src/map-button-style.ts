@@ -10,7 +10,7 @@ import { type TextStyle, type ViewStyle } from 'react-native';
 export function buttonLabelColor(variant: ButtonVariant): SemanticColorKey {
   switch (variant) {
     case 'primary':
-      return 'onAccent';
+      return 'onPrimary';
     case 'secondary':
       return 'onSecondary';
     case 'tertiary':
@@ -71,7 +71,7 @@ function buttonFill(
   switch (variant) {
     case 'primary':
       return {
-        backgroundColor: theme.colors.accent,
+        backgroundColor: theme.colors.primary,
         borderColor: 'transparent',
       };
     case 'secondary':

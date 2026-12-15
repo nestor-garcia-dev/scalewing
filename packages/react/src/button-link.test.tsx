@@ -79,7 +79,7 @@ describe('ButtonLink CSS', () => {
       '[data-theme] a.sw-button-link {\n  text-decoration: none;\n}',
     );
     for (const [variant, words] of [
-      ['primary', 'onAccent'],
+      ['primary', 'onPrimary'],
       ['secondary', 'onSecondary'],
       ['tertiary', 'onTertiary'],
       ['ghost', 'accent'],

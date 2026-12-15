@@ -48,7 +48,7 @@ export const unfilledButtonClasses = unfilledButtonVariants
 /** Each variant's fill, edge and words. */
 export function buttonVariantRules(): string {
   return [
-    `.sw-button-primary { background: var(--sw-color-accent); border-color: transparent; color: var(--sw-color-onAccent); }`,
+    `.sw-button-primary { background: var(--sw-color-primary); border-color: transparent; color: var(--sw-color-onPrimary); }`,
     `.sw-button-secondary { background: var(--sw-color-secondary); border-color: var(--sw-button-secondary-border); color: var(--sw-color-onSecondary); }`,
     `.sw-button-tertiary { background: var(--sw-color-tertiary); border-color: transparent; color: var(--sw-color-onTertiary); }`,
     `.sw-button-ghost { background: transparent; border-color: transparent; color: var(--sw-color-accent); }`,
