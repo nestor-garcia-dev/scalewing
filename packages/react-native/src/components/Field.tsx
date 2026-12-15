@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type Ref } from 'react';
+import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
 
 import { mapFieldAccessibility } from '../map-field-accessibility.js';
@@ -33,8 +33,12 @@ type FieldBaseProps = Omit<
   /** Drawn above an outlined field; a search field's accessible name only. */
   label: string;
   onChangeText: (value: string) => void;
-  /** The native input, so a consumer can move focus to it (React 19 ref prop). */
-  ref?: Ref<TextInput>;
+  /**
+   * The native input, so a consumer can move focus to it (React 19 ref
+   * prop). Typed by what the input component refers to, which React Native
+   * 0.86 calls `TextInput` and 0.88 `TextInputInstance`.
+   */
+  ref?: Ref<ComponentRef<typeof TextInput>>;
   /** With `testID`, a search field's clear button is `<testID>-clear`. */
   testID?: string;
   value: string;
