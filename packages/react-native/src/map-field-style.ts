@@ -1,5 +1,5 @@
-import { type Theme } from '@scalewing/tokens';
-import { type TextStyle } from 'react-native';
+import { quietOpacity, type Theme } from '@scalewing/tokens';
+import { type TextStyle, type ViewStyle } from 'react-native';
 
 import {
   mapControlFrameStyle,
@@ -46,4 +46,36 @@ export function mapFieldInputStyle(
  */
 export function fieldRowsHeight(theme: Theme, rows: number): number {
   return theme.typography.body.lineHeight * rows + theme.space[2] * 2;
+}
+
+/** The size of a field's trailing action, the native minimum target. */
+export function fieldTrailingActionSize(theme: Theme): number {
+  return theme.control.md.minHeight;
+}
+
+/**
+ * The trailing action sits inside the box at its end, over the frame's
+ * border, centered on the single line (the box is the 44-point control);
+ * if Dynamic Type makes the box taller, it stays at the top. The input
+ * keeps room for it, so typed text never runs under.
+ */
+export function mapFieldTrailingActionStyle(
+  theme: Theme,
+  state: { disabled: boolean; pressed: boolean },
+): ViewStyle {
+  const size = fieldTrailingActionSize(theme);
+  return {
+    alignItems: 'center',
+    height: size,
+    justifyContent: 'center',
+    opacity: state.disabled
+      ? theme.disabledOpacity
+      : state.pressed
+        ? quietOpacity
+        : 1,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    width: size,
+  };
 }

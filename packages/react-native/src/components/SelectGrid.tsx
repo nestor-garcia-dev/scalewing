@@ -14,7 +14,12 @@ import { GridPill } from './GridPill.js';
 
 export type SelectGridColumns = 2 | 3 | 4 | 5;
 
-export type SelectGridItem = { id: string; label: string; detail?: string };
+export type SelectGridItem = {
+  id: string;
+  label: string;
+  detail?: string;
+  disabled?: boolean;
+};
 
 /**
  * Private: answers in rows of equal cells. Rows are built with spacers so
@@ -86,7 +91,7 @@ export function SelectGrid({
             <GridPill
               accessibilityRole={role}
               detail={item.detail}
-              disabled={disabled}
+              disabled={disabled || item.disabled === true}
               key={item.id}
               label={item.label}
               labelLines={labelLines}

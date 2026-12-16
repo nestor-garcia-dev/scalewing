@@ -232,6 +232,67 @@ describe('SingleSelect list variant', () => {
     expect(tile?.props.style({ pressed: false }).alignItems).toBe('flex-start');
   });
 
+  it('dims one option that can’t be chosen, in every variant, keeping its detail', () => {
+    const options = [
+      { detail: 'Ends Mar 14', id: 'twice', label: '10 weeks' },
+      {
+        detail: 'Not enough game times',
+        disabled: true,
+        id: 'once',
+        label: '5 weeks',
+      },
+    ];
+    for (const variant of ['grid', 'list', 'chips'] as const) {
+      const { renderer } = renderSingleSelect({
+        columns: 2,
+        items: options,
+        value: 'twice',
+        variant,
+      });
+      const off = renderer.root
+        .findAllByType('Pressable')
+        .find((node) =>
+          String(node.props.accessibilityLabel).startsWith('5 weeks'),
+        );
+      const on = renderer.root
+        .findAllByType('Pressable')
+        .find((node) =>
+          String(node.props.accessibilityLabel).startsWith('10 weeks'),
+        );
+      expect(off?.props.disabled).toBe(true);
+      expect(off?.props.accessibilityState.disabled).toBe(true);
+      expect(on?.props.disabled).toBe(false);
+      // Dimmed the way a disabled control is.
+      const style =
+        typeof off?.props.style === 'function'
+          ? off.props.style({ pressed: false })
+          : off?.props.style;
+      expect(style.opacity).toBe(lightTheme.disabledOpacity);
+    }
+    const list = renderSingleSelect({
+      items: options,
+      value: 'twice',
+      variant: 'list',
+    });
+    // The list row still reads its reason.
+    expect(
+      list.renderer.root.findAll(
+        (node) =>
+          String(node.type) === 'Text' &&
+          node.props.children === 'Not enough game times',
+      ).length,
+    ).toBeGreaterThan(0);
+    const grid = renderSingleSelect({
+      columns: 2,
+      items: options,
+      value: 'twice',
+      variant: 'grid',
+    });
+    expect(
+      radio(grid.renderer.root, '5 weeks, Not enough game times'),
+    ).toBeDefined();
+  });
+
   it('lets a pill label wrap without a cap at an accessibility text size', () => {
     const labelOf = (renderer: ReturnType<typeof create>) =>
       radio(renderer.root, 'Two visits each')?.findAll(

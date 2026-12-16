@@ -12,6 +12,11 @@ export type SingleSelectItem = {
    * line in the `grid` variant; chips omit it.
    */
   detail?: string;
+  /**
+   * This option can't be chosen now: dimmed, announced unavailable, and
+   * still read with its detail, which may say why.
+   */
+  disabled?: boolean;
 };
 
 export type SingleSelectVariant = 'chips' | 'grid' | 'list';
@@ -104,7 +109,7 @@ export function SingleSelect({
         {items.map((item) => (
           <Chip
             accessibilityRole="radio"
-            disabled={disabled}
+            disabled={disabled || item.disabled === true}
             key={item.id}
             label={item.label}
             onPress={() => choose(item.id)}

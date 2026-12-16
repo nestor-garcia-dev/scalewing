@@ -17,10 +17,14 @@ release workflow completed successfully.
 
 ## Next action
 
+Options that can't be chosen and a button inside a field, for FutMas
+F-031-S08 (`futmas-where-when.md`, react-native 1.25.0). Next: merge, tag
+`react-native-v1.25.0`, publish it through Release packages, then FutMas
+pins it.
+
 A `SingleSelect` grid that keeps words whole at the largest text sizes,
-for FutMas F-031 (`futmas-grid-fit.md`, react-native 1.24.0). Next: merge,
-tag `react-native-v1.24.0`, publish it through Release packages, then
-FutMas pins it.
+for FutMas F-031 (`futmas-grid-fit.md`), released as react-native 1.24.0
+(#388).
 
 The Teams page kit for FutMas F-031-S07 (`futmas-item-grid.md`,
 `futmas-crest-tone.md`, `futmas-action-sheet.md`): native `ItemGrid`,

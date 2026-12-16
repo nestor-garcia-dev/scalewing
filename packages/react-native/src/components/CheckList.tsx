@@ -13,6 +13,8 @@ export type CheckListItem = {
   label: string;
   /** A muted line under the label, read after it. */
   detail?: string;
+  /** This row can't be chosen now; dimmed and announced unavailable. */
+  disabled?: boolean;
 };
 
 export type CheckListProps = {
@@ -52,20 +54,21 @@ export function CheckList({
     >
       {items.map((item, index) => {
         const selected = value.includes(item.id);
+        const off = disabled || item.disabled === true;
         return (
           <Pressable
             accessibilityLabel={rowName(item)}
             accessibilityRole={role}
             accessibilityState={
               role === 'checkbox'
-                ? { checked: selected, disabled }
-                : { disabled, selected }
+                ? { checked: selected, disabled: off }
+                : { disabled: off, selected }
             }
-            disabled={disabled}
+            disabled={off}
             key={item.id}
             onPress={() => onPress(item.id)}
             style={mapCheckRowStyle(theme, {
-              disabled,
+              disabled: off,
               first: index === 0,
             })}
           >

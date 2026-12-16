@@ -284,4 +284,143 @@ describe('Field', () => {
     });
     expect(ref.current).toMatchObject({ focus: expect.any(Function) });
   });
+
+  it('puts a trailing action inside the box and keeps the text clear of it', () => {
+    const onPress = vi.fn();
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            label="Where"
+            onChangeText={vi.fn()}
+            trailingAction={{
+              icon: <View testID="glyph" />,
+              label: 'Use my location',
+              onPress,
+              testID: 'where-locate',
+            }}
+            value=""
+          />
+        </ThemeProvider>,
+      );
+    });
+    const input = renderer.root.findByType('TextInput');
+    expect(input.props.style.paddingRight).toBe(
+      lightTheme.control.md.minHeight,
+    );
+    const action = renderer.root
+      .findAllByType('Pressable')
+      .find((node) => node.props.testID === 'where-locate');
+    expect(action?.props.accessibilityLabel).toBe('Use my location');
+    expect(action?.props.accessibilityRole).toBe('button');
+    const style = action?.props.style({ pressed: false });
+    expect(style).toMatchObject({
+      height: lightTheme.control.md.minHeight,
+      position: 'absolute',
+      right: 0,
+      width: lightTheme.control.md.minHeight,
+    });
+    act(() => action?.props.onPress());
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
+  it('disables the trailing action with the field', () => {
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            disabled
+            label="Where"
+            onChangeText={vi.fn()}
+            trailingAction={{
+              icon: <View />,
+              label: 'Use my location',
+              onPress: vi.fn(),
+              testID: 'where-locate',
+            }}
+            value=""
+          />
+        </ThemeProvider>,
+      );
+    });
+    const action = renderer.root
+      .findAllByType('Pressable')
+      .find((node) => node.props.testID === 'where-locate');
+    expect(action?.props.disabled).toBe(true);
+    expect(action?.props.accessibilityState).toEqual({ disabled: true });
+    expect(action?.props.style({ pressed: false }).opacity).toBe(
+      lightTheme.disabledOpacity,
+    );
+  });
+
+  it('disables only the trailing action, leaving the field editable', () => {
+    let renderer!: ReturnType<typeof create>;
+    act(() => {
+      renderer = create(
+        <ThemeProvider colorScheme="light">
+          <Field
+            label="Where"
+            onChangeText={vi.fn()}
+            trailingAction={{
+              disabled: true,
+              icon: <View />,
+              label: 'Use my location',
+              onPress: vi.fn(),
+              testID: 'where-locate',
+            }}
+            value=""
+          />
+        </ThemeProvider>,
+      );
+    });
+    const action = renderer.root
+      .findAllByType('Pressable')
+      .find((node) => node.props.testID === 'where-locate');
+    expect(action?.props.disabled).toBe(true);
+    expect(renderer.root.findByType('TextInput').props.editable).toBe(true);
+  });
+
+  it('refuses a trailing action on a search, title or multi-line field', () => {
+    const action = {
+      icon: <View />,
+      label: 'Use my location',
+      onPress: vi.fn(),
+    };
+    const fields = [
+      // @ts-expect-error A search field takes no trailing action.
+      <Field
+        clearLabel="Clear"
+        label="Find"
+        onChangeText={vi.fn()}
+        trailingAction={action}
+        value=""
+        variant="search"
+      />,
+      // @ts-expect-error A title field takes no trailing action.
+      <Field
+        label="Name"
+        onChangeText={vi.fn()}
+        trailingAction={action}
+        value=""
+        variant="title"
+      />,
+      <Field
+        label="Notes"
+        onChangeText={vi.fn()}
+        rows={3}
+        trailingAction={action}
+        value=""
+      />,
+    ];
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (const field of fields)
+      expect(() =>
+        act(() => {
+          create(<ThemeProvider colorScheme="light">{field}</ThemeProvider>);
+        }),
+      ).toThrow('A trailing action goes on a single-line outlined Field only.');
+    error.mockRestore();
+  });
 });
