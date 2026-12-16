@@ -69,7 +69,9 @@ its accessible name; chips omit it.
 `columns` (2 to 5, default 3) for short answers such as days or counts. The
 chosen pill fills with the primary action's colour (`primary`, its words in
 `onPrimary` at a heavier weight) inside a 1.5-point `accent` edge, so the
-choice reads without colour too. An item's `detail` makes a two-line tile,
+choice reads without colour too. An item with `disabled` can't be chosen
+(dimmed and announced disabled) while the rest can, in every variant. An
+item's `detail` makes a two-line tile,
 read as its label and then its detail. At an accessibility text size the
 grid halves its columns, then drops more until its longest word fits a
 pill, so labels wrap between words without a cap and never inside one.
@@ -158,6 +160,9 @@ gesture to it. `testID` reaches
 `Field variant="title"` is a name typed as a page's headline: `heading`
 type at weight 700, with no box, under an `eyebrow` label. It is one line
 (pasted line breaks become spaces), and return blurs and submits. Any `Field` takes a `ref` to its native input.
+An outlined single-line `Field` takes a `trailingAction` (`icon`, `label`,
+`onPress`): a 44-point button inside the box at its end, such as "Use my
+location", named by its label; the text stays clear of it.
 
 `ItemGrid` lays out things to open two to a row, one at an accessibility
 text size: each cell is a button with an optional round mark (its

@@ -1,8 +1,12 @@
 import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
-import { TextInput, type TextInputProps } from 'react-native';
+import { Pressable, TextInput, View, type TextInputProps } from 'react-native';
 
 import { mapFieldAccessibility } from '../map-field-accessibility.js';
-import { mapFieldInputStyle } from '../map-field-style.js';
+import {
+  fieldTrailingActionSize,
+  mapFieldInputStyle,
+  mapFieldTrailingActionStyle,
+} from '../map-field-style.js';
 import {
   mapTitleFieldInputStyle,
   singleLineTitle,
@@ -44,9 +48,24 @@ type FieldBaseProps = Omit<
   value: string;
 };
 
+/**
+ * A button inside an outlined field's box, at its end, such as "Use my
+ * location": a consumer glyph (ADR 0008) named by `label`, a 44-point
+ * target, with `<testID>` of its own.
+ */
+export type FieldTrailingAction = {
+  disabled?: boolean;
+  icon: ReactNode;
+  label: string;
+  onPress: () => void;
+  testID?: string;
+};
+
 type OutlinedFieldProps = FieldBaseProps & {
   clearLabel?: never;
   leading?: never;
+  /** A single-line field's button at its end, inside the box. */
+  trailingAction?: FieldTrailingAction;
   /**
    * Visible lines. More than one makes a multi-line field that starts this
    * tall, aligns text to the top, and grows with its content; one (the
@@ -59,6 +78,7 @@ type OutlinedFieldProps = FieldBaseProps & {
 type SearchFieldProps = FieldBaseProps & {
   /** Accessible name of the clear button, for example "Clear search". */
   clearLabel: string;
+  trailingAction?: never;
   /** A consumer glyph on the start side, such as a Lucide magnifier (ADR 0008). */
   leading?: ReactNode;
   rows?: never;
@@ -73,6 +93,7 @@ type TitleFieldProps = FieldBaseProps & {
   clearLabel?: never;
   leading?: never;
   rows?: never;
+  trailingAction?: never;
   /**
    * A name in large type that wraps over a rule, with the label as an
    * eyebrow. One line of words: the return key submits and a pasted line
@@ -98,6 +119,7 @@ export function Field({
   returnKeyType,
   rows = 1,
   testID,
+  trailingAction,
   value,
   variant = 'outlined',
   ...inputProps
@@ -108,6 +130,16 @@ export function Field({
   const title = variant === 'title';
   if (search && !clearLabel) {
     throw new Error('A search Field needs a clearLabel for its clear button.');
+  }
+  // The types allow a trailing action only on an outlined field; rows and
+  // `multiline` are numbers and flags, so one line is checked here.
+  if (
+    trailingAction &&
+    (variant !== 'outlined' || rows > 1 || inputProps.multiline)
+  ) {
+    throw new Error(
+      'A trailing action goes on a single-line outlined Field only.',
+    );
   }
 
   const state = { disabled, focused, invalid: Boolean(error) };
@@ -146,7 +178,12 @@ export function Field({
           ? mapSearchInputStyle(theme, clearable)
           : title
             ? mapTitleFieldInputStyle(theme, state)
-            : mapFieldInputStyle(theme, state, rows)
+            : {
+                ...mapFieldInputStyle(theme, state, rows),
+                ...(trailingAction
+                  ? { paddingRight: fieldTrailingActionSize(theme) }
+                  : null),
+              }
       }
       submitBehavior={title ? 'blurAndSubmit' : inputProps.submitBehavior}
       testID={testID}
@@ -172,6 +209,28 @@ export function Field({
         >
           {input}
         </SearchFrame>
+      ) : trailingAction ? (
+        <View>
+          {input}
+          <Pressable
+            accessibilityLabel={trailingAction.label}
+            accessibilityRole="button"
+            accessibilityState={{
+              disabled: disabled || trailingAction.disabled === true,
+            }}
+            disabled={disabled || trailingAction.disabled === true}
+            onPress={trailingAction.onPress}
+            style={({ pressed }) =>
+              mapFieldTrailingActionStyle(theme, {
+                disabled: disabled || trailingAction.disabled === true,
+                pressed,
+              })
+            }
+            testID={trailingAction.testID}
+          >
+            {trailingAction.icon}
+          </Pressable>
+        </View>
       ) : (
         input
       )}

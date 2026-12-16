@@ -1,5 +1,14 @@
 # @scalewing/react-native
 
+## 1.25.0
+
+### Minor Changes
+
+- For FutMas F-031-S08. Additive: no prop is removed or renamed, and no new dependency.
+  - `SingleSelectItem.disabled`: one option can't be chosen while the others can. It is dimmed, announced disabled and keeps its `detail` (which may say why), in the grid, list and chips variants.
+  - `Field` `trailingAction` (`icon`, `label`, `onPress`, optional `disabled`, `testID`) on an outlined single-line field: a 44-point button inside the box at its end, such as "Use my location", with the text kept clear of it.
+  - Request: `docs/requests/futmas-where-when.md`.
+
 ## 1.24.0
 
 ### Minor Changes
