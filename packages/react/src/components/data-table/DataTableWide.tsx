@@ -56,13 +56,14 @@ function noTotal(total: ReactNode): boolean {
 
 /**
  * The wide screen's table: a header of the columns (two rows under group
- * headers), a row per row (its first cell the row header, the whole row
- * pressing with `onOpen`), a row's note on a row of its own under it, and
- * the row whose key is `currentRowKey` drawn current, and the total
- * pinned under the rows. A table with a total is bounded to
- * `maxRows`; a page pins its header to the page. A selection adds the
- * check column before the first, a chosen row drawn selected (in a flush
- * table its checked box alone, as the bar needs the padding flush drops).
+ * headers) and a row per row, its first cell the row header, the whole row
+ * pressing with `onOpen`, the row whose key is `currentRowKey` drawn
+ * current. A row's note is a row of its own under it and starts at the
+ * first column, past the check column. The total is pinned under the rows.
+ * A table with a total is bounded to `maxRows`; a page pins its header to
+ * the page. A selection adds the check column before the first, a chosen
+ * row drawn selected (in a flush table its checked box alone, as the bar
+ * needs the padding flush drops).
  */
 export function DataTableWide<Row>({
   columns,
@@ -82,7 +83,6 @@ export function DataTableWide<Row>({
   'aria-labelledby': labelledBy,
 }: DataTableWideProps<Row>) {
   const noteId = useId();
-  const span = columns.length + (selection ? 1 : 0);
   const body = rows.map((row, place) => {
     const key = rowKey(row, place);
     const note: ReactNode = rowNote?.(row);
@@ -122,7 +122,8 @@ export function DataTableWide<Row>({
         </TableRow>
         {noted ? (
           <TableRow className="sw-table-note">
-            <TableCell colSpan={span} id={id}>
+            {selection ? <TableCell /> : null}
+            <TableCell colSpan={columns.length} id={id}>
               {note}
             </TableCell>
           </TableRow>

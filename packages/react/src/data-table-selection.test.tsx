@@ -153,7 +153,7 @@ describe('DataTable selection on a wide screen', () => {
     expect(screen.getByTestId('count').textContent).toContain('0');
   });
 
-  it('spans a grouped header, an empty total cell and the note row across the check column', () => {
+  it('spans a grouped header across the check column, and leaves it empty in the total and note rows', () => {
     const grouped: DataTableColumn<Sighting>[] = [
       columns[0]!,
       {
@@ -174,7 +174,10 @@ describe('DataTable selection on a wide screen', () => {
     const all = screen.getByRole('checkbox', { name: 'Check all' });
     expect(all.closest('th').getAttribute('rowspan')).toBe('2');
     const note = screen.getByText('Count again').closest('td')!;
-    expect(note.getAttribute('colspan')).toBe('3');
+    // The note starts under the row's own words, past its box.
+    expect(note.getAttribute('colspan')).toBe('2');
+    expect(note.previousElementSibling?.tagName).toBe('TD');
+    expect(note.previousElementSibling?.textContent).toBe('');
     const footer = screen.getByRole('table').querySelector('tfoot tr')!;
     expect(footer.children).toHaveLength(3);
     expect(footer.children[0]!.tagName).toBe('TD');
