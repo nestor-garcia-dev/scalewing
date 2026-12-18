@@ -23,7 +23,7 @@ export type GridPillProps = {
 
 /**
  * Private: one answer in a select grid, a pill or (with `detail`) a tile.
- * Shared so MultiSelect can take the same grid later.
+ * Shared by SingleSelect and MultiSelect.
  */
 export function GridPill({
   accessibilityRole,

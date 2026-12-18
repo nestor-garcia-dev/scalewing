@@ -1,3 +1,4 @@
+import { lightTheme } from '@scalewing/tokens';
 import { act, create, type ReactTestInstance } from 'react-test-renderer';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -9,6 +10,7 @@ vi.mock('react-native', () => ({
   Text: 'Text',
   TextInput: 'TextInput',
   useColorScheme: () => 'light',
+  useWindowDimensions: () => ({ fontScale: 1 }),
   View: 'View',
 }));
 
@@ -106,6 +108,68 @@ describe('MultiSelect', () => {
       .filter((node) => node.props.accessibilityLiveRegion === 'polite');
     expect(captions).toHaveLength(1);
     expect(captions[0]?.props.children).toBe('Pick at least one day');
+  });
+});
+
+describe('MultiSelect grid variant', () => {
+  it('lays equal checkbox pills under an eyebrow, filling each chosen one', () => {
+    const { onChange, renderer } = renderMultiSelect({
+      columns: 2,
+      testID: 'day',
+      value: ['mon', 'wed'],
+      variant: 'grid',
+    });
+    const monday = checkbox(renderer.root, 'Monday');
+    expect(monday?.props.accessibilityRole).toBe('checkbox');
+    expect(monday?.props.accessibilityState).toEqual({
+      checked: true,
+      disabled: false,
+    });
+    expect(monday?.props.testID).toBe('day-mon');
+    const fill = (label: string) =>
+      checkbox(renderer.root, label)?.props.style({ pressed: false })
+        .backgroundColor;
+    expect(fill('Monday')).toBe(lightTheme.colors.primary);
+    expect(fill('Wednesday')).toBe(lightTheme.colors.primary);
+    expect(fill('Friday')).not.toBe(lightTheme.colors.primary);
+    expect(
+      renderer.root.findAll(
+        (node) =>
+          node.props.children === 'Weekdays' &&
+          node.props.variant === 'eyebrow',
+      ).length,
+    ).toBeGreaterThan(0);
+    const rows = (root: ReactTestInstance) =>
+      root.find(
+        (node) =>
+          String(node.type) === 'View' &&
+          node.props.accessibilityLabel === 'Weekdays',
+      ).children;
+    // Three days: two rows of two, or one row of the default three.
+    expect(rows(renderer.root)).toHaveLength(2);
+    expect(
+      rows(renderMultiSelect({ variant: 'grid' }).renderer.root),
+    ).toHaveLength(1);
+    // Several may be chosen, so the pills are no radiogroup.
+    expect(
+      renderer.root.findAll(
+        (node) => node.props.accessibilityRole === 'radiogroup',
+      ),
+    ).toHaveLength(0);
+
+    act(() => checkbox(renderer.root, 'Friday')?.props.onPress());
+    expect(onChange).toHaveBeenLastCalledWith(['mon', 'wed', 'fri']);
+    act(() => monday?.props.onPress());
+    expect(onChange).toHaveBeenLastCalledWith(['wed']);
+  });
+
+  it('disables every pill together', () => {
+    const { renderer } = renderMultiSelect({ disabled: true, variant: 'grid' });
+    for (const { label } of items) {
+      const pill = checkbox(renderer.root, label);
+      expect(pill?.props.disabled).toBe(true);
+      expect(pill?.props.accessibilityState.disabled).toBe(true);
+    }
   });
 });
 

@@ -1,5 +1,13 @@
 # @scalewing/react-native
 
+## 1.27.0
+
+### Minor Changes
+
+- For FutMas F-031-S13. Additive: no prop is removed or renamed, and no new dependency.
+  - `MultiSelect` `variant="grid"`: equal checkbox pills in rows of `columns` (2 to 5, default 3), each chosen one filled, under an eyebrow label, as `SingleSelect`'s grid draws one choice. With `testID` each pill is `<testID>-<id>`.
+  - Request: `docs/requests/futmas-multi-select-grid.md`.
+
 ## 1.26.0
 
 ### Minor Changes

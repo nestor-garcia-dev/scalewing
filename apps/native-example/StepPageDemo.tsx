@@ -2,6 +2,7 @@ import {
   Button,
   Field,
   FloatingAction,
+  MultiSelect,
   SingleSelect,
   StepPage,
   Text,
@@ -19,6 +20,12 @@ const habitats = [
   { id: 'marsh', label: 'Marsh' },
 ];
 
+const days = [
+  { id: 'fri', label: 'Friday' },
+  { id: 'sat', label: 'Saturday' },
+  { id: 'sun', label: 'Sunday' },
+];
+
 const stays = [
   { detail: 'Two visits each · ends Mar 14', id: 'long', label: '10 weeks' },
   { detail: 'One visit each · ends Feb 7', id: 'short', label: '5 weeks' },
@@ -26,13 +33,14 @@ const stays = [
 
 /**
  * A step page (the native example's own animal copy): an eyebrow-labelled
- * title field, a grid with a short last row, two-line tiles, the large
- * action and the quiet choice. The field is here so the keyboard case is
- * checked by hand.
+ * title field, a grid with a short last row, one with several answers,
+ * two-line tiles, the large action and the quiet choice. The field is here
+ * so the keyboard case is checked by hand.
  */
 export function StepPageDemo() {
   const [name, setName] = useState('Riverbank Otter Survey');
   const [habitat, setHabitat] = useState('river');
+  const [surveyDays, setSurveyDays] = useState(['sat', 'sun']);
   const [stay, setStay] = useState('long');
 
   return (
@@ -73,6 +81,13 @@ export function StepPageDemo() {
           label="Habitat"
           onChange={setHabitat}
           value={habitat}
+          variant="grid"
+        />
+        <MultiSelect
+          items={days}
+          label="Survey days"
+          onChange={setSurveyDays}
+          value={surveyDays}
           variant="grid"
         />
         <SingleSelect

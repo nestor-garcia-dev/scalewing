@@ -17,11 +17,13 @@ release workflow completed successfully.
 
 ## Next action
 
+A `MultiSelect` grid for FutMas F-031-S13 (`futmas-multi-select-grid.md`),
+react-native 1.27.0. Next: merge, tag `react-native-v1.27.0`, publish it
+through Release packages, then FutMas pins it.
+
 An app's opening page for FutMas F-031-S10 (`futmas-opening-page.md`):
 typography `opening`, `StepPage titleVariant` and a public `CrestMark`
-(tokens 1.13.0, react 2.18.0, react-native 1.26.0). Next: merge, tag
-`tokens-v1.13.0`, publish it through Release packages, then tag and publish
-`react-v2.18.0` and `react-native-v1.26.0`, then FutMas pins them.
+released as tokens 1.13.0, react 2.18.0 and react-native 1.26.0 (#392).
 
 Options that can't be chosen and a button inside a field, for FutMas
 F-031-S08 (`futmas-where-when.md`), released as react-native 1.25.0 (#390).
