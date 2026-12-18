@@ -14,21 +14,27 @@ type Axe = {
 
 /**
  * axe-core's WCAG 2 A and AA rules on the elements `selector` matches,
- * returned as the ids of the rules that fail (empty when it passes).
+ * returned as the ids of the rules that fail (empty when it passes). Pass
+ * `contrast: false` in forced colours only, where axe reads the authored
+ * colours and not the painted ones, and measure `paintedTextContrast` there.
  */
 export async function axeViolations(
   page: Page,
   selector: string,
+  { contrast = true }: { contrast?: boolean } = {},
 ): Promise<string[]> {
   await page.addScriptTag({ path: require.resolve('axe-core') });
   return page.evaluate(
-    (include) =>
+    ([include, withContrast]) =>
       (window as Window & { axe: Axe }).axe
         .run(
           { include: [[include]] },
-          { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } },
+          {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] },
+            rules: { 'color-contrast': { enabled: withContrast } },
+          },
         )
         .then((result) => result.violations.map((violation) => violation.id)),
-    selector,
+    [selector, contrast] as const,
   );
 }

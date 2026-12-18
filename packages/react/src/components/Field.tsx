@@ -10,6 +10,7 @@ import {
 import { FieldErrorRegion } from './FieldErrorRegion.js';
 import { assertRequiredMark, FieldLabelText } from './FieldLabelText.js';
 import { fieldLgClass } from '../css/css-field-lg.js';
+import { fieldTitleClass } from '../css/css-field-title.js';
 import { fieldNumericClass } from '../css/css-field-numeric.js';
 import {
   fieldPlainClass,
@@ -93,6 +94,7 @@ export function Field(props: FieldProps) {
     marksInvalid && 'sw-field-invalid',
     search && 'sw-field-search-field',
     variant === 'read-only' && 'sw-field-read-only',
+    variant === 'title' && fieldTitleClass,
     plain && fieldPlainClass,
     fieldValueToneClass(valueTone),
     changed && !marksInvalid && 'sw-field-changed',
@@ -105,6 +107,7 @@ export function Field(props: FieldProps) {
   const labelHidden = labelVisuallyHidden && !search;
   const labelText = (
     <FieldLabelText
+      eyebrow={variant === 'title'}
       label={label}
       required={required}
       requiredMark={requiredMark}

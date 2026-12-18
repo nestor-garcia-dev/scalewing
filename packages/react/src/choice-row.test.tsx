@@ -8,6 +8,7 @@ import { choiceDensities } from './css/choice-row.js';
 import { cssCheckboxClasses } from './css/css-checkbox.js';
 import { cssDensityClasses } from './css/css-density.js';
 import { cssRadioGroupClasses } from './css/css-radio-group.js';
+import { cssRadioGroupGridClasses } from './css/css-radio-group-grid.js';
 import { cssTableCurrentClasses } from './css/css-table-current.js';
 import { currentRowAccentShare, currentTint } from './css/current-tint.js';
 import { forEveryTheme, tintOver } from './every-theme.test-support.js';
@@ -26,13 +27,17 @@ const options = [
 const ring =
   'outline: var(--sw-focus-ring-width) solid var(--sw-color-accent);\n  outline-offset: var(--sw-focus-ring-offset);';
 
+/** A RadioGroup's rows; its grid of filled pills has its own marks and ring. */
+const radioRowCss = () =>
+  cssRadioGroupClasses().replace(cssRadioGroupGridClasses(), '');
+
 /** The focus mark of a choice row: the current tint and the accent bar. */
 const tintAndBar = (row: string) =>
   `${row}::before {\n  background: color-mix(in srgb, var(--sw-color-accent) 8%, var(--sw-color-surface));\n  border-inline-start: var(--sw-focus-ring-width) solid var(--sw-color-accent);\n  border-radius: var(--sw-radius-sm);\n  box-sizing: border-box;\n  content: '';\n  inset-block: 0;\n  inset-inline: calc(-1 * var(--sw-space-2));\n  pointer-events: none;\n  position: absolute;\n  z-index: -1;\n}`;
 
 describe('a choice row keyboard focus', () => {
   it('tints a RadioGroup option row behind its dot and words, with no ring', () => {
-    const css = cssRadioGroupClasses();
+    const css = radioRowCss();
     expect(css).toContain(
       tintAndBar(
         '.sw-radio-group-option:has(.sw-radio-group-input:focus-visible)',
@@ -127,8 +132,13 @@ describe('a choice row keyboard focus', () => {
     );
   });
 
+  it('leaves a grid of pills to its own focus ring', () => {
+    expect(radioRowCss()).not.toContain('sw-radio-group-grid');
+    expect(cssRadioGroupGridClasses()).toContain('outline:');
+  });
+
   it('marks a chosen option with its filled mark alone', () => {
-    const css = cssRadioGroupClasses();
+    const css = radioRowCss();
     expect(css).toContain(
       '.sw-radio-group-input:checked + .sw-radio-group-mark {\n  background: var(--sw-color-accent);\n  border-color: var(--sw-color-accent);\n}',
     );

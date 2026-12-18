@@ -5,7 +5,12 @@ import { assertFieldWidth } from '../../css/css-field-width.js';
 import { assertFieldDescriptionTone } from './FieldDescription.js';
 import type { FieldProps } from './field-props.js';
 
-export const fieldVariants = ['outlined', 'search', 'read-only'] as const;
+export const fieldVariants = [
+  'outlined',
+  'search',
+  'read-only',
+  'title',
+] as const;
 export type FieldVariant = (typeof fieldVariants)[number];
 
 /** The props Field reads from, and sets on, its native control child. */
@@ -79,6 +84,23 @@ function assertReadOnlyProps(props: FieldProps, child: unknown): void {
     );
 }
 
+/** A title field is one native input in its own type, with no adornment. */
+function assertTitleProps(props: FieldProps, child: unknown): void {
+  if (!isValidElement<FieldControlProps>(child) || child.type !== 'input')
+    throw new TypeError('A title Field needs one native input child');
+  if (
+    props.prefix ||
+    props.suffix ||
+    props.numeric ||
+    props.width !== undefined ||
+    props.changed ||
+    (props.size !== undefined && props.size !== 'md')
+  )
+    throw new TypeError(
+      'A title Field takes no prefix, suffix, size, width, numeric or changed',
+    );
+}
+
 /**
  * Fails closed on a Field it cannot draw: an unknown variant, width or
  * description tone, read-only props on another variant, search props on an
@@ -93,6 +115,7 @@ export function assertFieldProps(props: FieldProps, child: unknown): void {
   assertFieldDescriptionTone(descriptionTone);
   if (!fieldVariants.includes(variant))
     throw new RangeError(`Unknown Field variant: ${String(variant)}`);
+  if (variant === 'title') assertTitleProps(props, child);
   if (variant === 'read-only') assertReadOnlyProps(props, child);
   // plain={false} and valueTone="text" are the defaults, so a flag passed
   // to any Field is fine; only the read-only looks need the variant.

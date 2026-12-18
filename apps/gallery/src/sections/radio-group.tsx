@@ -104,11 +104,12 @@ export function RadioGroupSection() {
   const [changeCount, setChangeCount] = useState(0);
   const [role, setRole] = useState('counter');
   const [blind, setBlind] = useState('north');
+  const [tide, setTide] = useState('low');
 
   return (
     <Section
       id="radio-group"
-      purpose="RadioGroup presents one choice from a vertical set of longer form options. The browser supplies grouped radio keyboard behavior; the caller owns labels, values, and validation. An option's icon is a decorative glyph between the radio and its label, in the text color; the option's accessible name stays its label. An option's description is its own muted caption, such as its history: at the row's end while it fits, and on a second line under the label on a phone or in a narrow column. It is the radio's accessible description, and a press on it chooses the option. With descriptionLayout stacked, every description sits on its own line under its label at any width, for long ones such as what a role may do. With legendVisuallyHidden the legend still names the group for assistive technology but is not drawn, for a group a visible heading already asks, such as a form step's title."
+      purpose="RadioGroup presents one choice from a vertical set of longer form options. The browser supplies grouped radio keyboard behavior; the caller owns labels, values, and validation. An option's icon is a decorative glyph between the radio and its label, in the text color; the option's accessible name stays its label. An option's description is its own muted caption, such as its history: at the row's end while it fits, and on a second line under the label on a phone or in a narrow column. It is the radio's accessible description, and a press on it chooses the option. With descriptionLayout stacked, every description sits on its own line under its label at any width, for long ones such as what a role may do. With legendVisuallyHidden the legend still names the group for assistive technology but is not drawn, for a group a visible heading already asks, such as a form step's title. variant grid draws the same radios as equal pills in columns (2 to 7) under an eyebrow legend, the chosen one filled, for a page that asks several short questions; an option with a description is a two-line tile, and a narrow group drops columns so words stay whole."
       title="RadioGroup"
       usage={`<RadioGroup
   legend="Habitat"
@@ -195,6 +196,38 @@ export function RadioGroupSection() {
             />
           </Stack>
         </Card>
+        <RadioGroup
+          columns={2}
+          legend="Tide to count at"
+          onChange={setTide}
+          options={[
+            {
+              value: 'low',
+              label: 'Low tide',
+              description: 'Two hours either side',
+            },
+            {
+              value: 'high',
+              label: 'High tide',
+              description: 'Boats only this month',
+              disabled: true,
+            },
+          ]}
+          value={tide}
+          variant="grid"
+        />
+        <RadioGroup
+          error="Choose how many hides"
+          columns={5}
+          legend="Hides"
+          onChange={() => undefined}
+          options={['1', '2', '3', '4', '5'].map((count) => ({
+            value: count,
+            label: count,
+          }))}
+          value=""
+          variant="grid"
+        />
         <RadioGroup
           disabled
           legend="Archived habitat"

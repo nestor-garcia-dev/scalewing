@@ -2,13 +2,14 @@ import {
   ActionMenu,
   Box,
   Button,
+  type ButtonSize,
   type ButtonVariant,
   Inline,
   Stack,
   Text,
+  webButtonSizes,
   webButtonVariants,
 } from '@scalewing/react';
-import { buttonSizes, type ButtonSize } from '@scalewing/tokens';
 import { useState } from 'react';
 
 import { Glyph } from '../glyph.js';
@@ -38,7 +39,7 @@ export function ButtonSection() {
   return (
     <Section
       id="button"
-      purpose="Button is a real button element. Use it for press actions. Primary, secondary, and tertiary are the three action tiers; secondary is outlined until a palette fills it (switch to signal to see all three filled). Ghost is text only; danger is destructive. Disabled blocks onPress. Default type is button; forms may pass submit. A toggle button passes aria-pressed: the pressed one gets an accent ring. A glyph and its label, passed as the button's own children, sit one token gap (spacing step 2) apart. warning (web) is the warning tint with its words in the warning ink, a soft warning Badge's colours on a real button: a state that needs the person and opens what settles it (Badge itself is never pressed). neutral (web) is a quiet grey fill in the text color, for a Cancel beside the primary that should not draw the eye; disabledAppearance neutral draws a disabled button on that grey with muted words instead of fading its variant. aria-disabled true looks the same as disabled but stays focusable and pressable: onPress still runs, for a submit that, pressed while off, takes the person to what is missing. width full fills its column, and in an Inline row the space its siblings leave, such as an Edit beside a ••• menu. A button keeps its natural width in a crowded row, so its siblings give way and its words stay on their one line; only where its words are longer than its whole container do they wrap, inside the pill, every word shown. An ActionMenu does the same. keyHint draws the key that presses the button as a small cap after its words, hidden from assistive technology, and sets aria-keyshortcuts, so the button keeps its name; you listen for the key. shrink false on a Box-based layout, such as the Inline holding a header's actions, keeps that box's natural width too."
+      purpose="Button is a real button element. Use it for press actions. Primary, secondary, and tertiary are the three action tiers; secondary is outlined until a palette fills it (switch to signal to see all three filled). Ghost is text only; danger is destructive. Disabled blocks onPress. Default type is button; forms may pass submit. A toggle button passes aria-pressed: the pressed one gets an accent ring. A glyph and its label, passed as the button's own children, sit one token gap (spacing step 2) apart. warning (web) is the warning tint with its words in the warning ink, a soft warning Badge's colours on a real button: a state that needs the person and opens what settles it (Badge itself is never pressed). neutral (web) is a quiet grey fill in the text color, for a Cancel beside the primary that should not draw the eye; disabledAppearance neutral draws a disabled button on that grey with muted words instead of fading its variant. aria-disabled true looks the same as disabled but stays focusable and pressable: onPress still runs, for a submit that, pressed while off, takes the person to what is missing. width full fills its column, and in an Inline row the space its siblings leave, such as an Edit beside a ••• menu. A button keeps its natural width in a crowded row, so its siblings give way and its words stay on their one line; only where its words are longer than its whole container do they wrap, inside the pill, every word shown. An ActionMenu does the same. keyHint draws the key that presses the button as a small cap after its words, hidden from assistive technology, and sets aria-keyshortcuts, so the button keeps its name; you listen for the key. lg (web) is a page's one large action, such as a StepPage's, and a primary one is lifted by a soft glow of its fill; quiet is words alone in the text color, the second choice beside it. shrink false on a Box-based layout, such as the Inline holding a header's actions, keeps that box's natural width too."
       title="Button"
       usage={`<Button variant="primary" size="md" onPress={() => undefined}>
   Save
@@ -66,7 +67,7 @@ export function ButtonSection() {
           <Stack gap={2} key={variant}>
             <Text variant="label">{variant}</Text>
             <Inline gap={2} wrap>
-              {buttonSizes.map((size) => (
+              {webButtonSizes.map((size) => (
                 <Button
                   key={`${variant}-${size}`}
                   onPress={() => setLastPress(buttonName(variant, size, false))}
@@ -76,7 +77,7 @@ export function ButtonSection() {
                   {buttonName(variant, size, false)}
                 </Button>
               ))}
-              {buttonSizes.map((size) => (
+              {webButtonSizes.map((size) => (
                 <Button
                   disabled
                   key={`${variant}-${size}-disabled`}
@@ -171,7 +172,7 @@ export function ButtonSection() {
         <Stack gap={2}>
           <Text variant="label">With a glyph</Text>
           <Inline aria-label="Glyph buttons" gap={2} role="group" wrap>
-            {buttonSizes.map((size) => (
+            {webButtonSizes.map((size) => (
               <Button
                 key={size}
                 onPress={() => setLastPress(`log sighting ${size}`)}

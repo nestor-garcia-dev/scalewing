@@ -19,7 +19,7 @@ export type InfoTipProps = {
   /** The glyph, such as a Lucide `Info`; decorative, the label names it. */
   children: ReactNode;
   /** A Button size; md (default) is 44 px, and a coarse pointer always gets 44 px. */
-  size?: ButtonSize;
+  size?: Exclude<ButtonSize, 'lg'>;
 };
 
 /** The press is the anchor's: it toggles the tip on the button's click. */

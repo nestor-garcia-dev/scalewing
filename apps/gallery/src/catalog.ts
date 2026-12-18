@@ -35,6 +35,7 @@ import { RadioGroupSection } from './sections/radio-group.js';
 import { ChoiceDensitySection } from './sections/choice-density.js';
 import { CurrentRowMarksSection } from './sections/current-row-marks.js';
 import { PageFrameSection } from './sections/page-frame.js';
+import { StepPageSection } from './sections/step-page.js';
 import { FieldNumericSection } from './sections/field-numeric.js';
 import { FieldReadOnlyPlainSection } from './sections/field-read-only-plain.js';
 import { DialogTopSection } from './sections/dialog-top.js';
@@ -793,6 +794,12 @@ export const catalog = [
     label: 'PageFrame',
     group: 'chrome',
     Section: PageFrameSection,
+  },
+  {
+    id: 'step-page',
+    label: 'StepPage',
+    group: 'chrome',
+    Section: StepPageSection,
   },
   { id: 'link', label: 'Link', group: 'chrome', Section: LinkSection },
 ] as const satisfies ReadonlyArray<CatalogItem>;

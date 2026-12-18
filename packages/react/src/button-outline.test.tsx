@@ -58,7 +58,7 @@ describe('Button variant outline', () => {
   });
 
   it('has no fill, so it fades when disabled and a badge inside keeps its colours', () => {
-    expect(unfilledButtonVariants).toEqual(['ghost', 'outline']);
+    expect(unfilledButtonVariants).toEqual(['ghost', 'outline', 'quiet']);
     expect(isFilledButtonVariant('outline')).toBe(false);
     expect(isFilledButtonVariant('neutral')).toBe(true);
     render(
@@ -73,7 +73,7 @@ describe('Button variant outline', () => {
       </Button>,
     );
     expect(css).toContain(
-      ':not(.sw-button-ghost, .sw-button-outline) {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);',
+      ':not(.sw-button-ghost, .sw-button-outline, .sw-button-quiet) {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, transparent);',
     );
     const filled = /:is\(([^)]*)\) \.sw-badge \{/.exec(css)?.[1] ?? '';
     expect(filled).toContain('.sw-button-neutral');

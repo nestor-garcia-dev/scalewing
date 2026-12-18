@@ -1,4 +1,4 @@
-import { type ButtonSize } from '@scalewing/tokens';
+import { type WebButtonSize } from '../css/button-sizes.js';
 import {
   type ButtonDisabledAppearance,
   buttonClassNames,
@@ -20,7 +20,8 @@ import { tabStop } from '../tab-stop.js';
 /** The web variants: the shared tiers plus `neutral`, `warning` and `outline`. */
 export type ButtonVariant = WebButtonVariant;
 
-export type { ButtonDisabledAppearance, ButtonSize, ButtonWidth };
+export type { ButtonDisabledAppearance, ButtonWidth };
+export type ButtonSize = WebButtonSize;
 
 export type ButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -28,6 +29,7 @@ export type ButtonProps = Omit<
 > & {
   children: ReactNode;
   onPress: () => void;
+  /** `lg` is a page's one large action, such as a StepPage's. */
   size?: ButtonSize;
   type?: 'button' | 'submit' | 'reset';
   /**

@@ -13,12 +13,15 @@ import { toneTintFill, toneTintInk } from './tone-tint.js';
  * a hairline pill with no fill and its words in the text colour, the same
  * in every palette, for an action inside a table row or a list row
  * (Remove, Edit) at `size="sm"`. Native has none of the three yet.
+ * `quiet`, as on native, is words alone in the text colour with no fill
+ * and no edge: the second choice beside a page's one solid action.
  */
 export const webButtonVariants = [
   ...buttonVariants,
   'neutral',
   'warning',
   'outline',
+  'quiet',
 ] as const;
 
 export type WebButtonVariant = (typeof webButtonVariants)[number];
@@ -31,6 +34,7 @@ export type WebButtonVariant = (typeof webButtonVariants)[number];
 export const unfilledButtonVariants = [
   'ghost',
   'outline',
+  'quiet',
 ] as const satisfies readonly WebButtonVariant[];
 
 /** Whether a variant draws a fill of its own. */
@@ -56,5 +60,9 @@ export function buttonVariantRules(): string {
     `.sw-button-neutral { background: ${quietFill}; border-color: transparent; color: var(--sw-color-text); }`,
     `.sw-button-warning { background: ${toneTintFill('warning')}; border-color: transparent; color: ${toneTintInk('warning')}; }`,
     `.sw-button-outline { background: transparent; border-color: var(--sw-color-border); color: var(--sw-color-text); }`,
+    `.sw-button-quiet { background: transparent; border-color: transparent; color: var(--sw-color-text); }
+@media (hover: hover) {
+  .sw-button-quiet:hover:not(:disabled, [aria-disabled='true']) { background: ${quietFill}; }
+}`,
   ].join('\n');
 }

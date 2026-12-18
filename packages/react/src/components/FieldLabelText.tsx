@@ -40,12 +40,15 @@ export function FieldLabelText({
   label,
   required = false,
   requiredMark = 'visible',
+  eyebrow = false,
   size = 'md',
   visuallyHidden = false,
 }: {
   label: string;
   required?: boolean;
   requiredMark?: RequiredMark;
+  /** A title field's label: an eyebrow in the muted colour. */
+  eyebrow?: boolean;
   size?: 'xs' | 'md';
   visuallyHidden?: boolean;
 }) {
@@ -53,7 +56,8 @@ export function FieldLabelText({
     <Text
       as="span"
       className={visuallyHidden ? 'sw-sr-only' : undefined}
-      variant={size === 'xs' ? 'caption' : 'label'}
+      color={eyebrow ? 'muted' : 'text'}
+      variant={eyebrow ? 'eyebrow' : size === 'xs' ? 'caption' : 'label'}
     >
       {label}
       {showsRequiredMark(required, requiredMark) ? (
