@@ -76,7 +76,9 @@ read as its label and then its detail. At an accessibility text size the
 grid halves its columns, then drops more until its longest word fits a
 pill, so labels wrap between words without a cap and never inside one.
 The pills are one radiogroup, and with `testID` each pill is
-`<testID>-<id>`.
+`<testID>-<id>`. `MultiSelect` takes the same `variant="grid"` and
+`columns` for several answers, such as the days a league plays: each pill is
+a checkbox, and every chosen one fills.
 
 `ListGroup` is one bordered panel of `ListRow`s with a hairline between each
 pair; an optional `accessibilityLabel` names it. `variant="plain"` draws no
