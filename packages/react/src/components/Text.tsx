@@ -53,7 +53,6 @@ export type TextProps = HTMLAttributes<HTMLElement> &
   };
 
 const defaultElement: Record<TypographyVariant, TextElement> = {
-  opening: 'h1',
   actionLg: 'span',
   body: 'p',
   bodySm: 'p',
@@ -68,6 +67,7 @@ const defaultElement: Record<TypographyVariant, TextElement> = {
   hero: 'h1',
   label: 'span',
   lead: 'p',
+  opening: 'h1',
   title: 'h3',
 };
 

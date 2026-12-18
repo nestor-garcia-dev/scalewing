@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- Additive. `Text variant="opening"` and its class `sw-text-opening`, from `@scalewing/tokens` 1.13.0. Request: `docs/requests/futmas-opening-page.md`.
+- Additive. `Text variant="opening"` and its class `sw-text-opening` (an `h1`, with the titles' margin reset, balanced lines and display face), from `@scalewing/tokens` 1.13.0. Request: `docs/requests/futmas-opening-page.md`.
 
 ## 2.17.1
 

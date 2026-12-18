@@ -178,7 +178,7 @@ describe('generated CSS', () => {
 
   it('balances the lines of the page titles, and only those, at zero specificity', () => {
     expect(css).toContain(
-      ':where(.sw-text-hero, .sw-text-display, .sw-text-headline, .sw-text-heading) { text-wrap: balance; }',
+      ':where(.sw-text-hero, .sw-text-opening, .sw-text-display, .sw-text-headline, .sw-text-heading) { text-wrap: balance; }',
     );
     expect(css.match(/text-wrap: balance/g)).toHaveLength(1);
   });

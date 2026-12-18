@@ -25,4 +25,5 @@ Proposed behaviour:
 
 Failure boundary: none added; omitted, both change nothing.
 Tests: the variant's values and its place between `display` and `hero`; the
-title's size by default and as `opening`; the public export.
+title's size by default and as `opening`; the web's `h1`, its margin reset,
+balanced lines and display face, as the other titles have.
