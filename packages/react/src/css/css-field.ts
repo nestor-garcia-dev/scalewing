@@ -20,6 +20,10 @@ import {
 } from './css-field-width.js';
 import { cssFieldLgClasses, fieldLgClassCatalog } from './css-field-lg.js';
 import {
+  cssFieldTitleClasses,
+  fieldTitleClassCatalog,
+} from './css-field-title.js';
+import {
   cssFieldNumericClasses,
   fieldNumericClassCatalog,
 } from './css-field-numeric.js';
@@ -126,6 +130,8 @@ ${cssFieldNumericClasses()}
 
 ${cssFieldLgClasses()}
 
+${cssFieldTitleClasses()}
+
 @media (forced-colors: active) {
   [data-theme] .sw-field-invalid :is(input, select, textarea),
   .sw-field-invalid .sw-field-adorned { border-color: Mark; }
@@ -154,5 +160,6 @@ export function fieldClassCatalog(): string[] {
     ...fieldWidthClassCatalog(),
     ...fieldNumericClassCatalog(),
     ...fieldLgClassCatalog(),
+    ...fieldTitleClassCatalog(),
   ];
 }

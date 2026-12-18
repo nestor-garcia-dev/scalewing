@@ -58,11 +58,11 @@ describe('ButtonLink', () => {
     ).toThrow('Unknown ButtonLink variant: link');
     expect(() =>
       render(
-        <ButtonLink href="/" size={'lg' as never}>
+        <ButtonLink href="/" size={'xl' as never}>
           x
         </ButtonLink>,
       ),
-    ).toThrow('Unknown ButtonLink size: lg');
+    ).toThrow('Unknown ButtonLink size: xl');
     expect(() =>
       render(
         <ButtonLink href="/" width={'wide' as never}>

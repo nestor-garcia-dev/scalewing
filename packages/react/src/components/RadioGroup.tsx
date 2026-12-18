@@ -8,6 +8,14 @@ import {
   type ChoiceDensity,
   radioGroupCompactClass,
 } from '../css/choice-row.js';
+import {
+  radioGridClass,
+  type RadioGridColumns,
+  radioGridColumnCounts,
+  type RadioGroupVariant,
+  radioGroupVariants,
+} from '../css/css-radio-group-grid.js';
+import { isOneOf } from '../is-one-of.js';
 import { FieldErrorRegion } from './FieldErrorRegion.js';
 import {
   RadioGroupOptionLabel,
@@ -19,7 +27,8 @@ import {
 } from './radio-group/radio-group-description-layout.js';
 import { radioTabStopValue } from '../tab-stop.js';
 
-export type { RadioGroupOption };
+export type { RadioGridColumns, RadioGroupOption, RadioGroupVariant };
+export { radioGridColumnCounts, radioGroupVariants };
 export {
   radioGroupDescriptionLayouts,
   type RadioGroupDescriptionLayout,
@@ -56,7 +65,51 @@ export type RadioGroupProps = {
    * unknown density throws a `RangeError`.
    */
   density?: ChoiceDensity;
+  /**
+   * `rows` (default) is a list of radios. `grid` draws the same radios as
+   * equal pills in `columns`, the chosen one filled with the primary
+   * action's fill, under an eyebrow legend, for a page that asks several
+   * short questions; an option with a `description` is a two-line tile.
+   * A grid is always the md control height, so it takes no `density`,
+   * `descriptionLayout` or option `icon` (a `TypeError`).
+   */
+  variant?: RadioGroupVariant;
+  /**
+   * Cells per row in a `grid` (2 to 7, default 3). A narrow group drops
+   * columns so words stay whole. Only with `variant="grid"` (a
+   * `TypeError` otherwise); another number throws a `RangeError`.
+   */
+  columns?: RadioGridColumns;
 };
+
+function assertVariant(
+  props: Pick<
+    RadioGroupProps,
+    'columns' | 'density' | 'descriptionLayout' | 'options' | 'variant'
+  >,
+): void {
+  const { columns, variant = 'rows' } = props;
+  if (!isOneOf(radioGroupVariants, variant))
+    throw new RangeError(`Unknown RadioGroup variant: ${String(variant)}`);
+  if (
+    columns !== undefined &&
+    !(radioGridColumnCounts as readonly unknown[]).includes(columns)
+  )
+    throw new RangeError(`Unknown RadioGroup columns: ${String(columns)}`);
+  if (variant === 'rows') {
+    if (columns !== undefined)
+      throw new TypeError('RadioGroup columns are for variant="grid"');
+    return;
+  }
+  if (
+    (props.density ?? 'comfortable') !== 'comfortable' ||
+    (props.descriptionLayout ?? 'auto') !== 'auto' ||
+    props.options.some((option) => option.icon)
+  )
+    throw new TypeError(
+      'A grid RadioGroup takes no density, descriptionLayout or option icon',
+    );
+}
 
 export function RadioGroup({
   legend,
@@ -70,7 +123,10 @@ export function RadioGroup({
   error,
   descriptionLayout = 'auto',
   density = 'comfortable',
+  variant = 'rows',
+  columns,
 }: RadioGroupProps) {
+  assertVariant({ columns, density, descriptionLayout, options, variant });
   assertRadioGroupDescriptionLayout(descriptionLayout);
   assertChoiceDensity('RadioGroup', density);
   const name = useId();
@@ -100,6 +156,8 @@ export function RadioGroup({
         'sw-radio-group',
         descriptionLayout === 'stacked' && 'sw-radio-group-stacked',
         density === 'compact' && radioGroupCompactClass,
+        variant === 'grid' && 'sw-radio-group-grid',
+        variant === 'grid' && radioGridClass(columns ?? 3),
       )}
       disabled={disabled}
     >

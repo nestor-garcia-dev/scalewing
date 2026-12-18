@@ -1,8 +1,4 @@
-import {
-  type ButtonSize,
-  buttonSizes,
-  typographyVariants,
-} from '@scalewing/tokens';
+import { buttonSizes, typographyVariants } from '@scalewing/tokens';
 
 import { breakpointQuery } from './breakpoints.js';
 import {
@@ -20,10 +16,12 @@ import {
   type WebButtonVariant,
   webButtonVariants,
 } from './button-variants.js';
+import { type WebButtonSize, webButtonSizes } from './button-sizes.js';
 import { quietFill } from './quiet-fill.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
 
 const label = typographyVariants.label;
+const actionLg = typographyVariants.actionLg;
 
 export { webButtonVariants, type WebButtonVariant };
 
@@ -39,7 +37,7 @@ export type ButtonDisabledAppearance =
   (typeof buttonDisabledAppearances)[number];
 
 export function buttonClassNames(options: {
-  size: ButtonSize;
+  size: WebButtonSize;
   variant: WebButtonVariant;
   disabledAppearance?: ButtonDisabledAppearance;
 }): string[] {
@@ -129,7 +127,27 @@ function sizeRules(): string {
   return `${sizes}
 @media ${coarsePointerQuery} {
   .sw-button { min-height: ${touchTarget}; min-width: ${touchTarget}; }
-}`;
+}
+${largeRules()}`;
+}
+
+/*
+ * A page's one large action: the lg control in `actionLg` type. It follows
+ * the coarse rule, whose 44 px it is already over. A primary one carries
+ * the soft glow of its own fill that native's FloatingAction has, so the
+ * page's action reads as the one thing lifted off the page; a disabled one
+ * is flat. A pressed toggle keeps its ring instead.
+ */
+function largeRules(): string {
+  return `.sw-button-lg {
+  font-size: ${actionLg.fontSize}px;
+  font-weight: ${actionLg.fontWeight};
+  letter-spacing: ${actionLg.letterSpacing}px;
+  line-height: ${actionLg.lineHeight}px;
+  min-height: var(--sw-control-lg-min-height);
+  padding-inline: var(--sw-control-lg-padding-inline);
+}
+.sw-button-primary.sw-button-lg:not(:disabled, [aria-disabled='true'], [aria-pressed='true']) { box-shadow: 0 6px 18px color-mix(in srgb, var(--sw-color-primary) 28%, transparent); }`;
 }
 
 /*
@@ -213,7 +231,7 @@ export function buttonClassCatalog(): string[] {
     'sw-button',
     ...webButtonVariants.map((variant) => `sw-button-${variant}`),
     'sw-button-disabled-neutral',
-    ...buttonSizes.map((size) => `sw-button-${size}`),
+    ...webButtonSizes.map((size) => `sw-button-${size}`),
     ...buttonWidthClassCatalog(),
     'sw-button-group',
     ...buttonGroupJustifies.map((name) => `sw-button-group-${name}`),

@@ -70,7 +70,7 @@ export type DateRangeButtonProps = {
   /** The calendar's words; English by default. */
   labels?: Partial<DateRangeButtonLabels>;
   /** A Button size; a coarse pointer gets a 44 px target. */
-  size?: ButtonSize;
+  size?: Exclude<ButtonSize, 'lg'>;
   /** Default `neutral`, the quiet grey of a page's period controls. */
   variant?: ButtonVariant;
 };

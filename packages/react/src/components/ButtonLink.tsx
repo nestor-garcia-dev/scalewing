@@ -1,7 +1,7 @@
-import { type ButtonSize, buttonSizes } from '@scalewing/tokens';
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
 import { cx } from '../class-names.js';
+import { type WebButtonSize, webButtonSizes } from '../css/button-sizes.js';
 import {
   buttonClassNames,
   type WebButtonVariant,
@@ -23,7 +23,7 @@ export type ButtonLinkProps = Omit<
   /** Where the link goes. */
   href: string;
   children: ReactNode;
-  size?: ButtonSize;
+  size?: WebButtonSize;
   /** The Button's variants: `primary` (default), `secondary`, `tertiary`, `ghost`, `danger`, `neutral`. */
   variant?: WebButtonVariant;
   /** `content` (default) is as wide as the words; `full` fills the container. */
@@ -55,7 +55,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
   ) {
     if (!isOneOf(webButtonVariants, variant))
       throw new RangeError(`Unknown ButtonLink variant: ${String(variant)}`);
-    if (!isOneOf(buttonSizes, size))
+    if (!isOneOf(webButtonSizes, size))
       throw new RangeError(`Unknown ButtonLink size: ${String(size)}`);
     if (!isOneOf(buttonWidths, width))
       throw new RangeError(`Unknown ButtonLink width: ${String(width)}`);

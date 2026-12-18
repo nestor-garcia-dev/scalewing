@@ -68,7 +68,7 @@ export type CalendarButtonProps = {
   /** The calendar's words and the name separator; English by default. */
   labels?: Partial<CalendarButtonLabels>;
   /** A Button size; a coarse pointer always gets a 44 px target. */
-  size?: ButtonSize;
+  size?: Exclude<ButtonSize, 'lg'>;
   variant?: ButtonVariant;
 };
 

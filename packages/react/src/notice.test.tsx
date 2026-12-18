@@ -257,7 +257,7 @@ describe('Notice CSS', () => {
     // The translucent grey is mixed into the surface on the tint, so it is
     // the grey a card shows, for a neutral Button and a neutral disabled one.
     expect(css).toContain(
-      ".sw-notice :is(.sw-button-neutral, .sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost, .sw-button-outline)) {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, var(--sw-color-surface));\n}",
+      ".sw-notice :is(.sw-button-neutral, .sw-button-disabled-neutral:is(:disabled, [aria-disabled='true']):not(.sw-button-ghost, .sw-button-outline, .sw-button-quiet)) {\n  background: color-mix(in srgb, var(--sw-color-muted) 16%, var(--sw-color-surface));\n}",
     );
     // The Button's rule outranks the parts' (two classes to one).
     expect(css.indexOf('.sw-notice .sw-button {')).toBeGreaterThan(

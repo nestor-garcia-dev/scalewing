@@ -21,6 +21,7 @@ import {
   workstationTopQuery,
 } from './frames/workstation-top.js';
 import { PageFrameExample, pageFrameQuery } from './frames/page-frame.js';
+import { StepPageExample, stepPageQuery } from './frames/step-page.js';
 import './gallery.css';
 
 const root = document.getElementById('root');
@@ -31,7 +32,7 @@ if (!root) {
 
 // The AppShell section shows its frame in iframes of three widths, the
 // PersonPicker section a window its tiles fit, and the WorkstationFrame
-// and PageFrame sections their windows: each query renders that
+// PageFrame and StepPage sections their windows: each query renders that
 // frame alone, at the iframe's size.
 const query = window.location.search.slice(1).split('&');
 
@@ -42,6 +43,7 @@ function Page() {
   if (query.includes(workstationGateQuery)) return <WorkstationGateExample />;
   if (query.includes(workstationTopQuery)) return <WorkstationTopExample />;
   if (query.includes(pageFrameQuery)) return <PageFrameExample />;
+  if (query.includes(stepPageQuery)) return <StepPageExample />;
   return <App />;
 }
 

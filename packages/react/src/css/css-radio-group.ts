@@ -6,6 +6,10 @@ import {
   choiceRowMinHeight,
   radioGroupCompactClass,
 } from './choice-row.js';
+import {
+  cssRadioGroupGridClasses,
+  radioGroupGridClassCatalog,
+} from './css-radio-group-grid.js';
 
 const label = typographyVariants.label;
 const caption = typographyVariants.caption;
@@ -154,7 +158,9 @@ ${optionDescriptionRules()}
   .sw-radio-group-input:checked + .sw-radio-group-mark { background: Highlight; border-color: Highlight; }
   .sw-radio-group-input:checked + .sw-radio-group-mark::after { background: HighlightText; }
   .sw-radio-group[aria-invalid='true'] .sw-radio-group-mark { border-color: CanvasText; }
-}`;
+}
+
+${cssRadioGroupGridClasses()}`;
 }
 
 /**
@@ -229,5 +235,6 @@ export function radioGroupClassCatalog(): string[] {
     'sw-radio-group-option-description',
     'sw-radio-group-description',
     'sw-radio-group-error',
+    ...radioGroupGridClassCatalog(),
   ];
 }

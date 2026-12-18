@@ -23,6 +23,7 @@ import { fileFieldClassCatalog } from './css-file-field.js';
 import { pinFieldClassCatalog } from './css-pin-field.js';
 import { pinStepClassCatalog } from './css-pin-step.js';
 import { pageFrameClassCatalog } from './css-page-frame.js';
+import { stepPageClassCatalog } from './css-step-page.js';
 import { articleClassCatalog } from './css-article.js';
 import { documentViewerClassCatalog } from './css-document-viewer.js';
 import { fixtureClassCatalog } from './css-fixture.js';
@@ -166,6 +167,7 @@ export function utilityClassCatalog(): string[] {
     ...pickListClassCatalog(),
     ...workstationFrameClassCatalog(),
     ...pageFrameClassCatalog(),
+    ...stepPageClassCatalog(),
     ...actionBarClassCatalog(),
     ...switchClassCatalog(),
     ...dateFieldClassCatalog(),

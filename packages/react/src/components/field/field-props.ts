@@ -80,6 +80,11 @@ export type FieldProps = {
    * still focusable, selectable and sent with the form. Needs one native
    * `input` or `textarea` child with `readOnly` and takes no prefix,
    * suffix, `error`, `invalid` or `changed` (a `TypeError` otherwise).
+   * `title` is a name typed as the page's headline, such as a league's on
+   * the page that starts it: an eyebrow label over the value in heading
+   * type on one rule, with no box. Needs one native `input` child and takes
+   * no prefix, suffix, size, width, `numeric` or `changed` (a `TypeError`
+   * otherwise).
    */
   variant?: FieldVariant;
   /**
