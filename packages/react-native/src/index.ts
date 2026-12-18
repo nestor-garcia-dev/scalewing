@@ -137,3 +137,4 @@ export {
   type SummaryGridProps,
 } from './components/SummaryGrid.js';
 export { type CrestSide } from './map-crest-style.js';
+export { CrestMark, type CrestMarkProps } from './components/CrestMark.js';

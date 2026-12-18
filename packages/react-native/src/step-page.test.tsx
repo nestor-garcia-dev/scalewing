@@ -135,6 +135,17 @@ describe('StepPage', () => {
     expect(title.props.numberOfLines).toBeUndefined();
   });
 
+  it('draws the title as a headline, or larger on the page that opens an app', () => {
+    const size = (root: ReactTestInstance) =>
+      root.find(
+        (node) =>
+          String(node.type) === 'Text' &&
+          node.props.accessibilityRole === 'header',
+      ).props.style[0].fontSize;
+    expect(size(render())).toBe(36);
+    expect(size(render({ titleVariant: 'opening' }))).toBe(46);
+  });
+
   it('pins the quiet choice under the action, and scrolls it at a large text size', () => {
     const body = (root: ReactTestInstance) => byTestId(root, 'season-body');
     const inBody = (root: ReactTestInstance) =>

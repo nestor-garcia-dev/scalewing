@@ -139,6 +139,10 @@ uses React Native's `experimental_backgroundImage` (New Architecture).
 pressed: the one quiet choice under a page's action, never a second solid
 button. It is native only.
 
+`CrestMark` is a team's round mark: a `crest` or its `initials`, on grey or
+a categorical `tone`, in `md` or `sm`. It is decorative and hidden from
+assistive technology, so name the team in words beside it.
+
 `StepPage` is one full-screen page of a stepped task, for a native stack
 that slides pages up. From the top: an optional `progress` row (`{ step,
 steps, label }`, equal segments with the reached ones in the accent, one
@@ -152,6 +156,8 @@ makes the escape gesture and an accessibility action on the title go back
 one page; without it escape closes. The title grows with Dynamic Type up to
 1.6 times and then wraps, as iOS caps its own large titles, so a long
 title cannot push the questions out of sight; nothing below it is capped.
+`titleVariant="opening"` sets a larger title for the one page that opens an
+app; every other page keeps the `headline`.
 The consumer passes its safe-area `insets`, and `onTopBandLayout` reports
 the top band's height so the stack can limit its swipe-down-to-go-back
 gesture to it. `testID` reaches

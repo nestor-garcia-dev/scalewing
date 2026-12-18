@@ -19,8 +19,9 @@ export type CrestMarkProps = CrestSide & {
 };
 
 /**
- * Private: a team's round mark, the consumer's crest or its initials.
- * Decorative: the card or cell that shows it names the team in words.
+ * A team's round mark: the consumer's crest, or its initials. Decorative
+ * and hidden from assistive technology, so always name the team in words
+ * beside it. `MatchCard`, `SummaryCard` and `ItemGrid` draw their own.
  */
 export function CrestMark({
   crest,

@@ -22,6 +22,13 @@ export const typographyVariants = {
     fontWeight: 700,
     letterSpacing: -1.7,
   },
+  /** A phone's one opening title, such as an app's first page. */
+  opening: {
+    fontSize: 46,
+    lineHeight: 50,
+    fontWeight: 800,
+    letterSpacing: -0.9,
+  },
   display: {
     fontSize: 40,
     lineHeight: 48,

@@ -97,6 +97,18 @@ describe('display faces', () => {
 });
 
 describe('step page type', () => {
+  it('opens an app between a display title and a public hero', () => {
+    const { display, hero, opening } = typographyVariants;
+    expect(opening).toEqual({
+      fontSize: 46,
+      lineHeight: 50,
+      fontWeight: 800,
+      letterSpacing: -0.9,
+    });
+    expect(opening.fontSize).toBeGreaterThan(display.fontSize);
+    expect(opening.fontSize).toBeLessThan(hero.fontSize);
+  });
+
   it('sets an eyebrow small, bold, spaced and in capitals', () => {
     expect(typographyVariants.eyebrow).toEqual({
       fontSize: 13,
