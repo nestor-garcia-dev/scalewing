@@ -66,6 +66,8 @@ export type StepPageProps = {
   /** `<testID>-close`, `<testID>-progress` and `<testID>-body` follow it. */
   testID?: string;
   title: string;
+  /** `opening` for the one page that opens an app; `headline` otherwise. */
+  titleVariant?: 'headline' | 'opening';
 };
 
 const noInsets: StepInsets = { bottom: 0, top: 0 };
@@ -89,6 +91,7 @@ export function StepPage({
   quietAction,
   testID,
   title,
+  titleVariant = 'headline',
 }: StepPageProps) {
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
@@ -149,7 +152,7 @@ export function StepPage({
                 }
               : undefined
           }
-          variant="headline"
+          variant={titleVariant}
         >
           {title}
         </Text>

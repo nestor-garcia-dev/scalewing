@@ -31,6 +31,7 @@ import { useState } from 'react';
 import { SafeAreaView, ScrollView, View } from 'react-native';
 
 import { ActionRowDemo } from './ActionRowDemo';
+import { OpeningPageDemo } from './OpeningPageDemo';
 import { StepPageDemo } from './StepPageDemo';
 import { BracketDemo } from './BracketDemo';
 import { ListDemo } from './ListDemo';
@@ -202,6 +203,7 @@ export default function App() {
             </Inline>
             <ActionRowDemo />
             <StepPageDemo />
+            <OpeningPageDemo />
             <ListDemo />
             <TallyDemo />
             <BracketDemo />

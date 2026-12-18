@@ -45,7 +45,7 @@ describe('ThemeProvider displayFace', () => {
   it('sets only the titles in the condensed face, in the stylesheet', () => {
     const rules = cssDisplayFaceRules();
     expect(rules)
-      .toBe(`[data-display-face='condensed'] :is(.sw-text-hero, .sw-text-display, .sw-text-headline, .sw-text-heading) {
+      .toBe(`[data-display-face='condensed'] :is(.sw-text-hero, .sw-text-opening, .sw-text-display, .sw-text-headline, .sw-text-heading) {
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
   letter-spacing: 0;
 }`);

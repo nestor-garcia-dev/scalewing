@@ -170,7 +170,7 @@ describe('generated CSS', () => {
 
   it('resets the browser margins of every Text variant at zero specificity', () => {
     expect(css).toContain(
-      ':where(.sw-text-figureLg, .sw-text-figure, .sw-text-hero, .sw-text-display, .sw-text-headline, .sw-text-heading, .sw-text-title, .sw-text-lead, .sw-text-body, .sw-text-bodySm, .sw-text-label, .sw-text-actionLg, .sw-text-eyebrow, .sw-text-caption, .sw-text-data) { margin: 0; }',
+      ':where(.sw-text-figureLg, .sw-text-figure, .sw-text-hero, .sw-text-opening, .sw-text-display, .sw-text-headline, .sw-text-heading, .sw-text-title, .sw-text-lead, .sw-text-body, .sw-text-bodySm, .sw-text-label, .sw-text-actionLg, .sw-text-eyebrow, .sw-text-caption, .sw-text-data) { margin: 0; }',
     );
     // An authored margin, such as the visually hidden utility's, still wins.
     expect(css).toContain('.sw-sr-only { position: absolute;');
@@ -178,7 +178,7 @@ describe('generated CSS', () => {
 
   it('balances the lines of the page titles, and only those, at zero specificity', () => {
     expect(css).toContain(
-      ':where(.sw-text-hero, .sw-text-display, .sw-text-headline, .sw-text-heading) { text-wrap: balance; }',
+      ':where(.sw-text-hero, .sw-text-opening, .sw-text-display, .sw-text-headline, .sw-text-heading) { text-wrap: balance; }',
     );
     expect(css.match(/text-wrap: balance/g)).toHaveLength(1);
   });

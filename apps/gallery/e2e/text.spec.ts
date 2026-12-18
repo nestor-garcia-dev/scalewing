@@ -72,6 +72,8 @@ test("a public page's sizes step down on a phone", async ({
   const phone = testInfo.project.name === 'mobile-es';
   expect(await size('hero')).toBe(phone ? '36px' : '56px');
   expect(await size('headline')).toBe(phone ? '26px' : '36px');
+  // Already a phone's size, so it has no compact step.
+  expect(await size('opening')).toBe('46px');
   expect(await size('lead')).toBe(phone ? '17px' : '20px');
   await expect(
     section.getByRole('heading', { level: 1, name: 'hero' }),

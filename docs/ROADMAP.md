@@ -17,10 +17,14 @@ release workflow completed successfully.
 
 ## Next action
 
+An app's opening page for FutMas F-031-S10 (`futmas-opening-page.md`):
+typography `opening`, `StepPage titleVariant` and a public `CrestMark`
+(tokens 1.13.0, react 2.18.0, react-native 1.26.0). Next: merge, tag
+`tokens-v1.13.0`, publish it through Release packages, then tag and publish
+`react-v2.18.0` and `react-native-v1.26.0`, then FutMas pins them.
+
 Options that can't be chosen and a button inside a field, for FutMas
-F-031-S08 (`futmas-where-when.md`, react-native 1.25.0). Next: merge, tag
-`react-native-v1.25.0`, publish it through Release packages, then FutMas
-pins it.
+F-031-S08 (`futmas-where-when.md`), released as react-native 1.25.0 (#390).
 
 A `SingleSelect` grid that keeps words whole at the largest text sizes,
 for FutMas F-031 (`futmas-grid-fit.md`), released as react-native 1.24.0

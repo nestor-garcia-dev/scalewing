@@ -67,6 +67,7 @@ const defaultElement: Record<TypographyVariant, TextElement> = {
   hero: 'h1',
   label: 'span',
   lead: 'p',
+  opening: 'h1',
   title: 'h3',
 };
 

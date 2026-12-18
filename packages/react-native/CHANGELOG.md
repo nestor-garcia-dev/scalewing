@@ -1,5 +1,14 @@
 # @scalewing/react-native
 
+## 1.26.0
+
+### Minor Changes
+
+- For FutMas F-031-S10's first page. Additive: no prop is removed or renamed, and no new dependency.
+  - `StepPage` `titleVariant="opening"`: a larger title for the one page that opens an app; `headline` stays the default.
+  - `CrestMark` is exported: a team's round mark (a crest or initials, on grey or a categorical tone) for content that names the team in words.
+  - Request: `docs/requests/futmas-opening-page.md`.
+
 ## 1.25.0
 
 ### Minor Changes

@@ -6,7 +6,7 @@ export const STEP_SEGMENT_HEIGHT = 4;
 
 /**
  * The title wraps rather than growing past this text size multiplier: the
- * headline is already the page's largest words, and past this a two-line
+ * title is already the page's largest words, and past this a two-line
  * title would push the questions under the fold, as iOS caps its own large
  * titles. The questions and answers below it are not capped.
  */

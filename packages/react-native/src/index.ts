@@ -11,6 +11,7 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from './components/Button.js';
+export { CrestMark, type CrestMarkProps } from './components/CrestMark.js';
 export { Card, type CardProps, type CardVariant } from './components/Card.js';
 export {
   Field,

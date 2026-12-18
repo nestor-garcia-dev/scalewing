@@ -2,8 +2,8 @@ import { type DisplayFace, displayFaceFamilies } from '@scalewing/tokens';
 
 /**
  * The face a page's titles take: `system` (default) keeps the body face;
- * `condensed` sets `hero`, `display`, `headline` and `heading` text in the
- * tokens' condensed face, which the consumer loads.
+ * `condensed` sets `hero`, `opening`, `display`, `headline` and `heading`
+ * text in the tokens' condensed face, which the consumer loads.
  */
 export const displayFaces = Object.keys(displayFaceFamilies) as DisplayFace[];
 
@@ -17,6 +17,7 @@ export function assertDisplayFace(face: unknown): asserts face is DisplayFace {
 /** The Text variants a display face reaches: a page's titles, never its body. */
 export const displayFaceVariants = [
   'hero',
+  'opening',
   'display',
   'headline',
   'heading',

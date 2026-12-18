@@ -28,6 +28,7 @@ describe('layout components', () => {
       <>
         <Text variant="hero">Every heron counted</Text>
         <Text variant="headline">The north marsh</Text>
+        <Text variant="opening">Your marsh, in a minute</Text>
         <Text variant="lead">Where the birds rest in winter.</Text>
       </>,
     );
@@ -39,6 +40,10 @@ describe('layout components', () => {
       screen.getByRole('heading', { level: 2, name: 'The north marsh' })
         .className,
     ).toBe('sw-text-headline');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Your marsh, in a minute' })
+        .className,
+    ).toBe('sw-text-opening');
     const lead = screen.getByText('Where the birds rest in winter.');
     expect(lead.tagName).toBe('P');
     expect(lead.className).toBe('sw-text-lead');

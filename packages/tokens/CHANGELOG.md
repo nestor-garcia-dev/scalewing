@@ -1,5 +1,13 @@
 # @scalewing/tokens
 
+## 1.13.0
+
+### Minor Changes
+
+- Additive. Typography `opening` (46/50, 800, -0.9), a phone's one opening title, such as an app's first page, between `display` and `hero`. Nothing is renamed, removed or revalued. Request: `docs/requests/futmas-opening-page.md`.
+
+  Renderer sign-off: given in the pull request by Claude for both renderer agents, under the owner's standing approval to change and publish Scalewing (2026-09-29); `@scalewing/react` 2.18.0 emits the text class, `@scalewing/react-native` 1.26.0 uses it, and an older renderer ignores it.
+
 ## 1.12.0
 
 ### Minor Changes
