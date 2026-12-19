@@ -52,7 +52,7 @@ describe('Field variant="quiet"', () => {
   it('is soft only at rest, and weighs less than a state that follows it', () => {
     const css = cssFieldClasses();
     const quiet = css.indexOf(
-      '.sw-field-quiet .sw-field-adorned:where(:not(:hover, :focus-within, :disabled))',
+      '.sw-field-quiet:where(:not(.sw-field-changed, .sw-field-warning)) .sw-field-adorned:where(:not(:hover, :focus-within, :disabled))',
     );
     expect(quiet).toBeGreaterThan(-1);
     for (const state of [

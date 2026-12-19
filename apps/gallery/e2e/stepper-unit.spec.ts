@@ -72,7 +72,13 @@ test('Stepper unit sits after the count in one frame and is read with it', async
   const wide = section
     .getByRole('group', { name: 'Spoonbill feeding time' })
     .locator('.sw-stepper-count');
-  expect((await wide.boundingBox())!.width).toBeGreaterThan(outer.width);
+  const around = (await wide.boundingBox())!;
+  expect(around.width).toBeGreaterThan(outer.width);
+  const widest = (await wide.getByRole('spinbutton').boundingBox())!;
+  const widestUnit = (await wide.locator('.sw-stepper-unit').boundingBox())!;
+  const before = widest.x - around.x;
+  const after = around.x + around.width - (widestUnit.x + widestUnit.width);
+  expect(Math.abs(before - after)).toBeLessThanOrEqual(2);
 
   await section.screenshot({ path: testInfo.outputPath('stepper-unit.png') });
 });

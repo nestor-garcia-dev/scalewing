@@ -24,7 +24,9 @@ const tintedFrame =
  * one control frame, as Field's suffix. The frame draws the canvas control
  * surface, the focus ring and the states; the input inside drops its own and
  * keeps its few-digit width, its digits against the unit, so the frame never
- * follows the count. The pair is centred, also in a full-width stepper.
+ * follows the count. In a full-width stepper, whose frame is as wide as its
+ * column, the input is as wide as what it holds, so the pair is centred as it
+ * is read; a browser without `field-sizing` keeps the few-digit width.
  */
 export function cssStepperUnitClasses(): string {
   return `.sw-stepper-count {
@@ -64,6 +66,14 @@ ${framedInput} {
 ${framedInput.replace('.sw-stepper ', '.sw-stepper-full.sw-stepper ')} {
   flex: 0 1 auto;
   min-inline-size: 3ch;
+}
+
+@supports (field-sizing: content) {
+  ${framedInput.replace('.sw-stepper ', '.sw-stepper-full.sw-stepper ')} {
+    field-sizing: content;
+    inline-size: auto;
+    min-inline-size: 1ch;
+  }
 }
 
 ${framedInput}:focus-visible { outline: none; }

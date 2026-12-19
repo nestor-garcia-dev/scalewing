@@ -78,7 +78,7 @@ describe('Field warning', () => {
     );
     expect(
       css.indexOf('.sw-field-warning .sw-field-adorned {'),
-    ).toBeGreaterThan(css.indexOf('.sw-field-quiet .sw-field-adorned:where('));
+    ).toBeGreaterThan(css.indexOf('.sw-field-quiet:where('));
     expect(css).toContain(
       '.sw-field-warning .sw-field-adorned { border-color: Mark;',
     );
@@ -91,6 +91,20 @@ describe('Field warning', () => {
     );
     expect(css).toContain(
       '.sw-table :is(.sw-field-adorned, .sw-stepper-count):focus-within {\n  outline-offset: calc(-1 * var(--sw-focus-ring-width));\n}',
+    );
+  });
+
+  it("keeps a pressed button's ring inside it in a table too", () => {
+    const css = generateStylesheet();
+    const ring =
+      ":where(.sw-table) .sw-button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--sw-color-accent); }";
+    expect(css).toContain(ring);
+    // Of the weight of the ring it replaces, so it has to follow it.
+    expect(css.indexOf(ring)).toBeGreaterThan(
+      css.indexOf("\n.sw-button[aria-pressed='true'] {"),
+    );
+    expect(css).toContain(
+      ":where(.sw-table) .sw-button[aria-pressed='true']::after { inset: -1px; }",
     );
   });
 });

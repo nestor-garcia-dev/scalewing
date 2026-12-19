@@ -178,6 +178,10 @@ describe('Stepper unit', () => {
     expect(css).toMatch(
       /\.sw-stepper-count > input\.sw-stepper-input \{[^}]*inline-size: 5ch;[^}]*text-align: end;/,
     );
+    // A full-width one is as wide as it reads, so the pair is centred.
+    expect(css).toMatch(
+      /@supports \(field-sizing: content\) \{\s*\[data-theme\] \.sw-stepper-full\.sw-stepper \.sw-stepper-count > input\.sw-stepper-input \{\s*field-sizing: content;\s*inline-size: auto;/,
+    );
   });
 
   it('gives the count more room on a coarse pointer, whose buttons are wider', () => {

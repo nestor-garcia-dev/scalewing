@@ -17,13 +17,16 @@ release workflow completed successfully.
 
 ## Next action
 
+Marks in a table of fields, for Teisoro CAP-02/F-027
+(`teisoro-marks-in-tables.md`), react 2.27.0. Next: merge, tag
+`react-v2.27.0`, publish it through Release packages, then Teisoro pins it.
+
 Keyboard focus that never lands under `AppShell`'s page bar, for FutMas
 F-031-S31 (`futmas-app-shell-focus.md`), react 2.26.0. Next: merge, tag
 `react-v2.26.0`, publish it through Release packages, then FutMas pins it.
 
 The working line of a table of controls, for Teisoro CAP-02/F-027
-(`teisoro-table-working-line.md`), react 2.25.0. Next: merge, tag
-`react-v2.25.0`, publish it through Release packages, then Teisoro pins it.
+(`teisoro-table-working-line.md`), released as react 2.25.0 (#401).
 
 A menu's dangerous command that always reads, for FutMas F-022-S09
 (`futmas-menu-danger.md`), tokens 1.15.0 and react 2.24.0. Next: merge, tag and

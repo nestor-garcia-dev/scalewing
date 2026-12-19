@@ -71,6 +71,16 @@ test('a quiet control takes its frame when it is reached for, and keeps its size
     name: 'Niger seed: sack size',
   });
   expect(await edge(unsized.locator('..'))).not.toBe(transparent);
+  // A marked one lies on the canvas's control, not on the quiet grey.
+  const fill = (locator: Locator) =>
+    locator
+      .locator('..')
+      .evaluate((element) => getComputedStyle(element).backgroundColor);
+  const marked = section.getByRole('textbox', {
+    name: 'Sunflower: sack size',
+  });
+  const resting = section.getByRole('textbox', { name: 'Millet: sack size' });
+  expect(await fill(marked)).not.toBe(await fill(resting));
 });
 
 test('the figures of a list end on one line, and the words start on the column', async ({
