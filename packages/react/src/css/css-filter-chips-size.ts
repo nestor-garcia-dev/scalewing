@@ -20,7 +20,9 @@ export function cssFilterChipsSizeClasses(): string {
   padding-block: 0;
 }
 
+/* A short label ("Fri") is as wide as a touch needs, its words centred. */
 @media ${coarsePointerQuery} {
+  .sw-filter-chip-face { justify-content: center; min-width: ${touchTarget}; }
   .sw-filter-chips-sm .sw-filter-chip-face { min-height: ${touchTarget}; }
 }`;
 }

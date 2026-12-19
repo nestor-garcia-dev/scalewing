@@ -157,3 +157,18 @@ test('FilterChips requiredMark hidden keeps each radio required with no mark', a
       .locator('.sw-field-required'),
   ).toHaveCount(1);
 });
+
+test('a short chip is as wide as a touch needs', async ({ page }, testInfo) => {
+  await page.goto('/#filter-chips');
+  const days = page.getByRole('group', { name: 'Watch days' });
+  await days.scrollIntoViewIfNeeded();
+  const widths = await days
+    .locator('.sw-filter-chip-input')
+    .evaluateAll((inputs) =>
+      inputs.map((input) => input.getBoundingClientRect().width),
+    );
+  expect(widths.length).toBeGreaterThan(1);
+  if (testInfo.project.name === 'mobile-es')
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(44);
+  await days.screenshot({ path: testInfo.outputPath('watch-days.png') });
+});

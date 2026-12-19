@@ -1,5 +1,11 @@
 # @scalewing/react
 
+## 2.27.1
+
+### Patch Changes
+
+- A `FilterChips` chip is at least 44 px wide on a coarse pointer, its label centred, so a short one ("Fri") is as wide as a touch needs (FutMas F-031-S19). No prop, class or token is added, removed or renamed, and no new dependency. Request: `docs/requests/futmas-filter-chip-touch.md`.
+
 ## 2.27.0
 
 ### Minor Changes
