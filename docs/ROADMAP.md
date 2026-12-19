@@ -17,11 +17,13 @@ release workflow completed successfully.
 
 ## Next action
 
-The web journey kit for FutMas F-031-S15 (the five `futmas-web-*` requests):
-`StepPage`, the `RadioGroup` grid, `Field variant="title"`, and Button `lg`
-and `quiet`, react 2.19.0. Next: merge, tag `react-v2.19.0`, publish it
-through Release packages, then FutMas pins it. The web `ItemGrid` with a
-round `GlyphTile` follows on its own.
+The web `ItemGrid` and a round `GlyphTile` for FutMas F-031-S15
+(`futmas-web-item-grid.md`, `futmas-web-glyph-tile-round.md`), react 2.20.0.
+Next: merge, tag `react-v2.20.0`, publish it through Release packages, then
+FutMas pins it.
+
+The web journey kit for FutMas F-031-S15 (the five other `futmas-web-*`
+requests), released as react 2.19.0 (#394).
 
 A `MultiSelect` grid for FutMas F-031-S13 (`futmas-multi-select-grid.md`),
 react-native 1.27.0. Next: merge, tag `react-native-v1.27.0`, publish it
