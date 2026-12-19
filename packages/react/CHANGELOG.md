@@ -1,5 +1,13 @@
 # @scalewing/react
 
+## 2.22.1
+
+### Patch Changes
+
+- 47e0bf5: The first published version with `Button edge` and `Article measure`. The one before it was tagged and never reached npm: the gallery's test ran past its time limit on the runner. No other change.
+- Updated dependencies [47e0bf5]
+  - @scalewing/tokens@1.14.1
+
 ## 2.22.0
 
 ### Minor Changes
