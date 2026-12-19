@@ -74,8 +74,14 @@ describe('FilterChips size', () => {
       '.sw-filter-chips-sm .sw-filter-chip-face {\n  min-height: var(--sw-control-sm-min-height);',
     );
     expect(css).toContain(
-      '@media (pointer: coarse) {\n  .sw-filter-chips-sm .sw-filter-chip-face { min-height: var(--sw-control-md-min-height); }\n}',
+      '@media (pointer: coarse) {\n  .sw-filter-chip-face { justify-content: center; min-width: var(--sw-control-md-min-height); }\n  .sw-filter-chips-sm .sw-filter-chip-face { min-height: var(--sw-control-md-min-height); }\n}',
     );
+    // It follows the base rule's min-width of 0, which would win after it.
+    const base = css.indexOf('.sw-filter-chip-face {\n  align-items');
+    expect(base).toBeGreaterThan(-1);
+    expect(
+      css.indexOf('.sw-filter-chip-face { justify-content: center;'),
+    ).toBeGreaterThan(base);
   });
 
   it('throws on an unknown size', () => {

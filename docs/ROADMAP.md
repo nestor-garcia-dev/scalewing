@@ -17,6 +17,10 @@ release workflow completed successfully.
 
 ## Next action
 
+A short filter chip as wide as a touch needs, for FutMas F-031-S19
+(`futmas-filter-chip-touch.md`), react 2.27.1. Next: merge, tag
+`react-v2.27.1`, publish it through Release packages, then FutMas pins it.
+
 Marks in a table of fields, for Teisoro CAP-02/F-027
 (`teisoro-marks-in-tables.md`), react 2.27.0. Next: merge, tag
 `react-v2.27.0`, publish it through Release packages, then Teisoro pins it.
