@@ -18,8 +18,9 @@ release workflow completed successfully.
 ## Next action
 
 A clear `Button edge` and an `Article` form width for FutMas F-022-S09
-(`futmas-button-edge.md`, `futmas-article-measure.md`), tokens 1.14.0, react
-2.22.0 and react-native 1.28.0. Next: merge, tag and publish tokens, then
+(`futmas-button-edge.md`, `futmas-article-measure.md`), tokens 1.14.1, react
+2.22.1 and react-native 1.28.1 (the versions before them were tagged but never
+published). Next: merge, tag and publish tokens, then
 react, then react-native, then FutMas pins them.
 
 Quiet controls and options with figures for Teisoro CAP-02/F-027

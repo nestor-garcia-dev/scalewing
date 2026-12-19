@@ -1,6 +1,6 @@
 # One width for a card whose steps change in place
 
-Status: implemented for the react 2.22.0 release.
+Status: implemented for the react 2.22.1 release.
 
 Scalewing request from FutMas.
 

@@ -1,6 +1,6 @@
 # A clear edge for a page's main choices
 
-Status: implemented for the tokens 1.14.0, react 2.22.0 and react-native 1.28.0 releases.
+Status: implemented for the tokens 1.14.1, react 2.22.1 and react-native 1.28.1 releases.
 
 Scalewing request from FutMas.
 

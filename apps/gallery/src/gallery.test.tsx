@@ -27,6 +27,24 @@ function header(): HTMLElement {
   return banner;
 }
 
+// jsdom finds a button's `labels` by walking the whole document, for each
+// button: 55 of the 67 s the catalog's test took (2026-12-19). The same
+// answer from the only two places a label can come from (the gallery has no
+// label around more than one control). Drop this once jsdom is quick at it.
+Object.defineProperty(HTMLButtonElement.prototype, 'labels', {
+  configurable: true,
+  get(this: HTMLButtonElement) {
+    const around = this.closest('label');
+    const named = this.id
+      ? Array.from(document.querySelectorAll('label')).filter(
+          (label) => label.htmlFor === this.id,
+        )
+      : [];
+    // A label with a `for` labels that control only, never what it holds.
+    return around && !around.htmlFor ? [...named, around] : named;
+  },
+});
+
 describe('gallery', () => {
   beforeEach(() => {
     window.localStorage.clear();
@@ -55,8 +73,11 @@ describe('gallery', () => {
 
     for (const entry of catalog) {
       expect(navigation.querySelector(`a[href="#${entry.id}"]`)).not.toBeNull();
-      expect(document.getElementById(entry.id)).not.toBeNull();
-      expect(screen.getByRole('heading', { name: entry.label })).toBeTruthy();
+      // In its own section: a role query over the whole catalog, once per
+      // entry, was most of this test's time.
+      expect(
+        within(sectionOf(entry.id)).getByRole('heading', { name: entry.label }),
+      ).toBeTruthy();
     }
 
     expect(
