@@ -14,7 +14,17 @@ import {
   spacingSteps,
   splitScale,
   strongActionBorder,
+  dangerOnGlass,
 } from '@scalewing/tokens';
+
+/** The danger colour for words on floating glass, at rest and pointed at. */
+export function dangerOnGlassDeclarations(theme: Theme): string[] {
+  const { active, rest } = dangerOnGlass(theme);
+  return [
+    `  --sw-danger-on-glass: ${rest};`,
+    `  --sw-danger-on-glass-active: ${active};`,
+  ];
+}
 
 function colorDeclarations(theme: Theme): string {
   return [
@@ -23,6 +33,7 @@ function colorDeclarations(theme: Theme): string {
     ),
     `  --sw-button-secondary-border: ${secondaryActionBorder(theme.colors)};`,
     `  --sw-button-strong-border: ${strongActionBorder(theme)};`,
+    ...dangerOnGlassDeclarations(theme),
   ].join('\n');
 }
 

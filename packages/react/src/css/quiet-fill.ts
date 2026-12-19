@@ -1,3 +1,5 @@
+import { quietFillShare } from '@scalewing/tokens';
+
 /**
  * The quiet grey fill: the muted color at 16 % over whatever is beneath
  * (about #E8E8E9 on white). An open menu or list row, a held separator,
@@ -13,7 +15,7 @@ export const quietFill = quietFillOver('transparent');
  * fill (a neutral Button inside a Notice).
  */
 export function quietFillOver(base: string): string {
-  return `color-mix(in srgb, var(--sw-color-muted) 16%, ${base})`;
+  return `color-mix(in srgb, var(--sw-color-muted) ${Math.round(quietFillShare * 100)}%, ${base})`;
 }
 
 /**

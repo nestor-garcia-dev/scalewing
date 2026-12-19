@@ -12,6 +12,7 @@ import {
   semanticColorKeys,
 } from '@scalewing/tokens';
 
+import { dangerOnGlassDeclarations } from './css-variables.js';
 /**
  * A palette sets the colours it overlays, plus the two it moves by moving
  * another: the accent tint with the accent or surface it is mixed from, and
@@ -51,8 +52,10 @@ function paletteCustomProperties(id: PaletteId, scheme: ColorScheme): string {
     );
   }
 
-  // The clear edge also derives from the glass, which follows the accent.
+  // The clear edge and the danger words on glass also derive from the
+  // glass, which follows the accent.
   lines.push(`  --sw-button-strong-border: ${strongActionBorder(theme)};`);
+  lines.push(...dangerOnGlassDeclarations(theme));
 
   lines.push(`  --sw-glass-blur: ${theme.glass.blur}px;`);
   lines.push(`  --sw-glass-saturate: ${theme.glass.saturate};`);
