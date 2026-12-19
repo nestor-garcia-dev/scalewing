@@ -6,6 +6,7 @@ import {
   disabledControlSurface,
 } from './css-document.js';
 import { changedTintLayer } from './css-field-changed.js';
+import { coarsePointerQuery } from './touch-target.js';
 
 const body = typographyVariants.body;
 
@@ -39,6 +40,11 @@ export function cssStepperUnitClasses(): string {
 }
 
 .sw-stepper-full .sw-stepper-count { display: flex; min-width: 0; }
+
+/* The wider − and + take room from the count: a two-digit half still fits a narrow column ("10.5 cases"). */
+@media ${coarsePointerQuery} {
+  .sw-stepper-count { padding-inline: var(--sw-space-1); }
+}
 
 ${framedInput} {
   align-self: stretch;

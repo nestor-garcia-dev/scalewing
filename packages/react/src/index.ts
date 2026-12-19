@@ -422,11 +422,13 @@ export {
   Field,
   fieldDescriptionTones,
   fieldSizes,
+  fieldTrailingWidths,
   fieldValueTones,
   fieldVariants,
   type FieldDescriptionTone,
   type FieldProps,
   type FieldSize,
+  type FieldTrailingWidth,
   type FieldValueTone,
   type FieldVariant,
 } from './components/Field.js';

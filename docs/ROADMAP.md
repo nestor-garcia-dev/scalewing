@@ -17,13 +17,16 @@ release workflow completed successfully.
 
 ## Next action
 
+The working line of a table of controls, for Teisoro CAP-02/F-027
+(`teisoro-table-working-line.md`), react 2.25.0. Next: merge, tag
+`react-v2.25.0`, publish it through Release packages, then Teisoro pins it.
+
 A menu's dangerous command that always reads, for FutMas F-022-S09
 (`futmas-menu-danger.md`), tokens 1.15.0 and react 2.24.0. Next: merge, tag and
 publish tokens, then react, then FutMas pins them.
 
 A value that may be a mistake, for Teisoro CAP-02/F-027
-(`teisoro-field-warning.md`), react 2.23.0. Next: merge, tag
-`react-v2.23.0`, publish it through Release packages, then Teisoro pins it.
+(`teisoro-field-warning.md`), released as react 2.23.0 (#399).
 
 A clear `Button edge` and an `Article` form width for FutMas F-022-S09
 (`futmas-button-edge.md`, `futmas-article-measure.md`), tokens 1.14.1, react
