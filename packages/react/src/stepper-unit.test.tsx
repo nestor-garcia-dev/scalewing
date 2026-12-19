@@ -114,7 +114,7 @@ describe('Stepper unit', () => {
       '.sw-stepper-changed .sw-stepper-count {\n  border-color: var(--sw-color-accent);',
     );
     expect(css).toContain(
-      '.sw-stepper-full .sw-stepper-count { display: flex; }',
+      '.sw-stepper-full .sw-stepper-count { display: flex; min-width: 0; }',
     );
   });
 

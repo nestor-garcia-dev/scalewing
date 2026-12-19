@@ -125,3 +125,15 @@ test('a half is typed, and one press still moves a whole one', async ({
   await section.getByRole('button', { name: 'Millet: one more' }).click();
   await expect(sacks).toHaveValue('3.5');
 });
+
+test('a count and its unit keep their room in a narrow table', async ({
+  page,
+}) => {
+  const section = await open(page);
+  const spills = await section
+    .locator('.sw-stepper-count')
+    .evaluateAll((frames) =>
+      frames.map((frame) => frame.scrollWidth - frame.clientWidth),
+    );
+  expect(spills).toEqual([0, 0, 0]);
+});

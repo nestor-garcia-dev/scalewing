@@ -35,11 +35,10 @@ export function cssStepperUnitClasses(): string {
   gap: var(--sw-space-1);
   justify-content: center;
   min-height: var(--sw-control-md-min-height);
-  min-width: 0;
   padding-inline: var(--sw-space-2);
 }
 
-.sw-stepper-full .sw-stepper-count { display: flex; }
+.sw-stepper-full .sw-stepper-count { display: flex; min-width: 0; }
 
 ${framedInput} {
   align-self: stretch;
@@ -48,7 +47,7 @@ ${framedInput} {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  /* A narrow table cell asks how small this can be: never nothing. */
+  /* A table asks how narrow a cell can be: the whole count and its unit. */
   flex: none;
   inline-size: 5ch;
   min-height: 0;
