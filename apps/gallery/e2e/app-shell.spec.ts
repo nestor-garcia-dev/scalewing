@@ -176,6 +176,87 @@ test('AppShell pins its page bar at the top from lg, beside the sidebar', async 
   ).toBeInViewport();
 });
 
+const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
+
+/** A link in the page, focused while it sits under the window's top edge. */
+async function focusUnderTheBars(page: Page) {
+  await page.evaluate(() => {
+    const main = document.querySelector('main')!;
+    const link = document.createElement('a');
+    link.href = '#under';
+    link.textContent = 'Under the bars';
+    link.style.cssText = 'position:absolute;inset-block-start:400px';
+    const spacer = document.createElement('div');
+    spacer.style.blockSize = '2000px';
+    main.append(spacer, link);
+    window.scrollTo(0, link.getBoundingClientRect().top - 10);
+    link.focus();
+  });
+  const [top, bars] = await Promise.all([
+    page
+      .getByRole('link', { name: 'Under the bars' })
+      .evaluate((link) => link.getBoundingClientRect().top),
+    page
+      .locator('.sw-app-shell-page-bar')
+      .evaluate((bar) => bar.getBoundingClientRect().bottom),
+  ]);
+  return top - bars;
+}
+
+for (const [width, height] of [
+  [1366, 680],
+  [820, 1180],
+] as const)
+  test(`AppShell shows what is focused below its bars, and its own bars never move the page (${width})`, async ({
+    page,
+  }) => {
+    await open(page, width, height);
+    expect(await focusUnderTheBars(page)).toBeGreaterThanOrEqual(0);
+
+    await page.evaluate(() => window.scrollTo(0, 900));
+    const controls = page
+      .locator(
+        '.sw-app-shell-bar, .sw-app-shell-page-bar, .sw-app-shell-sidebar',
+      )
+      .locator('a[href], button')
+      .filter({ visible: true });
+    const count = await controls.count();
+    expect(count).toBeGreaterThan(1);
+    for (let index = 0; index < count; index += 1) {
+      await controls.nth(index).focus();
+      expect(await scrollY(page), `control ${index}`).toBe(900);
+    }
+  });
+
+test('AppShell keeps the page where it was when its drawer closes', async ({
+  page,
+}) => {
+  await open(page, 820, 1180);
+  await page.evaluate(() => window.scrollTo(0, 150));
+  const menu = page.getByRole('button', { name: 'Open menu, 5 need you' });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Close menu' })).toBeFocused();
+  expect(await scrollY(page)).toBe(150);
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  expect(await scrollY(page)).toBe(150);
+});
+
+test('AppShell’s sidebar still scrolls to a link out of its view', async ({
+  page,
+}) => {
+  await open(page, 1366, 320);
+  const nav = page.locator('.sw-app-shell-sidebar .sw-app-shell-nav');
+  const links = nav.getByRole('link');
+  await links.last().focus();
+  await links.first().focus();
+  const first = (await links.first().boundingBox())!;
+  const box = (await nav.boundingBox())!;
+  expect(first.y).toBeGreaterThanOrEqual(Math.floor(box.y));
+  expect(first.y + first.height).toBeLessThanOrEqual(box.y + box.height + 1);
+});
+
 test('AppShell rail header holds a switcher whose menu the rail does not clip', async ({
   page,
 }) => {

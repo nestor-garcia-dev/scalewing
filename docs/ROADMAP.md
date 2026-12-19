@@ -17,6 +17,10 @@ release workflow completed successfully.
 
 ## Next action
 
+Keyboard focus that never lands under `AppShell`'s page bar, for FutMas
+F-031-S31 (`futmas-app-shell-focus.md`), react 2.26.0. Next: merge, tag
+`react-v2.26.0`, publish it through Release packages, then FutMas pins it.
+
 The working line of a table of controls, for Teisoro CAP-02/F-027
 (`teisoro-table-working-line.md`), react 2.25.0. Next: merge, tag
 `react-v2.25.0`, publish it through Release packages, then Teisoro pins it.

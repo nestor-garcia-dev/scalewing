@@ -1,5 +1,11 @@
 # @scalewing/react
 
+## 2.26.0
+
+### Minor Changes
+
+- `AppShell`: keyboard focus never lands under the page bar (FutMas F-031-S31). Additive: no prop or class is removed or renamed, and no new dependency. While a shell draws a `pageBar`, the document has a `scroll-padding-block-start` that clears the sticky bars, in place of a `scroll-margin` on everything in `main`. There is none while the bars, the sidebar, a dialog or a popover has the focus, so focusing one of their controls never scrolls the page. The shell also sets its two measured heights on the document's root. Request: `docs/requests/futmas-app-shell-focus.md`.
+
 ## 2.25.0
 
 ### Minor Changes

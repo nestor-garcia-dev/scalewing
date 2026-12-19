@@ -16,6 +16,7 @@ import { SkipToMain } from './app-shell/SkipToMain.js';
 import { type AppShellProps } from './app-shell/types.js';
 import { assertAppShellProps } from './app-shell/validate.js';
 import { useElementHeight } from './use-element-height.js';
+import { useRootHeight } from './use-root-height.js';
 import { useMediaQuery } from './use-media-query.js';
 
 export {
@@ -97,6 +98,8 @@ export function AppShell({
   // browser scrolls it into view (WCAG 2.4.11), however much it wraps.
   const pageBarRef = useRef<HTMLDivElement>(null);
   const pageBarHeight = useElementHeight(pageBarRef, hasPageBar);
+  useRootHeight(appShellBarHeightVariable, barHeight);
+  useRootHeight(appShellPageBarHeightVariable, pageBarHeight);
   const shellStyle =
     barHeight === null && pageBarHeight === null
       ? undefined

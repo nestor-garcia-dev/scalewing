@@ -62,6 +62,12 @@ describe('AppShell pageBar', () => {
     expect(shell.style.getPropertyValue('--sw-app-shell-page-bar-height')).toBe(
       '57px',
     );
+    // The document's scroll padding reads them from the root.
+    const root = document.documentElement.style;
+    expect(root.getPropertyValue('--sw-app-shell-bar-height')).toBe('57px');
+    expect(root.getPropertyValue('--sw-app-shell-page-bar-height')).toBe(
+      '57px',
+    );
     height = 0;
     act(() => resize());
     expect(shell.style.getPropertyValue('--sw-app-shell-bar-height')).toBe('');
@@ -72,16 +78,18 @@ describe('AppShell pageBar', () => {
       '61px',
     );
     rerender(<div />);
+    expect(root.getPropertyValue('--sw-app-shell-bar-height')).toBe('');
+    expect(root.getPropertyValue('--sw-app-shell-page-bar-height')).toBe('');
     vi.restoreAllMocks();
   });
 
   it('keeps a focused control clear of the band and the bar when it scrolls into view', () => {
     const css = generateStylesheet();
     expect(css).toContain(
-      '.sw-app-shell-main:has(> .sw-app-shell-page-bar) * {\n  scroll-margin-block-start: calc(var(--sw-app-shell-bar-height,',
+      ':root:has(.sw-app-shell-page-bar):not(:has(:is(.sw-app-shell-bar, .sw-app-shell-page-bar, .sw-app-shell-sidebar, dialog, [popover]):focus-within)) {\n  scroll-padding-block-start: calc(var(--sw-app-shell-bar-height,',
     );
     expect(css).toContain(
-      'scroll-margin-block-start: calc(var(--sw-app-shell-page-bar-height, calc(var(--sw-control-sm-min-height) + 2 * var(--sw-space-2) + 1px)) + var(--sw-space-2));',
+      'scroll-padding-block-start: calc(var(--sw-app-shell-page-bar-height, calc(var(--sw-control-sm-min-height) + 2 * var(--sw-space-2) + 1px)) + var(--sw-space-2));',
     );
   });
 
