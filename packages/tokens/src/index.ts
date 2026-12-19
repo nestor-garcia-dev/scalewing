@@ -28,6 +28,7 @@ export {
   groupedCanvasColor,
   groupedCanvasMutedShare,
 } from './grouped-canvas.js';
+export { dangerOnGlass, quietFillShare } from './danger-on-glass.js';
 export { accentSubtleFor } from './accent-subtle.js';
 export { type CardVariant, cardVariants } from './card.js';
 export {

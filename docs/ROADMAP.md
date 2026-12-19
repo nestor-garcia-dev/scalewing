@@ -17,6 +17,10 @@ release workflow completed successfully.
 
 ## Next action
 
+A menu's dangerous command that always reads, for FutMas F-022-S09
+(`futmas-menu-danger.md`), tokens 1.15.0 and react 2.24.0. Next: merge, tag and
+publish tokens, then react, then FutMas pins them.
+
 A value that may be a mistake, for Teisoro CAP-02/F-027
 (`teisoro-field-warning.md`), react 2.23.0. Next: merge, tag
 `react-v2.23.0`, publish it through Release packages, then Teisoro pins it.
