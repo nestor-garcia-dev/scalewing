@@ -17,7 +17,17 @@ export {
   barChartScaleMax,
   formatBarChartValue,
 } from './bar-chart.js';
-export { secondaryActionBorder } from './action-colors.js';
+export {
+  type ButtonEdge,
+  buttonEdges,
+  secondaryActionBorder,
+  strongActionBorder,
+  strongActionBorderMinContrast,
+} from './action-colors.js';
+export {
+  groupedCanvasColor,
+  groupedCanvasMutedShare,
+} from './grouped-canvas.js';
 export { accentSubtleFor } from './accent-subtle.js';
 export { type CardVariant, cardVariants } from './card.js';
 export {

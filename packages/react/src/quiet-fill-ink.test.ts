@@ -1,7 +1,6 @@
-import { contrastRatio } from '@scalewing/tokens';
+import { contrastRatio, groupedCanvasMutedShare } from '@scalewing/tokens';
 import { describe, expect, it } from 'vitest';
 
-import { groupedCanvasMutedShare } from './css/css-canvas-grouped.js';
 import { cssContextSwitcherTriggerClasses } from './css/css-context-switcher-trigger.js';
 import { cssFixtureClasses } from './css/css-fixture.js';
 import { cssListRowClasses } from './css/css-list-row.js';

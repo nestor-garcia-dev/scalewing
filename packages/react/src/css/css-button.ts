@@ -12,6 +12,7 @@ import {
 } from './css-button-width.js';
 import {
   buttonVariantRules,
+  strongEdgeClass,
   unfilledButtonClasses,
   type WebButtonVariant,
   webButtonVariants,
@@ -231,6 +232,7 @@ export function buttonClassCatalog(): string[] {
     'sw-button',
     ...webButtonVariants.map((variant) => `sw-button-${variant}`),
     'sw-button-disabled-neutral',
+    strongEdgeClass,
     ...webButtonSizes.map((size) => `sw-button-${size}`),
     ...buttonWidthClassCatalog(),
     'sw-button-group',

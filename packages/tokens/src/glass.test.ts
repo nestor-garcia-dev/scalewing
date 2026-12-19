@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { darkColors, lightColors } from './colors.js';
-import { glassForAccent, lightGlass } from './glass.js';
+import { glassForAccent, lightGlass, glassOnPage } from './glass.js';
 
 describe('glassForAccent', () => {
   it('uses opaque white fill on light so muted text stays readable', () => {
@@ -26,5 +26,16 @@ describe('glassForAccent', () => {
 
     expect(glass.fill).toContain('0.72)');
     expect(glass.saturate).toBe(1.8);
+  });
+});
+
+describe('glassOnPage', () => {
+  it('is the fill itself when solid, and mixes with the page when not', () => {
+    expect(glassOnPage({ fill: 'rgba(255, 255, 255, 1)' }, '#000000')).toBe(
+      '#FFFFFF',
+    );
+    expect(glassOnPage({ fill: 'rgba(255, 255, 255, 0.5)' }, '#000000')).toBe(
+      '#808080',
+    );
   });
 });

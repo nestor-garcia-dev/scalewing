@@ -8,6 +8,7 @@ import {
   paletteHasStylesheet,
   palettesWithStylesheets,
   secondaryActionBorder,
+  strongActionBorder,
   semanticColorKeys,
 } from '@scalewing/tokens';
 
@@ -49,6 +50,9 @@ function paletteCustomProperties(id: PaletteId, scheme: ColorScheme): string {
       `  --sw-button-secondary-border: ${secondaryActionBorder(theme.colors)};`,
     );
   }
+
+  // The clear edge also derives from the glass, which follows the accent.
+  lines.push(`  --sw-button-strong-border: ${strongActionBorder(theme)};`);
 
   lines.push(`  --sw-glass-blur: ${theme.glass.blur}px;`);
   lines.push(`  --sw-glass-saturate: ${theme.glass.saturate};`);

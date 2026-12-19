@@ -1,3 +1,5 @@
+import { groupedCanvasMutedShare } from '@scalewing/tokens';
+
 /**
  * The page tones a canvas can take: `default`, the theme's background, and
  * `grouped`, a quieter grey so white cards stand apart from the page, as a
@@ -5,13 +7,6 @@
  */
 export const themeCanvases = ['default', 'grouped'] as const;
 export type ThemeCanvas = (typeof themeCanvases)[number];
-
-/**
- * How much of the muted colour the light grouped canvas mixes into the
- * background: a grey a step off white that keeps the text and muted
- * colours at 4.5:1 or more in every palette (`canvas-grouped.test.tsx`).
- */
-export const groupedCanvasMutedShare = 0.07;
 
 /** The grouped canvas's colour, for a surface that sits on it, such as a dialog's body. */
 export const groupedCanvasFill = 'var(--sw-canvas-grouped)';

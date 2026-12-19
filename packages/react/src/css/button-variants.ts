@@ -49,6 +49,18 @@ export const unfilledButtonClasses = unfilledButtonVariants
   .map((variant) => `.sw-button-${variant}`)
   .join(', ');
 
+/**
+ * The variants that draw an edge, so `edge="strong"` can make it a clear
+ * one. A secondary that a palette fills solid is clear by its fill alone.
+ */
+export const edgedButtonVariants = [
+  'secondary',
+  'outline',
+] as const satisfies readonly WebButtonVariant[];
+
+/** The class of a button whose edge stands 3:1 from what is around it. */
+export const strongEdgeClass = 'sw-button-edge-strong';
+
 /** Each variant's fill, edge and words. */
 export function buttonVariantRules(): string {
   return [
@@ -64,5 +76,6 @@ export function buttonVariantRules(): string {
 @media (hover: hover) {
   .sw-button-quiet:hover:not(:disabled, [aria-disabled='true']) { background: ${quietFill}; }
 }`,
+    `.${strongEdgeClass} { border-color: var(--sw-button-strong-border); }`,
   ].join('\n');
 }

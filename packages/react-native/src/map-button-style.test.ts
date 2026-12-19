@@ -1,4 +1,4 @@
-import { createTheme, lightTheme } from '@scalewing/tokens';
+import { createTheme, lightTheme, strongActionBorder } from '@scalewing/tokens';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -45,6 +45,21 @@ describe('mapButtonViewStyle', () => {
     // By default a secondary action is an outlined pill on the surface.
     expect(style.backgroundColor).toBe(lightTheme.colors.surface);
     expect(style.borderColor).toBe(lightTheme.colors.border);
+  });
+
+  it('draws a clear edge on a secondary that asks for one', () => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      const theme = createTheme({ colorScheme, palette: 'lime' });
+      const style = mapButtonViewStyle(theme, {
+        disabled: false,
+        edge: 'strong',
+        size: 'md',
+        variant: 'secondary',
+      });
+      expect(style.borderColor).toBe(strongActionBorder(theme));
+      expect(style.borderColor).not.toBe(theme.colors.border);
+      expect(style.backgroundColor).toBe(theme.colors.secondary);
+    }
   });
 
   it('fills secondary and tertiary solid in a palette that sets them', () => {

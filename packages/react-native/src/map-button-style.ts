@@ -1,9 +1,11 @@
 import {
+  type ButtonEdge,
   type ButtonSize,
   type ButtonVariant as SharedButtonVariant,
   type SemanticColorKey,
   type Theme,
   secondaryActionBorder,
+  strongActionBorder,
 } from '@scalewing/tokens';
 import { type TextStyle, type ViewStyle } from 'react-native';
 
@@ -37,6 +39,8 @@ export function mapButtonViewStyle(
   theme: Theme,
   options: {
     disabled: boolean;
+    /** `strong` draws a secondary's edge clearly; others have none. */
+    edge?: ButtonEdge;
     /** Only a quiet button answers a press itself; others keep their look. */
     pressed?: boolean;
     size: ButtonSize;
@@ -50,7 +54,8 @@ export function mapButtonViewStyle(
   return {
     alignItems: 'center',
     backgroundColor: fill.backgroundColor,
-    borderColor: fill.borderColor,
+    borderColor:
+      options.edge === 'strong' ? strongActionBorder(theme) : fill.borderColor,
     borderRadius: theme.radius.pill,
     borderWidth: 1,
     justifyContent: 'center',

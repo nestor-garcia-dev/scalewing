@@ -13,6 +13,7 @@ import {
   spacingScale,
   spacingSteps,
   splitScale,
+  strongActionBorder,
 } from '@scalewing/tokens';
 
 function colorDeclarations(theme: Theme): string {
@@ -21,6 +22,7 @@ function colorDeclarations(theme: Theme): string {
       (key) => `  --sw-color-${key}: ${theme.colors[key]};`,
     ),
     `  --sw-button-secondary-border: ${secondaryActionBorder(theme.colors)};`,
+    `  --sw-button-strong-border: ${strongActionBorder(theme)};`,
   ].join('\n');
 }
 

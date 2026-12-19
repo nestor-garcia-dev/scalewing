@@ -15,6 +15,13 @@ export type ArticleCover = {
 export const articleTitleElements = ['h1', 'h2', 'h3'] as const;
 export type ArticleTitleElement = (typeof articleTitleElements)[number];
 
+/**
+ * `reading` is as wide as its words, up to the reading width; `form` keeps
+ * one width whatever it holds, for a card whose steps change in place.
+ */
+export const articleMeasures = ['reading', 'form'] as const;
+export type ArticleMeasure = (typeof articleMeasures)[number];
+
 export type ArticleProps = Omit<
   HTMLAttributes<HTMLElement>,
   'children' | 'title'
@@ -34,6 +41,8 @@ export type ArticleProps = Omit<
   cover?: ArticleCover | null;
   /** Controls at the end of the eyebrow's row, such as a language switch. */
   actions?: ReactNode;
+  /** How wide the card is: `reading` (default) or `form`. */
+  measure?: ArticleMeasure;
   /** The card look, as `Card`'s. */
   variant?: CardVariant;
   /**
@@ -62,6 +71,7 @@ function assertArticle({
   titleAs,
   cover,
   variant,
+  measure,
   contentLang,
 }: ArticleProps) {
   if (typeof title !== 'string' || title.trim() === '')
@@ -75,6 +85,8 @@ function assertArticle({
     );
   if (titleAs !== undefined && !articleTitleElements.includes(titleAs))
     throw new RangeError(`Unknown Article titleAs: ${String(titleAs)}`);
+  if (measure !== undefined && !articleMeasures.includes(measure))
+    throw new RangeError(`Unknown Article measure: ${String(measure)}`);
   if (variant !== undefined && !cardVariants.includes(variant))
     throw new RangeError(`Unknown Article variant: ${String(variant)}`);
   if (cover !== undefined && cover !== null) {
@@ -107,6 +119,7 @@ export const Article = forwardRef<HTMLElement, ArticleProps>(
       cover,
       actions,
       variant = 'glass',
+      measure = 'reading',
       contentLang,
       children,
       className,
@@ -117,7 +130,13 @@ export const Article = forwardRef<HTMLElement, ArticleProps>(
     return (
       <article
         aria-labelledby={titleId}
-        className={cx('sw-card', `sw-card-${variant}`, 'sw-article', className)}
+        className={cx(
+          'sw-card',
+          `sw-card-${variant}`,
+          'sw-article',
+          measure === 'form' && 'sw-article-form',
+          className,
+        )}
         ref={ref}
         {...rest}
       >
