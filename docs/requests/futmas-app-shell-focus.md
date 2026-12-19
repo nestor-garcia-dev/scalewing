@@ -1,6 +1,6 @@
 # Keyboard focus that never lands under AppShell's page bar
 
-Status: implemented for the react 2.25.0 release.
+Status: implemented for the react 2.26.0 release.
 
 Scalewing request from FutMas.
 
@@ -17,5 +17,7 @@ for `SiteHeader` and `ActionBar`. It replaces the scroll margin, and reads the
 measured heights the shell now also sets on the document's root. There is none while
 the bars, the sidebar, a dialog or a popover has the focus, so focusing one of
 their controls never scrolls the page.
-Failure boundary: without script, the bars' usual heights.
+Failure boundary: without script, the bars' usual heights. In WebKit, script
+that moves focus straight from a bar or a dialog to a covered control leaves it
+covered; Tab doesn't.
 Accessibility: WCAG 2.4.11.

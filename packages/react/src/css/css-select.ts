@@ -241,6 +241,7 @@ export function selectClassCatalog(): string[] {
     'sw-select-trigger',
     'sw-select-value',
     'sw-select-value-text',
+    'sw-select-value-label',
     'sw-select-value-sizer',
     'sw-select-placeholder',
     'sw-select-invalid',

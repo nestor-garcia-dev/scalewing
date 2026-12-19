@@ -38,6 +38,10 @@ export {
   type FieldDescriptionTone,
 } from './field/FieldDescription.js';
 export {
+  fieldTrailingWidths,
+  type FieldTrailingWidth,
+} from '../css/css-field-trailing.js';
+export {
   fieldValueTones,
   type FieldValueTone,
 } from '../css/css-field-read-only.js';
@@ -60,6 +64,7 @@ export function Field(props: FieldProps) {
     prefix,
     suffix,
     trailing,
+    trailingWidth = 'unit',
     variant = 'outlined',
     leading,
     clearLabel = '',
@@ -218,6 +223,7 @@ export function Field(props: FieldProps) {
           suffix={suffix}
           suffixId={suffixId}
           trailing={trailing}
+          trailingWidth={trailingWidth}
         >
           {control}
         </FieldAdornment>
