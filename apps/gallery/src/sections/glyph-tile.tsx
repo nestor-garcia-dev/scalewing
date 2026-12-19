@@ -27,7 +27,7 @@ export function GlyphTileSection() {
   return (
     <Section
       id="glyph-tile"
-      purpose="GlyphTile is a small rounded square in a categorical colour holding the consumer's glyph in white: the mark of a kind beside its name. The hues (green, blue, orange, purple, teal, rose, and neutral) come from @scalewing/tokens and tell kinds apart without meaning; each keeps a white glyph at 3:1. It is decorative, so the visible name beside it carries the meaning. Sizes sm 24, md 28 and lg 32. It may hold up to three letters in place of a glyph, such as a station's initials: the letters are sized from the tile, not the text round it (one at half its side, two at 0.42, three at a third), so every count fits every size, even a wide trio in the smallest tile."
+      purpose="GlyphTile is a small rounded square in a categorical colour holding the consumer's glyph in white: the mark of a kind beside its name. The hues (green, blue, orange, purple, teal, rose, and neutral) come from @scalewing/tokens and tell kinds apart without meaning; each keeps a white glyph at 3:1. It is decorative, so the visible name beside it carries the meaning. Sizes sm 24, md 28 and lg 32. It may hold up to three letters in place of a glyph, such as a station's initials: the letters are sized from the tile, not the text round it (one at half its side, two at 0.42, three at a third), so every count fits every size, even a wide trio in the smallest tile. shape round draws a circle, for a mark such as a station's crest."
       title="GlyphTile"
       usage={`<Inline gap={2} align="center">
   <GlyphTile hue="teal"><Waves /></GlyphTile>
@@ -48,6 +48,13 @@ export function GlyphTileSection() {
             ))}
           </Inline>
         ))}
+        <Inline data-testid="glyph-tiles-round" gap={2} wrap>
+          {categoricalColorKeys.map((hue) => (
+            <GlyphTile hue={hue} key={hue} shape="round">
+              NS
+            </GlyphTile>
+          ))}
+        </Inline>
         <Stack gap={2}>
           {habitats.map((habitat) => (
             <Inline align="center" gap={2} key={habitat.hue}>

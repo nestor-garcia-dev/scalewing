@@ -179,7 +179,9 @@ export {
 } from './components/MessageCard.js';
 export {
   GlyphTile,
+  glyphTileShapes,
   glyphTileSizes,
+  type GlyphTileShape,
   type GlyphTileHue,
   type GlyphTileProps,
   type GlyphTileSize,
@@ -539,6 +541,12 @@ export {
   type WorkstationFrameProps,
   type WorkstationMainAlign,
 } from './components/WorkstationFrame.js';
+export {
+  ItemGrid,
+  type ItemGridAction,
+  type ItemGridItem,
+  type ItemGridProps,
+} from './components/ItemGrid.js';
 export {
   StepPage,
   type StepPageControl,

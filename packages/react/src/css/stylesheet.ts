@@ -24,6 +24,7 @@ import { pinFieldClassCatalog } from './css-pin-field.js';
 import { pinStepClassCatalog } from './css-pin-step.js';
 import { pageFrameClassCatalog } from './css-page-frame.js';
 import { stepPageClassCatalog } from './css-step-page.js';
+import { itemGridClassCatalog } from './css-item-grid.js';
 import { articleClassCatalog } from './css-article.js';
 import { documentViewerClassCatalog } from './css-document-viewer.js';
 import { fixtureClassCatalog } from './css-fixture.js';
@@ -159,6 +160,7 @@ export function utilityClassCatalog(): string[] {
     ...accordionClassCatalog(),
     ...selectClassCatalog(),
     ...actionMenuClassCatalog(),
+    ...itemGridClassCatalog(),
     ...contextSwitcherClassCatalog(),
     ...commandPaletteClassCatalog(),
     ...multiSelectClassCatalog(),

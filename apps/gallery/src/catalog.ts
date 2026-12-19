@@ -36,6 +36,7 @@ import { ChoiceDensitySection } from './sections/choice-density.js';
 import { CurrentRowMarksSection } from './sections/current-row-marks.js';
 import { PageFrameSection } from './sections/page-frame.js';
 import { StepPageSection } from './sections/step-page.js';
+import { ItemGridSection } from './sections/item-grid.js';
 import { FieldNumericSection } from './sections/field-numeric.js';
 import { FieldReadOnlyPlainSection } from './sections/field-read-only-plain.js';
 import { DialogTopSection } from './sections/dialog-top.js';
@@ -794,6 +795,12 @@ export const catalog = [
     label: 'PageFrame',
     group: 'chrome',
     Section: PageFrameSection,
+  },
+  {
+    id: 'item-grid',
+    label: 'ItemGrid',
+    group: 'chrome',
+    Section: ItemGridSection,
   },
   {
     id: 'step-page',

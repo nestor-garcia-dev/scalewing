@@ -5,6 +5,11 @@ export const glyphTileSizes = ['sm', 'md', 'lg'] as const;
 /** `sm` 24, `md` 28 (the xs control height), `lg` 32. */
 export type GlyphTileSize = (typeof glyphTileSizes)[number];
 
+export const glyphTileShapes = ['square', 'round'] as const;
+
+/** `square` is the rounded square; `round` is a circle, such as a team's crest. */
+export type GlyphTileShape = (typeof glyphTileShapes)[number];
+
 /** The most letters a tile holds, such as a three-letter crest ("NSL"). */
 export const glyphTileLetterLimit = 3;
 
@@ -93,6 +98,9 @@ export function cssGlyphTileClasses(): string {
   letter-spacing: -0.02em;
 }
 
+/* After the base tile, whose radius it replaces. */
+.sw-glyph-tile-round { border-radius: var(--sw-radius-pill); }
+
 ${hueRules()}
 
 /* Letters are text: the fill darkens just enough for 4.5:1 (glyphTileLetterDarken). */
@@ -112,6 +120,7 @@ export function glyphTileClassCatalog(): string[] {
     'sw-glyph-tile',
     ...categoricalColorKeys.map((key) => `sw-glyph-tile-${key}`),
     ...glyphTileSizes.map((size) => `sw-glyph-tile-${size}`),
+    'sw-glyph-tile-round',
     'sw-glyph-tile-text',
     'sw-glyph-tile-text-1',
     'sw-glyph-tile-text-2',
