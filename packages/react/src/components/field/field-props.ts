@@ -88,7 +88,7 @@ export type FieldProps = {
    */
   trailing?: ReactNode;
   /**
-   * The room a trailing `Select` takes. `unit` (the default since 2.24.0,
+   * The room a trailing `Select` takes. `unit` (the default since 2.25.0,
    * when it was as wide as its longest option) is at least 5.75rem, enough
    * for a unit of about seven characters ("/unidad"), so in a column of
    * fields the figures end on one edge whatever units each row offers; a

@@ -132,8 +132,14 @@ export function cssActionMenuClasses(): string {
   opacity: 0.5;
 }
 
+/* Red enough to read over whatever the menu's glass floats on. */
 .sw-action-menu-item-danger {
-  color: var(--sw-color-danger);
+  color: var(--sw-danger-on-glass);
+}
+
+.sw-action-menu-item-danger:hover,
+.sw-action-menu-item-danger:focus-visible {
+  color: var(--sw-danger-on-glass-active);
 }
 
 /*

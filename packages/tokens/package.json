@@ -1,6 +1,6 @@
 {
   "name": "@scalewing/tokens",
-  "version": "1.14.1",
+  "version": "1.15.0",
   "description": "Scalewing design tokens, themes, and shared scales.",
   "type": "module",
   "license": "MIT",

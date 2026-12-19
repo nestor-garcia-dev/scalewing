@@ -9,6 +9,7 @@ import {
 } from 'react';
 import {
   createTheme,
+  dangerOnGlass,
   secondaryActionBorder,
   strongActionBorder,
   semanticColorKeys,
@@ -99,6 +100,9 @@ function themeCssVars(theme: Theme): CSSProperties {
   }
   vars['--sw-button-secondary-border'] = secondaryActionBorder(theme.colors);
   vars['--sw-button-strong-border'] = strongActionBorder(theme);
+  const onGlass = dangerOnGlass(theme);
+  vars['--sw-danger-on-glass'] = onGlass.rest;
+  vars['--sw-danger-on-glass-active'] = onGlass.active;
 
   vars['--sw-glass-blur'] = `${theme.glass.blur}px`;
   vars['--sw-glass-saturate'] = String(theme.glass.saturate);

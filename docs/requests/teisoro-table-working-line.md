@@ -1,6 +1,6 @@
 # The working line of a table of controls
 
-Status: implemented for the react 2.24.0 release.
+Status: implemented for the react 2.25.0 release.
 
 Scalewing request from Teisoro (CAP-02/F-027, ordering pages).
 
