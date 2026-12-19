@@ -26,6 +26,7 @@ import {
   cssTableFooterClasses,
   tableFooterClassCatalog,
 } from './css-table-footer.js';
+import { cssTableFocusClasses } from './css-table-focus.js';
 import {
   cssTablePagePinClasses,
   tablePagePinClassCatalog,
@@ -168,6 +169,8 @@ ${cssTableRowNoteClasses()}
 ${cssTableFooterClasses()}
 
 ${cssTablePagePinClasses()}
+
+${cssTableFocusClasses()}
 
 ${cssTableBoundedClasses()}
 

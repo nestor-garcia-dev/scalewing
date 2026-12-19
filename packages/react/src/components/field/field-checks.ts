@@ -62,20 +62,23 @@ function assertReadOnlyChild(child: unknown): void {
 
 /**
  * A read-only field shows a value the person cannot change: one readOnly
- * native input or textarea, no adornment, never invalid or changed, and a
+ * native input or textarea, no adornment, never marked, and a
  * toned value says why in its description.
  */
 function assertReadOnlyProps(props: FieldProps, child: unknown): void {
   assertReadOnlyChild(child);
   if (props.prefix || props.suffix)
     throw new TypeError('A read-only Field takes no prefix or suffix');
-  // A value the person cannot change cannot be invalid or changed here.
+  // A value the person cannot change cannot be marked here.
   if (
     props.error !== undefined ||
     props.invalid !== undefined ||
-    props.changed !== undefined
+    props.changed !== undefined ||
+    props.warning !== undefined
   )
-    throw new TypeError('A read-only Field takes no error, invalid or changed');
+    throw new TypeError(
+      'A read-only Field takes no error, invalid, changed or warning',
+    );
   const { valueTone = 'text' } = props;
   if (!(fieldValueTones as readonly unknown[]).includes(valueTone))
     throw new RangeError(`Unknown Field valueTone: ${String(valueTone)}`);
@@ -95,10 +98,11 @@ function assertTitleProps(props: FieldProps, child: unknown): void {
     props.numeric ||
     props.width !== undefined ||
     props.changed ||
+    props.warning ||
     (props.size !== undefined && props.size !== 'md')
   )
     throw new TypeError(
-      'A title Field takes no prefix, suffix, size, width, numeric or changed',
+      'A title Field takes no prefix, suffix, size, width, numeric, changed or warning',
     );
 }
 
@@ -172,5 +176,7 @@ export function assertFieldProps(props: FieldProps, child: unknown): void {
  * child beside `error={undefined}` still renders.
  */
 export function passesInvalid(props: FieldProps): boolean {
-  return props.invalid !== undefined || props.changed !== undefined;
+  return [props.invalid, props.changed, props.warning].some(
+    (mark) => mark !== undefined,
+  );
 }

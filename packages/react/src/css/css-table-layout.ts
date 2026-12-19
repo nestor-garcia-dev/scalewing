@@ -36,8 +36,9 @@ export function tableColumnWidthClass(width: TableColumnWidth): string {
  * and the column shares what is left. `top` starts every cell of a tall row
  * on its first line; `baseline` puts every body cell's first line of text on
  * one line, whatever the cell holds over or under it (the header and the
- * footer keep the middle, and so does a select cell: a box alone has no
- * line of text).
+ * footer keep the middle). A select cell's box has no line of text, so it
+ * is given an empty one, centred on the box, and the box sits on the row's
+ * first line too.
  */
 export function cssTableLayoutClasses(): string {
   const sizes = Object.entries(tableColumnSizes)
@@ -71,8 +72,12 @@ ${sizes}
   vertical-align: baseline;
 }
 
-.sw-table.sw-table-baseline tbody .${tableSelectCellClass} {
-  vertical-align: middle;
+/* A box has no line of text to stand on: an empty one, which takes no room and no name. */
+.sw-table.sw-table-baseline tbody .${tableSelectCellClass} .sw-checkbox-label::before {
+  content: '\\200b';
+  content: '\\200b' / '';
+  margin-inline-end: calc(-1 * var(--sw-space-2));
+  width: 0;
 }`;
 }
 

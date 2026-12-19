@@ -178,7 +178,14 @@ export function Select({
             canvas type, so the label row and its gap to the trigger match a
             Field beside it (the label row was 5 px shorter). */}
         {label === undefined ? null : (
-          <label htmlFor={triggerId} id={labelId}>
+          // Hidden, the label itself leaves the flow: an empty one would be
+          // the select's first line, and a row on one baseline would hang
+          // the value under it.
+          <label
+            className={labelVisuallyHidden ? 'sw-sr-only' : undefined}
+            htmlFor={triggerId}
+            id={labelId}
+          >
             <FieldLabelText
               label={label}
               required={required}

@@ -142,9 +142,10 @@ describe('Table layout, column widths and vertical alignment', () => {
     expect(css).toContain(
       '.sw-table.sw-table-baseline tbody th,\n.sw-table.sw-table-baseline tbody td {\n  vertical-align: baseline;\n}',
     );
-    // A select cell's box has no line of text: it keeps the row's middle.
+    // A select cell's box has no line of text, so it is given an empty one,
+    // which its name never reads.
     expect(css).toContain(
-      '.sw-table.sw-table-baseline tbody .sw-table-select {\n  vertical-align: middle;\n}',
+      ".sw-table.sw-table-baseline tbody .sw-table-select .sw-checkbox-label::before {\n  content: '\\200b';\n  content: '\\200b' / '';",
     );
     expect(utilityClassCatalog()).toEqual(
       expect.arrayContaining([

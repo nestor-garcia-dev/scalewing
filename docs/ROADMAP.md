@@ -17,6 +17,10 @@ release workflow completed successfully.
 
 ## Next action
 
+A value that may be a mistake, for Teisoro CAP-02/F-027
+(`teisoro-field-warning.md`), react 2.23.0. Next: merge, tag
+`react-v2.23.0`, publish it through Release packages, then Teisoro pins it.
+
 A clear `Button edge` and an `Article` form width for FutMas F-022-S09
 (`futmas-button-edge.md`, `futmas-article-measure.md`), tokens 1.14.1, react
 2.22.1 and react-native 1.28.1 (the versions before them were tagged but never
@@ -25,8 +29,7 @@ react, then react-native, then FutMas pins them.
 
 Quiet controls and options with figures for Teisoro CAP-02/F-027
 (`teisoro-select-option-figures.md`, `teisoro-field-quiet.md`,
-`teisoro-stepper-half.md`), react 2.21.0. Next: merge, tag `react-v2.21.0`,
-publish it through Release packages, then Teisoro pins it.
+`teisoro-stepper-half.md`), react 2.21.0, released and pinned by Teisoro.
 
 The web `ItemGrid` and a round `GlyphTile` for FutMas F-031-S15
 (`futmas-web-item-grid.md`, `futmas-web-glyph-tile-round.md`), react 2.20.0.

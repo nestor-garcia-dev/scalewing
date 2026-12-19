@@ -53,6 +53,18 @@ export type FieldProps = {
    * requires one native control child from the first render.
    */
   changed?: boolean;
+  /**
+   * Marks a value that may be a mistake and is still taken, such as a case
+   * ten times the last one: the control's border (or an adorned frame's) in
+   * the warning color, thicker than the plain hairline, and its fill tinted
+   * with 12 % of it. It is a cue, not the message: say what looks wrong in
+   * words, in `description` (with `descriptionTone="warning"`) or beside the
+   * field, where `aria-describedby` points. It never sets `aria-invalid`.
+   * `invalid` and `error` win over it, and it wins over `changed`. Like
+   * `invalid`, passing it, even `false` but not `undefined`, requires one
+   * native control child from the first render.
+   */
+  warning?: boolean;
   required?: boolean;
   /**
    * `hidden` leaves out the label's " *" while the control stays required
@@ -88,17 +100,18 @@ export type FieldProps = {
    * field's dashed edge). It keeps the native control, so the value is
    * still focusable, selectable and sent with the form. Needs one native
    * `input` or `textarea` child with `readOnly` and takes no prefix,
-   * suffix, `error`, `invalid` or `changed` (a `TypeError` otherwise).
+   * suffix, `error`, `invalid`, `changed` or `warning` (a `TypeError`
+   * otherwise).
    * `title` is a name typed as the page's headline, such as a league's on
    * the page that starts it: an eyebrow label over the value in heading
    * type on one rule, with no box. Needs one native `input` child and takes
-   * no prefix, suffix, size, width, `numeric` or `changed` (a `TypeError`
-   * otherwise).
+   * no prefix, suffix, size, width, `numeric`, `changed` or `warning` (a
+   * `TypeError` otherwise).
    * `quiet` is a value that is already filled and rarely changed, many to a
    * page, such as each line's case size in a delivery: at rest the control
    * is a soft fill with no edge, so the one figure a person does change
-   * stands out; under the pointer, with focus, marked `invalid` or
-   * `changed` it has the usual edge, and with the pointer or focus the
+   * stands out; under the pointer, with focus, marked `invalid`, `changed`
+   * or `warning` it has the usual edge, and with the pointer or focus the
    * usual fill. Its size, type and touch target are the outlined field's.
    */
   variant?: FieldVariant;

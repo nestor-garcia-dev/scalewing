@@ -396,4 +396,18 @@ describe('Select label row', () => {
     expect(trigger.getAttribute('aria-labelledby')).toBe(selectLabel.id);
     expect(selectLabel.htmlFor).toBe(trigger.id);
   });
+
+  it('takes a hidden label out of the flow, and keeps its name', () => {
+    const { container } = render(
+      <Select
+        label="Habitat"
+        labelVisuallyHidden
+        onChange={() => undefined}
+        options={habitats}
+        value="forest"
+      />,
+    );
+    expect(screen.getByRole('combobox', { name: 'Habitat' })).toBeTruthy();
+    expect(container.querySelector('label')?.className).toBe('sw-sr-only');
+  });
 });

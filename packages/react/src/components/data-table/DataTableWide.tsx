@@ -1,6 +1,10 @@
 import { Fragment, type ReactNode, useId } from 'react';
 
 import { isBlankText } from '../../blank-text.js';
+import {
+  tableNoteClass,
+  tableRowNotedClass,
+} from '../../css/css-table-note.js';
 import { hasSlot } from '../slot.js';
 import {
   Table,
@@ -92,7 +96,7 @@ export function DataTableWide<Row>({
       <Fragment key={key}>
         <TableRow
           aria-describedby={noted ? id : undefined}
-          className={noted ? 'sw-table-row-noted' : undefined}
+          className={noted ? tableRowNotedClass : undefined}
           current={key === currentRowKey}
           pressable={Boolean(onOpen)}
           // A flush table's first cell (the check cell) has no start
@@ -121,7 +125,7 @@ export function DataTableWide<Row>({
           ))}
         </TableRow>
         {noted ? (
-          <TableRow className="sw-table-note">
+          <TableRow className={tableNoteClass}>
             {selection ? <TableCell /> : null}
             <TableCell colSpan={columns.length} id={id}>
               {note}
