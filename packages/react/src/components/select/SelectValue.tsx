@@ -35,7 +35,7 @@ export function SelectValue({
           end !== undefined && 'sw-select-value-figured',
         )}
       >
-        {text}
+        <span className="sw-select-value-label">{text}</span>
         {end === undefined ? null : (
           <>
             {' '}

@@ -1,3 +1,4 @@
+import { typographyVariants } from '@scalewing/tokens';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -61,6 +62,9 @@ describe('Select options with details', () => {
     const { trigger } = open();
     expect(trigger.querySelector('.sw-select-value-text')?.textContent).toBe(
       'Reed pond 0.94 /nest',
+    );
+    expect(trigger.querySelector('.sw-select-value-label')?.textContent).toBe(
+      'Reed pond',
     );
     expect(
       [...trigger.querySelectorAll('.sw-select-value-sizer')].map((sizer) => [
@@ -153,5 +157,16 @@ describe('Select variant="quiet"', () => {
         />,
       ),
     ).toThrow(RangeError);
+  });
+});
+
+describe('Select variant="quiet" words', () => {
+  it('are the label type, value and sizer alike, at the md size', () => {
+    const { fontSize, fontWeight, letterSpacing, lineHeight } =
+      typographyVariants.label;
+    const quiet = '.sw-select-quiet:not(.sw-select-xs)';
+    expect(cssSelectClasses()).toContain(
+      `${quiet} .sw-select-value-label,\n${quiet} .sw-select-value-sizer::before {\n  font-size: ${fontSize}px;\n  font-weight: ${fontWeight};\n  letter-spacing: ${letterSpacing}px;\n  line-height: ${lineHeight}px;\n}`,
+    );
   });
 });

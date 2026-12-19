@@ -1,5 +1,11 @@
 import type { MouseEvent, ReactNode } from 'react';
 
+import { cx } from '../class-names.js';
+import {
+  fieldTrailingContentClass,
+  type FieldTrailingWidth,
+} from '../css/css-field-trailing.js';
+
 export type FieldAdornmentProps = {
   children: ReactNode;
   prefix?: string;
@@ -8,6 +14,7 @@ export type FieldAdornmentProps = {
   suffixId: string;
   /** A control at the frame's end; it names itself and keeps its own focus. */
   trailing?: ReactNode;
+  trailingWidth: FieldTrailingWidth;
 };
 
 /*
@@ -37,6 +44,7 @@ export function FieldAdornment({
   suffix,
   suffixId,
   trailing,
+  trailingWidth,
 }: FieldAdornmentProps) {
   return (
     // The frame is not a control: a press on it only moves focus to the input
@@ -53,7 +61,16 @@ export function FieldAdornment({
           {suffix}
         </span>
       ) : null}
-      {trailing ? <span className="sw-field-trailing">{trailing}</span> : null}
+      {trailing ? (
+        <span
+          className={cx(
+            'sw-field-trailing',
+            trailingWidth === 'content' && fieldTrailingContentClass,
+          )}
+        >
+          {trailing}
+        </span>
+      ) : null}
     </span>
   );
 }

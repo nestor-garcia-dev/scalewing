@@ -179,4 +179,10 @@ describe('Stepper unit', () => {
       /\.sw-stepper-count > input\.sw-stepper-input \{[^}]*inline-size: 5ch;[^}]*text-align: end;/,
     );
   });
+
+  it('gives the count more room on a coarse pointer, whose buttons are wider', () => {
+    expect(generateStylesheet()).toContain(
+      '@media (pointer: coarse) {\n  .sw-stepper-count { padding-inline: var(--sw-space-1); }\n}',
+    );
+  });
 });

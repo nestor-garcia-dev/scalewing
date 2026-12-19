@@ -1,6 +1,7 @@
 import { isValidElement, type KeyboardEvent } from 'react';
 
 import { fieldValueTones } from '../../css/css-field-read-only.js';
+import { assertFieldTrailingWidth } from '../../css/css-field-trailing.js';
 import { assertFieldWidth } from '../../css/css-field-width.js';
 import { assertFieldDescriptionTone } from './FieldDescription.js';
 import type { FieldProps } from './field-props.js';
@@ -127,6 +128,7 @@ export function assertFieldProps(props: FieldProps, child: unknown): void {
   assertFieldSize(props.size);
   assertInputOnly(props, child);
   assertFieldWidth(props.width);
+  assertFieldTrailingWidth(props.trailingWidth);
   assertFieldDescriptionTone(descriptionTone);
   if (!fieldVariants.includes(variant))
     throw new RangeError(`Unknown Field variant: ${String(variant)}`);

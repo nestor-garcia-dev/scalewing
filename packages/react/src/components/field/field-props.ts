@@ -2,6 +2,7 @@ import { type SpacingStep } from '@scalewing/tokens';
 import { type ReactNode } from 'react';
 
 import { type FieldValueTone } from '../../css/css-field-read-only.js';
+import { type FieldTrailingWidth } from '../../css/css-field-trailing.js';
 import { type FieldWidth } from '../../css/css-field-width.js';
 import { type RequiredMark } from '../FieldLabelText.js';
 import { type FieldDescriptionTone } from './FieldDescription.js';
@@ -86,6 +87,20 @@ export type FieldProps = {
    * otherwise).
    */
   trailing?: ReactNode;
+  /**
+   * The room a trailing `Select` takes. `unit` (the default since 2.24.0,
+   * when it was as wide as its longest option) is at least 5.75rem, enough
+   * for a unit of about seven characters ("/unidad"), so in a column of
+   * fields the figures end on one edge whatever units each row offers; a
+   * longer one widens its own Select. It never asks for more than half the
+   * field's `width`, so it lines a column up from `lg`, and at `xs`, `sm`
+   * and `md` the Select is in practice as wide as its longest option.
+   * `content` is that width everywhere: use it for a field with no `width`
+   * in a narrow place, where the figure needs the room. Another kind of
+   * trailing control keeps its own size. An unknown value throws a
+   * `RangeError`.
+   */
+  trailingWidth?: FieldTrailingWidth;
   /**
    * `outlined` (default) is the labelled form field. `search` is a search
    * box: the label is not drawn (it stays the input's name), a `leading`

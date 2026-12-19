@@ -1,7 +1,11 @@
 import { currentRowAccentShare, currentTint } from './current-tint.js';
+import {
+  cssTableCurrentBleed,
+  currentBleedOverVariable,
+} from './css-table-current-bleed.js';
 import { tableCellTones } from './css-table-ledger.js';
 import { tableNoteClass, tableRowNotedClass } from './css-table-note.js';
-import { mutedReadsAsText, quietFill } from './quiet-fill.js';
+import { mutedReadsAsText, quietFill, quietFillOver } from './quiet-fill.js';
 
 const row = '.sw-table-row-current';
 const press = `${row}.sw-table-row-press`;
@@ -32,6 +36,7 @@ const muted = `color-mix(in srgb, var(--sw-color-muted) ${currentRowMutedShare *
 function filledRules(filled: string): string {
   const cells = `.sw-table ${filled} > :is(td, th)`;
   return `${cells} {
+  ${currentBleedOverVariable}: ${quietFill};
   background-image: linear-gradient(${quietFill}, ${quietFill});
 }
 
@@ -44,8 +49,24 @@ ${mutedReadsAsText([`${cells} *`])}
 }
 
 /*
+ * A Stepper's buttons in the row: their subtle fill is the tint's own
+ * lightness, so they take the quiet grey, and twice that under the pointer.
+ * The greys are set on the row, where the muted colour is still the theme's:
+ * darkened with the row's words, the fill would take the signs under 3:1 in
+ * some dark palettes.
+ */
+const button = `${row} .sw-stepper-button`;
+
+function buttonRules(): string {
+  return `${button} { background: var(--sw-table-current-button); }
+
+${button}:hover:not(:disabled) { background: var(--sw-table-current-button-over); }`;
+}
+
+/*
  * The current row: a quiet accent tint on every cell, so it runs edge to
- * edge, its note's row included. Muted words in it (a muted cell's, the
+ * edge, its note's row included, and past a flush table's edges
+ * (`css-table-current-bleed.ts`). Muted words in it (a muted cell's, the
  * muted parts inside its cells, a struck row's) and toned cells move toward
  * the text colour. A pressable one hovered, held or focused lays the quiet
  * fill over the tint, on the row that is pressed and not on its note;
@@ -63,6 +84,8 @@ export function cssTableCurrentClasses(): string {
     .join('\n\n');
   return `${marked()} {
   --sw-table-current-muted: ${muted};
+  --sw-table-current-button: ${quietFill};
+  --sw-table-current-button-over: ${quietFillOver(quietFill)};
 }
 
 ${marked(' > :is(td, th)')} {
@@ -85,6 +108,10 @@ ${filledRules(`${press}:hover`)}
 }
 
 ${filledRules(`${press}:is(:active, :has(:focus-visible))`)}
+
+${cssTableCurrentBleed(row, note)}
+
+${buttonRules()}
 
 @media (forced-colors: active) {
   ${row} {

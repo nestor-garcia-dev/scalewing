@@ -1,5 +1,6 @@
 import { ActionMenuSection } from './sections/action-menu.js';
 import { PickListSection } from './sections/pick-list.js';
+import { WorkingLineSection } from './sections/working-line.js';
 import { WorkstationFrameSection } from './sections/workstation-frame.js';
 import { CommandPaletteSection } from './sections/command-palette.js';
 import { BandSection } from './sections/band.js';
@@ -279,6 +280,12 @@ export const catalog = [
     label: 'Quiet controls and options with figures',
     group: 'controls',
     Section: QuietControlsSection,
+  },
+  {
+    id: 'working-line',
+    label: 'The working line',
+    group: 'controls',
+    Section: WorkingLineSection,
   },
   {
     id: 'combobox',
