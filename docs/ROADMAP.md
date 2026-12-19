@@ -17,6 +17,10 @@ release workflow completed successfully.
 
 ## Next action
 
+Keyboard focus that never lands under `AppShell`'s page bar, for FutMas
+F-031-S31 (`futmas-app-shell-focus.md`), react 2.25.0. Next: merge, tag
+`react-v2.25.0`, publish it through Release packages, then FutMas pins it.
+
 A menu's dangerous command that always reads, for FutMas F-022-S09
 (`futmas-menu-danger.md`), tokens 1.15.0 and react 2.24.0. Next: merge, tag and
 publish tokens, then react, then FutMas pins them.
