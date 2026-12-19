@@ -1,10 +1,9 @@
-import { contrastRatio } from '@scalewing/tokens';
+import { contrastRatio, groupedCanvasMutedShare } from '@scalewing/tokens';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { Field, fieldValueTones } from './index.js';
 import { semanticInkShare } from './css/chart-tones.js';
-import { groupedCanvasMutedShare } from './css/css-canvas-grouped.js';
 import { typedInputs } from './css/css-document.js';
 import { cssFieldClasses } from './css/css-field.js';
 import { warningInk } from './css/warning-ink.js';

@@ -1,11 +1,8 @@
-import { contrastRatio } from '@scalewing/tokens';
+import { contrastRatio, groupedCanvasMutedShare } from '@scalewing/tokens';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  groupedCanvasMutedShare,
-  themeCanvases,
-} from './css/css-canvas-grouped.js';
+import { themeCanvases } from './css/css-canvas-grouped.js';
 import { generateStylesheet } from './css/stylesheet.js';
 import { forEveryTheme, tintOver } from './every-theme.test-support.js';
 import { ThemeProvider } from './theme/ThemeProvider.js';

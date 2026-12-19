@@ -1,5 +1,5 @@
 import { lightColors, darkColors } from './colors.js';
-import { mixChannel } from './color-mix.js';
+import { mixChannel, mixHexColors } from './color-mix.js';
 import { parseHexColor } from './contrast.js';
 
 export type GlassTokens = {
@@ -52,6 +52,20 @@ export function glassForAccent(
       0.28,
     ),
   };
+}
+
+/** A glass card's fill as it looks on the page, with nothing else behind it. */
+export function glassOnPage(
+  glass: Pick<GlassTokens, 'fill'>,
+  background: string,
+): string {
+  const [red = 0, green = 0, blue = 0, alpha = 1] = (
+    glass.fill.match(/[\d.]+/g) ?? []
+  ).map(Number);
+  const solid = [red, green, blue]
+    .map((channel) => channel.toString(16).padStart(2, '0'))
+    .join('');
+  return mixHexColors(background, `#${solid}`, alpha);
 }
 
 export const lightGlass: GlassTokens = glassForAccent(

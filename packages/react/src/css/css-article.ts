@@ -4,6 +4,9 @@ import { breakpointQuery } from './breakpoints.js';
 
 const { caption, label } = typographyVariants;
 
+/** A card that holds a short form: as wide as it ever needs, always. */
+const articleFormWidth = '34rem';
+
 /*
  * An article is a card at the reading width (--sw-reading-max): its cover
  * photo edge to edge across the top at 3:1 (2:1 on a phone), rounded with
@@ -24,6 +27,8 @@ export function cssArticleClasses(): string {
   max-inline-size: var(--sw-reading-max);
   min-width: 0;
 }
+
+.sw-article-form { inline-size: min(100%, ${articleFormWidth}); }
 
 .sw-article-cover {
   aspect-ratio: 3 / 1;
@@ -101,6 +106,7 @@ export function cssArticleClasses(): string {
 export function articleClassCatalog(): string[] {
   return [
     'sw-article',
+    'sw-article-form',
     'sw-article-cover',
     'sw-article-body',
     'sw-article-header',

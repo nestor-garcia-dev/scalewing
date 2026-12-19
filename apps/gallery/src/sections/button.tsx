@@ -56,6 +56,7 @@ export function ButtonSection() {
 <Button aria-disabled={!ready} disabledAppearance="neutral" onPress={save}>Save</Button>
 
 <Button keyHint="F2" onPress={find} variant="neutral">Find</Button>
+<Button edge="strong" onPress={signIn} size="lg" variant="outline" width="full">Use email instead</Button>
 
 <Button onPress={() => undefined}>
   <Plus aria-hidden />
@@ -142,6 +143,29 @@ export function ButtonSection() {
             reset md enabled
           </Button>
         </Inline>
+        <Stack gap={2}>
+          <Text variant="label">edge strong: a page's main choices</Text>
+          <Stack aria-label="Ways to sign in" gap={2} role="group">
+            <Button
+              edge="strong"
+              onPress={() => setLastPress('ranger badge')}
+              size="lg"
+              variant="outline"
+              width="full"
+            >
+              Continue with a ranger badge
+            </Button>
+            <Button
+              edge="strong"
+              onPress={() => setLastPress('email instead')}
+              size="lg"
+              variant="secondary"
+              width="full"
+            >
+              Use email instead
+            </Button>
+          </Stack>
+        </Stack>
         <Stack gap={2}>
           <Text variant="label">With its key</Text>
           <Inline aria-label="Key buttons" gap={2} role="group" wrap>

@@ -6,10 +6,15 @@ import {
   type WebButtonVariant,
 } from '../css/css-button.js';
 import {
+  edgedButtonVariants,
+  strongEdgeClass,
+} from '../css/button-variants.js';
+import {
   type ButtonWidth,
   buttonWidthClass,
   buttonWidths,
 } from '../css/css-button-width.js';
+import { type ButtonEdge, buttonEdges } from '@scalewing/tokens';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 
 import { cx } from '../class-names.js';
@@ -20,7 +25,7 @@ import { tabStop } from '../tab-stop.js';
 /** The web variants: the shared tiers plus `neutral`, `warning` and `outline`. */
 export type ButtonVariant = WebButtonVariant;
 
-export type { ButtonDisabledAppearance, ButtonWidth };
+export type { ButtonDisabledAppearance, ButtonEdge, ButtonWidth };
 export type ButtonSize = WebButtonSize;
 
 export type ButtonProps = Omit<
@@ -41,6 +46,14 @@ export type ButtonProps = Omit<
    * Correct) with `size="sm"`.
    */
   variant?: ButtonVariant;
+  /**
+   * The edge of a `secondary` or an `outline` button: `hairline` (default),
+   * or `strong`, 3:1 or more against the page and any card in every palette,
+   * for one that is a page's main choice, such as a way to sign in. Any
+   * other variant has no edge to draw, so `strong` there is a `TypeError`.
+   * An attached or track `ButtonGroup` draws its own edges instead.
+   */
+  edge?: ButtonEdge;
   /**
    * How the button looks while `disabled`: `faded` (default) fades its
    * variant; `neutral` draws it on the quiet grey fill with muted words,
@@ -72,6 +85,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       disabled = false,
       disabledAppearance = 'faded',
+      edge = 'hairline',
       keyHint,
       onPress,
       size = 'md',
@@ -91,6 +105,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       throw new RangeError(
         `Unknown Button disabledAppearance: ${String(disabledAppearance)}`,
       );
+    if (!buttonEdges.includes(edge))
+      throw new RangeError(`Unknown Button edge: ${String(edge)}`);
+    if (
+      edge === 'strong' &&
+      !(edgedButtonVariants as readonly ButtonVariant[]).includes(variant)
+    )
+      throw new TypeError(`A ${variant} Button has no edge to make strong`);
     if (!(buttonWidths as readonly unknown[]).includes(width))
       throw new RangeError(`Unknown Button width: ${String(width)}`);
     if (keyHint !== undefined && isBlankText(keyHint))
@@ -102,6 +123,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cx(
           ...buttonClassNames({ size, variant, disabledAppearance }),
           buttonWidthClass(width),
+          edge === 'strong' && strongEdgeClass,
           className,
         )}
         disabled={disabled}

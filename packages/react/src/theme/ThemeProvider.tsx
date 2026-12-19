@@ -10,6 +10,7 @@ import {
 import {
   createTheme,
   secondaryActionBorder,
+  strongActionBorder,
   semanticColorKeys,
   type ColorScheme,
   type PaletteId,
@@ -97,6 +98,7 @@ function themeCssVars(theme: Theme): CSSProperties {
     vars[`--sw-color-${key}`] = theme.colors[key];
   }
   vars['--sw-button-secondary-border'] = secondaryActionBorder(theme.colors);
+  vars['--sw-button-strong-border'] = strongActionBorder(theme);
 
   vars['--sw-glass-blur'] = `${theme.glass.blur}px`;
   vars['--sw-glass-saturate'] = String(theme.glass.saturate);

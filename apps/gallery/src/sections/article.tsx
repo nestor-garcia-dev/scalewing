@@ -43,6 +43,8 @@ export function ArticleSection() {
   <Stack gap={4}>{paragraphs}</Stack>
 </Article>
 
+<Article measure="form" title="Report a sighting">{step}</Article>
+
 <Article
   contentLang="es"
   eyebrow="Field guide · Only in Spanish"
@@ -91,6 +93,9 @@ export function ArticleSection() {
             Plovers are nesting on the east trail until the end of the month.
             Use the boardwalk instead.
           </Text>
+        </Article>
+        <Article measure="form" title="Report a sighting" titleAs="h3">
+          <Text>One width, whatever its step holds.</Text>
         </Article>
         <Article
           contentLang="es"
