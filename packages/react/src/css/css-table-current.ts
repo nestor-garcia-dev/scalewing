@@ -1,9 +1,15 @@
 import { currentRowAccentShare, currentTint } from './current-tint.js';
 import { tableCellTones } from './css-table-ledger.js';
+import { tableNoteClass, tableRowNotedClass } from './css-table-note.js';
 import { mutedReadsAsText, quietFill } from './quiet-fill.js';
 
 const row = '.sw-table-row-current';
 const press = `${row}.sw-table-row-press`;
+/** Its note (`DataTable rowNote`), a row of its own that reads as part of it. */
+const note = `${row}.${tableRowNotedClass} + .${tableNoteClass}`;
+/** Both, each with its own weight: in one `:is` the row would take the note's. */
+const marked = (cells = '') =>
+  `.sw-table ${row}${cells},\n.sw-table ${note}${cells}`;
 
 export { currentRowAccentShare };
 
@@ -39,9 +45,10 @@ ${mutedReadsAsText([`${cells} *`])}
 
 /*
  * The current row: a quiet accent tint on every cell, so it runs edge to
- * edge. Muted words in it (a muted cell's, the muted parts inside its
- * cells, a struck row's) and toned cells move toward the text colour. A
- * pressable one hovered, held or focused lays the quiet fill over the tint;
+ * edge, its note's row included. Muted words in it (a muted cell's, the
+ * muted parts inside its cells, a struck row's) and toned cells move toward
+ * the text colour. A pressable one hovered, held or focused lays the quiet
+ * fill over the tint, on the row that is pressed and not on its note;
  * on both, only the text colour keeps 4.5:1 in every palette, so muted,
  * struck and toned cells read as text. Forced colours drop fills, so the
  * row is outlined in the system highlight.
@@ -54,15 +61,15 @@ export function cssTableCurrentClasses(): string {
 }`,
     )
     .join('\n\n');
-  return `.sw-table ${row} {
+  return `${marked()} {
   --sw-table-current-muted: ${muted};
 }
 
-.sw-table ${row} > :is(td, th) {
+${marked(' > :is(td, th)')} {
   background: ${currentTint};
 }
 
-.sw-table ${row} > :is(td, th) * {
+${marked(' > :is(td, th) *')} {
   --sw-color-muted: var(--sw-table-current-muted);
 }
 

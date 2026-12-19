@@ -59,6 +59,7 @@ describe('Field variant="quiet"', () => {
       '[data-theme] .sw-field-invalid :is(input',
       '.sw-field-invalid .sw-field-adorned {',
       '[data-theme] .sw-field-changed >',
+      '[data-theme] .sw-field-warning >',
     ])
       expect(css.indexOf(state)).toBeGreaterThan(quiet);
   });

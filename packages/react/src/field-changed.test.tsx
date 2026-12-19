@@ -187,33 +187,37 @@ describe('Field changed', () => {
     );
   });
 
-  it('keeps the value at 4.5:1 on the tint in every palette and scheme', () => {
-    // The control is the glass fill over the page (the subtle fill when
-    // disabled), and the tint is the accent at 12 % over that. The value,
-    // and an adorned frame's prefix and suffix, are in the text color; a
-    // select's muted chevron is a graphic and needs 3:1.
-    forEveryTheme((colors, label, theme) => {
-      const fill = glassOverBackground(theme);
-      const tint = tintOver(colors.accent, changedTintStrength, fill);
-      expect(
-        contrastRatio(colors.text, tint),
-        `${label} value`,
-      ).toBeGreaterThanOrEqual(4.5);
-      expect(
-        contrastRatio(
-          colors.text,
-          tintOver(colors.accent, changedTintStrength, colors.subtle),
-        ),
-        `${label} disabled value`,
-      ).toBeGreaterThanOrEqual(4.5);
-      expect(
-        contrastRatio(colors.muted, tint),
-        `${label} chevron`,
-      ).toBeGreaterThanOrEqual(3);
-      // The tint shows against the plain fill.
-      expect(contrastRatio(tint, fill), `${label} tint`).toBeGreaterThanOrEqual(
-        1.1,
-      );
-    });
-  });
+  it.each(['accent', 'warning'] as const)(
+    'keeps the value at 4.5:1 on the %s tint in every palette and scheme',
+    (mark) => {
+      // The control is the glass fill over the page (the subtle fill when
+      // disabled), and the tint is the mark's colour at 12 % over that. The value,
+      // and an adorned frame's prefix and suffix, are in the text color; a
+      // select's muted chevron is a graphic and needs 3:1.
+      forEveryTheme((colors, label, theme) => {
+        const fill = glassOverBackground(theme);
+        const tint = tintOver(colors[mark], changedTintStrength, fill);
+        expect(
+          contrastRatio(colors.text, tint),
+          `${label} value`,
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrastRatio(
+            colors.text,
+            tintOver(colors[mark], changedTintStrength, colors.subtle),
+          ),
+          `${label} disabled value`,
+        ).toBeGreaterThanOrEqual(4.5);
+        expect(
+          contrastRatio(colors.muted, tint),
+          `${label} chevron`,
+        ).toBeGreaterThanOrEqual(3);
+        // The tint shows against the plain fill.
+        expect(
+          contrastRatio(tint, fill),
+          `${label} tint`,
+        ).toBeGreaterThanOrEqual(1.1);
+      });
+    },
+  );
 });

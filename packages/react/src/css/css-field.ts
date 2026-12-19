@@ -164,6 +164,7 @@ export function fieldClassCatalog(): string[] {
     'sw-field-error',
     'sw-field-invalid',
     'sw-field-changed',
+    'sw-field-warning',
     'sw-field-adorned',
     'sw-field-prefix',
     'sw-field-suffix',

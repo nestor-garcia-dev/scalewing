@@ -8,6 +8,7 @@ import {
   TableCell,
   TableHeader,
   TableRow,
+  TableSelectCell,
 } from '@scalewing/react';
 import { useState } from 'react';
 
@@ -41,9 +42,24 @@ const units = [
   { value: 'kg', label: '/kg' },
 ];
 
-const feeds = [
+const feeds: ReadonlyArray<{
+  name: string;
+  feeder: string;
+  sacks: number;
+  size: string;
+  /** What looks wrong with the size. */
+  doubt?: string;
+  cost: string;
+}> = [
   { name: 'Millet', feeder: 'marsh', sacks: 3, size: '40', cost: '34.25' },
-  { name: 'Sunflower', feeder: 'reed', sacks: 1.5, size: '50', cost: '50.00' },
+  {
+    name: 'Sunflower',
+    feeder: 'reed',
+    sacks: 1.5,
+    size: '500',
+    doubt: '10 times the last',
+    cost: '50.00',
+  },
   { name: 'Niger seed', feeder: 'reed', sacks: 1, size: '', cost: '' },
 ];
 
@@ -51,9 +67,15 @@ function FeedRow({ feed }: { feed: (typeof feeds)[number] }) {
   const [feeder, setFeeder] = useState(feed.feeder);
   const [sacks, setSacks] = useState<number | null>(feed.sacks);
   const [unit, setUnit] = useState('sack');
+  const [came, setCame] = useState(true);
   const unsized = feed.size === '';
   return (
     <TableRow>
+      <TableSelectCell
+        checked={came}
+        label={`${feed.name}: came`}
+        onCheckedChange={setCame}
+      />
       <TableCell as="th" scope="row">
         {feed.name}
       </TableCell>
@@ -83,12 +105,15 @@ function FeedRow({ feed }: { feed: (typeof feeds)[number] }) {
       </TableCell>
       <TableCell numeric>
         <Field
+          description={feed.doubt}
+          descriptionTone="warning"
           invalid={unsized}
           label={`${feed.name}: sack size`}
           labelVisuallyHidden
           numeric
           suffix="kg"
           variant="quiet"
+          warning={feed.doubt !== undefined}
           width="sm"
         >
           <input defaultValue={feed.size} inputMode="decimal" />
@@ -120,11 +145,12 @@ function FeedRow({ feed }: { feed: (typeof feeds)[number] }) {
 
 export function QuietControlsSection() {
   const [trays, setTrays] = useState<number | null>(2);
+  const [all, setAll] = useState(true);
   return (
     <Section
       id="quiet-controls"
       purpose={
-        'For a page of lines that are already filled, where one figure a line is changed and the rest rarely are. Field variant="quiet" is a soft fill with no edge at rest, and the usual field under the pointer, with focus, or marked; trailing holds one control at the end of its frame, such as the unit a cost is typed in. Select variant="quiet" shows its words and chevron alone at rest, on the column\'s line. A Select\'s options may carry a description, a figure at the end, a badge, and a muted look for a choice that counts for less. Stepper precision={0.5} takes a typed half; − and + still step by one.'
+        'For a page of lines that are already filled, where one figure a line is changed and the rest rarely are. Field variant="quiet" is a soft fill with no edge at rest, and the usual field under the pointer, with focus, or marked; warning marks a value that may be a mistake and is still taken; trailing holds one control at the end of its frame, such as the unit a cost is typed in. Select variant="quiet" shows its words and chevron alone at rest, on the column\'s line. A Select\'s options may carry a description, a figure at the end, a badge, and a muted look for a choice that counts for less. Stepper precision={0.5} takes a typed half; − and + still step by one.'
       }
       title="Quiet controls and options with figures"
       usage={`<Select
@@ -155,9 +181,15 @@ export function QuietControlsSection() {
 </Field>`}
     >
       <Stack gap={4}>
-        <Table aria-label="Feed order">
+        <Table aria-label="Feed order" flush verticalAlign="baseline">
           <TableHeader>
             <TableRow>
+              <TableSelectCell
+                as="th"
+                checked={all}
+                label="All came"
+                onCheckedChange={setAll}
+              />
               <TableCell as="th" scope="col">
                 Feed
               </TableCell>

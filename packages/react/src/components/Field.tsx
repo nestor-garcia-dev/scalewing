@@ -54,6 +54,7 @@ export function Field(props: FieldProps) {
     error,
     invalid = false,
     changed = false,
+    warning = false,
     required = false,
     requiredMark = 'visible',
     prefix,
@@ -100,7 +101,8 @@ export function Field(props: FieldProps) {
     variant === 'quiet' && fieldQuietClass,
     plain && fieldPlainClass,
     fieldValueToneClass(valueTone),
-    changed && !marksInvalid && 'sw-field-changed',
+    changed && !marksInvalid && !warning && 'sw-field-changed',
+    warning && !marksInvalid && 'sw-field-warning',
     width && 'sw-field-sized',
     width && fieldWidthClass(width),
   ]

@@ -11,9 +11,10 @@ const atRest = ':where(:not(:hover, :focus-within, :disabled))';
  * with no edge; under the pointer or with focus it is the canvas's own
  * control, so it never looks locked once someone reaches for it. The rule
  * only ever matches at rest and weighs what the field's state rules weigh
- * (the long list of inputs is in `:where`), and comes before them, so an invalid or a changed value keeps its edge
- * and a disabled one its dashes. The edge is transparent, not gone, so
- * nothing moves, and forced colours draw it as any control's.
+ * (the long list of inputs is in `:where`), and comes before them, so an
+ * invalid, a changed or a doubtful value keeps its edge and a disabled one
+ * its dashes. The edge is transparent, not gone, so nothing moves, and
+ * forced colours draw it as any control's.
  */
 export function cssFieldQuietClasses(): string {
   return `[data-theme] .${fieldQuietClass} > :is(input, select, textarea):where(${typedInputs}, select)${atRest},

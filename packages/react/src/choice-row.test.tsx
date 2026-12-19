@@ -73,7 +73,7 @@ describe('a choice row keyboard focus', () => {
       `color-mix(in srgb, var(--sw-color-accent) ${currentRowAccentShare * 100}%, var(--sw-color-surface))`,
     );
     expect(cssTableCurrentClasses()).toContain(
-      `.sw-table .sw-table-row-current > :is(td, th) {\n  background: ${currentTint};\n}`,
+      `.sw-table .sw-table-row-current > :is(td, th),\n.sw-table .sw-table-row-current.sw-table-row-noted + .sw-table-note > :is(td, th) {\n  background: ${currentTint};\n}`,
     );
     expect(cssRadioGroupClasses()).toContain(`background: ${currentTint};`);
   });

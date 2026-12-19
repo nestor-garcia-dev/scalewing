@@ -79,8 +79,8 @@ export type TableProps = HTMLAttributes<HTMLTableElement> & {
    * should start on its first line; or `baseline`, which puts every cell's
    * first line of text on one line, for rows that mix words, figures and a
    * control (a `Field`'s value is its first line), some with a line under
-   * them. It is the body's rows alone: the header and the footer keep
-   * the middle, and so does a `TableSelectCell`.
+   * them; a `TableSelectCell`'s box is centred on that line. It is the
+   * body's rows alone: the header and the footer keep the middle.
    */
   verticalAlign?: TableVerticalAlign;
   /**

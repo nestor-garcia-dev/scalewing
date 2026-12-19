@@ -150,3 +150,51 @@ test('a count and its unit keep their room in a narrow table', async ({
       .evaluate((input) => getComputedStyle(input).flexShrink),
   ).toBe('1');
 });
+
+test('a doubtful value is marked and still taken, and its row stands on one line', async ({
+  page,
+}, info) => {
+  const section = await open(page);
+  const doubtful = section.getByRole('textbox', {
+    name: 'Sunflower: sack size',
+  });
+  const plain = section.getByRole('textbox', { name: 'Millet: sack size' });
+  await expect(doubtful).not.toHaveAttribute('aria-invalid', 'true');
+  if (info.project.name !== 'forced-colors')
+    expect(await edge(doubtful.locator('..'))).not.toBe(
+      await edge(plain.locator('..')),
+    );
+  // The words under the size make the row taller; the box stays beside it.
+  const middle = async (locator: Locator) => {
+    const box = (await locator.boundingBox())!;
+    return box.y + box.height / 2;
+  };
+  for (const name of ['Millet', 'Sunflower']) {
+    // The line the box stands on is never read out.
+    await expect(
+      section.getByRole('checkbox', { name: `${name}: came`, exact: true }),
+    ).toBeVisible();
+    const box = section
+      .getByRole('row', { name: new RegExp(`^${name}`) })
+      .locator('.sw-checkbox-mark');
+    const size = section.getByRole('textbox', { name: `${name}: sack size` });
+    const supplier = section.getByRole('combobox', {
+      name: `${name}: supplier`,
+    });
+    for (const control of [box, supplier])
+      expect(
+        Math.abs((await middle(control)) - (await middle(size))),
+      ).toBeLessThanOrEqual(2);
+  }
+});
+
+test('the ring of the last column stays inside the table', async ({ page }) => {
+  const section = await open(page);
+  const cost = section.getByRole('textbox', { name: 'Millet: cost' });
+  await cost.focus();
+  expect(
+    await cost
+      .locator('..')
+      .evaluate((frame) => parseFloat(getComputedStyle(frame).outlineOffset)),
+  ).toBeLessThan(0);
+});
