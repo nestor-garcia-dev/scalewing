@@ -55,7 +55,7 @@ ${framedInput} {
   text-align: end;
 }
 
-.sw-stepper-full ${framedInput.replace('[data-theme] .sw-stepper ', '')} {
+${framedInput.replace('.sw-stepper ', '.sw-stepper-full.sw-stepper ')} {
   flex: 0 1 auto;
   min-inline-size: 3ch;
 }

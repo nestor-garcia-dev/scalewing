@@ -1,7 +1,7 @@
 /*
  * A control at the end of a Field's frame, such as a Select of the value's
  * unit. The frame is the one edge: the Select inside drops its own edge and
- * fill, fits between the frame's hairlines, and reads in the muted colour as
+ * fill, is as tall as the frame, and reads in the muted colour as
  * a suffix does. One ring at a time: the trailing control's own, inside the
  * frame, while it has the focus.
  */
@@ -23,7 +23,9 @@ export function cssFieldTrailingClasses(): string {
   border-color: transparent;
   color: var(--sw-color-muted);
   gap: var(--sw-space-2);
-  min-height: calc(var(--sw-control-md-min-height) - 2px);
+  /* Over the frame's hairlines, so the whole control height is its target. */
+  margin-block: -1px;
+  min-height: var(--sw-control-md-min-height);
   padding-inline: var(--sw-space-1) var(--sw-space-3);
 }
 

@@ -132,7 +132,7 @@ describe('Select variant="quiet"', () => {
     expect(container.querySelector('.sw-select-quiet')).not.toBeNull();
     const css = cssSelectClasses();
     const quiet = css.indexOf(
-      ".sw-select-quiet .sw-select-trigger:where(:not(:hover, :focus-visible, [aria-expanded='true']))",
+      ".sw-select-quiet .sw-select-trigger:where(:disabled, :not(:hover, :focus-visible, [aria-expanded='true']))",
     );
     expect(quiet).toBeGreaterThan(-1);
     expect(

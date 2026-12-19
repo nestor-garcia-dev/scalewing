@@ -15,6 +15,8 @@ Teisoro use: Case and Cost on Receive, Billed and Cost on an invoice, a vendor's
 - `variant="quiet"`: the subtle fill with a transparent edge at rest; the canvas's own control under the pointer or with focus. `error`, `invalid`, `changed` and `disabled` draw as on an outlined field. Size, type and touch target unchanged.
 - `trailing?: ReactNode` on an `outlined` or `quiet` field with one native `input`: one control at the end of the frame, after the suffix. It names itself; a press on it never focuses the input; the frame's ring gives way to its own. A `Select` inside drops its frame.
 
+The fill alone marks the box at rest, below 3:1 against a white page: accepted, since each has its label, value and unit, and the edge comes with reach, focus, any mark and forced colours.
+
 Failure boundary: `trailing` on another variant or child throws a `TypeError`.
 
 Evidence: `field-quiet.test.tsx`; gallery "Quiet controls and options with figures"; `apps/gallery/e2e/quiet-controls.spec.ts`.

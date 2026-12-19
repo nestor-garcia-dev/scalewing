@@ -119,6 +119,7 @@ function FeedRow({ feed }: { feed: (typeof feeds)[number] }) {
 }
 
 export function QuietControlsSection() {
+  const [trays, setTrays] = useState<number | null>(2);
   return (
     <Section
       id="quiet-controls"
@@ -189,6 +190,24 @@ export function QuietControlsSection() {
         >
           <input defaultValue="14" inputMode="numeric" />
         </Field>
+        <Field
+          error="Say how many fit."
+          label="Nest boxes in a tray"
+          variant="quiet"
+          width="md"
+        >
+          <input inputMode="numeric" />
+        </Field>
+        <Stepper
+          decrementLabel="One tray less"
+          incrementLabel="One tray more"
+          label="Trays, filling its row"
+          onChange={setTrays}
+          precision={0.5}
+          unit="trays"
+          value={trays}
+          width="full"
+        />
         <Field label="Crates, locked" variant="quiet" width="md">
           <input defaultValue="6" disabled />
         </Field>

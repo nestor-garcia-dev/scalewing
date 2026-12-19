@@ -59,7 +59,14 @@ test('a quiet control takes its frame when it is reached for, and keeps its size
   await supplier.focus();
   await page.keyboard.press('ArrowDown');
   expect(await edge(supplier)).not.toBe(transparent);
-  // An unfilled size is marked even at rest.
+  // A marked value keeps its edge at rest, framed or not.
+  for (const name of ['Nest boxes in a tray', 'Nest boxes in a crate'])
+    expect(
+      await edge(section.getByRole('textbox', { name, exact: true })),
+    ).not.toBe(transparent);
+  expect(
+    await edge(section.getByRole('textbox', { name: 'Crates, locked' })),
+  ).not.toBe(transparent);
   const unsized = section.getByRole('textbox', {
     name: 'Niger seed: sack size',
   });
@@ -135,5 +142,11 @@ test('a count and its unit keep their room in a narrow table', async ({
     .evaluateAll((frames) =>
       frames.map((frame) => frame.scrollWidth - frame.clientWidth),
     );
-  expect(spills).toEqual([0, 0, 0]);
+  expect(spills).toEqual([0, 0, 0, 0]);
+  // A full-width one shrinks with its row instead, to three digits.
+  expect(
+    await section
+      .getByRole('spinbutton', { name: 'Trays, filling its row' })
+      .evaluate((input) => getComputedStyle(input).flexShrink),
+  ).toBe('1');
 });

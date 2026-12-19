@@ -1,5 +1,6 @@
-/** At rest: no pointer, no focus, closed. `:where` adds no weight. */
-const atRest = ":where(:not(:hover, :focus-visible, [aria-expanded='true']))";
+/** At rest: no pointer, no focus, closed, or turned off. `:where` adds no weight. */
+const atRest =
+  ":where(:disabled, :not(:hover, :focus-visible, [aria-expanded='true']))";
 
 /*
  * A quiet Select: its words and chevron with no frame at rest, the usual
