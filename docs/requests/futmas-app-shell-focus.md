@@ -14,6 +14,8 @@ control already in the window, bars or not.
 FutMas use: F-031-S31, and any league page with a card beside a list.
 Proposed behaviour: the document's scroll padding clears the bars, as it does
 for `SiteHeader` and `ActionBar`. It replaces the scroll margin, and reads the
-measured heights the shell now also sets on the document's root.
+measured heights the shell now also sets on the document's root. There is none while
+the bars, the sidebar, a dialog or a popover has the focus, so focusing one of
+their controls never scrolls the page.
 Failure boundary: without script, the bars' usual heights.
 Accessibility: WCAG 2.4.11.

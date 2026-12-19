@@ -69,12 +69,16 @@ ${focusClearRules()}`;
  * below `lg`). Scroll padding, not a scroll margin on what is focused:
  * browsers leave a control where it is when focus moves to one already in
  * the window, and only scroll padding tells them the bars' strip isn't in
- * it. The measured heights reach the document through `useRootHeight`; each
- * falls back to its usual one, an sm control in its space-2 padding and
- * hairline.
+ * it. The chrome's own controls, and those of a dialog or popover over the
+ * page, may sit in that strip and never move with the page, so while one has
+ * the focus there is no padding: revealing it would only scroll the page
+ * under it. The measured heights reach the document through
+ * `useRootHeight`; each falls back to its usual one, an sm control in its
+ * space-2 padding and hairline.
  */
 function focusClearRules(): string {
-  const root = ':root:has(.sw-app-shell-page-bar)';
+  const root =
+    ':root:has(.sw-app-shell-page-bar):not(:has(:is(.sw-app-shell-bar, .sw-app-shell-page-bar, .sw-app-shell-sidebar, dialog, [popover]):focus-within))';
   const pageBar = `var(${appShellPageBarHeightVariable}, ${barHeightFallback('var(--sw-control-sm-min-height)')})`;
   return `${root} {
   scroll-padding-block-start: calc(var(${appShellBarHeightVariable}, ${barHeightFallback('var(--sw-control-sm-min-height)')}) + ${pageBar} + var(--sw-space-2));
