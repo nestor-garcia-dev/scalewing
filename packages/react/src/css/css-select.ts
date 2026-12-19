@@ -4,6 +4,14 @@ import { chevronStroke } from './chevron.js';
 import { zIndex } from './stacking.js';
 import { quietFill } from './quiet-fill.js';
 import { coarsePointerQuery, touchTarget } from './touch-target.js';
+import {
+  cssSelectDetailClasses,
+  selectDetailClassCatalog,
+} from './css-select-detail.js';
+import {
+  cssSelectQuietClasses,
+  selectQuietClassCatalog,
+} from './css-select-quiet.js';
 import { popoverViewportCap } from './popover-viewport.js';
 
 const caption = typographyVariants.caption;
@@ -99,6 +107,8 @@ export function cssSelectClasses(): string {
 .sw-select-placeholder {
   color: var(--sw-color-muted);
 }
+
+${cssSelectQuietClasses()}
 
 .sw-select-invalid .sw-select-trigger {
   border-color: var(--sw-color-danger);
@@ -210,6 +220,8 @@ export function cssSelectClasses(): string {
   margin-top: var(--sw-space-1);
 }
 
+${cssSelectDetailClasses()}
+
 /* The comfortable touch target on a coarse pointer, at every size: the
    trigger and each option are at least 44 px high (the md control height),
    as every Button is. Type and padding keep the size's; the rule follows
@@ -235,5 +247,7 @@ export function selectClassCatalog(): string[] {
     'sw-select-list',
     'sw-select-option',
     'sw-select-action',
+    ...selectDetailClassCatalog(),
+    ...selectQuietClassCatalog(),
   ];
 }

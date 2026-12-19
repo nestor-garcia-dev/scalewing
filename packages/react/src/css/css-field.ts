@@ -28,6 +28,14 @@ import {
   fieldNumericClassCatalog,
 } from './css-field-numeric.js';
 import {
+  cssFieldQuietClasses,
+  fieldQuietClassCatalog,
+} from './css-field-quiet.js';
+import {
+  cssFieldTrailingClasses,
+  fieldTrailingClassCatalog,
+} from './css-field-trailing.js';
+import {
   cssFieldSearchClasses,
   fieldSearchClassCatalog,
 } from './css-field-search.js';
@@ -112,11 +120,15 @@ ${cssFieldDescriptionClasses()}
 /* An error region is always rendered as a live region; empty, it leaves the layout (and its gap) but stays in the accessibility tree. */
 .sw-field-error:empty { position: absolute; }
 
+${cssFieldQuietClasses()}
+
 [data-theme] .sw-field-invalid :is(input, select, textarea) {
   border-color: var(--sw-color-danger);
 }
 
 ${adornmentRules()}
+
+${cssFieldTrailingClasses()}
 
 ${cssFieldReadOnlyClasses()}
 
@@ -161,5 +173,7 @@ export function fieldClassCatalog(): string[] {
     ...fieldNumericClassCatalog(),
     ...fieldLgClassCatalog(),
     ...fieldTitleClassCatalog(),
+    ...fieldQuietClassCatalog(),
+    ...fieldTrailingClassCatalog(),
   ];
 }

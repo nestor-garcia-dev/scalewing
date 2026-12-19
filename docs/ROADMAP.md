@@ -17,6 +17,11 @@ release workflow completed successfully.
 
 ## Next action
 
+Quiet controls and options with figures for Teisoro CAP-02/F-027
+(`teisoro-select-option-figures.md`, `teisoro-field-quiet.md`,
+`teisoro-stepper-half.md`), react 2.21.0. Next: merge, tag `react-v2.21.0`,
+publish it through Release packages, then Teisoro pins it.
+
 The web `ItemGrid` and a round `GlyphTile` for FutMas F-031-S15
 (`futmas-web-item-grid.md`, `futmas-web-glyph-tile-round.md`), react 2.20.0.
 Next: merge, tag `react-v2.20.0`, publish it through Release packages, then

@@ -1,3 +1,5 @@
+import { type StepperPrecision } from '../../stepper-count.js';
+
 /** `fixed` sizes the count for a few digits; `full` fills its container, such as a table cell. */
 export type StepperWidth = 'fixed' | 'full';
 
@@ -14,9 +16,9 @@ export type StepperProps = {
   /** Names the count. Keep it visible unless headers around it say it (`labelVisuallyHidden`). */
   label: string;
   labelVisuallyHidden?: boolean;
-  /** The count, or `null` for an empty box (none). */
+  /** The count, or `null` for an empty box (none); whole unless `precision` takes halves. */
   value: number | null;
-  /** A whole count, or `null` when the box is emptied. Typed counts are reported as typed, even outside the bounds. */
+  /** The count, or `null` when the box is emptied. Typed counts are reported as typed, even outside the bounds. */
   onChange: (value: number | null) => void;
   /**
    * The finished count, once per entry, for a page that saves as you go:
@@ -36,6 +38,13 @@ export type StepperProps = {
   max?: number;
   /** How much one press, or one arrow key, moves the count; defaults to 1. */
   step?: number;
+  /**
+   * What can be typed: `1` (default) takes whole counts only; `0.5` takes a
+   * half too ("1.5", with a point or a comma), for a count that is nearly
+   * always whole. − and + still move by `step`, so from 1.5 one press goes
+   * to 2.5. `min`, `max` and `step` stay whole.
+   */
+  precision?: StepperPrecision;
   /** The − button's name, such as "One less". */
   decrementLabel: string;
   /** The + button's name, such as "One more". */
