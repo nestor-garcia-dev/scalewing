@@ -5,13 +5,34 @@ export type StepperBounds = {
   step: number;
 };
 
+/**
+ * What a typed count may be: whole (`1`, the default), or a half as well
+ * (`0.5`), such as one and a half cases.
+ */
+export const stepperPrecisions = [1, 0.5] as const;
+export type StepperPrecision = (typeof stepperPrecisions)[number];
+
+/** A consumer bug: a precision the box cannot read. */
+export function assertStepperPrecision(precision: StepperPrecision): void {
+  if (!stepperPrecisions.includes(precision))
+    throw new RangeError(`Unknown Stepper precision: ${String(precision)}`);
+}
+
+/** A count the box can hold: exact, and a whole number of `precision`s. */
+export function isStepperCount(
+  value: number,
+  precision: StepperPrecision,
+): boolean {
+  return Number.isSafeInteger(value / precision);
+}
+
 /** Where one press of − and of + lands, or null where that button is stopped. */
 export type StepperMoves = {
   down: number | null;
   up: number | null;
 };
 
-/** A typed text: no count (empty), a whole count, or text the box refuses. */
+/** A typed text: no count (empty), a count, or text the box refuses. */
 export type StepperEntry =
   { kind: 'empty' } | { kind: 'count'; value: number } | { kind: 'refused' };
 
@@ -54,17 +75,22 @@ export function stepperMoves(
  * Reads what the person typed. Digits make a count, with a leading minus
  * only when the range goes below zero; an empty box, or a lone minus on its
  * way to a negative count, is no count. Anything else, or a count too large
- * to be exact, is refused and the box keeps its last text.
+ * to be exact, is refused and the box keeps its last text. With a
+ * `precision` of a half, ".5" may follow, with a point or a comma; the point
+ * alone is on its way there, so it counts as what is before it.
  */
 export function readStepperEntry(
   text: string,
   allowsNegative: boolean,
+  precision: StepperPrecision = 1,
 ): StepperEntry {
-  if (text === '' || (allowsNegative && text === '-')) return { kind: 'empty' };
-  const pattern = allowsNegative ? /^-?\d+$/ : /^\d+$/;
-  if (!pattern.test(text)) return { kind: 'refused' };
-  const value = Number(text);
-  if (!Number.isSafeInteger(value)) return { kind: 'refused' };
+  const digits = allowsNegative && text.startsWith('-') ? text.slice(1) : text;
+  if (digits === '' || (precision === 0.5 && /^[.,]$/.test(digits)))
+    return { kind: 'empty' };
+  const pattern = precision === 0.5 ? /^(\d+([.,][05]?)?|[.,][05])$/ : /^\d+$/;
+  if (!pattern.test(digits)) return { kind: 'refused' };
+  const value = Number(text.replace(',', '.'));
+  if (!isStepperCount(value, precision)) return { kind: 'refused' };
   return { kind: 'count', value: Object.is(value, -0) ? 0 : value };
 }
 

@@ -3,7 +3,12 @@
 import { useId, useRef } from 'react';
 
 import { cx } from '../class-names.js';
-import { selectedSelectIndex, type SelectOption } from '../select-list.js';
+import {
+  assertSelectOptions,
+  selectedSelectIndex,
+  type SelectOption,
+  type SelectOptionBadge,
+} from '../select-list.js';
 import { type FieldSize } from './Field.js';
 import { FieldErrorRegion } from './FieldErrorRegion.js';
 import {
@@ -21,7 +26,16 @@ import { useSelectList } from './select/use-select-list.js';
 import { Stack } from './Stack.js';
 import { tabStop } from '../tab-stop.js';
 
-export type { SelectOption };
+export type { SelectOption, SelectOptionBadge };
+
+/**
+ * `outlined` (the default) is the framed control. `quiet` is one of many on a
+ * page whose value is rarely changed, such as the vendor of each line of an
+ * order: at rest its words and chevron stand alone, and the frame comes with
+ * the pointer, the focus, an open list or an error.
+ */
+export const selectVariants = ['outlined', 'quiet'] as const;
+export type SelectVariant = (typeof selectVariants)[number];
 
 /**
  * `content` (the default) sizes the field to its longest option, as a native
@@ -85,6 +99,12 @@ export type SelectProps = SelectNaming & {
    * Default `content`.
    */
   width?: SelectWidth;
+  /**
+   * `quiet` draws no frame at rest (see `SelectVariant`). In a table cell its
+   * words start on the column's line. Default `outlined`; an unknown variant
+   * throws a `RangeError`.
+   */
+  variant?: SelectVariant;
 };
 
 export function Select({
@@ -104,8 +124,12 @@ export function Select({
   invalid = false,
   'aria-describedby': describedBy,
   width = 'content',
+  variant = 'outlined',
 }: SelectProps) {
   assertSelectNaming({ label, labelVisuallyHidden, labelledBy, requiredMark });
+  assertSelectOptions(options);
+  if (!selectVariants.includes(variant))
+    throw new RangeError(`Unknown Select variant: ${String(variant)}`);
   assertRequiredMark(requiredMark ?? 'visible');
   if (placeholder !== undefined && !placeholder.trim())
     throw new RangeError('placeholder must not be empty');
@@ -144,6 +168,7 @@ export function Select({
         'sw-select',
         size === 'xs' && 'sw-select-xs',
         width === 'full' && 'sw-select-full',
+        variant === 'quiet' && 'sw-select-quiet',
         marksInvalid && 'sw-select-invalid',
       )}
     >
@@ -199,6 +224,7 @@ export function Select({
             type="button"
           >
             <SelectValue
+              end={showsPlaceholder ? undefined : selected?.end}
               options={options}
               placeholder={placeholder}
               text={showsPlaceholder ? placeholder : (selected?.label ?? '')}

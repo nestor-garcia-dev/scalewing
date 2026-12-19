@@ -6,16 +6,20 @@ export type FieldAdornmentProps = {
   prefixId: string;
   suffix?: string;
   suffixId: string;
+  /** A control at the frame's end; it names itself and keeps its own focus. */
+  trailing?: ReactNode;
 };
 
 /*
  * A press on the frame's own chrome (the prefix, the suffix or the padding)
  * focuses the input, as the text cursor over the frame promises. A press on
- * the input itself keeps the browser's own caret placement and selection.
+ * the input itself keeps the browser's own caret placement and selection,
+ * and one on a trailing control is that control's.
  */
 function focusAdornedInput(event: MouseEvent<HTMLSpanElement>) {
   const input = event.currentTarget.querySelector('input');
   if (!input || input.disabled || event.target === input) return;
+  if ((event.target as Element).closest('.sw-field-trailing')) return;
   event.preventDefault();
   input.focus();
 }
@@ -32,6 +36,7 @@ export function FieldAdornment({
   prefixId,
   suffix,
   suffixId,
+  trailing,
 }: FieldAdornmentProps) {
   return (
     // The frame is not a control: a press on it only moves focus to the input
@@ -48,6 +53,7 @@ export function FieldAdornment({
           {suffix}
         </span>
       ) : null}
+      {trailing ? <span className="sw-field-trailing">{trailing}</span> : null}
     </span>
   );
 }
@@ -78,6 +84,9 @@ export function adornedControlAria(
 ): AdornedControlAria {
   const adornment = [prefixId, suffixId].filter(Boolean).join(' ');
   if (own['aria-label'] || own['aria-labelledby'])
-    return { labelledBy: own['aria-labelledby'], describedBy: adornment };
-  return { labelledBy: [labelId, adornment].join(' ') };
+    return {
+      labelledBy: own['aria-labelledby'],
+      describedBy: adornment || undefined,
+    };
+  return { labelledBy: [labelId, adornment].filter(Boolean).join(' ') };
 }

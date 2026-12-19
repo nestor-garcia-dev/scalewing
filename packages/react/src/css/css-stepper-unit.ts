@@ -48,10 +48,17 @@ ${framedInput} {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  /* A narrow table cell asks how small this can be: never nothing. */
+  flex: none;
   inline-size: 5ch;
   min-height: 0;
   padding-inline: 0;
   text-align: end;
+}
+
+.sw-stepper-full ${framedInput.replace('[data-theme] .sw-stepper ', '')} {
+  flex: 0 1 auto;
+  min-inline-size: 3ch;
 }
 
 ${framedInput}:focus-visible { outline: none; }

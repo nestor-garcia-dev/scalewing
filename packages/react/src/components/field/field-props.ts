@@ -66,6 +66,15 @@ export type FieldProps = {
   /** Short text inside the control frame after the value, such as a unit. Not part of the value. */
   suffix?: string;
   /**
+   * One control that belongs to the value, at the end of the same frame,
+   * after the suffix, such as a `Select` of the unit a cost is typed in
+   * ("34.25 /case"). It names itself, and a press on it never moves focus
+   * to the input. A `Select` inside drops its own frame. Needs one native
+   * `input` child on an `outlined` or `quiet` field (a `TypeError`
+   * otherwise).
+   */
+  trailing?: ReactNode;
+  /**
    * `outlined` (default) is the labelled form field. `search` is a search
    * box: the label is not drawn (it stays the input's name), a `leading`
    * glyph sits at the frame's start, the input is `type="search"`, and a
@@ -85,6 +94,12 @@ export type FieldProps = {
    * type on one rule, with no box. Needs one native `input` child and takes
    * no prefix, suffix, size, width, `numeric` or `changed` (a `TypeError`
    * otherwise).
+   * `quiet` is a value that is already filled and rarely changed, many to a
+   * page, such as each line's case size in a delivery: at rest the control
+   * is a soft fill with no edge, so the one figure a person does change
+   * stands out; under the pointer, with focus, marked `invalid` or
+   * `changed` it has the usual edge, and with the pointer or focus the
+   * usual fill. Its size, type and touch target are the outlined field's.
    */
   variant?: FieldVariant;
   /**

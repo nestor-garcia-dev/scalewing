@@ -10,6 +10,7 @@ export const fieldVariants = [
   'search',
   'read-only',
   'title',
+  'quiet',
 ] as const;
 export type FieldVariant = (typeof fieldVariants)[number];
 
@@ -101,6 +102,16 @@ function assertTitleProps(props: FieldProps, child: unknown): void {
     );
 }
 
+/** A trailing control sits in the frame round one native input. */
+function assertTrailing(variant: FieldVariant, child: unknown): void {
+  if (variant !== 'outlined' && variant !== 'quiet')
+    throw new TypeError(
+      'Field trailing is for variant="outlined" and variant="quiet"',
+    );
+  if (!isValidElement<FieldControlProps>(child) || child.type !== 'input')
+    throw new TypeError('Field trailing needs one native input child');
+}
+
 /**
  * Fails closed on a Field it cannot draw: an unknown variant, width or
  * description tone, read-only props on another variant, search props on an
@@ -115,6 +126,7 @@ export function assertFieldProps(props: FieldProps, child: unknown): void {
   assertFieldDescriptionTone(descriptionTone);
   if (!fieldVariants.includes(variant))
     throw new RangeError(`Unknown Field variant: ${String(variant)}`);
+  if (props.trailing !== undefined) assertTrailing(variant, child);
   if (variant === 'title') assertTitleProps(props, child);
   if (variant === 'read-only') assertReadOnlyProps(props, child);
   // plain={false} and valueTone="text" are the defaults, so a flag passed

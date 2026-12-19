@@ -92,6 +92,7 @@ import { CardSection } from './sections/card.js';
 import { DialogSection } from './sections/dialog.js';
 import { ToastSection } from './sections/toast.js';
 import { FieldSection } from './sections/field.js';
+import { QuietControlsSection } from './sections/quiet-controls.js';
 import { StepperSection } from './sections/stepper.js';
 import { StepsSection } from './sections/steps.js';
 import { TaskListSection } from './sections/task-list.js';
@@ -272,6 +273,12 @@ export const catalog = [
     label: 'Select disabled',
     group: 'controls',
     Section: SelectDisabledSection,
+  },
+  {
+    id: 'quiet-controls',
+    label: 'Quiet controls and options with figures',
+    group: 'controls',
+    Section: QuietControlsSection,
   },
   {
     id: 'combobox',

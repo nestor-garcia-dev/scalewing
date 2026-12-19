@@ -458,7 +458,9 @@ export {
 export {
   Stepper,
   stepperLimitAppearances,
+  stepperPrecisions,
   type StepperLimitAppearance,
+  type StepperPrecision,
   type StepperProps,
   type StepperWidth,
 } from './components/Stepper.js';
@@ -623,11 +625,13 @@ export {
   type ComboboxProps,
   type ComboboxSize,
 } from './components/Combobox.js';
-export { Select } from './components/Select.js';
+export { Select, selectVariants } from './components/Select.js';
 export type {
   SelectAction,
   SelectOption,
+  SelectOptionBadge,
   SelectProps,
+  SelectVariant,
   SelectWidth,
 } from './components/Select.js';
 export {

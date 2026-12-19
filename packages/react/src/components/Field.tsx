@@ -11,6 +11,7 @@ import { FieldErrorRegion } from './FieldErrorRegion.js';
 import { assertRequiredMark, FieldLabelText } from './FieldLabelText.js';
 import { fieldLgClass } from '../css/css-field-lg.js';
 import { fieldTitleClass } from '../css/css-field-title.js';
+import { fieldQuietClass } from '../css/css-field-quiet.js';
 import { fieldNumericClass } from '../css/css-field-numeric.js';
 import {
   fieldPlainClass,
@@ -57,6 +58,7 @@ export function Field(props: FieldProps) {
     requiredMark = 'visible',
     prefix,
     suffix,
+    trailing,
     variant = 'outlined',
     leading,
     clearLabel = '',
@@ -77,7 +79,7 @@ export function Field(props: FieldProps) {
   assertRequiredMark(requiredMark);
   const message = error || description;
   const marksInvalid = Boolean(error) || invalid;
-  const adorned = Boolean(prefix || suffix);
+  const adorned = Boolean(prefix || suffix || trailing);
   const needsControl = Boolean(
     message ||
     marksInvalid ||
@@ -95,6 +97,7 @@ export function Field(props: FieldProps) {
     search && 'sw-field-search-field',
     variant === 'read-only' && 'sw-field-read-only',
     variant === 'title' && fieldTitleClass,
+    variant === 'quiet' && fieldQuietClass,
     plain && fieldPlainClass,
     fieldValueToneClass(valueTone),
     changed && !marksInvalid && 'sw-field-changed',
@@ -212,6 +215,7 @@ export function Field(props: FieldProps) {
           prefixId={prefixId}
           suffix={suffix}
           suffixId={suffixId}
+          trailing={trailing}
         >
           {control}
         </FieldAdornment>

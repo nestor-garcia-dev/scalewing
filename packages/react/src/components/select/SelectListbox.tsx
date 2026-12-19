@@ -7,9 +7,10 @@ import {
 
 import { cx } from '../../class-names.js';
 import { selectTriggerWidthVariable } from '../../css/css-select.js';
-import { type SelectOption } from '../../select-list.js';
+import { hasSelectDetail, type SelectOption } from '../../select-list.js';
 import { useAnchorWidth } from '../use-anchor-width.js';
 import { useAnchoredPopover } from '../use-anchored-popover.js';
+import { SelectOptionDetail } from './SelectOptionDetail.js';
 
 function SelectListOption({
   action = false,
@@ -63,7 +64,7 @@ type SelectListboxProps = {
   value: string;
   onCommit: (index: number) => void;
   onHighlight: (index: number) => void;
-  /** The words of the option at an index; its label by default. */
+  /** The words of the option at an index; its label and details by default. */
   optionContent?: (index: number) => ReactNode;
 };
 
@@ -98,10 +99,11 @@ export function SelectListbox({
     flipInline: true,
   });
   const actionIndex = options.length;
+  const detailed = !optionContent && options.some(hasSelectDetail);
   return (
     <div
       aria-labelledby={labelId}
-      className="sw-select-list"
+      className={cx('sw-select-list', detailed && 'sw-select-list-detailed')}
       id={id}
       ref={listRef}
       role="listbox"
@@ -115,7 +117,13 @@ export function SelectListbox({
           onHighlight={() => onHighlight(index)}
           selected={option.value === value}
         >
-          {optionContent ? optionContent(index) : option.label}
+          {optionContent ? (
+            optionContent(index)
+          ) : detailed ? (
+            <SelectOptionDetail option={option} />
+          ) : (
+            option.label
+          )}
         </SelectListOption>
       ))}
       {actionLabel === undefined ? null : (
